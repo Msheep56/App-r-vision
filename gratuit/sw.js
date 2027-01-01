@@ -3,7 +3,7 @@
 // refreshes the cache, so the app updates implicitly whenever the network is
 // available and keeps working with the last known version when it is not.
 
-const CACHE = 'studymaster-v20'
+const CACHE = 'studymaster-v21'
 
 // Files fetched at install time so the app works offline right after the first visit.
 const PRECACHE = [
@@ -33,7 +33,9 @@ const PRECACHE = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(PRECACHE))
+      // cache: 'reload' force le réseau pour ne pas précacher une ancienne version
+      // encore présente dans le cache HTTP (GitHub Pages répond max-age=600).
+      .then((cache) => cache.addAll(PRECACHE.map((url) => new Request(url, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   )
 })
