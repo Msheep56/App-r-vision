@@ -66,7 +66,12 @@ function fiches () {
       return list
     },
 
-    date (ts) { return new Date(ts).toLocaleDateString('fr-FR') },
+    date (ts) { return new Date(ts).toLocaleDateString(LANG === 'en' ? 'en-GB' : 'fr-FR') },
+    subjectLabel (subject) {
+      if (LANG !== 'en') return subject
+      return {"Français":"French","Mathématiques":"Mathematics","Histoire-Géographie":"History-Geography","EMC":"Civic education","Philosophie":"Philosophy","Anglais":"English","Espagnol":"Spanish","Allemand":"German","Italien":"Italian","Latin":"Latin","Grec ancien":"Ancient Greek","SVT":"Biology-Geology","Physique-Chimie":"Physics-Chemistry","Sciences de l'ingénieur":"Engineering science","Enseignement scientifique":"Scientific education","SNT":"Digital sciences","NSI / Informatique":"Computer science","Technologie":"Technology","SES":"Economics-Sociology","Économie":"Economics","Droit":"Law","Arts plastiques":"Visual arts","Éducation musicale":"Music","EPS":"PE","Autre":"Other"}[subject] || subject
+    },
+
 
     excerpt (sheet) {
       const text = sheet.content
@@ -162,7 +167,7 @@ function fiches () {
     },
 
     remove (sheet) {
-      if (!confirm('Supprimer la fiche « ' + sheet.title + ' » ?')) return
+      if (!confirm(LANG === 'en' ? 'Delete sheet “' + sheet.title + '”?' : 'Supprimer la fiche « ' + sheet.title + ' » ?')) return
       this.data.sheets = this.data.sheets.filter(s => s.id !== sheet.id)
       if (this.currentId === sheet.id) this.currentId = null
       if (this.form.id === sheet.id) this.form = { id: null, title: '', subject: '', content: '' }

@@ -53,4 +53,15 @@
   .bouton-flottant:active { background: var(--line); }
   .bouton-flottant svg { width: 1rem; height: 1rem; flex: none; }
   .avec-don { padding-bottom: 8rem; }
+  /* Sélecteur de langue FR / EN. */
+  .lang-switch {
+    position: fixed;
+    top: max(.75rem, env(safe-area-inset-top));
+    right: max(.75rem, env(safe-area-inset-right));
+    z-index: 30;
+    padding: .35rem .65rem;
+    font-size: .8rem;
+    line-height: 1;
+    background: var(--bg);
+  }
 }

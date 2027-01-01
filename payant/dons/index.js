@@ -25,10 +25,17 @@ function dons () {
 
     get formatted () {
       const n = this.effectiveAmount
-      return n.toLocaleString('fr-FR', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }) + ' €'
+      return n.toLocaleString(LANG === 'en' ? 'en-GB' : 'fr-FR', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }) + ' €'
     },
 
     // Lien PayPal.Me avec le montant pré-rempli : https://paypal.me/tricksho/10EUR
+    get savedLabel () {
+      if (this.sent) return this.last?.message ? t('Message enregistré ✓') : t('Don enregistré ✓')
+      return this.last?.message
+        ? t("Ton message n'a pas pu être enregistré (serveur indisponible), mais tu peux quand même faire ton don sur PayPal.")
+        : t('Le serveur est indisponible, mais tu peux quand même faire ton don sur PayPal.')
+    },
+
     get paypalUrl () {
       const amount = this.last ? this.last.amount : this.effectiveAmount
       const text = Number.isInteger(amount) ? String(amount) : amount.toFixed(2)

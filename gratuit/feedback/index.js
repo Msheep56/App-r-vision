@@ -2,9 +2,9 @@
 function feedback () {
   return {
     categories: [
-      { value: 'idee', label: 'Idée' },
-      { value: 'bug', label: 'Bug' },
-      { value: 'autre', label: 'Autre' }
+      { value: 'idee', label: t('Idée') },
+      { value: 'bug', label: t('Bug') },
+      { value: 'autre', label: t('Autre') }
     ],
     category: 'idee',
     name: '',
@@ -36,7 +36,7 @@ function feedback () {
       const sent = await this.send(entry)
       this.sending = false
       if (!sent) {
-        this.error = "Ton feedback n'a pas pu être envoyé (serveur indisponible). Réessaie dans un instant."
+        this.error = t("Ton feedback n'a pas pu être envoyé (serveur indisponible). Réessaie dans un instant.")
         return
       }
       const history = store.get('feedbacks', [])

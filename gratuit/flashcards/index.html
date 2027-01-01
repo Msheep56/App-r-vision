@@ -57,7 +57,7 @@
             <button x-on:click="start()" :disabled="!dueCount" class="disabled:opacity-40 disabled:cursor-default">Réviser</button>
           </div>
 
-          <h2 x-text="form.id !== null ? 'Modifier la carte' : 'Nouvelle carte'"></h2>
+          <h2 x-text="form.id !== null ? t('Modifier la carte') : t('Nouvelle carte')"></h2>
           <form x-on:submit.prevent="save()">
             <label class="block"><span class="dim">Recto</span>
               <input type="text" required maxlength="500" enterkeyhint="next" x-model="form.front" x-ref="front">
@@ -72,7 +72,7 @@
               <button type="button" class="text-sm" x-on:click="openImage('back')">Ajouter une image</button>
             </div>
             <div x-show="imageTarget" x-cloak class="mt-2">
-              <label class="block"><span class="dim">Adresse de l'image (<span x-text="imageTarget === 'front' ? 'recto' : 'verso'"></span>)</span>
+              <label class="block"><span class="dim">Adresse de l'image (<span x-text="t(imageTarget === 'front' ? 'recto' : 'verso')"></span>)</span>
                 <input type="url" inputmode="url" placeholder="https://" enterkeyhint="done" x-model="imageUrl" x-on:keydown.enter.prevent="insertImage()">
               </label>
               <div class="flex gap-3 mt-2">
@@ -81,7 +81,7 @@
               </div>
             </div>
             <div class="flex gap-3 mt-4">
-              <button class="flex-1" x-text="form.id !== null ? 'Enregistrer' : 'Ajouter'"></button>
+              <button class="flex-1" x-text="form.id !== null ? t('Enregistrer') : t('Ajouter')"></button>
               <button type="button" x-show="form.id !== null" x-on:click="reset()">Annuler</button>
             </div>
           </form>
@@ -107,7 +107,7 @@
     <!-- Révision -->
     <div x-show="mode === 'review'" x-cloak>
       <div class="flex items-center gap-4 mt-6" x-show="queue.length">
-        <p class="flex-1 dim" x-text="queue.length + ' à réviser'"></p>
+        <p class="flex-1 dim" x-text="queueLabel()"></p>
         <button class="text-sm" x-on:click="mode = 'deck'">Arrêter</button>
       </div>
 

@@ -65,6 +65,203 @@ const store = {
   }
 }
 
+// Traduction de l'interface (français par défaut, anglais au choix).
+const LANG = store.get('lang', 'fr') === 'en' ? 'en' : 'fr'
+
+const EN = {
+  // Accueil
+  'Réviser': 'Review',
+  'Fiches de révision': 'Revision sheets',
+  'Compte à rebours': 'Countdown',
+  'Installer sur mobile': 'Install on mobile',
+  "Installer l'application": 'Install the app',
+  "Android : ouvrir cette page dans Chrome, puis menu ⋮ → « Installer l'application ».": 'Android: open this page in Chrome, then menu ⋮ → “Install app”.',
+  "iPhone : ouvrir cette page dans Safari, puis Partager → « Sur l'écran d'accueil ».": 'iPhone: open this page in Safari, then Share → “Add to Home Screen”.',
+  'Faire un don': 'Donate',
+  'Faire un don à StudyMaster': 'Donate to StudyMaster',
+  'Faire un don à StudyMaster Pro': 'Donate to StudyMaster Pro',
+  'Laisser un feedback sur StudyMaster': 'Give feedback on StudyMaster',
+  'Ouvrir le compte à rebours': 'Open countdown',
+
+  // Titres des pages
+  'Fiches de révision - StudyMaster': 'Revision sheets - StudyMaster',
+  'Fiches de révision - StudyMaster Pro': 'Revision sheets - StudyMaster Pro',
+  'Compte à rebours - StudyMaster': 'Countdown - StudyMaster',
+  'Compte à rebours - StudyMaster Pro': 'Countdown - StudyMaster Pro',
+  'Faire un don - StudyMaster': 'Donate - StudyMaster',
+  'Faire un don - StudyMaster Pro': 'Donate - StudyMaster Pro',
+  'Laisser un feedback - StudyMaster': 'Leave feedback - StudyMaster',
+
+  // FlashCards
+  'Nouveau deck': 'New deck',
+  'Nom': 'Name',
+  'Créer le deck': 'Create deck',
+  "Aucun deck pour l'instant.": 'No decks yet.',
+  'Supprimer': 'Delete',
+  'Modifier': 'Edit',
+  'Modifier la carte': 'Edit card',
+  'Nouvelle carte': 'New card',
+  'Recto': 'Front',
+  'Verso': 'Back',
+  'recto': 'front',
+  'verso': 'back',
+  'Ajouter une image': 'Add image',
+  "Adresse de l'image (": 'Image URL (',
+  'Insérer': 'Insert',
+  'Annuler': 'Cancel',
+  'Enregistrer': 'Save',
+  'Ajouter': 'Add',
+  'Cartes': 'Cards',
+  'Sous-decks': 'Subdecks',
+  'Aucun sous-deck.': 'No subdecks.',
+  'Nouveau sous-deck': 'New subdeck',
+  'Créer le sous-deck': 'Create subdeck',
+  'Arrêter': 'Stop',
+  'Recto → Verso': 'Front → Back',
+  'Verso → Recto': 'Back → Front',
+  'Afficher la réponse': 'Show answer',
+  'À revoir': 'Again',
+  'Difficile': 'Hard',
+  'Bien': 'Good',
+  'Facile': 'Easy',
+  'Terminé ✓': 'Done ✓',
+  'Retour aux cartes': 'Back to cards',
+
+  // Fiches
+  'Rechercher': 'Search',
+  'Nouvelle fiche': 'New sheet',
+  'Modifier la fiche': 'Edit sheet',
+  "Aucune fiche pour l'instant.": 'No sheets yet.',
+  'Titre': 'Title',
+  'Matière (optionnel)': 'Subject (optional)',
+  'Contenu': 'Content',
+  "Adresse de l'image (https://...)": 'Image URL (https://...)',
+  '← Retour': '← Back',
+  '← Fiches': '← Sheets',
+
+  // Compte à rebours
+  'Durée (minutes)': 'Duration (minutes)',
+  'Temps écoulé ✓': "Time's up ✓",
+  'Recommencer': 'Restart',
+  'Démarrer': 'Start',
+  'Réinitialiser': 'Reset',
+  "Le compte à rebours s'arrête automatiquement si tu quittes l'application.": 'The countdown stops automatically if you leave the app.',
+
+  // Dons
+  'StudyMaster est gratuit, sans publicité et sans compte à créer. Si tu veux soutenir le projet, tu peux faire un don du montant de ton choix et nous laisser un message.': "StudyMaster is free, ad-free and requires no account. If you'd like to support the project, you can donate any amount and leave us a message.",
+  'StudyMaster Pro est sans publicité et sans compte à créer. Si tu veux soutenir le projet, tu peux faire un don du montant de ton choix et nous laisser un message.': "StudyMaster Pro is ad-free and requires no account. If you'd like to support the project, you can donate any amount and leave us a message.",
+  'Paiement via PayPal :': 'Payment via PayPal:',
+  'ton message est enregistré, puis tu finalises ton don directement sur PayPal.': 'your message is saved, then you complete your donation directly on PayPal.',
+  'Tu préfères Ko-fi ? Tu peux aussi faire un don directement sur Ko-fi.': 'Prefer Ko-fi? You can also donate directly on Ko-fi.',
+  '♥ Faire un don sur Ko-fi': '♥ Donate on Ko-fi',
+  'Montant du don': 'Donation amount',
+  'Autre montant (€)': 'Other amount (€)',
+  'Ex. : 15': 'e.g. 15',
+  'Ex. : Alex': 'e.g. Alex',
+  'Le montant minimum est de 1 €.': 'The minimum amount is €1.',
+  'Ton message': 'Your message',
+  'Prénom ou pseudo (optionnel)': 'First name or nickname (optional)',
+  'Message (optionnel)': 'Message (optional)',
+  "Un mot d'encouragement, une idée, un bug…": 'A few words of encouragement, an idea, a bug…',
+  "Enregistrement…": 'Saving…',
+  'Continuer vers PayPal': 'Continue to PayPal',
+  'Choisis un montant': 'Choose an amount',
+  'Tu vas être redirigé vers PayPal pour finaliser ton don en toute sécurité.': 'You will be redirected to PayPal to complete your donation securely.',
+  'Merci pour ton soutien': 'Thank you for your support',
+  'Don ponctuel de': 'One-time donation of',
+  'Ton message :': 'Your message:',
+  'Message enregistré ✓': 'Message saved ✓',
+  'Don enregistré ✓': 'Donation saved ✓',
+  "Ton message n'a pas pu être enregistré (serveur indisponible), mais tu peux quand même faire ton don sur PayPal.": "Your message couldn't be saved (server unavailable), but you can still make your donation on PayPal.",
+  'Le serveur est indisponible, mais tu peux quand même faire ton don sur PayPal.': 'The server is unavailable, but you can still make your donation on PayPal.',
+  'Payer': 'Pay',
+  'avec PayPal': 'with PayPal',
+  'Tu vas ouvrir PayPal dans cet onglet pour finaliser le paiement en toute sécurité.': 'PayPal will open in this tab so you can complete the payment securely.',
+  'Modifier mon don': 'Edit my donation',
+  'À quoi sert ton don ?': 'What is your donation used for?',
+  "Garder l'application gratuite et sans publicité": 'Keep the app free and ad-free',
+  "Soutenir le développement de l'application": 'Support the development of the app',
+  "Financer l'hébergement du site": 'Fund the site hosting',
+  'Développer de nouvelles fonctionnalités': 'Develop new features',
+
+  // Feedback
+  'Laisser un feedback': 'Leave feedback',
+  "Une idée d'amélioration, un bug à signaler, un avis ? Envoie-nous ton feedback : il sert directement à améliorer StudyMaster.": "An idea for improvement, a bug to report, an opinion? Send us your feedback: it directly helps improve StudyMaster.",
+  'Type de feedback': 'Feedback type',
+  'Idée': 'Idea',
+  'Bug': 'Bug',
+  'Autre': 'Other',
+  "Une idée, un bug, un avis sur l'application…": 'An idea, a bug, feedback about the app…',
+  'Envoi…': 'Sending…',
+  'Envoyer mon feedback': 'Send feedback',
+  "Ton feedback n'a pas pu être envoyé (serveur indisponible). Réessaie dans un instant.": "Your feedback couldn't be sent (server unavailable). Please try again in a moment.",
+  'Pas de compte à créer : ton feedback est envoyé anonymement, sauf si tu signes avec ton prénom ou pseudo.': 'No account needed: your feedback is sent anonymously unless you sign with your name or nickname.',
+  'Merci pour ton feedback': 'Thank you for your feedback',
+  'Message envoyé ✓': 'Message sent ✓',
+  'Ton feedback': 'Your feedback',
+  'Envoyer un autre feedback': 'Send another feedback',
+  'Envie de soutenir le projet ?': 'Want to support the project?',
+  'Tu peux aussi': 'You can also',
+  'faire un don': 'make a donation',
+  'pour aider StudyMaster à rester gratuit et sans publicité.': 'to help keep StudyMaster free and ad-free.'
+}
+
+function t (fr) {
+  return LANG === 'en' && EN[fr] ? EN[fr] : fr
+}
+
+function setLang (lang) {
+  store.set('lang', lang === 'en' ? 'en' : 'fr')
+  location.reload()
+}
+
+// Traduit les textes statiques de la page (le contenu créé par l'utilisateur est ignoré).
+function applyI18n () {
+  document.documentElement.lang = LANG
+  document.title = t(document.title)
+  if (!document.querySelector('.lang-switch')) {
+    const btn = document.createElement('button')
+    btn.type = 'button'
+    btn.className = 'lang-switch'
+    btn.textContent = LANG === 'fr' ? 'EN' : 'FR'
+    const label = LANG === 'fr' ? 'Switch to English' : 'Passer en français'
+    btn.title = label
+    btn.setAttribute('aria-label', label)
+    btn.onclick = () => setLang(LANG === 'fr' ? 'en' : 'fr')
+    document.body.appendChild(btn)
+  }
+  if (LANG !== 'en') return
+  const walk = (root) => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+    const nodes = []
+    while (walker.nextNode()) nodes.push(walker.currentNode)
+    for (const node of nodes) {
+      const parent = node.parentElement
+      if (parent && parent.closest('script,style,textarea,code,pre,[x-text],.lang-switch')) continue
+      const value = node.nodeValue
+      const m = value.match(/^(\s*)([\s\S]*?)(\s*)$/)
+      if (m && EN[m[2]]) node.nodeValue = m[1] + EN[m[2]] + m[3]
+    }
+    const elements = root.nodeType === 1 ? [root, ...root.querySelectorAll('*')] : [...root.querySelectorAll('*')]
+    for (const el of elements) {
+      for (const attr of ['placeholder', 'aria-label', 'title']) {
+        const val = el.getAttribute && el.getAttribute(attr)
+        if (val && EN[val]) el.setAttribute(attr, EN[val])
+      }
+    }
+    root.querySelectorAll && root.querySelectorAll('template').forEach((tpl) => walk(tpl.content))
+  }
+  walk(document.body || document)
+  document.querySelectorAll('template').forEach((tpl) => walk(tpl.content))
+}
+
+window.t = t
+window.LANG = LANG
+window.setLang = setLang
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyI18n)
+else applyI18n()
+
 // Pages using Alpine get $store.profile, saved on every change.
 document.addEventListener('alpine:init', () => {
   Alpine.store('profile', { name: '', sex: '', ...store.get('profile', {}) })

@@ -46,7 +46,7 @@
         <p class="dim text-xs text-right mt-1" x-text="message.length + ' / 1000'"></p>
 
         <button type="submit" class="w-full mt-6 disabled:opacity-40 disabled:cursor-default" :disabled="!valid || sending"
-          x-text="sending ? 'Envoi…' : 'Envoyer mon feedback'"></button>
+          x-text="sending ? t('Envoi…') : t('Envoyer mon feedback')"></button>
         <p x-show="error" x-cloak class="text-sm mt-3" role="alert" x-text="error"></p>
         <p class="dim text-sm text-center mt-4">Pas de compte à créer : ton feedback est envoyé anonymement, sauf si tu signes avec ton prénom ou pseudo.</p>
       </form>
@@ -58,7 +58,7 @@
       <p class="text-sm mt-3">Message envoyé ✓</p>
       <template x-if="last?.message">
         <div class="text-left border-l-2 border-[var(--dim)] pl-3 mt-4">
-          <p class="dim text-sm mb-1" x-text="'Ton feedback · ' + (last?.categoryLabel || '')"></p>
+          <p class="dim text-sm mb-1" x-text="t('Ton feedback') + ' · ' + (last?.categoryLabel || '')"></p>
           <p class="whitespace-pre-line break-words" x-text="last.message"></p>
           <p class="dim text-sm mt-1" x-show="last?.name" x-text="'— ' + (last?.name || '')"></p>
         </div>
