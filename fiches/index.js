@@ -7,6 +7,8 @@ function fiches () {
     currentId: null,
     search: '',
     form: { id: null, title: '', subject: '', content: '' },
+    imageOpen: false,
+    imageUrl: '',
 
     init () {
       if (!this.data.sheets) this.data.sheets = []
@@ -28,14 +30,43 @@ function fiches () {
     date (ts) { return new Date(ts).toLocaleDateString('fr-FR') },
 
     excerpt (sheet) {
-      const text = sheet.content.replace(/\s+/g, ' ').trim()
+      const text = sheet.content
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, ' [image] ')
+        .replace(/\s+/g, ' ')
+        .trim()
       return text.length > 120 ? text.slice(0, 120) + '…' : text
+    },
+
+    // Images in content use the markdown syntax ![description](https://...).
+    contentBlocks (content) {
+      const blocks = []
+      const re = /!\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)/g
+      let last = 0
+      let match
+      while ((match = re.exec(content))) {
+        const text = content.slice(last, match.index).trim()
+        if (text) blocks.push({ type: 'text', value: text })
+        blocks.push({ type: 'image', src: match[2], alt: match[1] || 'image' })
+        last = re.lastIndex
+      }
+      const rest = content.slice(last).trim()
+      if (rest) blocks.push({ type: 'text', value: rest })
+      return blocks
     },
 
     // --- Navigation ---
 
+    insertImage () {
+      const url = this.imageUrl.trim()
+      if (!/^https?:\/\/\S+$/.test(url)) return
+      this.form.content = (this.form.content.trimEnd() + '\n\n![image](' + url + ')\n').trimStart()
+      this.imageUrl = ''
+      this.imageOpen = false
+    },
+
     create () {
       this.form = { id: null, title: '', subject: '', content: '' }
+      this.imageOpen = false
       this.mode = 'edit'
       window.scrollTo(0, 0)
       this.$nextTick(() => this.$refs.title.focus())
@@ -49,6 +80,7 @@ function fiches () {
 
     edit (sheet) {
       this.form = { id: sheet.id, title: sheet.title, subject: sheet.subject || '', content: sheet.content }
+      this.imageOpen = false
       this.currentId = sheet.id
       this.mode = 'edit'
       window.scrollTo(0, 0)
@@ -56,6 +88,7 @@ function fiches () {
     },
 
     cancel () {
+      this.imageOpen = false
       if (this.form.id !== null && this.currentId) this.mode = 'read'
       else {
         this.form = { id: null, title: '', subject: '', content: '' }

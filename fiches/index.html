@@ -51,6 +51,18 @@
         <label class="block mt-3"><span class="dim">Contenu</span>
           <textarea required rows="12" enterkeyhint="done" x-model="form.content"></textarea>
         </label>
+        <div x-show="!imageOpen" class="mt-2">
+          <button type="button" class="text-sm" x-on:click="imageOpen = true">Ajouter une image</button>
+        </div>
+        <div x-show="imageOpen" x-cloak class="mt-2">
+          <label class="block"><span class="dim">Adresse de l'image (https://...)</span>
+            <input type="url" inputmode="url" placeholder="https://" enterkeyhint="done" x-model="imageUrl" x-on:keydown.enter.prevent="insertImage()">
+          </label>
+          <div class="flex gap-3 mt-2">
+            <button type="button" class="flex-1 text-sm disabled:opacity-40" x-on:click="insertImage()" :disabled="!/^https?:\/\/\S+$/.test(imageUrl.trim())">Insérer</button>
+            <button type="button" class="text-sm" x-on:click="imageOpen = false; imageUrl = ''">Annuler</button>
+          </div>
+        </div>
         <div class="flex gap-3 mt-4">
           <button class="flex-1">Enregistrer</button>
           <button type="button" x-on:click="cancel()">Annuler</button>
@@ -65,7 +77,14 @@
         <article>
           <p class="dim text-sm mb-0" x-show="current.subject" x-text="current.subject"></p>
           <h1 x-text="current.title"></h1>
-          <div class="whitespace-pre-wrap break-words text-lg" x-text="current.content"></div>
+          <template x-for="(block, i) in contentBlocks(current.content)" :key="i">
+            <template x-if="block.type === 'text'">
+              <p class="whitespace-pre-wrap break-words text-lg" x-text="block.value"></p>
+            </template>
+            <template x-if="block.type === 'image'">
+              <img :src="block.src" :alt="block.alt" loading="lazy" class="block max-w-full h-auto my-4 border border-[var(--line)]">
+            </template>
+          </template>
           <div class="flex gap-3 mt-8">
             <button class="flex-1" x-on:click="edit(current)">Modifier</button>
             <button x-on:click="remove(current)">Supprimer</button>
