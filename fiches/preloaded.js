@@ -3,6 +3,7 @@
 const PRELOADED_SHEETS = [
   {
     title: "Théorème de Pythagore et trigonométrie",
+    level: "college",
     subject: "Mathématiques",
     content: `THÉORÈME DE PYTHAGORE
 Dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés :
@@ -21,6 +22,7 @@ Valeurs à connaître : cos 0° = 1, cos 60° = 0,5 ; sin 30° = 0,5, sin 90° =
   },
   {
     title: "Fonctions linéaires et affines",
+    level: "lycee",
     subject: "Mathématiques",
     content: `FONCTION LINÉAIRE
 f(x) = ax : la droite passe par l'origine (0 ; 0).
@@ -39,6 +41,7 @@ Sens de variation : f(x) = −3x + 1 est décroissante car a < 0.`
   },
   {
     title: "Équations, inéquations et systèmes",
+    level: "college",
     subject: "Mathématiques",
     content: `RÉSOUDRE UNE ÉQUATION
 On peut ajouter, soustraire, multiplier ou diviser (par un nombre non nul) les deux membres par un même nombre.
@@ -58,6 +61,7 @@ A × B = 0 équivaut à A = 0 ou B = 0.`
   },
   {
     title: "Statistiques et probabilités",
+    level: "college",
     subject: "Mathématiques",
     content: `STATISTIQUES
 Moyenne = somme des valeurs ÷ effectif total.
@@ -74,6 +78,7 @@ Un arbre pondéré aide à calculer des probabilités conditionnelles : on multi
   },
   {
     title: "Dérivation et étude de fonctions",
+    level: "lycee",
     subject: "Mathématiques",
     content: `NOMBRE DÉRIVÉ
 f'(a) est le coefficient directeur de la tangente à la courbe de f au point d'abscisse a.
@@ -91,6 +96,7 @@ Limites et tableau de variations permettent de tracer la courbe.`
   },
   {
     title: "Suites numériques",
+    level: "lycee",
     subject: "Mathématiques",
     content: `DÉFINITIONS
 Une suite (uₙ) associe à chaque entier naturel n un nombre réel uₙ.
@@ -110,6 +116,7 @@ Moyens : démontrer par récurrence, étudier le signe de uₙ₊₁ − uₙ ou
   },
   {
     title: "Les figures de style",
+    level: "college",
     subject: "Français",
     content: `FIGURES D'ANALOGIE
 Comparaison : rapproche deux éléments avec un outil (comme, tel que, semblable à).
@@ -135,6 +142,7 @@ Onomatopée : mot imitant un bruit.`
   },
   {
     title: "Registres littéraires",
+    level: "lycee",
     subject: "Français",
     content: `REGISTRE LYRIQUE
 Exprime des sentiments personnels (amour, mélancolie, joie) ; marques : première personne, exclamations, rythme musical.
@@ -162,6 +170,7 @@ Représente le réel avec précision et objectivité (descriptions détaillées,
   },
   {
     title: "Genres littéraires",
+    level: "college",
     subject: "Français",
     content: `LE ROMAN
 Récit de fiction en prose, long, avec personnages, intrigue et cadre. Sous-genres : réaliste, policier, historique, science-fiction, autobiographique, d'aventure.
@@ -187,6 +196,7 @@ Texte argumentatif en prose qui expose et défend une thèse.`
   },
   {
     title: "Conjugaison et valeurs des temps",
+    level: "college",
     subject: "Français",
     content: `PRÉSENT
 Emplois : énonciation (action en cours), vérité générale, habitude, narration (présent de narration), futur proche.
@@ -215,6 +225,7 @@ Après « que » exprimant le souhait, le doute, l'obligation, l'émotion (il fa
   },
   {
     title: "Méthode du commentaire de texte",
+    level: "lycee",
     subject: "Français",
     content: `1. LIRE ET COMPRENDRE
 Lire le texte plusieurs fois, repérer le genre, le type de texte, l'auteur, le contexte éventuel et l'idée principale.
@@ -235,6 +246,7 @@ Réutiliser les citations entre guillemets et expliquer leur effet ; éviter la 
   },
   {
     title: "Méthode de la dissertation",
+    level: "lycee",
     subject: "Français",
     content: `1. ANALYSER LE SUJET
 Repérer les mots-clés, les consignes (« discutez », « illustrez », « vous demandez-vous si... »), dégager la problématique.
@@ -258,6 +270,7 @@ Les exemples peuvent venir de la littérature, du cinéma, des Sciences humaines
   },
   {
     title: "L'argumentation",
+    level: "lycee",
     subject: "Français",
     content: `FILET D'UNE ARGUMENTATION
 Thèse (idée défendue) → arguments (raisons) → exemples (faits, citations) → conclusion.
@@ -280,6 +293,7 @@ Procédés : questions rhétoriques, hyperboles, apostrophes, exclamations, iron
   },
   {
     title: "Repères historiques du collège",
+    level: "college",
     subject: "Histoire-Géographie",
     content: `ANTIQUITÉ
 IIIe millénaire av. J.-C. : début de l'écriture. Athènes au Ve siècle av. J.-C. : apogée de la démocratie grecque. 52 av. J.-C. : Alésia, victoire de César sur Vercingétorix. 476 : chute de l'Empire romain d'Occident.
@@ -295,6 +309,7 @@ RÉVOLUTIONS ET XIXe SIÈCLE
   },
   {
     title: "La Révolution française et l'Empire",
+    level: "college",
     subject: "Histoire-Géographie",
     content: `1789 : DÉCLENCHEMENT
 Mai : États généraux. 20 juin : serment du Jeu de paume. 14 juillet : prise de la Bastille. 4 août : abolition des privilèges. 26 août : Déclaration des droits de l'homme et du citoyen.
@@ -315,6 +330,7 @@ Défaite de Waterloo (1815) : fin de l'Empire.`
   },
   {
     title: "Les deux Guerres mondiales",
+    level: "college",
     subject: "Histoire-Géographie",
     content: `PREMIÈRE GUERRE MONDIALE (1914–1918)
 Causes : nationalismes, alliances (Triple-Entente / Triple-Alliance), course aux armements. 28 juin 1914 : assassinat de François-Ferdinand à Sarajevo.
@@ -328,6 +344,7 @@ Régimes totalitaires : nazisme, fascisme. Shoah : génocide des Juifs d'Europe 
   },
   {
     title: "Guerre froide et décolonisation",
+    level: "lycee",
     subject: "Histoire-Géographie",
     content: `LA GUERRE FROIDE (1947–1991)
 Affrontement indirect entre les États-Unis (bloc de l'Ouest, capitaliste) et l'URSS (bloc de l'Est, communiste).
@@ -341,6 +358,7 @@ Conférence de Bandung (1955) : affirmation des jeunes États indépendants face
   },
   {
     title: "La construction européenne",
+    level: "lycee",
     subject: "Histoire-Géographie",
     content: `1950 : déclaration Schuman proposant de mettre en commun le charbon et l'acier.
 1951 : traité de Paris → CECA (Communauté européenne du charbon et de l'acier) entre 6 pays fondateurs : France, RFA, Italie, Belgique, Pays-Bas, Luxembourg.
@@ -356,6 +374,7 @@ Paix, respect des droits de l'homme, démocratie, État de droit, solidarité.`
   },
   {
     title: "Mondialisation et métropoles",
+    level: "lycee",
     subject: "Histoire-Géographie",
     content: `MONDIALISATION
 Processus de mise en relation croissante des territoires, des économies et des sociétés à l'échelle mondiale.
@@ -374,6 +393,7 @@ Fracture numérique, inégalités de développement, dépendance aux matières p
   },
   {
     title: "Développement durable et climat",
+    level: "college",
     subject: "Histoire-Géographie",
     content: `DÉVELOPPEMENT DURABLE
 Développement qui répond aux besoins du présent sans compromettre la capacité des générations futures à répondre aux leurs (rapport Brundtland, 1987).
@@ -389,6 +409,7 @@ Transition énergétique, énergies renouvelables, sobriété, adaptation des te
   },
   {
     title: "Valeurs et symboles de la République",
+    level: "college",
     subject: "EMC",
     content: `DEVISE ET SYMBOLES
 Liberté, Égalité, Fraternité.
@@ -406,6 +427,7 @@ La puissance publique est soumise au droit ; la justice est indépendante et pro
   },
   {
     title: "Les temps en anglais",
+    level: "lycee",
     subject: "Anglais",
     content: `PRESENT SIMPLE
 Habitudes, vérités générales : I play tennis every Sunday. He works in London.
@@ -431,6 +453,7 @@ can (capacité), must (obligation), should (conseil), may (permission/possibilit
   },
   {
     title: "Verbes irréguliers essentiels",
+    level: "college",
     subject: "Anglais",
     content: `be – was/were – been (être)
 have – had – had (avoir)
@@ -465,6 +488,7 @@ teach – taught – taught (enseigner)`
   },
   {
     title: "Connecteurs et vocabulaire utile en anglais",
+    level: "lycee",
     subject: "Anglais",
     content: `CONNECTEURS LOGIQUES
 Addition : moreover, furthermore, in addition, also.
@@ -486,6 +510,7 @@ homework (devoirs), subject (matière), exam (examen), to revise (réviser), to 
   },
   {
     title: "La cellule, l'ADN et la génétique",
+    level: "college",
     subject: "SVT",
     content: `LA CELLULE
 Unité structurale et fonctionnelle du vivant. Elle possède une membrane plasmique, un cytoplasme et, chez les eucaryotes, un noyau.
@@ -503,6 +528,7 @@ Mutation : modification de la séquence de l'ADN, source de diversité génétiq
   },
   {
     title: "Photosynthèse et respiration cellulaire",
+    level: "college",
     subject: "SVT",
     content: `PHOTOSYNTHÈSE
 Les végétaux chlorophylliens fabriquent de la matière organique à partir de matière minérale (eau, dioxyde de carbone) et d'énergie lumineuse, en présence de chlorophylle (chloroplastes).
@@ -519,6 +545,7 @@ La photosynthèse produit la matière organique et le dioxygène ; la respiratio
   },
   {
     title: "Géologie : plaques, séismes et volcans",
+    level: "college",
     subject: "SVT",
     content: `TECTONIQUE DES PLAQUES
 La lithosphère est découpée en plaques mobiles qui se déplacent de quelques centimètres par an.
@@ -537,6 +564,7 @@ Magmatiques (granite, basalte), sédimentaires (calcaire, grès), métamorphique
   },
   {
     title: "Écologie et biodiversité",
+    level: "college",
     subject: "SVT",
     content: `ÉCOSYSTÈME
 Ensemble formé par un milieu (biotope) et les êtres vivants qui l'habitent (biocénose), ainsi que leurs interactions.
@@ -555,6 +583,7 @@ Protection : aires protégées, réduction des pollutions, développement durabl
   },
   {
     title: "Électricité : lois et grandeurs",
+    level: "college",
     subject: "Physique-Chimie",
     content: `GRANDEURS ET UNITÉS
 Tension U en volts (V), intensité I en ampères (A), résistance R en ohms (Ω), puissance P en watts (W), énergie E en joules (J) ou en kilowattheures (kWh).
@@ -576,6 +605,7 @@ Court-circuit, surintensité, fusibles, disjoncteur, mise à la terre.`
   },
   {
     title: "Mouvement, vitesse et énergie",
+    level: "college",
     subject: "Physique-Chimie",
     content: `VITESSE
 v = d / t (distance parcourue divisée par la durée). Unités : m/s ou km/h. 1 m/s = 3,6 km/h.
@@ -595,6 +625,7 @@ L'énergie ne se crée pas et ne disparaît pas : elle se transfère et se trans
   },
   {
     title: "Atomes, ions et molécules",
+    level: "college",
     subject: "Physique-Chimie",
     content: `L'ATOME
 Constitué d'un noyau (protons chargés positivement + neutrons neutres) et d'électrons (charge négative) qui se déplacent autour.
@@ -614,6 +645,7 @@ Un atome ou groupe d'atomes liés. Formule brute indique la nature et le nombre 
   },
   {
     title: "Transformations chimiques et pH",
+    level: "college",
     subject: "Physique-Chimie",
     content: `TRANSFORMATION CHIMIQUE
 Les réactifs sont consommés et les produits sont formés. Équation : réactifs → produits.
@@ -631,6 +663,7 @@ Réaction acide + base → sel + eau (neutralisation).`
   },
   {
     title: "Lois de Newton et gravitation",
+    level: "lycee",
     subject: "Physique-Chimie",
     content: `PREMIÈRE LOI (PRINCIPE D'INERTIE)
 Si la somme des forces s'exerçant sur un objet est nulle, alors l'objet est immobile ou en mouvement rectiligne uniforme. Réciproquement, si le mouvement est rectiligne uniforme ou l'objet immobile, la somme des forces est nulle.
@@ -648,6 +681,7 @@ Poids : P = m × g ; g ≈ 9,8 N/kg à la surface de la Terre.`
   },
   {
     title: "Agents économiques et marché",
+    level: "lycee",
     subject: "SES",
     content: `LES AGENTS ÉCONOMIQUES
 Ménages : consomment et épargnent ; fournissent le travail.
@@ -666,6 +700,7 @@ Défaillances du marché : monopoles, externalités, biens communs, asymétries 
   },
   {
     title: "Philosophie : méthode et notions",
+    level: "lycee",
     subject: "Philosophie",
     content: `MÉTHODE DE LA DISSERTATION
 1. Analyser le sujet : définir chaque terme, repérer les présupposés, formuler une problématique.
@@ -686,6 +721,7 @@ Toujours relier une notion à une thèse et à un exemple ; éviter les généra
   },
   {
     title: "SNT : Internet, web et données",
+    level: "lycee",
     subject: "SNT",
     content: `INTERNET ET LE WEB
 Internet est un réseau de réseaux ; le Web est un service qui utilise Internet (pages reliées par des liens hypertextes).
@@ -704,6 +740,7 @@ Collecte, traitement et protection (RGPD, CNIL). Bonnes pratiques : mots de pass
   },
   {
     title: "Espagnol : bases et conjugaison",
+    level: "college",
     subject: "Espagnol",
     content: `PRÉSENT DE L'INDICATIF
 Verbes en -ar : hablo, hablas, habla, hablamos, habláis, hablan.

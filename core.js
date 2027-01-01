@@ -167,6 +167,8 @@ const EN = {
   // FlashCards
   'Nouveau deck': 'New deck',
   'Mes decks': 'My decks',
+  'Collège': 'Middle school',
+  'Lycée': 'High school',
   'Mes fiches': 'My sheets',
   'Fiches préremplies': 'Preloaded sheets',
   'Aucune fiche ne correspond à ta recherche.': 'No sheets match your search.',
