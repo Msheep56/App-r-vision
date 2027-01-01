@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="StudyMaster">
-  <title>Timer - StudyMaster</title>
+  <title>Compte à rebours - StudyMaster</title>
   <link rel="manifest" href="../manifest.json">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="../icon-192x192.png">
@@ -21,7 +21,7 @@
 <body x-data="timer()">
   <main>
     <p class="mt-6"><a href="../" class="no-underline text-xl">← StudyMaster</a></p>
-    <h1 class="center">Timer</h1>
+    <h1 class="center">Compte à rebours</h1>
 
     <label class="block mt-6 text-center"><span class="dim">Durée (minutes)</span>
       <input type="number" min="1" max="180" inputmode="numeric" class="text-center disabled:opacity-40" x-model.number="duration" x-on:change="setDuration()" :disabled="running">
