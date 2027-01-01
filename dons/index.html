@@ -52,7 +52,7 @@
           <span class="dim">Message (optionnel)</span>
           <textarea rows="3" maxlength="500" enterkeyhint="done" placeholder="Un mot d'encouragement, une idée, un bug…" x-model="message"></textarea>
         </label>
-        <p class="dim text-xs text-right mt-1" x-text="message.length + ' / 500'"></p>
+        <p class="dim text-xs text-right mt-1" x-text="message.length + ' / 5000'"></p>
 
         <button type="submit" class="w-full mt-6 disabled:opacity-40 disabled:cursor-default" :disabled="!valid || sending"
           x-text="sending ? 'Enregistrement…' : (valid ? 'Continuer vers PayPal · ' + formatted : 'Choisis un montant')"></button>
