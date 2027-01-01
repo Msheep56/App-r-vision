@@ -27,8 +27,11 @@
 
       <section id="installer" hidden>
         <h2>Installer sur mobile</h2>
-        <button id="installer-bouton">Installer l'application</button>
-        <p id="installer-aide" class="dim" hidden>Sur iPhone/iPad : bouton Partager, puis « Sur l'écran d'accueil ».</p>
+        <button id="installer-bouton" hidden>Installer l'application</button>
+        <p id="installer-aide" class="dim">
+          Android : ouvrir cette page dans Chrome, puis menu ⋮ → « Installer l'application ».<br>
+          iPhone : ouvrir cette page dans Safari, puis Partager → « Sur l'écran d'accueil ».
+        </p>
       </section>
     </main>
     <script>
@@ -41,11 +44,7 @@
         zone.hidden = false
       }
       if (!window.appDejaInstallee()) {
-        if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
-          bouton.hidden = true
-          aide.hidden = false
-          zone.hidden = false
-        }
+        zone.hidden = false
         if (window.appInstallable()) montreBouton()
         document.addEventListener('app:installable', montreBouton)
         document.addEventListener('app:installed', () => { zone.hidden = true })
