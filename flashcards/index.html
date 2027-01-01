@@ -33,15 +33,30 @@
         <button class="w-full mt-3">Créer le deck</button>
       </form>
 
-      <h2>Decks</h2>
-      <p x-show="!topDecks.length" class="dim">Aucun deck pour l'instant.</p>
-      <template x-for="deck in topDecks" :key="deck.id">
+      <h2>Mes decks</h2>
+      <p x-show="!userDecks.length" class="dim">Aucun deck créé pour l'instant.</p>
+      <template x-for="deck in userDecks" :key="deck.id">
         <div class="flex items-center gap-3 border-b border-[var(--line)]">
           <a href="#" class="flex-1 py-2 no-underline" x-on:click.prevent="open(deck)">
             <span class="text-xl" x-text="deck.name"></span>
             <span class="block dim text-sm" x-text="deckSummary(deck)"></span>
           </a>
           <button class="text-sm" x-on:click="removeDeck(deck)">Supprimer</button>
+        </div>
+      </template>
+
+      <template x-if="presetDecks.length">
+        <div>
+          <h2>Decks préremplis</h2>
+          <template x-for="deck in presetDecks" :key="deck.id">
+            <div class="flex items-center gap-3 border-b border-[var(--line)]">
+              <a href="#" class="flex-1 py-2 no-underline" x-on:click.prevent="open(deck)">
+                <span class="text-xl" x-text="deck.name"></span>
+                <span class="block dim text-sm" x-text="deckSummary(deck)"></span>
+              </a>
+              <button class="text-sm" x-on:click="removeDeck(deck)">Supprimer</button>
+            </div>
+          </template>
         </div>
       </template>
     </div>

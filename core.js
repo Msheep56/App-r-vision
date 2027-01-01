@@ -102,6 +102,9 @@ const EN = {
 
   // FlashCards
   'Nouveau deck': 'New deck',
+  'Mes decks': 'My decks',
+  'Decks préremplis': 'Preloaded decks',
+  "Aucun deck créé pour l'instant.": 'No custom decks yet.',
   'Nom': 'Name',
   'Créer le deck': 'Create deck',
   "Aucun deck pour l'instant.": 'No decks yet.',

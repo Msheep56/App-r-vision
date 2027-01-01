@@ -26,7 +26,7 @@ function flashcards () {
         orphans.forEach(c => { c.deckId = deck.id })
       }
       // Version payante : ajoute les decks préremplis et les met à jour.
-      const PRESETS_VERSION = 7
+      const PRESETS_VERSION = 8
       if (typeof PRELOADED_DECKS !== 'undefined' && (this.data.presets || 0) < PRESETS_VERSION) {
         const base = Date.now()
         let n = 0
@@ -34,11 +34,11 @@ function flashcards () {
           this.data.cards.push({ id: base + n++, deckId, front, back, due: 0, interval: 0, ease: 2.5, reps: 0 })
         })
         const addPreset = preset => {
-          const deck = { id: base + n++, name: preset.name }
+          const deck = { id: base + n++, name: preset.name, preset: true }
           this.data.decks.push(deck)
           if (preset.cards) addCards(deck.id, preset.cards)
           ;(preset.subdecks || []).forEach(sub => {
-            const subdeck = { id: base + n++, name: sub.name, parentId: deck.id }
+            const subdeck = { id: base + n++, name: sub.name, parentId: deck.id, preset: true }
             this.data.decks.push(subdeck)
             addCards(subdeck.id, sub.cards)
           })
@@ -46,7 +46,7 @@ function flashcards () {
         if (this.data.presets) {
           // Met à jour les anciens decks préremplis sans toucher aux decks créés par l'utilisateur.
           const names = new Set(PRELOADED_DECKS.map(p => p.name).concat(['Histoire']))
-          const oldIds = this.data.decks.filter(d => !d.parentId && names.has(d.name)).map(d => d.id)
+          const oldIds = this.data.decks.filter(d => !d.parentId && (d.preset || names.has(d.name))).map(d => d.id)
           for (let i = 0; i < oldIds.length; i++) {
             this.data.decks.filter(d => d.parentId === oldIds[i]).forEach(d => oldIds.push(d.id))
           }
@@ -62,6 +62,8 @@ function flashcards () {
     get currentDeck () { return this.data.decks.find(d => d.id === this.currentDeckId) },
     get parentDeck () { return this.currentDeck && this.currentDeck.parentId ? this.data.decks.find(d => d.id === this.currentDeck.parentId) : null },
     get topDecks () { return this.data.decks.filter(d => !d.parentId) },
+    get userDecks () { return this.topDecks.filter(d => !d.preset) },
+    get presetDecks () { return this.topDecks.filter(d => d.preset) },
     get subdecks () { return this.currentDeck ? this.subdecksOf(this.currentDeck) : [] },
     get deckCards () { return this.currentDeck ? this.directCards(this.currentDeck) : [] },
     get dueCount () { return this.currentDeck ? this.cardsOf(this.currentDeck).filter(c => c.due <= Date.now()).length : 0 },
