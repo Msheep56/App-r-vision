@@ -24,7 +24,8 @@ const SUBJECTS = [
   'Droit',
   'Arts plastiques',
   'Éducation musicale',
-  'EPS'
+  'EPS',
+  'Autre'
 ]
 
 function fiches () {
