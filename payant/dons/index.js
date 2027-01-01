@@ -6,7 +6,7 @@ const KOFI_USER = 'tricksho'
 
 function dons () {
   return {
-    presets: [1, 5, 10, 20],
+    presets: [100, 5, 10, 20],
     amount: 5,
     custom: '',
     name: '',
