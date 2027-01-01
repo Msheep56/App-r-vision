@@ -3,7 +3,7 @@
 // refreshes the cache, so the app updates implicitly whenever the network is
 // available and keeps working with the last known version when it is not.
 
-const CACHE = 'app-revision-v1'
+const CACHE = 'app-revision-v2'
 
 // Files fetched at install time so the app works offline right after the first visit.
 const PRECACHE = [
@@ -17,6 +17,8 @@ const PRECACHE = [
   './core.js',
   './flashcards/',
   './flashcards/index.js',
+  './fiches/',
+  './fiches/index.js',
   'https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4',
   'https://unpkg.com/alpinejs'
 ]
