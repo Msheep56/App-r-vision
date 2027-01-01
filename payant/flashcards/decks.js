@@ -767,6 +767,108 @@ const PRELOADED_DECKS = [
             "2nde"
           ]
         ]
+      },
+      {
+        "name": "1re · Second degré : polynômes et équations",
+        "cards": [
+          [
+            "Quelle est la formule du discriminant ?",
+            "Δ = b² − 4ac.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Résoudre x² − 5x + 6 = 0.",
+            "Δ = 1, racines x = 2 et x = 3.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Suites numériques",
+        "cards": [
+          [
+            "Donner le terme général d'une suite arithmétique.",
+            "uₙ = u₀ + n × r.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Une suite géométrique a u₀ = 2 et q = 3. Que vaut u₂ ?",
+            "u₂ = 2 × 3² = 18.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Dérivation et applications",
+        "cards": [
+          [
+            "Quelle est l'équation de la tangente à la courbe de f en a ?",
+            "y = f'(a)(x − a) + f(a).",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Dériver f(x) = x² + 3x.",
+            "f'(x) = 2x + 3.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Fonction exponentielle",
+        "cards": [
+          [
+            "Qu'est-ce qui caractérise la fonction exponentielle par sa dérivée ?",
+            "C'est la fonction telle que f' = f et f(0) = 1.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Simplifier e^(a+b) / eᵃ.",
+            "e^b.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Trigonométrie et produit scalaire",
+        "cards": [
+          [
+            "Quelle est la formule du produit scalaire avec les coordonnées ?",
+            "u · v = xx' + yy'.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Que vaut sin²x + cos²x ?",
+            "1.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Probabilités et statistiques",
+        "cards": [
+          [
+            "Que signifie P(A | B) ?",
+            "La probabilité que A se réalise sachant que B s'est réalisé.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Deux événements A et B sont indépendants si...",
+            "P(A ∩ B) = P(A) × P(B).",
+            "lycee",
+            "1re"
+          ]
+        ]
       }
     ]
   },
@@ -1491,6 +1593,108 @@ const PRELOADED_DECKS = [
             "Une proposition introduite par un pronom relatif qui complète un nom.",
             "lycee",
             "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "1re · La poésie du Moyen Âge au XVIIIe siècle",
+        "cards": [
+          [
+            "Quels sont les grands courants poétiques du XVIe au XVIIe siècle ?",
+            "La Pléiade à la Renaissance, puis le baroque et le classicisme.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Cite un poète de la Pléiade.",
+            "Ronsard ou Du Bellay.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · La littérature d'idées du XVIe au XVIIIe siècle",
+        "cards": [
+          [
+            "Quel est le projet de l'Encyclopédie ?",
+            "Rassembler et diffuser les savoirs de l'époque pour éclairer l'opinion (Diderot et d'Alembert).",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Cite deux auteurs des Lumières.",
+            "Voltaire et Rousseau (ou Montesquieu, Diderot).",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Le roman du Moyen Âge au XXIe siècle",
+        "cards": [
+          [
+            "Qu'est-ce qu'un anti-héros ?",
+            "Un personnage principal sans qualités héroïques, souvent ordinaire ou médiocre.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Cite deux grands romanciers réalistes du XIXe siècle.",
+            "Balzac et Flaubert (ou Zola, Maupassant).",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Le théâtre du XVIIe au XXIe siècle",
+        "cards": [
+          [
+            "Qu'est-ce que la catharsis dans la tragédie ?",
+            "La purgation des passions du spectateur par la pitié et la terreur suscitées par la tragédie.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Cite une règle du théâtre classique.",
+            "L'unité de temps, de lieu ou d'action (ou la vraisemblance, la bienséance).",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Méthode du commentaire de texte",
+        "cards": [
+          [
+            "Que doit contenir l'introduction d'un commentaire ?",
+            "Présentation du texte, situation du passage, problématique et annonce du plan.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Pourquoi faut-il analyser les citations ?",
+            "Pour montrer leur effet de sens et éviter la paraphrase.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Méthode de la dissertation littéraire",
+        "cards": [
+          [
+            "Quelles sont les étapes de la dissertation ?",
+            "Analyser le sujet, problématiser, construire un plan, rédiger introduction, développement et conclusion.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Quelle est la différence entre plan dialectique et plan thématique ?",
+            "Le dialectique oppose thèse, antithèse et synthèse ; le thématique traite plusieurs aspects du sujet.",
+            "lycee",
+            "1re"
           ]
         ]
       }
@@ -2307,6 +2511,125 @@ const PRELOADED_DECKS = [
             "Un point de connexion majeur qui centralise et redistribue des flux (port, aéroport, plateforme numérique).",
             "lycee",
             "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "1re · L'Europe face aux révolutions (1789-1848)",
+        "cards": [
+          [
+            "En quelle année est adoptée la Déclaration des droits de l'homme et du citoyen ?",
+            "En 1789.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Que désigne le « printemps des peuples » de 1848 ?",
+            "Une vague de révolutions en Europe pour la liberté et les indépendances nationales.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · La France dans l'entre-deux-guerres",
+        "cards": [
+          [
+            "Quelles réformes sont obtenues par le Front populaire en 1936 ?",
+            "Congés payés, semaine de 40 heures et hausses de salaires (accords Matignon).",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Pourquoi la France est-elle fragilisée après 1918 ?",
+            "Elle sort meurtrie et endettée de la Première Guerre mondiale et connaît des crises politiques et économiques.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · La Seconde Guerre mondiale et la reconstruction",
+        "cards": [
+          [
+            "Quand a lieu le débarquement de Normandie ?",
+            "Le 6 juin 1944.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Quels sont les deux événements de 1945 qui marquent la fin de la Seconde Guerre mondiale ?",
+            "8 mai 1945 : capitulation allemande ; 2 septembre 1945 : capitulation japonaise.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Le monde depuis 1945 : guerre froide et décolonisation",
+        "cards": [
+          [
+            "Quel mur symbolise la guerre froide et en quelle année tombe-t-il ?",
+            "Le mur de Berlin, tombé en 1989.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Que défend la conférence de Bandung en 1955 ?",
+            "L'indépendance et la coopération des pays du tiers-monde face aux deux blocs.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · La métropolisation et les villes",
+        "cards": [
+          [
+            "Qu'est-ce que la métropolisation ?",
+            "La concentration des populations, activités et fonctions de commandement dans les grandes villes.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Cite deux problèmes liés à l'étalement urbain.",
+            "Les longs trajets et les embouteillages, l'artificialisation des sols, la pollution...",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Espaces productifs et flux mondialisés",
+        "cards": [
+          [
+            "Qu'est-ce qu'une chaîne de valeur mondiale ?",
+            "L'organisation internationale des étapes de production d'un bien par différentes entreprises et pays.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Quels sont les espaces les plus attractifs pour les activités économiques ?",
+            "Les métropoles, les littoraux et les technopôles.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Environnement et développement durable",
+        "cards": [
+          [
+            "Quelle est la définition du développement durable ?",
+            "Un développement qui répond aux besoins du présent sans compromettre ceux des générations futures.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Quel accord international de 2015 vise à limiter le réchauffement climatique ?",
+            "L'Accord de Paris.",
+            "lycee",
+            "1re"
           ]
         ]
       }
@@ -3583,6 +3906,108 @@ const PRELOADED_DECKS = [
             "2nde"
           ]
         ]
+      },
+      {
+        "name": "1re · Present perfect et past perfect approfondis",
+        "cards": [
+          [
+            "Pourquoi utilise-t-on le past perfect continuous plutôt que le past perfect simple ?",
+            "Pour insister sur la durée ou la continuité d'une action antérieure à une autre action passée.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Traduire « Il pleuvait depuis deux heures quand je suis sorti ».",
+            "It had been raining for two hours when I went out.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Modaux et modalisation",
+        "cards": [
+          [
+            "Quelle est la différence entre « must be » et « might be » ?",
+            "Must be exprime une forte probabilité ; might be exprime une possibilité plus incertaine.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Que signifie « You should have called me » ?",
+            "Tu aurais dû m'appeler (reproche).",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Voix passive et discours indirect",
+        "cards": [
+          [
+            "Transformer : « They are building a new hospital » (passif).",
+            "A new hospital is being built.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Comment rapporte-t-on un ordre au discours indirect ?",
+            "Avec tell someone to + base verbale (ou not to + base verbale pour un ordre négatif).",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Propositions relatives et phrase complexe",
+        "cards": [
+          [
+            "Quel pronom relatif exprime l'appartenance ?",
+            "Whose.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Traduire « bien que ce soit difficile » (concession).",
+            "Although it is difficult / even though it is difficult.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Argumenter et débattre",
+        "cards": [
+          [
+            "Que signifie « on the other hand » ?",
+            "D'autre part / en revanche.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Quelle est la différence entre « despite » et « although » ?",
+            "Despite est suivi d'un nom (ou -ing), although d'une proposition (sujet + verbe).",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Société, environnement et technologies",
+        "cards": [
+          [
+            "Que signifie « raise awareness » ?",
+            "Sensibiliser / faire prendre conscience.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Traduire « l'intelligence artificielle soulève des questions éthiques ».",
+            "Artificial intelligence raises ethical questions.",
+            "lycee",
+            "1re"
+          ]
+        ]
       }
     ]
   },
@@ -4217,6 +4642,91 @@ const PRELOADED_DECKS = [
             "L'ensemble des mesures pour réduire les conséquences des aléas naturels.",
             "lycee",
             "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "1re · La Terre, les êtres vivants et l'énergie",
+        "cards": [
+          [
+            "Quelle est la source d'énergie principale des écosystèmes ?",
+            "L'énergie solaire.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Quel est le rôle des décomposeurs dans un écosystème ?",
+            "Ils recyclent la matière organique morte en matière minérale.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Reproduction sexuée et brassage génétique",
+        "cards": [
+          [
+            "Quel est le résultat de la méiose ?",
+            "Quatre cellules filles haploïdes (gamètes) avec la moitié des chromosomes.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Quelles sont les deux sources principales de la diversité génétique lors de la reproduction sexuée ?",
+            "Le brassage génétique (méiose) et la fécondation aléatoire.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Le système immunitaire",
+        "cards": [
+          [
+            "Quelle est la différence entre immunité innée et immunité adaptative ?",
+            "L'innée est rapide et non spécifique ; l'adaptative est plus lente, spécifique et possède une mémoire.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Quel type de lymphocytes produit les anticorps ?",
+            "Les lymphocytes B (différenciés en plasmocytes).",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Géologie : une planète active",
+        "cards": [
+          [
+            "Quelles sont les trois limites de plaques tectoniques ?",
+            "Divergence, convergence et coulissage (faille transformante).",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Qu'est-ce que le métamorphisme ?",
+            "La transformation à l'état solide de roches soumises à de fortes pressions et températures.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Écologie et développement durable",
+        "cards": [
+          [
+            "Cite trois services rendus par les écosystèmes.",
+            "Nourriture, eau potable et régulation du climat (ou pollinisation, matériaux).",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Cite deux menaces pesant sur la biodiversité.",
+            "La destruction des habitats et le changement climatique (ou la pollution, la surexploitation).",
+            "lycee",
+            "1re"
           ]
         ]
       }
@@ -5463,6 +5973,91 @@ const PRELOADED_DECKS = [
             "Le réactif entièrement consommé en premier, qui limite la quantité de produit formé.",
             "lycee",
             "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Mouvement et forces : deuxième loi de Newton",
+        "cards": [
+          [
+            "Énoncer la deuxième loi de Newton.",
+            "Σ F = m × a : la somme des forces exercées sur un objet est égale à sa masse fois son accélération.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Quelle est l'accélération d'un objet en chute libre sans frottements ?",
+            "g ≈ 9,8 m/s² vers le bas.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Travail, énergie et conservation",
+        "cards": [
+          [
+            "Quelle est la formule du travail d'une force constante ?",
+            "W = F × d × cos(α).",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Que se passe-t-il pour l'énergie mécanique en présence de frottements ?",
+            "Elle diminue et se dissipe en chaleur.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Lumière et spectroscopie",
+        "cards": [
+          [
+            "Qu'est-ce qu'un spectre de raies d'émission ?",
+            "Un spectre composé de raies colorées caractéristiques des éléments chimiques présents dans la source.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Que dit la loi de Snell-Descartes pour la réfraction ?",
+            "n₁ sin(i₁) = n₂ sin(i₂).",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Structure et propriétés des molécules",
+        "cards": [
+          [
+            "Qu'est-ce qu'une liaison covalente ?",
+            "La mise en commun d'électrons entre deux atomes.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Pourquoi la molécule d'eau est-elle polaire ?",
+            "Parce que la molécule est coudée et que l'oxygène attire davantage les électrons (différence d'électronégativité).",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Transformations chimiques et avancement",
+        "cards": [
+          [
+            "Comment identifie-t-on le réactif limitant ?",
+            "C'est le réactif dont la quantité de matière s'annule en premier dans le tableau d'avancement.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Quelle est la formule du rendement ?",
+            "Rendement = quantité obtenue / quantité maximale théorique (souvent en %).",
+            "lycee",
+            "1re"
           ]
         ]
       }
@@ -6812,6 +7407,74 @@ const PRELOADED_DECKS = [
             "2nde"
           ]
         ]
+      },
+      {
+        "name": "1re · La bioéthique et le progrès scientifique",
+        "cards": [
+          [
+            "Qu'est-ce que la bioéthique ?",
+            "La réflexion sur les questions morales et les limites liées aux progrès de la médecine et de la biologie.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Quel organisme donne des avis sur les questions d'éthique en France ?",
+            "Le Comité consultatif national d'éthique (CCNE).",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Égalité entre les femmes et les hommes",
+        "cards": [
+          [
+            "En quelle année les femmes obtiennent-elles le droit de vote en France ?",
+            "En 1944.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Qu'est-ce que le plafond de verre ?",
+            "Les obstacles invisibles qui freinent l'accès des femmes aux postes de responsabilité.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Protection de l'environnement et citoyenneté",
+        "cards": [
+          [
+            "Qu'est-ce que le principe pollueur-payeur ?",
+            "Le principe selon lequel celui qui pollue doit supporter le coût de la prévention et de la réparation.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Cite deux gestes citoyens pour l'environnement.",
+            "Trier ses déchets et limiter sa consommation d'énergie (ou consommer local, réduire ses déplacements).",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Droits humains et solidarité internationale",
+        "cards": [
+          [
+            "En quelle année la Déclaration universelle des droits de l'homme est-elle adoptée ?",
+            "En 1948.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Quel est le rôle de la Cour européenne des droits de l'homme ?",
+            "Veiller au respect des droits garantis par la Convention européenne des droits de l'homme.",
+            "lycee",
+            "1re"
+          ]
+        ]
       }
     ]
   },
@@ -7907,6 +8570,57 @@ const PRELOADED_DECKS = [
             "2nde"
           ]
         ]
+      },
+      {
+        "name": "1re · Planifier et gérer un entraînement",
+        "cards": [
+          [
+            "Cite trois principes de l'entraînement.",
+            "Surcharge progressive, récupération, régularité (ou spécificité).",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Quelles sont les trois parties d'une séance d'EPS ?",
+            "L'échauffement, le corps de séance et le retour au calme.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Stratégie collective et arbitrage",
+        "cards": [
+          [
+            "Qu'est-ce qu'un projet de jeu collectif ?",
+            "L'organisation prévue par l'équipe pour attaquer et défendre ensemble.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Comment réagir face à une décision de l'arbitre contestée ?",
+            "Accepter la décision avec respect et poursuivre le jeu sans violence.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Activités physiques et santé",
+        "cards": [
+          [
+            "Cite trois bénéfices de l'activité physique régulière.",
+            "Amélioration de la condition physique, de la santé cardiovasculaire et du bien-être mental.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Que faire en cas de douleur pendant un effort ?",
+            "Arrêter l'effort et prévenir un adulte ou un secouriste.",
+            "lycee",
+            "1re"
+          ]
+        ]
       }
     ]
   },
@@ -7996,6 +8710,91 @@ const PRELOADED_DECKS = [
             "La famille et l'école (ou les amis, les médias).",
             "lycee",
             "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Marchés et défaillances du marché",
+        "cards": [
+          [
+            "Qu'est-ce qu'une externalité négative ?",
+            "Un effet négatif d'une activité économique sur un tiers sans compensation monétaire (ex. : pollution).",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Cite deux défaillances du marché.",
+            "Les monopoles et les externalités (ou les biens communs, l'asymétrie d'information).",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Le financement de l'économie",
+        "cards": [
+          [
+            "Quelle est la différence entre financement direct et indirect ?",
+            "Direct : l'agent emprunte sur les marchés financiers ; indirect : il passe par une banque.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Qu'est-ce qu'une action ?",
+            "Un titre de propriété d'une part d'une entreprise donnant droit à des dividendes et à un vote.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Monnaie et politique monétaire",
+        "cards": [
+          [
+            "Quel est le rôle principal de la BCE ?",
+            "Conduire la politique monétaire de la zone euro pour assurer la stabilité des prix.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Comment les banques commerciales créent-elles de la monnaie ?",
+            "En accordant des crédits aux agents économiques.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Socialisation, normes et rôles",
+        "cards": [
+          [
+            "Qu'est-ce qu'un rôle social ?",
+            "L'ensemble des comportements attendus d'un individu selon son statut.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Cite deux agents de socialisation.",
+            "La famille et l'école (ou les pairs, les médias, le travail).",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Inégalités et justice sociale",
+        "cards": [
+          [
+            "Quelle est la différence entre égalité et équité ?",
+            "L'égalité traite tous de la même façon ; l'équité adapte les moyens aux besoins pour réduire les inégalités.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Quel impôt est un instrument de redistribution ?",
+            "L'impôt progressif sur le revenu.",
+            "lycee",
+            "1re"
           ]
         ]
       }
@@ -8144,6 +8943,148 @@ const PRELOADED_DECKS = [
             "Creo que es importante.",
             "lycee",
             "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Subjonctif et expressions de volonté",
+        "cards": [
+          [
+            "Traduire « Je veux que tu fasses tes devoirs ».",
+            "Quiero que hagas tus deberes.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Quelle est la terminaison du subjonctif imparfait pour « hablar » (yo) ?",
+            "Hablara.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Temps du passé et récit",
+        "cards": [
+          [
+            "Conjuguer « tener » au passé simple (yo, tú, él).",
+            "Tuve, tuviste, tuvo.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Quand utilise-t-on l'imparfait dans un récit ?",
+            "Pour les descriptions, les habitudes et l'arrière-plan.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Phrases hypothétiques",
+        "cards": [
+          [
+            "Traduire « Si j'avais le temps, je voyagerais ».",
+            "Si tuviera tiempo, viajaría.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Quel temps utilise-t-on après « si » pour une hypothèse irréelle dans le présent ?",
+            "L'imparfait de l'indicatif.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Argumenter et débattre",
+        "cards": [
+          [
+            "Que signifie « sin embargo » ?",
+            "Cependant / toutefois.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Comment dire « Je suis pour l'égalité » ?",
+            "Estoy a favor de la igualdad.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "NSI / Informatique",
+    "subject": "NSI / Informatique",
+    "subdecks": [
+      {
+        "name": "1re · Représentation des données",
+        "cards": [
+          [
+            "Que vaut 1011 en binaire en décimal ?",
+            "11 (8 + 2 + 1).",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Pourquoi 0.1 + 0.2 n'est-il pas exactement 0.3 en Python ?",
+            "À cause de l'approximation binaire des nombres flottants (limites de précision).",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Python : conditions et boucles",
+        "cards": [
+          [
+            "Quelle boucle utilise-t-on quand on connaît le nombre de répétitions ?",
+            "La boucle for.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Que fait range(1, 5) ?",
+            "Il génère les entiers 1, 2, 3, 4 (5 exclu).",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Listes et dictionnaires",
+        "cards": [
+          [
+            "Comment ajouter un élément à la fin d'une liste ?",
+            "Avec liste.append(element).",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Quelle structure associe une clé à une valeur ?",
+            "Le dictionnaire.",
+            "lycee",
+            "1re"
+          ]
+        ]
+      },
+      {
+        "name": "1re · Recherche et tri",
+        "cards": [
+          [
+            "Quelle est la complexité de la recherche dichotomique ?",
+            "O(log n) sur une liste triée.",
+            "lycee",
+            "1re"
+          ],
+          [
+            "Quelle condition faut-il pour utiliser la recherche dichotomique ?",
+            "La liste doit être triée.",
+            "lycee",
+            "1re"
           ]
         ]
       }
