@@ -2,43 +2,10 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#000000">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="StudyMaster">
+  <meta http-equiv="refresh" content="0; url=../compte-a-rebours/">
   <title>Compte à rebours - StudyMaster</title>
-  <link rel="manifest" href="../manifest.json">
-  <link rel="icon" href="../favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="../icon-192x192.png">
-  <link rel="stylesheet" href="../core.css">
-  <script src="../core.js"></script>
-  <script src="./index.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <script src="https://unpkg.com/alpinejs" defer></script>
 </head>
-<body x-data="timer()">
-  <main>
-    <p class="mt-6"><a href="../" class="no-underline text-xl">← StudyMaster</a></p>
-    <h1 class="center">Compte à rebours</h1>
-
-    <label class="block mt-6 text-center"><span class="dim">Durée (minutes)</span>
-      <input type="number" min="1" max="180" inputmode="numeric" class="text-center disabled:opacity-40" x-model.number="duration" x-on:change="setDuration()" :disabled="running">
-    </label>
-
-    <div class="text-6xl text-center tabular-nums my-8" x-text="display"></div>
-
-    <div class="h-4 w-full border border-[var(--dim)]" role="progressbar" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="Math.round(progress)">
-      <div class="h-full bg-[var(--fg)] transition-[width] duration-200" :style="'width: ' + progress + '%'"></div>
-    </div>
-    <p class="dim text-sm text-center mt-4" x-show="!running && remaining === 0">Temps écoulé ✓</p>
-
-    <div class="flex gap-3 mt-6">
-      <button class="flex-1" x-on:click="running ? stop() : start()" x-text="running ? 'Pause' : (remaining === 0 ? 'Recommencer' : 'Démarrer')"></button>
-      <button x-on:click="reset()" :disabled="!running && remaining === total" class="disabled:opacity-40">Réinitialiser</button>
-    </div>
-    <p class="dim text-sm text-center mt-4">Le compte à rebours s'arrête automatiquement si tu quittes l'application.</p>
-  </main>
+<body>
+  <p><a href="../compte-a-rebours/">Ouvrir le compte à rebours</a></p>
 </body>
 </html>

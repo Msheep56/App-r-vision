@@ -3,7 +3,7 @@
 // refreshes the cache, so the app updates implicitly whenever the network is
 // available and keeps working with the last known version when it is not.
 
-const CACHE = 'studymaster-v15'
+const CACHE = 'studymaster-v16'
 
 // Files fetched at install time so the app works offline right after the first visit.
 const PRECACHE = [
@@ -20,8 +20,8 @@ const PRECACHE = [
   './flashcards/index.js',
   './fiches/',
   './fiches/index.js',
-  './timer/',
-  './timer/index.js',
+  './compte-a-rebours/',
+  './compte-a-rebours/index.js',
   'https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4',
   'https://unpkg.com/alpinejs'
 ]

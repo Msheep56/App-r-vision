@@ -1,8 +1,8 @@
 // Compte à rebours : s'arrête quand l'application passe en arrière-plan.
 const DEFAULT_MINUTES = 25
 
-function timer () {
-  const saved = store.get('timer', {})
+function compteARebours () {
+  const saved = store.get('compte-a-rebours', {})
   const duration = saved.duration || DEFAULT_MINUTES
   return {
     duration,
@@ -77,7 +77,7 @@ function timer () {
     },
 
     save () {
-      store.set('timer', { duration: this.duration, remaining: this.remaining })
+      store.set('compte-a-rebours', { duration: this.duration, remaining: this.remaining })
     }
   }
 }
