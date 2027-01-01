@@ -22,6 +22,7 @@
 <body x-data="flashcards()">
   <main>
     <a href="../" class="no-underline text-2xl">← StudyMaster Pro</a>
+    <div class="level-switch" data-level-switch></div>
 
     <!-- Liste des decks et création -->
     <div x-show="mode === 'decks'">
@@ -57,7 +58,7 @@
       <template x-for="deck in filteredUserDecks" :key="deck.id">
         <div>
           <div class="flex items-center gap-3 border-b border-[var(--line)]">
-            <button type="button" class="text-sm" x-show="subdecksOf(deck).length" x-on:click="toggleDeck(deck)" :aria-expanded="isDeckOpen(deck)" :aria-label="isDeckOpen(deck) ? t('Masquer les sous-decks') : t('Afficher les sous-decks')" x-text="isDeckOpen(deck) ? '▾' : '▸'"></button>
+            <button type="button" class="text-sm" x-show="visibleSubdecks(deck).length" x-on:click="toggleDeck(deck)" :aria-expanded="isDeckOpen(deck)" :aria-label="isDeckOpen(deck) ? t('Masquer les sous-decks') : t('Afficher les sous-decks')" x-text="isDeckOpen(deck) ? '▾' : '▸'"></button>
             <a href="#" class="flex-1 py-2 no-underline" x-on:click.prevent="open(deck)">
               <span class="text-xl" x-text="deck.name"></span>
               <span class="block dim text-sm" x-text="deckSummary(deck)"></span>
@@ -65,7 +66,7 @@
             </a>
             <button class="text-sm" x-on:click="removeDeck(deck)">Supprimer</button>
           </div>
-          <div x-show="subdecksOf(deck).length && isDeckOpen(deck)" class="pl-6">
+          <div x-show="visibleSubdecks(deck).length && isDeckOpen(deck)" class="pl-6">
             <template x-for="sub in visibleSubdecks(deck)" :key="sub.id">
               <div class="flex items-center gap-3 border-b border-[var(--line)]">
                 <a href="#" class="flex-1 py-2 no-underline" x-on:click.prevent="open(sub)">
@@ -85,7 +86,7 @@
           <template x-for="deck in filteredPresetDecks" :key="deck.id">
             <div>
               <div class="flex items-center gap-3 border-b border-[var(--line)]">
-                <button type="button" class="text-sm" x-show="subdecksOf(deck).length" x-on:click="toggleDeck(deck)" :aria-expanded="isDeckOpen(deck)" :aria-label="isDeckOpen(deck) ? t('Masquer les sous-decks') : t('Afficher les sous-decks')" x-text="isDeckOpen(deck) ? '▾' : '▸'"></button>
+                <button type="button" class="text-sm" x-show="visibleSubdecks(deck).length" x-on:click="toggleDeck(deck)" :aria-expanded="isDeckOpen(deck)" :aria-label="isDeckOpen(deck) ? t('Masquer les sous-decks') : t('Afficher les sous-decks')" x-text="isDeckOpen(deck) ? '▾' : '▸'"></button>
                 <a href="#" class="flex-1 py-2 no-underline" x-on:click.prevent="open(deck)">
                   <span class="text-xl" x-text="deck.name"></span>
                   <span class="block dim text-sm" x-text="deckSummary(deck)"></span>
@@ -93,7 +94,7 @@
                 </a>
                 <button class="text-sm" x-on:click="removeDeck(deck)">Supprimer</button>
               </div>
-              <div x-show="subdecksOf(deck).length && isDeckOpen(deck)" class="pl-6">
+              <div x-show="visibleSubdecks(deck).length && isDeckOpen(deck)" class="pl-6">
                 <template x-for="sub in visibleSubdecks(deck)" :key="sub.id">
                   <div class="flex items-center gap-3 border-b border-[var(--line)]">
                     <a href="#" class="flex-1 py-2 no-underline" x-on:click.prevent="open(sub)">

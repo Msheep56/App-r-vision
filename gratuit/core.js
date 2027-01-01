@@ -67,6 +67,14 @@ const store = {
 
 // Traduction de l'interface (français par défaut, anglais au choix).
 const LANG = store.get('lang', 'fr') === 'en' ? 'en' : 'fr'
+const LEVEL = store.get('level', 'college') === 'lycee' ? 'lycee' : 'college'
+
+function setLevel (level) {
+  store.set('level', level === 'lycee' ? 'lycee' : 'college')
+  location.reload()
+}
+window.LEVEL = LEVEL
+window.setLevel = setLevel
 
 const EN = {
   // Accueil
@@ -157,6 +165,8 @@ const EN = {
   // FlashCards
   'Nouveau deck': 'New deck',
   'Mes decks': 'My decks',
+  'Collège': 'Middle school',
+  'Lycée': 'High school',
   'Mes fiches': 'My sheets',
   'Fiches préremplies': 'Preloaded sheets',
   'Aucune fiche ne correspond à ta recherche.': 'No sheets match your search.',
@@ -307,10 +317,26 @@ function setLang (lang) {
   location.reload()
 }
 
+// Affiche les deux boutons Collège / Lycée dans les pages qui ont un conteneur [data-level-switch].
+function renderLevelSwitches () {
+  document.querySelectorAll('[data-level-switch]').forEach((container) => {
+    container.innerHTML = ''
+    ;[['college', 'Collège'], ['lycee', 'Lycée']].forEach(([value, label]) => {
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.textContent = label
+      if (value === LEVEL) button.className = 'on'
+      button.onclick = () => setLevel(value)
+      container.appendChild(button)
+    })
+  })
+}
+
 // Traduit les textes statiques de la page (le contenu créé par l'utilisateur est ignoré).
 function applyI18n () {
   document.documentElement.lang = LANG
   document.title = t(document.title)
+  renderLevelSwitches()
   if (!document.querySelector('.lang-switch')) {
     const btn = document.createElement('button')
     btn.type = 'button'

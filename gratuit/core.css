@@ -89,4 +89,11 @@
     color: var(--dim);
     line-height: 1;
   }
+  .level-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .5rem;
+    margin: .75rem 0;
+  }
+  .level-switch button { text-align: center; }
 }
