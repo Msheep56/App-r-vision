@@ -25,8 +25,8 @@ function flashcards () {
         this.data.decks.unshift(deck)
         orphans.forEach(c => { c.deckId = deck.id })
       }
-      // Version payante : ajoute les decks préremplis une seule fois.
-      const PRESETS_VERSION = 2
+      // Version payante : ajoute les decks préremplis et les met à jour.
+      const PRESETS_VERSION = 3
       if (typeof PRELOADED_DECKS !== 'undefined' && (this.data.presets || 0) < PRESETS_VERSION) {
         const base = Date.now()
         let n = 0
@@ -43,18 +43,17 @@ function flashcards () {
             addCards(subdeck.id, sub.cards)
           })
         }
-        if (!this.data.presets) {
-          PRELOADED_DECKS.forEach(addPreset)
-        } else {
-          // Migration : remplace l'ancien deck Mathématiques par la version avec sous-decks.
-          const math = PRELOADED_DECKS.find(p => p.name === 'Mathématiques')
-          const old = math && this.data.decks.find(d => !d.parentId && d.name === math.name)
-          if (old) {
-            this.data.decks = this.data.decks.filter(d => d.id !== old.id && d.parentId !== old.id)
-            this.data.cards = this.data.cards.filter(c => c.deckId !== old.id)
-            addPreset(math)
+        if (this.data.presets) {
+          // Met à jour les anciens decks préremplis sans toucher aux decks créés par l'utilisateur.
+          const names = new Set(PRELOADED_DECKS.map(p => p.name).concat(['Histoire']))
+          const oldIds = this.data.decks.filter(d => !d.parentId && names.has(d.name)).map(d => d.id)
+          for (let i = 0; i < oldIds.length; i++) {
+            this.data.decks.filter(d => d.parentId === oldIds[i]).forEach(d => oldIds.push(d.id))
           }
+          this.data.decks = this.data.decks.filter(d => !oldIds.includes(d.id))
+          this.data.cards = this.data.cards.filter(c => !oldIds.includes(c.deckId))
         }
+        PRELOADED_DECKS.forEach(addPreset)
         this.data.presets = PRESETS_VERSION
       }
       Alpine.effect(() => store.set('flashcards', this.data))
