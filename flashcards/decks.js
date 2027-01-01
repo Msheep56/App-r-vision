@@ -563,6 +563,108 @@ const PRELOADED_DECKS = [
             "4e"
           ]
         ]
+      },
+      {
+        "name": "3e · Racines carrées et puissances",
+        "cards": [
+          [
+            "Simplifier √18.",
+            "√18 = √(9 × 2) = 3√2.",
+            "college",
+            "3e"
+          ],
+          [
+            "Que vaut √a × √a ?",
+            "a (pour a ≥ 0).",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Équations, inéquations et calcul littéral",
+        "cards": [
+          [
+            "Factoriser x² − 9.",
+            "(x − 3)(x + 3).",
+            "college",
+            "3e"
+          ],
+          [
+            "Résoudre (x − 2)(x + 5) = 0.",
+            "x = 2 ou x = −5.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Pythagore et trigonométrie",
+        "cards": [
+          [
+            "Quelles sont les formules de trigonométrie dans un triangle rectangle ?",
+            "cos = adjacent/hypoténuse ; sin = opposé/hypoténuse ; tan = opposé/adjacent.",
+            "college",
+            "3e"
+          ],
+          [
+            "Dans un triangle rectangle, si opp = 3 et adj = 4, que vaut tan ?",
+            "tan = 3/4 = 0,75.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Thalès et homothétie",
+        "cards": [
+          [
+            "Quelles égalités donne le théorème de Thalès ?",
+            "AB'/AB = AC'/AC = B'C'/BC.",
+            "college",
+            "3e"
+          ],
+          [
+            "Par combien les aires sont-elles multipliées par une homothétie de rapport 3 ?",
+            "Par 3² = 9.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Fonctions linéaires et affines",
+        "cards": [
+          [
+            "Quelle est la forme d'une fonction affine ?",
+            "f(x) = ax + b.",
+            "college",
+            "3e"
+          ],
+          [
+            "Que représente b dans f(x) = ax + b ?",
+            "L'ordonnée à l'origine (la droite coupe l'axe des ordonnées en (0 ; b)).",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Statistiques et probabilités",
+        "cards": [
+          [
+            "Comment calcule-t-on une moyenne pondérée ?",
+            "On fait la somme des produits (valeur × effectif) puis on divise par l'effectif total.",
+            "college",
+            "3e"
+          ],
+          [
+            "Que vaut P(événement contraire) si P(A) = 0,3 ?",
+            "1 − 0,3 = 0,7.",
+            "college",
+            "3e"
+          ]
+        ]
       }
     ]
   },
@@ -1083,6 +1185,108 @@ const PRELOADED_DECKS = [
             "14 vers : deux quatrains et deux tercets.",
             "college",
             "4e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Le récit autobiographique",
+        "cards": [
+          [
+            "Qu'est-ce que le pacte autobiographique ?",
+            "Le contrat implicite par lequel l'auteur s'engage à raconter sa propre vie, avec identité entre auteur, narrateur et personnage.",
+            "college",
+            "3e"
+          ],
+          [
+            "Que signifie la double énonciation dans une autobiographie ?",
+            "Le narrateur adulte raconte le « je » de son passé tout en le commentant au présent.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · La poésie engagée",
+        "cards": [
+          [
+            "Qu'est-ce qu'une poésie engagée ?",
+            "Un poème qui met l'art au service d'une cause politique, sociale ou humanitaire.",
+            "college",
+            "3e"
+          ],
+          [
+            "Cite deux poètes engagés du XXe siècle.",
+            "Paul Éluard et Louis Aragon (ou Aimé Césaire, Léopold Sédar Senghor).",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Théâtre : comédie sociale et tragédie moderne",
+        "cards": [
+          [
+            "Qu'est-ce qu'un aparté au théâtre ?",
+            "Une réplique dite par un personnage à part, que les autres personnages sont censés ne pas entendre.",
+            "college",
+            "3e"
+          ],
+          [
+            "Quelle est la particularité de la tragédie moderne ?",
+            "Elle garde le tragique et la fatalité mais avec des personnages et des sujets contemporains, sans les règles classiques.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Nouvelle réaliste et récit policier",
+        "cards": [
+          [
+            "Qu'est-ce qu'une chute dans une nouvelle ?",
+            "Un dénouement inattendu qui modifie la compréhension du récit.",
+            "college",
+            "3e"
+          ],
+          [
+            "Cite trois éléments du récit policier.",
+            "Un crime, des indices et un enquêteur (ou des suspects, un mobile).",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Argumenter : thèse, arguments et exemples",
+        "cards": [
+          [
+            "Quelle est la différence entre convaincre et persuader ?",
+            "Convaincre s'adresse à la raison, persuader s'adresse aux émotions.",
+            "college",
+            "3e"
+          ],
+          [
+            "Cite deux types d'arguments.",
+            "L'argument logique et l'argument d'autorité (ou l'exemple, les conséquences).",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Temps du récit et subjonctif",
+        "cards": [
+          [
+            "Quel temps exprime une action antérieure à une autre action passée ?",
+            "Le plus-que-parfait.",
+            "college",
+            "3e"
+          ],
+          [
+            "Conjuguer « faire » au subjonctif présent (que je...).",
+            "Que je fasse.",
+            "college",
+            "3e"
           ]
         ]
       }
@@ -1661,6 +1865,125 @@ const PRELOADED_DECKS = [
             "Création d'emplois et de revenus, mais aussi pression sur l'environnement et les ressources.",
             "college",
             "4e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · La Première Guerre mondiale",
+        "cards": [
+          [
+            "Qu'est-ce qu'une guerre totale ?",
+            "Un conflit qui mobilise toutes les ressources d'un pays : militaires, économiques, humaines et psychologiques.",
+            "college",
+            "3e"
+          ],
+          [
+            "Quel traité met fin à la Première Guerre mondiale et en quelle année ?",
+            "Le traité de Versailles, en 1919.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · L'entre-deux-guerres et les totalitarismes",
+        "cards": [
+          [
+            "En quelle année Hitler arrive-t-il au pouvoir ?",
+            "En 1933.",
+            "college",
+            "3e"
+          ],
+          [
+            "Cite trois caractéristiques d'un régime totalitaire.",
+            "Un parti unique, une idéologie imposée, la propagande et la terreur.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · La Seconde Guerre mondiale et la Shoah",
+        "cards": [
+          [
+            "Qu'est-ce que la Shoah ?",
+            "Le génocide des Juifs d'Europe organisé par l'Allemagne nazie pendant la Seconde Guerre mondiale.",
+            "college",
+            "3e"
+          ],
+          [
+            "Quelles dates marquent la fin de la Seconde Guerre mondiale en Europe puis dans le monde ?",
+            "8 mai 1945 (Europe) et 2 septembre 1945 (Japon).",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Guerre froide et décolonisation",
+        "cards": [
+          [
+            "Que symbolise le mur de Berlin ?",
+            "La division du monde en deux blocs pendant la guerre froide (il tombe en 1989).",
+            "college",
+            "3e"
+          ],
+          [
+            "En quelle année se terminent les accords d'Évian et la guerre d'Algérie ?",
+            "En 1962.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · La Ve République et l'Europe",
+        "cards": [
+          [
+            "En quelle année la Ve République est-elle fondée ?",
+            "En 1958.",
+            "college",
+            "3e"
+          ],
+          [
+            "Quel traité crée l'Union européenne en 1992 ?",
+            "Le traité de Maastricht.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · La France et l'Union européenne : territoires",
+        "cards": [
+          [
+            "Qu'est-ce qu'un DROM ?",
+            "Un département et région d'outre-mer (ex. : Guadeloupe, Martinique, Guyane, La Réunion, Mayotte).",
+            "college",
+            "3e"
+          ],
+          [
+            "Pourquoi les métropoles françaises sont-elles dynamiques ?",
+            "Elles concentrent les emplois, les services, les transports et les activités de commandement.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · La France dans le monde et la mondialisation",
+        "cards": [
+          [
+            "Cite deux atouts de la France dans le monde.",
+            "Membre permanent de l'ONU et grande destination touristique (ou langue française, DROM, nucléaire).",
+            "college",
+            "3e"
+          ],
+          [
+            "Qu'est-ce qu'une ZEE ?",
+            "La zone économique exclusive : espace maritime sur lequel un État exerce des droits économiques (jusqu'à 200 milles nautiques).",
+            "college",
+            "3e"
           ]
         ]
       }
@@ -2733,6 +3056,108 @@ const PRELOADED_DECKS = [
             "4e"
           ]
         ]
+      },
+      {
+        "name": "3e · Present perfect et for/since",
+        "cards": [
+          [
+            "Quelle est la différence entre since et for ?",
+            "Since indique le point de départ, for indique la durée.",
+            "college",
+            "3e"
+          ],
+          [
+            "Traduire « J'habite ici depuis 3 ans ».",
+            "I have lived here for three years.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Past simple, past perfect et récit",
+        "cards": [
+          [
+            "Quel temps exprime une action antérieure à une autre action passée ?",
+            "Le past perfect (had + participe passé).",
+            "college",
+            "3e"
+          ],
+          [
+            "Traduire « Quand je suis arrivé, il était déjà parti ».",
+            "When I arrived, he had already left.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · La voix passive",
+        "cards": [
+          [
+            "Comment forme-t-on la voix passive ?",
+            "Avec be conjugué au temps voulu + participe passé.",
+            "college",
+            "3e"
+          ],
+          [
+            "Mettre « They built this bridge in 1950 » à la voix passive.",
+            "This bridge was built in 1950.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Le discours indirect",
+        "cards": [
+          [
+            "Transformer en discours indirect : He said: « I will come ».",
+            "He said he would come.",
+            "college",
+            "3e"
+          ],
+          [
+            "Comment rapporte-t-on une question directe ?",
+            "On utilise l'ordre affirmatif : She asked where I lived.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Modaux et hypothèses",
+        "cards": [
+          [
+            "Quel modal utilise-t-on pour donner un conseil ?",
+            "Should.",
+            "college",
+            "3e"
+          ],
+          [
+            "Traduire « Si j'étais toi, je partirais ».",
+            "If I were you, I would leave.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Orientation et métiers",
+        "cards": [
+          [
+            "Comment dire « Je voudrais devenir ingénieur » ?",
+            "I would like to become an engineer.",
+            "college",
+            "3e"
+          ],
+          [
+            "Que signifie « hard-working » ?",
+            "Travailleur, travailleuse.",
+            "college",
+            "3e"
+          ]
+        ]
       }
     ]
   },
@@ -3197,6 +3622,91 @@ const PRELOADED_DECKS = [
             "Un bâtiment conçu pour résister aux secousses sismiques.",
             "college",
             "4e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Diversité et stabilité génétique",
+        "cards": [
+          [
+            "Qu'est-ce qu'un allèle ?",
+            "Une version d'un gène.",
+            "college",
+            "3e"
+          ],
+          [
+            "Quelle est l'origine de la diversité génétique des individus ?",
+            "Le brassage génétique lors de la reproduction sexuée et les mutations.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Reproduction sexuée et hérédité",
+        "cards": [
+          [
+            "Combien de chromosomes possède une cellule humaine ?",
+            "46 chromosomes, soit 23 paires.",
+            "college",
+            "3e"
+          ],
+          [
+            "Qu'est-ce que le phénotype ?",
+            "L'ensemble des caractères observables d'un individu.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Le système immunitaire et les vaccins",
+        "cards": [
+          [
+            "Quelle est la différence entre immunité innée et adaptative ?",
+            "L'innée est rapide et non spécifique (phagocytose) ; l'adaptative est plus lente, spécifique et garde une mémoire.",
+            "college",
+            "3e"
+          ],
+          [
+            "Comment agit un vaccin ?",
+            "Il stimule le système immunitaire pour produire des anticorps et une mémoire immunitaire sans provoquer la maladie.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Nutrition des végétaux et photosynthèse",
+        "cards": [
+          [
+            "Quels sont les besoins d'une plante chlorophyllienne pour fabriquer sa matière organique ?",
+            "L'eau, les sels minéraux, le dioxyde de carbone et la lumière.",
+            "college",
+            "3e"
+          ],
+          [
+            "Quels sont les produits de la photosynthèse ?",
+            "De la matière organique (glucose, amidon) et du dioxygène.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Planète Terre et activités humaines",
+        "cards": [
+          [
+            "Qu'est-ce que le développement durable ?",
+            "Un développement qui répond aux besoins du présent sans compromettre ceux des générations futures.",
+            "college",
+            "3e"
+          ],
+          [
+            "Cite trois actions pour réduire l'impact humain sur l'environnement.",
+            "Économiser l'énergie, trier/recycler et utiliser les transports en commun ou doux.",
+            "college",
+            "3e"
           ]
         ]
       }
@@ -4273,6 +4783,91 @@ const PRELOADED_DECKS = [
             "Le solaire et l'éolien (ou l'hydraulique, la biomasse).",
             "college",
             "4e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Atomes, ions et molécules",
+        "cards": [
+          [
+            "Quelle est la charge d'un atome ?",
+            "Nulle (neutre) : il possède autant de protons que d'électrons.",
+            "college",
+            "3e"
+          ],
+          [
+            "Quelle est la différence entre un cation et un anion ?",
+            "Le cation est chargé positivement (perte d'électrons), l'anion négativement (gain d'électrons).",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Transformations chimiques et pH",
+        "cards": [
+          [
+            "Que se passe-t-il lors d'une transformation chimique ?",
+            "Les réactifs sont consommés et des produits sont formés, avec conservation de la masse et des atomes.",
+            "college",
+            "3e"
+          ],
+          [
+            "Une solution de pH 3 est-elle acide ou basique ?",
+            "Acide (pH < 7).",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Tension, intensité, résistance et loi d'Ohm",
+        "cards": [
+          [
+            "Que dit la loi d'Ohm ?",
+            "U = R × I : la tension est égale à la résistance multipliée par l'intensité.",
+            "college",
+            "3e"
+          ],
+          [
+            "Quelle est la puissance d'un appareil sous 230 V parcouru par 2 A ?",
+            "P = U × I = 230 × 2 = 460 W.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Mouvement, vitesse et énergie",
+        "cards": [
+          [
+            "Quelle est la formule de l'énergie cinétique ?",
+            "Ec = ½ × m × v².",
+            "college",
+            "3e"
+          ],
+          [
+            "Que se passe-t-il pour l'énergie cinétique si la vitesse double ?",
+            "Elle est multipliée par 4 (car v est au carré).",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Énergie électrique et économies",
+        "cards": [
+          [
+            "Quelle énergie est transformée dans une centrale hydraulique ?",
+            "L'énergie mécanique de l'eau en énergie électrique.",
+            "college",
+            "3e"
+          ],
+          [
+            "Cite deux gestes pour économiser l'électricité.",
+            "Éteindre les appareils en veille et utiliser des lampes basse consommation.",
+            "college",
+            "3e"
           ]
         ]
       }
@@ -5486,6 +6081,74 @@ const PRELOADED_DECKS = [
             "4e"
           ]
         ]
+      },
+      {
+        "name": "3e · Droits et devoirs du citoyen",
+        "cards": [
+          [
+            "Quels sont les modes d'acquisition de la nationalité française ?",
+            "La filiation, la naissance en France (sous conditions), la naturalisation.",
+            "college",
+            "3e"
+          ],
+          [
+            "Cite trois devoirs du citoyen.",
+            "Respecter la loi, payer ses impôts et participer à la défense (ou respecter autrui).",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Institutions de la Ve République",
+        "cards": [
+          [
+            "Qui détient le pouvoir législatif en France ?",
+            "Le Parlement : l'Assemblée nationale et le Sénat.",
+            "college",
+            "3e"
+          ],
+          [
+            "Quel est le rôle du Conseil constitutionnel ?",
+            "Vérifier que les lois respectent la Constitution.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Défense nationale et sécurité collective",
+        "cards": [
+          [
+            "Quelle est la mission principale de la défense nationale ?",
+            "Protéger le territoire, la population et les intérêts de la France.",
+            "college",
+            "3e"
+          ],
+          [
+            "Cite deux organisations de sécurité collective.",
+            "L'ONU et l'OTAN.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Lutte contre les discriminations et le racisme",
+        "cards": [
+          [
+            "Qu'est-ce qu'une discrimination ?",
+            "Un traitement inégal et défavorable fondé sur un critère interdit par la loi.",
+            "college",
+            "3e"
+          ],
+          [
+            "Quel organisme indépendant lutte contre les discriminations en France ?",
+            "Le Défenseur des droits.",
+            "college",
+            "3e"
+          ]
+        ]
       }
     ]
   },
@@ -5694,6 +6357,74 @@ const PRELOADED_DECKS = [
             "Utiliser des mots de passe forts et mettre à jour ses appareils/logiciels.",
             "college",
             "4e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Cycle de vie d'un produit et éco-conception",
+        "cards": [
+          [
+            "Quelles sont les étapes du cycle de vie d'un produit ?",
+            "Matières premières, fabrication, distribution, utilisation, fin de vie.",
+            "college",
+            "3e"
+          ],
+          [
+            "Qu'est-ce que l'éco-conception ?",
+            "Concevoir un produit en limitant son impact environnemental sur tout son cycle de vie.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Systèmes automatisés et programmation",
+        "cards": [
+          [
+            "Quels sont les trois éléments principaux d'un système automatisé ?",
+            "Les capteurs, la partie commande et les actionneurs.",
+            "college",
+            "3e"
+          ],
+          [
+            "Quelle structure permet de répéter des instructions tant qu'une condition est vraie ?",
+            "La boucle « tant que ».",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Réseaux, Internet et cybersécurité",
+        "cards": [
+          [
+            "Qu'est-ce que le phishing (hameçonnage) ?",
+            "Une technique frauduleuse qui pousse à donner ses informations personnelles en se faisant passer pour un organisme de confiance.",
+            "college",
+            "3e"
+          ],
+          [
+            "Cite deux mesures pour protéger ses comptes en ligne.",
+            "Un mot de passe fort et la double authentification (ou les mises à jour).",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Projet technique et innovation",
+        "cards": [
+          [
+            "Quelles sont les étapes de la démarche de projet ?",
+            "Besoin, contraintes, solutions, conception, réalisation/tests, amélioration/présentation.",
+            "college",
+            "3e"
+          ],
+          [
+            "Qu'est-ce qu'un brevet ?",
+            "Un titre de propriété industrielle qui protège une invention technique.",
+            "college",
+            "3e"
           ]
         ]
       }
@@ -5906,6 +6637,74 @@ const PRELOADED_DECKS = [
             "4e"
           ]
         ]
+      },
+      {
+        "name": "3e · Image, réel et fiction",
+        "cards": [
+          [
+            "Qu'est-ce qu'un trompe-l'œil ?",
+            "Une représentation qui crée l'illusion d'un objet ou d'un espace réel en trois dimensions.",
+            "college",
+            "3e"
+          ],
+          [
+            "Comment une image peut-elle mêler réel et fiction ?",
+            "Par le montage, la mise en scène, le trucage ou la retouche.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Art urbain et œuvre engagée",
+        "cards": [
+          [
+            "Qu'est-ce que le street art ?",
+            "Un art urbain réalisé dans l'espace public (graffiti, pochoir, fresque...).",
+            "college",
+            "3e"
+          ],
+          [
+            "Pourquoi dit-on qu'une œuvre in situ est liée à son lieu ?",
+            "Parce qu'elle est conçue en fonction de l'espace, de l'architecture et du contexte où elle est placée.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Couleur et émotion",
+        "cards": [
+          [
+            "Quelles sont les couleurs complémentaires du rouge et du bleu ?",
+            "Le vert est complémentaire du rouge, l'orange du bleu.",
+            "college",
+            "3e"
+          ],
+          [
+            "Qu'est-ce qu'un contraste chaud/froid ?",
+            "L'opposition entre des couleurs chaudes (rouge, orange, jaune) et froides (bleu, vert, violet).",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Portrait et figure humaine",
+        "cards": [
+          [
+            "Quelle est la différence entre un portrait réaliste et un portrait stylisé ?",
+            "Le portrait réaliste cherche la ressemblance, le portrait stylisé simplifie ou déforme pour exprimer une idée.",
+            "college",
+            "3e"
+          ],
+          [
+            "Pourquoi un artiste fait-il un autoportrait ?",
+            "Pour interroger son identité, exprimer ses émotions ou parler de sa condition d'artiste.",
+            "college",
+            "3e"
+          ]
+        ]
       }
     ]
   },
@@ -6116,6 +6915,74 @@ const PRELOADED_DECKS = [
             "4e"
           ]
         ]
+      },
+      {
+        "name": "3e · Musiques savantes et populaires",
+        "cards": [
+          [
+            "Quelle est la différence entre musique savante et musique populaire ?",
+            "La savante est écrite et transmise par partition ; la populaire se transmet oralement ou par enregistrement.",
+            "college",
+            "3e"
+          ],
+          [
+            "Cite deux exemples de métissage musical.",
+            "Le jazz et la world music (ou le rock, le rap...).",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · La chanson engagée",
+        "cards": [
+          [
+            "Qu'est-ce qui caractérise une chanson engagée ?",
+            "Un texte qui défend une cause et cherche à faire réagir l'auditeur.",
+            "college",
+            "3e"
+          ],
+          [
+            "Pourquoi le refrain est-il important dans une chanson engagée ?",
+            "Il est facile à retenir et diffuse le message auprès du public.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Musique, médias et publicité",
+        "cards": [
+          [
+            "Quel est le rôle de la musique dans une publicité ?",
+            "Rendre le message mémorable et associer le produit à une émotion ou un univers.",
+            "college",
+            "3e"
+          ],
+          [
+            "Qu'est-ce qu'un jingle ?",
+            "Un court motif musical utilisé pour identifier une marque, une émission ou un média.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Création, improvisation et interprétation",
+        "cards": [
+          [
+            "Qu'est-ce que l'improvisation musicale ?",
+            "Créer une musique sur le moment, souvent à partir de règles ou d'un thème.",
+            "college",
+            "3e"
+          ],
+          [
+            "Que signifie interpréter une œuvre musicale ?",
+            "La jouer ou la chanter en respectant la partition tout en y apportant sa sensibilité.",
+            "college",
+            "3e"
+          ]
+        ]
       }
     ]
   },
@@ -6273,6 +7140,57 @@ const PRELOADED_DECKS = [
             "Il assure la sécurité en aidant et en rattrapant le voltigeur en cas de déséquilibre.",
             "college",
             "4e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Demi-fond et gestion de l'effort",
+        "cards": [
+          [
+            "Quel est l'objectif du demi-fond en EPS ?",
+            "Courir le plus longtemps possible à une allure régulière en gérant son effort.",
+            "college",
+            "3e"
+          ],
+          [
+            "Cite deux indicateurs pour gérer son effort.",
+            "L'allure de course et la fréquence cardiaque (ou la respiration).",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Sports collectifs et arbitrage",
+        "cards": [
+          [
+            "Quel est le rôle de l'arbitre ?",
+            "Faire respecter les règles du jeu et prendre les décisions nécessaires.",
+            "college",
+            "3e"
+          ],
+          [
+            "Pourquoi la communication est-elle importante dans un sport collectif ?",
+            "Elle permet de se coordonner, d'anticiper et d'agir ensemble efficacement.",
+            "college",
+            "3e"
+          ]
+        ]
+      },
+      {
+        "name": "3e · Santé, effort et épreuves du brevet",
+        "cards": [
+          [
+            "Cite trois éléments pour bien récupérer après un effort.",
+            "L'hydratation, une alimentation équilibrée et le sommeil.",
+            "college",
+            "3e"
+          ],
+          [
+            "Pourquoi l'activité physique régulière est-elle bénéfique ?",
+            "Elle améliore la condition physique, la santé et le bien-être.",
+            "college",
+            "3e"
           ]
         ]
       }
