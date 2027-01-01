@@ -4,5 +4,5 @@ export function addition(a, b) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  console.log("App révision prête.");
+  console.log("StudyMaster prêt.");
 }

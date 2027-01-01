@@ -1,4 +1,4 @@
-# App révision
+# StudyMaster
 
 Application de révision.
 
@@ -29,12 +29,12 @@ npm test
 ## Pousser sur GitHub
 
 ```sh
-gh repo create app-revision --private --source=. --push
+gh repo create studymaster --private --source=. --push
 ```
 
 Ou sans `gh` : créer un dépôt vide sur GitHub, puis
 
 ```sh
-git remote add origin git@github.com:UTILISATEUR/app-revision.git
+git remote add origin git@github.com:UTILISATEUR/studymaster.git
 git push -u origin main
 ```

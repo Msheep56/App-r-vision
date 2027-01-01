@@ -1,7 +1,7 @@
 {
-  "name": "app-revision",
+  "name": "studymaster",
   "version": "0.1.0",
-  "description": "Application de révision",
+  "description": "StudyMaster : application de révision",
   "private": true,
   "type": "module",
   "scripts": {
