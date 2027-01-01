@@ -1,16 +1,17 @@
 {
-  "short_name": "StudyMaster",
-  "name": "StudyMaster",
-  "description": "Application de révision : flashcards et fiches.",
+  "id": "./",
+  "short_name": "StudyMaster Pro",
+  "name": "StudyMaster Pro",
+  "description": "StudyMaster Pro : flashcards et fiches de révision avec decks préremplis.",
   "lang": "fr",
   "icons": [
     {
-      "src": "icon-192x192.png",
+      "src": "icon-pro-192x192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "icon-512x512.png",
+      "src": "icon-pro-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
