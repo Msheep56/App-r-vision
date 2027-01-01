@@ -21,7 +21,7 @@ function flashcards () {
       // Cards from before decks existed go to a default deck.
       const orphans = this.data.cards.filter(c => c.deckId == null)
       if (orphans.length) {
-        const deck = { id: Date.now(), name: 'Général' }
+        const deck = { id: Date.now(), name: LANG === 'en' ? 'General' : 'Général' }
         this.data.decks.unshift(deck)
         orphans.forEach(c => { c.deckId = deck.id })
       }
@@ -79,9 +79,18 @@ function flashcards () {
 
     deckSummary (deck) {
       const cards = this.cardsOf(deck)
+      if (LANG === 'en') {
+        if (!cards.length) return 'no cards'
+        const due = cards.filter(c => c.due <= Date.now()).length
+        return cards.length + ' card' + (cards.length > 1 ? 's' : '') + ' · ' + (due ? due + ' to review' : 'nothing to review')
+      }
       if (!cards.length) return 'aucune carte'
       const due = cards.filter(c => c.due <= Date.now()).length
       return cards.length + ' carte' + (cards.length > 1 ? 's' : '') + ' · ' + (due ? due + ' à réviser' : 'rien à réviser')
+    },
+
+    queueLabel () {
+      return LANG === 'en' ? this.queue.length + ' to review' : this.queue.length + ' à réviser'
     },
 
     // --- Decks ---
@@ -122,8 +131,9 @@ function flashcards () {
         this.data.decks.filter(d => d.parentId === ids[i]).forEach(d => ids.push(d.id))
       }
       const n = this.data.cards.filter(c => ids.includes(c.deckId)).length
-      const cards = n ? ' et ses ' + n + ' carte' + (n > 1 ? 's' : '') : ''
-      if (!confirm('Supprimer le deck « ' + deck.name + ' »' + cards + ' ?')) return
+      const cards = n ? (LANG === 'en' ? ' and its ' + n + ' card' + (n > 1 ? 's' : '') : ' et ses ' + n + ' carte' + (n > 1 ? 's' : '')) : ''
+      const question = LANG === 'en' ? 'Delete deck “' + deck.name + '”' + cards + '?' : 'Supprimer le deck « ' + deck.name + ' »' + cards + ' ?'
+      if (!confirm(question)) return
       this.data.decks = this.data.decks.filter(d => !ids.includes(d.id))
       this.data.cards = this.data.cards.filter(c => !ids.includes(c.deckId))
       if (ids.includes(this.currentDeckId)) this.currentDeckId = null
@@ -169,9 +179,10 @@ function flashcards () {
     // --- Cards ---
 
     status (card) {
-      if (!card.reps) return 'nouvelle'
-      if (card.due <= Date.now()) return 'à réviser'
-      return 'dans ' + Math.ceil((card.due - Date.now()) / DAY) + ' j'
+      if (!card.reps) return LANG === 'en' ? 'new' : 'nouvelle'
+      if (card.due <= Date.now()) return LANG === 'en' ? 'to review' : 'à réviser'
+      const days = Math.ceil((card.due - Date.now()) / DAY)
+      return LANG === 'en' ? 'in ' + days + ' d' : 'dans ' + days + ' j'
     },
 
     edit (card) {
@@ -203,7 +214,7 @@ function flashcards () {
     },
 
     remove (card) {
-      if (!confirm('Supprimer « ' + card.front + ' » ?')) return
+      if (!confirm(LANG === 'en' ? 'Delete “' + card.front + '”?' : 'Supprimer « ' + card.front + ' » ?')) return
       this.data.cards = this.data.cards.filter(c => c.id !== card.id)
       if (this.form.id === card.id) this.reset()
     },
@@ -231,7 +242,7 @@ function flashcards () {
     next (rating) {
       if (!this.current) return ''
       const days = this.schedule(this.current, rating).interval
-      return days ? days + ' j' : '<1 min'
+      return days ? days + (LANG === 'en' ? ' d' : ' j') : '<1 min'
     },
 
     grade (rating) {

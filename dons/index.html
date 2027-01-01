@@ -55,7 +55,7 @@
         <p class="dim text-xs text-right mt-1" x-text="message.length + ' / 5000'"></p>
 
         <button type="submit" class="w-full mt-6 disabled:opacity-40 disabled:cursor-default" :disabled="!valid || sending"
-          x-text="sending ? 'Enregistrement…' : (valid ? 'Continuer vers PayPal · ' + formatted : 'Choisis un montant')"></button>
+          x-text="sending ? t('Enregistrement…') : (valid ? t('Continuer vers PayPal') + ' · ' + formatted : t('Choisis un montant'))"></button>
         <p class="dim text-sm text-center mt-4">Tu vas être redirigé vers PayPal pour finaliser ton don en toute sécurité.</p>
       </form>
     </div>
@@ -71,8 +71,8 @@
           <p class="dim text-sm mt-1" x-show="last?.name" x-text="'— ' + (last?.name || '')"></p>
         </div>
       </template>
-      <p class="text-sm mt-4" x-show="sent" x-text="last?.message ? 'Message enregistré ✓' : 'Don enregistré ✓'"></p>
-      <p class="text-sm mt-4" x-show="!sent" x-text="last?.message ? 'Ton message n\'a pas pu être enregistré (serveur indisponible), mais tu peux quand même faire ton don sur PayPal.' : 'Le serveur est indisponible, mais tu peux quand même faire ton don sur PayPal.'"></p>
+      <p class="text-sm mt-4" x-show="sent" x-text="savedLabel"></p>
+      <p class="text-sm mt-4" x-show="!sent" x-text="savedLabel"></p>
       <a :href="paypalUrl" rel="noopener" class="button block w-full mt-6 text-center no-underline on">Payer <span x-text="last?.label"></span> avec PayPal</a>
       <p class="dim text-sm mt-3">Tu vas ouvrir PayPal dans cet onglet pour finaliser le paiement en toute sécurité.</p>
       <button type="button" class="mt-4" x-on:click="edit()">Modifier mon don</button>

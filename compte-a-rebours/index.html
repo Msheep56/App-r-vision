@@ -35,7 +35,7 @@
     <p class="dim text-sm text-center mt-4" x-show="!running && remaining === 0">Temps écoulé ✓</p>
 
     <div class="flex gap-3 mt-6">
-      <button class="flex-1" x-on:click="running ? stop() : start()" x-text="running ? 'Pause' : (remaining === 0 ? 'Recommencer' : 'Démarrer')"></button>
+      <button class="flex-1" x-on:click="running ? stop() : start()" x-text="running ? t('Pause') : (remaining === 0 ? t('Recommencer') : t('Démarrer'))"></button>
       <button x-on:click="reset()" :disabled="!running && remaining === total" class="disabled:opacity-40">Réinitialiser</button>
     </div>
     <p class="dim text-sm text-center mt-4">Le compte à rebours s'arrête automatiquement si tu quittes l'application.</p>

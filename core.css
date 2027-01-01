@@ -47,4 +47,15 @@
   .don-flottant:active { background: var(--line); }
   .don-flottant svg { width: 1rem; height: 1rem; flex: none; }
   .avec-don { padding-bottom: 5rem; }
+  /* Sélecteur de langue FR / EN. */
+  .lang-switch {
+    position: fixed;
+    top: max(.75rem, env(safe-area-inset-top));
+    right: max(.75rem, env(safe-area-inset-right));
+    z-index: 30;
+    padding: .35rem .65rem;
+    font-size: .8rem;
+    line-height: 1;
+    background: var(--bg);
+  }
 }

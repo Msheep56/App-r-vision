@@ -33,7 +33,7 @@
         <div class="flex items-center gap-3 border-b border-[var(--line)]">
           <a href="#" class="flex-1 py-3 min-w-0 no-underline" x-on:click.prevent="open(sheet)">
             <span class="text-xl block truncate" x-text="sheet.title"></span>
-            <span class="block dim text-sm" x-text="(sheet.subject ? sheet.subject + ' · ' : '') + date(sheet.updated)"></span>
+            <span class="block dim text-sm" x-text="(sheet.subject ? subjectLabel(sheet.subject) + ' · ' : '') + date(sheet.updated)"></span>
             <span class="block dim text-sm truncate" x-text="excerpt(sheet)"></span>
           </a>
           <button class="text-sm" x-on:click="edit(sheet)">Modifier</button>
@@ -45,7 +45,7 @@
     <!-- Création / modification -->
     <div x-show="mode === 'edit'" x-cloak>
       <p class="mt-6"><a href="#" x-on:click.prevent="cancel()">← Retour</a></p>
-      <h1 x-text="form.id !== null ? 'Modifier la fiche' : 'Nouvelle fiche'"></h1>
+      <h1 x-text="form.id !== null ? t('Modifier la fiche') : t('Nouvelle fiche')"></h1>
       <form x-on:submit.prevent="save()">
         <label class="block"><span class="dim">Titre</span>
           <input type="text" required maxlength="100" enterkeyhint="next" x-model="form.title" x-ref="title">
@@ -54,7 +54,7 @@
           <select x-model="form.subject">
             <option value="">—</option>
             <template x-for="s in subjectChoices" :key="s">
-              <option :value="s" x-text="s"></option>
+              <option :value="s" x-text="subjectLabel(s)"></option>
             </template>
           </select>
         </label>
@@ -85,7 +85,7 @@
       <p class="mt-6"><a href="#" x-on:click.prevent="back()">← Fiches</a></p>
       <template x-if="current">
         <article>
-          <p class="dim text-sm mb-0" x-show="current.subject" x-text="current.subject"></p>
+          <p class="dim text-sm mb-0" x-show="current.subject" x-text="subjectLabel(current.subject)"></p>
           <h1 x-text="current.title"></h1>
           <template x-for="(block, i) in contentBlocks(current.content)" :key="i">
             <div>
