@@ -359,6 +359,108 @@ const PRELOADED_DECKS = [
             "6e"
           ]
         ]
+      },
+      {
+        "name": "5e · Les nombres relatifs",
+        "cards": [
+          [
+            "Que vaut (−4) + 7 ?",
+            "3, car on soustrait 4 de 7 et on garde le signe du plus grand.",
+            "college",
+            "5e"
+          ],
+          [
+            "Quelle est la règle des signes pour la multiplication ?",
+            "Le produit de deux nombres de même signe est positif, de signes contraires est négatif.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Opérations sur les fractions",
+        "cards": [
+          [
+            "Comment calcule-t-on (2/3) × (3/4) ?",
+            "On multiplie numérateurs et dénominateurs : 6/12 = 1/2.",
+            "college",
+            "5e"
+          ],
+          [
+            "Quel est l'inverse de 3/5 ?",
+            "5/3.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Proportionnalité et pourcentages",
+        "cards": [
+          [
+            "Calculer 15 % de 200.",
+            "0,15 × 200 = 30.",
+            "college",
+            "5e"
+          ],
+          [
+            "Que signifie une échelle de 1/500 ?",
+            "1 cm sur le plan représente 500 cm, soit 5 m, en réalité.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Calcul littéral et équations",
+        "cards": [
+          [
+            "Développer 2(x + 3).",
+            "2x + 6.",
+            "college",
+            "5e"
+          ],
+          [
+            "Résoudre 4x − 5 = 11.",
+            "4x = 16 donc x = 4.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Triangles et angles",
+        "cards": [
+          [
+            "Que vaut la somme des angles d'un triangle ?",
+            "180°.",
+            "college",
+            "5e"
+          ],
+          [
+            "Quelles sont les propriétés d'un triangle isocèle ?",
+            "Deux côtés égaux et deux angles à la base égaux.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Périmètres, aires, volumes et unités",
+        "cards": [
+          [
+            "Combien de litres dans 1 m³ ?",
+            "1 000 litres (1 m³ = 1 000 dm³).",
+            "college",
+            "5e"
+          ],
+          [
+            "Quelle est la formule du volume d'un pavé droit ?",
+            "V = longueur × largeur × hauteur.",
+            "college",
+            "5e"
+          ]
+        ]
       }
     ]
   },
@@ -675,6 +777,108 @@ const PRELOADED_DECKS = [
             "Une personnification.",
             "college",
             "6e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Le récit d'aventure",
+        "cards": [
+          [
+            "Quelle est la différence entre narrateur interne et narrateur externe ?",
+            "Le narrateur interne participe à l'histoire (je), le narrateur externe observe de l'extérieur (il).",
+            "college",
+            "5e"
+          ],
+          [
+            "Quels temps sont utilisés dans un récit d'aventure au passé ?",
+            "L'imparfait pour le décor et le passé simple pour les actions.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · La description et le portrait",
+        "cards": [
+          [
+            "Cite trois expansions du nom.",
+            "L'adjectif qualificatif, le complément du nom et la proposition relative.",
+            "college",
+            "5e"
+          ],
+          [
+            "Quelle est la différence entre portrait physique et portrait moral ?",
+            "Le portrait physique décrit l'apparence, le portrait moral décrit le caractère.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Le théâtre : comédie et dialogue",
+        "cards": [
+          [
+            "Qu'est-ce qu'une didascalie ?",
+            "Une indication scénique dans le texte de théâtre (gestes, ton, décor, déplacements).",
+            "college",
+            "5e"
+          ],
+          [
+            "Cite deux procédés comiques au théâtre.",
+            "Le quiproquo et le comique de gestes (ou jeux de mots, exaggeration).",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Le Moyen Âge : chevalerie et merveilleux",
+        "cards": [
+          [
+            "Qu'est-ce qu'une chanson de geste ?",
+            "Un long poème épique du Moyen Âge qui raconte les exploits de chevaliers.",
+            "college",
+            "5e"
+          ],
+          [
+            "Qu'est-ce que le merveilleux médiéval ?",
+            "La présence d'éléments surnaturels (fées, magie, dragons) dans un récit.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Futur simple et conditionnel présent",
+        "cards": [
+          [
+            "Comment forme-t-on le futur simple ?",
+            "Infinitif + terminaisons -ai, -as, -a, -ons, -ez, -ont.",
+            "college",
+            "5e"
+          ],
+          [
+            "Quelle est la valeur du conditionnel dans « Je voudrais un verre d'eau » ?",
+            "La politesse.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Polysémie, homonymes et niveaux de langue",
+        "cards": [
+          [
+            "Qu'est-ce qu'un mot polysémique ?",
+            "Un mot qui a plusieurs sens.",
+            "college",
+            "5e"
+          ],
+          [
+            "Que sont des homophones ?",
+            "Des mots qui se prononcent de la même façon mais s'écrivent différemment.",
+            "college",
+            "5e"
           ]
         ]
       }
@@ -1015,6 +1219,125 @@ const PRELOADED_DECKS = [
             "Centre-ville, quartiers résidentiels, zones industrielles/commerciales, banlieues.",
             "college",
             "6e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Byzance et l'empire carolingien",
+        "cards": [
+          [
+            "En quelle année Charlemagne est-il couronné empereur ?",
+            "En 800.",
+            "college",
+            "5e"
+          ],
+          [
+            "Quelle est la capitale de l'Empire byzantin ?",
+            "Constantinople.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · L'Islam médiéval : naissance et expansion",
+        "cards": [
+          [
+            "Que marque l'Hégire en 622 ?",
+            "Le départ de Mahomet de La Mecque vers Médine, début du calendrier musulman.",
+            "college",
+            "5e"
+          ],
+          [
+            "Cite deux grandes villes du monde musulman médiéval.",
+            "Bagdad et Cordoue.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · La société féodale et l'Église",
+        "cards": [
+          [
+            "Qu'est-ce que l'hommage ?",
+            "La cérémonie par laquelle un vassal promet fidélité à son seigneur en échange d'un fief.",
+            "college",
+            "5e"
+          ],
+          [
+            "Quels sont les trois ordres de la société médiévale ?",
+            "Ceux qui prient, ceux qui combattent et ceux qui travaillent.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Villes et commerce au Moyen Âge",
+        "cards": [
+          [
+            "Qu'est-ce qu'une charte de franchises ?",
+            "Un document accordant des libertés et des droits aux habitants d'une ville.",
+            "college",
+            "5e"
+          ],
+          [
+            "Pourquoi les villes se développent-elles au Moyen Âge ?",
+            "Grâce aux progrès de l'agriculture, au commerce et à l'artisanat.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Le changement global et ses effets",
+        "cards": [
+          [
+            "Qu'est-ce que le changement global ?",
+            "L'ensemble des modifications de l'environnement à l'échelle planétaire liées aux activités humaines.",
+            "college",
+            "5e"
+          ],
+          [
+            "Quelle est la différence entre atténuation et adaptation ?",
+            "Atténuer : réduire les causes ; s'adapter : limiter les conséquences.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Les ressources en eau et en énergie",
+        "cards": [
+          [
+            "Qu'est-ce que le stress hydrique ?",
+            "Une situation où la demande en eau dépasse les ressources disponibles ou leur qualité se dégrade.",
+            "college",
+            "5e"
+          ],
+          [
+            "Cite deux avantages des énergies renouvelables.",
+            "Elles sont inépuisables et émettent peu de gaz à effet de serre.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Croissance démographique et inégalités",
+        "cards": [
+          [
+            "Qu'est-ce que la transition démographique ?",
+            "Le passage d'une population à forte natalité et mortalité à une population à faible natalité et mortalité.",
+            "college",
+            "5e"
+          ],
+          [
+            "Que mesure l'IDH ?",
+            "L'indice de développement humain : espérance de vie, éducation et revenu par habitant.",
+            "college",
+            "5e"
           ]
         ]
       }
@@ -1883,6 +2206,108 @@ const PRELOADED_DECKS = [
             "6e"
           ]
         ]
+      },
+      {
+        "name": "5e · Present simple et habitudes",
+        "cards": [
+          [
+            "Quand utilise-t-on le present simple ?",
+            "Pour les habitudes, les goûts et les vérités générales.",
+            "college",
+            "5e"
+          ],
+          [
+            "Comment poser une question au present simple avec « she » ?",
+            "Does + she + base verbale : Does she like tennis?",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Present continuous",
+        "cards": [
+          [
+            "Comment forme-t-on le present continuous ?",
+            "Avec be (am/is/are) + verbe + -ing.",
+            "college",
+            "5e"
+          ],
+          [
+            "Traduire « Il pleut en ce moment ».",
+            "It is raining now.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Past simple",
+        "cards": [
+          [
+            "Comment forme-t-on le past simple des verbes réguliers ?",
+            "On ajoute -ed à la base verbale.",
+            "college",
+            "5e"
+          ],
+          [
+            "Mettre « Did you go to London? » à la forme affirmative.",
+            "You went to London (ou I went to London).",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Comparatifs, superlatifs et modaux",
+        "cards": [
+          [
+            "Quel est le comparatif de « good » ?",
+            "Better.",
+            "college",
+            "5e"
+          ],
+          [
+            "Que signifie « You mustn't smoke here » ?",
+            "Tu ne dois pas fumer ici (interdiction).",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Parler de l'avenir",
+        "cards": [
+          [
+            "Quelle est la différence entre « will » et « be going to » ?",
+            "Will exprime une décision spontanée ou une prédiction ; be going to exprime une intention ou une prédiction basée sur un indice.",
+            "college",
+            "5e"
+          ],
+          [
+            "Traduire « Je vais jouer au football demain ».",
+            "I am going to play football tomorrow.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Maison, ville et directions",
+        "cards": [
+          [
+            "Que signifie « Turn right » ?",
+            "Tourner à droite.",
+            "college",
+            "5e"
+          ],
+          [
+            "Comment dire « C'est en face de la banque » ?",
+            "It's opposite the bank.",
+            "college",
+            "5e"
+          ]
+        ]
       }
     ]
   },
@@ -2177,6 +2602,91 @@ const PRELOADED_DECKS = [
             "La sexuée fait intervenir deux cellules reproductrices, l'asexuée un seul parent.",
             "college",
             "6e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Respiration, circulation et digestion",
+        "cards": [
+          [
+            "Où ont lieu les échanges gazeux dans les poumons ?",
+            "Dans les alvéoles pulmonaires.",
+            "college",
+            "5e"
+          ],
+          [
+            "Que deviennent les aliments au cours de la digestion ?",
+            "Ils sont transformés en nutriments absorbés dans le sang.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Alimentation et santé",
+        "cards": [
+          [
+            "Cite trois groupes d'aliments.",
+            "Féculents, fruits et légumes, produits laitiers (ou viandes, poissons, œufs...).",
+            "college",
+            "5e"
+          ],
+          [
+            "Pourquoi faut-il manger varié ?",
+            "Pour apporter tous les nutriments nécessaires à l'organisme en bonnes proportions.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Puberté et reproduction humaine",
+        "cards": [
+          [
+            "Quels sont les organes reproducteurs masculins et féminins ?",
+            "Testicules, épididymes, pénis ; ovaires, trompes, utérus, vagin.",
+            "college",
+            "5e"
+          ],
+          [
+            "Où a lieu la fécondation chez la femme ?",
+            "Dans les trompes (utérines), à proximité de l'ovaire.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Séismes et volcans",
+        "cards": [
+          [
+            "Qu'est-ce que l'épicentre d'un séisme ?",
+            "Le point de la surface situé à la verticale du foyer.",
+            "college",
+            "5e"
+          ],
+          [
+            "Quelle est la différence entre volcan effusif et volcan explosif ?",
+            "L'effusif produit des coulées de lave fluide, l'explosif des nuées ardentes et des cendres.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Biodiversité et activité humaine",
+        "cards": [
+          [
+            "Quelles sont les trois composantes de la biodiversité ?",
+            "La diversité des espèces, des gènes et des écosystèmes.",
+            "college",
+            "5e"
+          ],
+          [
+            "Cite deux actions de protection de la biodiversité.",
+            "Créer des aires protégées et réduire les pollutions (ou lutter contre le changement climatique).",
+            "college",
+            "5e"
           ]
         ]
       }
@@ -3083,6 +3593,91 @@ const PRELOADED_DECKS = [
             "L'ombre propre est sur l'objet, l'ombre portée est projetée sur une surface derrière lui.",
             "college",
             "6e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Masse, volume et masse volumique",
+        "cards": [
+          [
+            "Quelle est la formule de la masse volumique ?",
+            "ρ = m / V.",
+            "college",
+            "5e"
+          ],
+          [
+            "Que vaut la masse volumique de l'eau en g/cm³ ?",
+            "Environ 1 g/cm³.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Particules et états de la matière",
+        "cards": [
+          [
+            "Comment sont disposées les particules dans un solide ?",
+            "Elles sont rangées, compactes et peu mobiles.",
+            "college",
+            "5e"
+          ],
+          [
+            "Pourquoi une odeur se diffuse-t-elle dans une pièce ?",
+            "Parce que les particules du gaz sont très mobiles et se déplacent.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · L'air et ses propriétés",
+        "cards": [
+          [
+            "Quels sont les deux principaux gaz de l'air ?",
+            "Le diazote (environ 78 %) et le dioxygène (environ 21 %).",
+            "college",
+            "5e"
+          ],
+          [
+            "Pourquoi l'air est-il pesant ?",
+            "Parce qu'il est constitué de matière (gaz) et exerce une pression sur tout ce qui l'entoure.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Circuits en série et en dérivation",
+        "cards": [
+          [
+            "Que se passe-t-il si une lampe grille dans un circuit en série ?",
+            "Tout le circuit s'éteint car le circuit est ouvert.",
+            "college",
+            "5e"
+          ],
+          [
+            "Quelle est la particularité d'un circuit en dérivation ?",
+            "Plusieurs branches fonctionnent indépendamment et la tension est la même à leurs bornes.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Énergies : sources et conversions",
+        "cards": [
+          [
+            "Cite trois sources d'énergie non renouvelables.",
+            "Le charbon, le pétrole et le gaz naturel (ou l'uranium).",
+            "college",
+            "5e"
+          ],
+          [
+            "Quelle conversion a lieu dans une lampe ?",
+            "Énergie électrique → énergie lumineuse (et un peu de chaleur).",
+            "college",
+            "5e"
           ]
         ]
       }
@@ -4160,6 +4755,74 @@ const PRELOADED_DECKS = [
             "6e"
           ]
         ]
+      },
+      {
+        "name": "5e · Identité et droit à la vie privée",
+        "cards": [
+          [
+            "Quelles informations figurent dans l'état civil ?",
+            "Nom, prénom, date et lieu de naissance, sexe, nationalité, filiation.",
+            "college",
+            "5e"
+          ],
+          [
+            "Que protège le droit à la vie privée ?",
+            "Le domicile, la correspondance, les images et les données personnelles.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · La solidarité et la protection sociale",
+        "cards": [
+          [
+            "Qu'est-ce que la Sécurité sociale ?",
+            "Un système public de protection contre les risques de la vie (maladie, vieillesse, accidents...).",
+            "college",
+            "5e"
+          ],
+          [
+            "Cite deux formes de solidarité.",
+            "La cotisation sociale et le bénévolat associatif.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Sécurité routière et prévention des risques",
+        "cards": [
+          [
+            "Quels numéros appeler en cas d'urgence ?",
+            "Le 15 (SAMU), le 18 (pompiers) ou le 112 (numéro d'urgence européen).",
+            "college",
+            "5e"
+          ],
+          [
+            "Pourquoi la ceinture de sécurité est-elle obligatoire ?",
+            "Parce qu'elle réduit fortement les risques de blessures graves en cas d'accident.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Liberté d'expression et ses limites",
+        "cards": [
+          [
+            "Quelle est la limite principale à la liberté d'expression ?",
+            "Ne pas porter atteinte aux droits et à la réputation d'autrui (injures, diffamation, haine).",
+            "college",
+            "5e"
+          ],
+          [
+            "Comment vérifier une information en ligne ?",
+            "Croiser plusieurs sources fiables et vérifier l'auteur et la date.",
+            "college",
+            "5e"
+          ]
+        ]
       }
     ]
   },
@@ -4232,6 +4895,74 @@ const PRELOADED_DECKS = [
             "Le capteur mesure une information, l'actionneur réalise une action.",
             "college",
             "6e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · L'habitat et l'architecture",
+        "cards": [
+          [
+            "Cite trois contraintes qui influencent la construction d'un habitat.",
+            "Le climat, le terrain et le budget (ou la sécurité, l'environnement).",
+            "college",
+            "5e"
+          ],
+          [
+            "À quoi sert une maquette en architecture ?",
+            "À représenter et tester un projet avant sa construction réelle.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Réseaux informatiques et Internet",
+        "cards": [
+          [
+            "Quelle est la différence entre Internet et le Web ?",
+            "Internet est le réseau mondial ; le Web est un service de pages reliées par des liens qui utilise Internet.",
+            "college",
+            "5e"
+          ],
+          [
+            "À quoi sert une adresse IP ?",
+            "À identifier une machine sur un réseau pour lui envoyer des données.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Automatismes et programmation",
+        "cards": [
+          [
+            "Quels sont les trois éléments d'un système automatisé ?",
+            "Les capteurs, la partie commande (programme) et les actionneurs.",
+            "college",
+            "5e"
+          ],
+          [
+            "Que fait une condition « si... alors... » en programmation ?",
+            "Elle exécute une instruction seulement si une condition est vraie.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Objets connectés et évolution des solutions",
+        "cards": [
+          [
+            "Qu'est-ce qu'un objet connecté ?",
+            "Un objet capable de communiquer avec d'autres objets ou Internet pour échanger des données.",
+            "college",
+            "5e"
+          ],
+          [
+            "Cite deux critères pour choisir une solution technique.",
+            "Le coût et l'impact environnemental (ou la performance, la durabilité).",
+            "college",
+            "5e"
           ]
         ]
       }
@@ -4308,6 +5039,74 @@ const PRELOADED_DECKS = [
             "6e"
           ]
         ]
+      },
+      {
+        "name": "5e · La composition et l'espace",
+        "cards": [
+          [
+            "Qu'est-ce que la composition d'une image ?",
+            "L'organisation des éléments visuels dans l'espace de l'image.",
+            "college",
+            "5e"
+          ],
+          [
+            "Comment crée-t-on un équilibre asymétrique ?",
+            "En répartissant des éléments de tailles et de poids visuels différents de part et d'autre de l'image.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Couleur, lumière et matière",
+        "cards": [
+          [
+            "Comment la lumière influence-t-elle une image ?",
+            "Elle crée des ombres, des reflets et des contrastes qui donnent du volume et de l'ambiance.",
+            "college",
+            "5e"
+          ],
+          [
+            "Qu'est-ce que la texture en art ?",
+            "L'aspect de surface d'une matière (lisse, rugueuse, brillante...).",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Le portrait et la représentation de soi",
+        "cards": [
+          [
+            "Qu'est-ce qu'un autoportrait ?",
+            "La représentation d'un artiste par lui-même.",
+            "college",
+            "5e"
+          ],
+          [
+            "Comment peut-on représenter quelqu'un de façon symbolique ?",
+            "Avec des objets, des couleurs ou des formes qui évoquent sa personnalité ou son histoire.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · L'œuvre in situ et l'espace public",
+        "cards": [
+          [
+            "Que signifie « in situ » pour une œuvre d'art ?",
+            "Qu'elle est créée spécialement pour un lieu précis.",
+            "college",
+            "5e"
+          ],
+          [
+            "Quelle est la particularité de l'art dans l'espace public ?",
+            "Il s'adresse à tous les passants et s'intègre dans un lieu de vie partagé.",
+            "college",
+            "5e"
+          ]
+        ]
       }
     ]
   },
@@ -4382,6 +5181,74 @@ const PRELOADED_DECKS = [
             "6e"
           ]
         ]
+      },
+      {
+        "name": "5e · La forme musicale",
+        "cards": [
+          [
+            "Qu'est-ce que la forme ABA ?",
+            "Une forme ternaire : partie A, puis partie B contrastante, puis retour de A.",
+            "college",
+            "5e"
+          ],
+          [
+            "Quel est le rôle d'un refrain dans une chanson ?",
+            "Il est répété et structure la chanson ; il est souvent mémorisable.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Harmonie et accompagnement",
+        "cards": [
+          [
+            "Qu'est-ce qu'un accord ?",
+            "Un ensemble d'au moins trois notes jouées en même temps.",
+            "college",
+            "5e"
+          ],
+          [
+            "Quel est le rôle de la basse ?",
+            "Elle assure le fondement harmonique et rythmique en jouant les notes graves.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Les musiques du monde",
+        "cards": [
+          [
+            "Qu'est-ce qu'une polyrythmie ?",
+            "La superposition de plusieurs rythmes différents joués en même temps.",
+            "college",
+            "5e"
+          ],
+          [
+            "Cite un exemple de métissage musical.",
+            "Le jazz, le blues ou la world music, nés de rencontres entre cultures.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Musique, son et image",
+        "cards": [
+          [
+            "Quel est le rôle de la musique dans un film ?",
+            "Créer une atmosphère et renforcer les émotions ou le sens des images.",
+            "college",
+            "5e"
+          ],
+          [
+            "Qu'est-ce qu'un bruitage ?",
+            "Un son ajouté ou recréé pour accompagner une action à l'image.",
+            "college",
+            "5e"
+          ]
+        ]
       }
     ]
   },
@@ -4437,6 +5304,57 @@ const PRELOADED_DECKS = [
             "Football, basketball et handball (ou rugby, volley...).",
             "college",
             "6e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Endurance et gestion de l'effort",
+        "cards": [
+          [
+            "Pourquoi faut-il courir à une allure régulière en endurance ?",
+            "Pour économiser son énergie et tenir la distance sans s'épuiser.",
+            "college",
+            "5e"
+          ],
+          [
+            "Comment savoir si l'on court à une allure modérée ?",
+            "On peut encore parler en courant.",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Activités de raquette et d'opposition",
+        "cards": [
+          [
+            "Quel est l'objectif au badminton ?",
+            "Faire tomber le volant dans le camp adverse.",
+            "college",
+            "5e"
+          ],
+          [
+            "Cite deux qualités utiles dans un sport de raquette.",
+            "La rapidité et la précision (ou l'anticipation, la concentration).",
+            "college",
+            "5e"
+          ]
+        ]
+      },
+      {
+        "name": "5e · Natation et sécurité aquatique",
+        "cards": [
+          [
+            "Que faire pour flotter en cas de fatigue dans l'eau ?",
+            "Se mettre sur le dos et respirer calmement.",
+            "college",
+            "5e"
+          ],
+          [
+            "Cite trois nages.",
+            "La brasse, le crawl et le dos crawlé.",
+            "college",
+            "5e"
           ]
         ]
       }

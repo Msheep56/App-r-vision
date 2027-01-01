@@ -600,5 +600,383 @@ const PRELOADED_SHEETS = [
     "level": "college",
     "year": "6e",
     "content": "LES SPORTS COLLECTIFS\nFootball, basketball, handball, rugby, volley-ball...\nIls opposent deux équipes autour d'un ballon et d'un but ou d'une cible.\n\nRÈGLES ET ARBITRAGE\nRespecter les règles, accepter les décisions de l'arbitre, jouer fair-play.\nLes fautes et le hors-jeu sont sanctionnés selon les règles du sport.\n\nJOUER ENSEMBLE\nCoopérer, se placer, passer le ballon, occuper l'espace, défendre et attaquer ensemble.\nL'esprit d'équipe, la solidarité et le respect de l'adversaire sont essentiels."
+  },
+  {
+    "title": "5e · Le récit d'aventure",
+    "subject": "Français",
+    "level": "college",
+    "year": "5e",
+    "content": "LE ROMAN D'AVENTURES\nRécit centré sur un héros confronté à des épreuves, des voyages et des dangers.\nLe suspense et le rythme maintiennent l'intérêt du lecteur.\n\nNARRATEUR ET POINT DE VUE\nNarrateur interne (je) ou externe (il) ; point de vue omniscient, interne ou externe.\nLe narrateur peut être un personnage de l'histoire ou un observateur extérieur.\n\nTEMPS DU RÉCIT\nImparfait pour le décor, passé simple pour les actions, présent de narration pour rendre l'action plus vivante."
+  },
+  {
+    "title": "5e · La description et le portrait",
+    "subject": "Français",
+    "level": "college",
+    "year": "5e",
+    "content": "DÉCRIRE\nLa description peut être objective (informations neutres) ou subjective (impressions, jugements).\nElle utilise des verbes de perception (voir, entendre, sentir...), des expansions du nom et des comparaisons.\n\nLE PORTRAIT\nPortrait physique : apparence, visage, gestes.\nPortrait moral : caractère, sentiments, habitudes.\nPortrait en action : le personnage est montré par ce qu'il fait.\n\nLES EXPANSIONS DU NOM\nAdjectif qualificatif, complément du nom, proposition subordonnée relative."
+  },
+  {
+    "title": "5e · Le théâtre : comédie et dialogue",
+    "subject": "Français",
+    "level": "college",
+    "year": "5e",
+    "content": "LE TEXTE THÉÂTRAL\nIl est fait de répliques et de didascalies (indications de mise en scène, de gestes, de ton).\nLe dialogue théâtral organise les échanges entre les personnages.\n\nLA COMÉDIE\nElle vise à faire rire : comique de mots, de gestes, de situation, de caractère.\nLes procédés : quiproquo, répétition, exaggeration, jeux de mots.\n\nLA MISE EN SCÈNE\nLe metteur en scène choisit les décors, les costumes, les gestes et les intonations.\nLe spectateur assiste à une représentation unique à chaque fois."
+  },
+  {
+    "title": "5e · Le Moyen Âge : chevalerie et merveilleux",
+    "subject": "Français",
+    "level": "college",
+    "year": "5e",
+    "content": "LA LITTÉRATURE MÉDIÉVALE\nChansons de geste : longs poèmes épiques racontant les exploits de chevaliers (La Chanson de Roland).\nRomans de chevalerie : quête du héros, amour courtois, merveilleux.\n\nLE MERVEILLEUX\nPrésence d'éléments surnaturels (fées, dragons, objets magiques) dans un monde qui reste crédible pour l'époque.\nLes héros comme Arthur, Lancelot, Perceval vivent des aventures initiatiques.\n\nVALEURS CHEVALERESQUES\nCourage, loyauté, générosité, foi, protection des plus faibles."
+  },
+  {
+    "title": "5e · Futur simple et conditionnel présent",
+    "subject": "Français",
+    "level": "college",
+    "year": "5e",
+    "content": "LE FUTUR SIMPLE\nFormation : infinitif + terminaisons -ai, -as, -a, -ons, -ez, -ont (avec quelques irréguliers : être → je serai, avoir → j'aurai, aller → j'irai, faire → je ferai).\nValeurs : action future, promesse, prévision, ordre atténué.\n\nLE CONDITIONNEL PRÉSENT\nFormation : radical du futur + terminaisons de l'imparfait (-ais, -ais, -ait, -ions, -iez, -aient).\nValeurs : hypothèse, souhait, politesse, futur dans le passé.\n\nEXEMPLES\nSi j'avais le temps, je viendrais. (hypothèse)\nJe voudrais un livre, s'il vous plaît. (politesse)"
+  },
+  {
+    "title": "5e · Polysémie, homonymes et niveaux de langue",
+    "subject": "Français",
+    "level": "college",
+    "year": "5e",
+    "content": "POLYSÉMIE ET SENS FIGURÉ\nUn mot polysémique a plusieurs sens (une aile d'oiseau, une aile d'avion).\nSens propre : sens habituel et concret. Sens figuré : sens imagé (avoir le cœur sur la main).\n\nHOMONYMES\nHomophones : même prononciation, orthographe différente (ver, verre, vers, vert).\nHomographes : même orthographe, sens différents (un vol, voler).\n\nNIVEAUX DE LANGUE\nFamilier, courant, soutenu. On adapte son registre au destinataire et à la situation."
+  },
+  {
+    "title": "5e · Les nombres relatifs",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "5e",
+    "content": "NOMBRES POSITIFS ET NÉGATIFS\nUn nombre relatif est formé d'un signe (+ ou −) et d'une partie numérique.\nSur une droite graduée, 0 sépare les positifs des négatifs.\nUn nombre et son opposé ont la même distance à zéro (ex. : 3 et −3).\n\nADDITION ET SOUSTRACTION\nMême signe : on additionne les distances à zéro et on garde le signe.\nSignes contraires : on soustrait les distances à zéro et on garde le signe du plus grand.\nSoustraire un nombre revient à ajouter son opposé : 5 − (−3) = 5 + 3 = 8.\n\nMULTIPLICATION\nRègle des signes : (+) × (+) = + ; (−) × (−) = + ; (+) × (−) = −."
+  },
+  {
+    "title": "5e · Opérations sur les fractions",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "5e",
+    "content": "ADDITION ET SOUSTRACTION\nIl faut mettre les fractions au même dénominateur : a/b + c/b = (a + c)/b.\nEx. : 1/2 + 1/3 = 3/6 + 2/6 = 5/6.\n\nMULTIPLICATION\n(a/b) × (c/d) = (a × c)/(b × d).\nInverse d'une fraction non nulle a/b : b/a.\n\nCOMPARAISON\nOn peut comparer en mettant au même dénominateur ou en comparant avec 1.\nPrendre une fraction d'une quantité : (a/b) × N."
+  },
+  {
+    "title": "5e · Proportionnalité et pourcentages",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "5e",
+    "content": "PROPORTIONNALITÉ\nDeux grandeurs sont proportionnelles si l'on passe de l'une à l'autre en multipliant par un même coefficient.\nOn peut utiliser un tableau de proportionnalité ou la règle de trois.\n\nPOURCENTAGES\nAppliquer t % à un nombre N : N × t/100.\nAugmenter de t % : N × (1 + t/100). Diminuer de t % : N × (1 − t/100).\nEx. : 20 % de 45 = 0,20 × 45 = 9.\n\nÉCHELLES\nÉchelle = distance sur le plan / distance réelle (mêmes unités).\nEx. : 1/100 signifie 1 cm sur le plan = 100 cm en réalité."
+  },
+  {
+    "title": "5e · Calcul littéral et équations",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "5e",
+    "content": "EXPRESSIONS LITTÉRALES\nUne expression littérale contient des lettres représentant des nombres.\nRéduire : 3x + 2x = 5x ; 4a − a = 3a.\nDévelopper : k(a + b) = ka + kb.\nFactoriser : ka + kb = k(a + b).\n\nÉQUATIONS\nRésoudre ax + b = c : on ajoute/soustrait le même nombre aux deux membres, puis on divise par a.\nEx. : 3x + 2 = 11 → 3x = 9 → x = 3.\n\nTESTER UNE ÉGALITÉ\nRemplacer la lettre par la valeur et vérifier que les deux membres sont égaux."
+  },
+  {
+    "title": "5e · Triangles et angles",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "5e",
+    "content": "SOMME DES ANGLES\nDans tout triangle, la somme des angles vaut 180°.\nEx. : si deux angles mesurent 50° et 60°, le troisième mesure 70°.\n\nTRIANGLES PARTICULIERS\nTriangle équilatéral : trois côtés égaux, trois angles de 60°.\nTriangle isocèle : deux côtés égaux, deux angles à la base égaux.\nTriangle rectangle : un angle droit ; les deux autres angles sont aigus et complémentaires.\n\nINÉGALITÉ TRIANGULAIRE\nUn triangle peut être construit si la longueur du plus grand côté est inférieure à la somme des deux autres."
+  },
+  {
+    "title": "5e · Périmètres, aires, volumes et unités",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "5e",
+    "content": "PÉRIMÈTRES ET AIRES\nPérimètre du carré : 4c. Aire du carré : c².\nPérimètre du rectangle : 2(L + l). Aire du rectangle : L × l.\nAire du triangle : (base × hauteur)/2.\nPérimètre du cercle : 2πr. Aire du disque : πr².\n\nVOLUMES\nVolume du pavé droit : L × l × h.\nVolume du prisme : aire de base × hauteur.\n\nUNITÉS\nLongueurs : km, hm, dam, m, dm, cm, mm.\nAires : km², hm², dam², m², dm², cm², mm² (×100 à chaque changement d'unité).\nVolumes : m³, dm³, cm³ ; 1 L = 1 dm³ ; 1 mL = 1 cm³."
+  },
+  {
+    "title": "5e · Byzance et l'empire carolingien",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "5e",
+    "content": "L'EMPIRE BYZANTIN\nHéritier de l'Empire romain d'Orient, capitale Constantinople.\nL'empereur Justinien (VIe siècle) reconquiert des territoires et rédige le Code Justinien.\nByzance est un carrefour commercial et culturel entre l'Europe et l'Asie.\n\nL'EMPIRE CAROLINGIEN\nCharlemagne, roi des Francs, est couronné empereur en 800 par le pape.\nIl organise son empire en comtés et missi dominici, développe les écoles et les lettrés.\nÀ sa mort, l'empire est partagé (traité de Verdun, 843)."
+  },
+  {
+    "title": "5e · L'Islam médiéval : naissance et expansion",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "5e",
+    "content": "NAISSANCE DE L'ISLAM\nAu VIIe siècle, Mahomet prêche une religion monothéiste à La Mecque.\nEn 622, il fuit vers Médine : c'est l'Hégire, début du calendrier musulman.\nLe Coran regroupe les paroles de Dieu révélées à Mahomet.\n\nEXPANSION ET CALIFATS\nAprès la mort de Mahomet (632), les musulmans conquièrent un vaste empire (califat).\nBagdad et Cordoue deviennent de grands centres culturels et commerciaux.\nL'Islam se diffuse par la conquête, le commerce et les échanges culturels."
+  },
+  {
+    "title": "5e · La société féodale et l'Église",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "5e",
+    "content": "LA FÉODALITÉ\nLe seigneur accorde un fief à son vassal en échange de fidélité et de service militaire (hommage).\nLa société est hiérarchisée : oratores (ceux qui prient), bellatores (ceux qui combattent), laboratores (ceux qui travaillent).\nLes paysans (serfs et vilains) cultivent la seigneurie et paient des redevances.\n\nL'ÉGLISE\nTrès puissante au Moyen Âge : elle encadre la vie quotidienne, possède des terres et construit des églises et cathédrales.\nLes pèlerinages et les croisades (XIe–XIIIe siècles) mobilisent les chrétiens."
+  },
+  {
+    "title": "5e · Villes et commerce au Moyen Âge",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "5e",
+    "content": "L'ESSOR DES VILLES\nÀ partir du XIe siècle, les villes se développent grâce à l'essor de l'agriculture et du commerce.\nLes bourgeois (habitants riches des villes) obtiennent des chartes de franchises.\nLes foires attirent les marchands de toute l'Europe.\n\nLES ROUTES COMMERCIALES\nRoutes terrestres et maritimes relient l'Europe à l'Orient (soie, épices) et à l'Afrique (or, sel).\nVenise et Gênes dominent le commerce en Méditerranée.\nLes guildes et corporations organisent les métiers."
+  },
+  {
+    "title": "5e · Le changement global et ses effets",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "5e",
+    "content": "LE CHANGEMENT GLOBAL\nEnsemble des modifications de l'environnement planétaire liées aux activités humaines : réchauffement climatique, pollution, perte de biodiversité.\nIl modifie les milieux naturels et les sociétés humaines.\n\nCONSÉQUENCES\nFonte des glaciers, hausse du niveau des mers, événements climatiques extrêmes, déplacements de populations, tensions sur les ressources.\n\nRÉPONSES\nAtténuation (réduire les émissions de gaz à effet de serre) et adaptation (se protéger des effets).\nConférences internationales sur le climat (COP) et accords (Accord de Paris, 2015)."
+  },
+  {
+    "title": "5e · Les ressources en eau et en énergie",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "5e",
+    "content": "L'EAU, UNE RESSOURCE ESSENTIELLE\nL'eau est indispensable à la vie, à l'agriculture et à l'industrie.\nL'eau douce est rare et inégalement répartie : certains territoires souffrent de stress hydrique.\nDes tensions existent pour le partage de l'eau entre États ou usagers.\n\nL'ÉNERGIE\nLes énergies fossiles (pétrole, gaz, charbon) sont épuisables et émettent des gaz à effet de serre.\nLes énergies renouvelables (solaire, éolien, hydraulique, biomasse) se développent.\nLes choix énergétiques varient selon les pays et posent des enjeux environnementaux et géopolitiques."
+  },
+  {
+    "title": "5e · Croissance démographique et inégalités",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "5e",
+    "content": "LA CROISSANCE DÉMOGRAPHIQUE\nLa population mondiale continue d'augmenter, mais à des rythmes différents selon les régions.\nTransition démographique : passage d'une forte natalité et mortalité à une faible natalité et mortalité.\nDans certains pays développés, la population vieillit.\n\nLES INÉGALITÉS DE DÉVELOPPEMENT\nMesurées par des indicateurs comme l'IDH (indice de développement humain) ou le PIB par habitant.\nInégalités entre pays du Nord et du Sud, mais aussi à l'intérieur des États.\nDes milliards de personnes vivent encore dans la pauvreté."
+  },
+  {
+    "title": "5e · Identité et droit à la vie privée",
+    "subject": "EMC",
+    "level": "college",
+    "year": "5e",
+    "content": "L'IDENTITÉ DE LA PERSONNE\nChacun a une identité : nom, prénom, date et lieu de naissance, sexe, nationalité.\nL'état civil enregistre ces informations. L'identité est aussi personnelle : caractère, histoire, projets.\n\nLA VIE PRIVÉE\nLe droit au respect de la vie privée protège le domicile, la correspondance, les images et les données personnelles.\nOn ne peut pas diffuser des informations privées sur quelqu'un sans son accord.\nEn ligne, il faut protéger ses données et paramétrer ses comptes."
+  },
+  {
+    "title": "5e · La solidarité et la protection sociale",
+    "subject": "EMC",
+    "level": "college",
+    "year": "5e",
+    "content": "LA SOLIDARITÉ\nEntre aide mutuelle entre les membres d'une société. Elle peut être publique ou privée (associations, bénévolat).\nLa Sécurité sociale protège contre les risques de la vie : maladie, accidents, vieillesse, famille.\n\nLA PROTECTION SOCIALE\nFinancée par les cotisations sociales et les impôts.\nElle garantit l'accès aux soins et un revenu minimal à ceux qui en ont besoin.\nLes associations caritatives et les Restos du Cœur viennent en aide aux personnes en difficulté."
+  },
+  {
+    "title": "5e · Sécurité routière et prévention des risques",
+    "subject": "EMC",
+    "level": "college",
+    "year": "5e",
+    "content": "LES RISQUES\nLes accidents de la route, les risques à la maison, au collège, dans la rue ou sur Internet.\nPrévenir, c'est connaître les dangers et adopter les bons comportements.\n\nRESPONSABILITÉ ET RÈGLES\nLe code de la route s'applique à tous les usagers (piétons, cyclistes, conducteurs).\nLe casque, la ceinture de sécurité et le respect des vitesses sauvent des vies.\nEn cas d'accident, alerter les secours (15, 18, 112) et protéger la zone."
+  },
+  {
+    "title": "5e · Liberté d'expression et ses limites",
+    "subject": "EMC",
+    "level": "college",
+    "year": "5e",
+    "content": "LA LIBERTÉ D'EXPRESSION\nChacun peut exprimer ses opinions par la parole, l'écrit, l'image ou les réseaux sociaux.\nC'est une liberté fondamentale garantie par la Déclaration des droits de l'homme et du citoyen (1789).\n\nSES LIMITES\nInterdits : injures, diffamation, incitation à la haine, propos racistes ou négationnistes, diffusion de fausses informations nuisibles.\nLa liberté des uns s'arrête là où commence celle des autres.\n\nINFORMATION ET MÉDIAS\nDistinguer information et rumeur, vérifier les sources, comprendre le rôle des médias."
+  },
+  {
+    "title": "5e · Present simple et habitudes",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "5e",
+    "content": "PRESENT SIMPLE\nOn l'utilise pour les habitudes, les goûts, les vérités générales.\nI play football every Saturday. She goes to school by bus.\nHe/she/it : verbe + -s (play → plays, go → goes, watch → watches, study → studies).\n\nNÉGATION ET QUESTIONS\nNégation : don't / doesn't + base verbale (I don't like coffee. He doesn't like tea).\nQuestion : Do / Does + sujet + base verbale (Do you like music? Does she play tennis?).\n\nADVERBES DE FRÉQUENCE\nalways, usually, often, sometimes, rarely, never. Ils se placent avant le verbe principal : I often watch TV."
+  },
+  {
+    "title": "5e · Present continuous",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "5e",
+    "content": "FORMATION\nbe (am, is, are) + verbe + -ing : I am reading. She is playing. They are working.\n\nEMPLOI\nAction en cours au moment où l'on parle : Look! It is raining.\nAction temporaire : I am staying at my aunt's this week.\n\nCONTRASTE AVEC LE PRESENT SIMPLE\nPresent simple : habitude (I usually walk to school).\nPresent continuous : action en cours (Today I am taking the bus).\n\nNÉGATION ET QUESTIONS\nI am not watching TV. Are you listening? Yes, I am. / No, I'm not."
+  },
+  {
+    "title": "5e · Past simple",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "5e",
+    "content": "VERBES RÉGULIERS\nVerbe + -ed : play → played, watch → watched, study → studied, stop → stopped.\n\nVERBES IRRÉGULIERS\ngo → went, see → saw, have → had, do → did, eat → ate, take → took, come → came, be → was/were.\n\nNÉGATION ET QUESTIONS\nNégation : didn't + base verbale (I didn't go).\nQuestion : Did + sujet + base verbale (Did you see him?).\n\nMARQUEURS DE TEMPS\nyesterday, last week, two days ago, in 2010, when I was ten."
+  },
+  {
+    "title": "5e · Comparatifs, superlatifs et modaux",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "5e",
+    "content": "COMPARATIF\nAdjectif court : -er + than (tall → taller than).\nAdjectif long : more + adjectif + than (interesting → more interesting than).\nIrréguliers : good → better, bad → worse.\n\nSUPERLATIF\nAdjectif court : the + -est (the tallest).\nAdjectif long : the most + adjectif (the most interesting).\nIrréguliers : good → the best, bad → the worst.\n\nMODAUX\ncan : capacité/permission ; must : obligation ; mustn't : interdiction ; should : conseil.\nEx. : You must wear a helmet. You shouldn't eat too much sugar."
+  },
+  {
+    "title": "5e · Parler de l'avenir",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "5e",
+    "content": "BE GOING TO\nFormation : be + going to + base verbale.\nEmploi : intention, projet planifié, prédiction fondée sur un indice.\nI am going to visit my grandparents next weekend. Look at those clouds! It is going to rain.\n\nWILL\nFormation : will + base verbale.\nEmploi : décision spontanée, promesse, prédiction.\nI will help you. Tomorrow will be sunny.\n\nEXPRESSIONS DE TEMPS\ntomorrow, next week, next month, next year, soon, in two days."
+  },
+  {
+    "title": "5e · Maison, ville et directions",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "5e",
+    "content": "ROOMS AND FURNITURE\nbedroom, living room, kitchen, bathroom, garden, table, chair, bed, sofa, fridge, shower.\n\nPLACES IN TOWN\nschool, hospital, library, supermarket, post office, cinema, park, bank, station.\n\nGIVING DIRECTIONS\nGo straight on. Turn left. Turn right. Take the first street on the left.\nIt's next to... / opposite... / between... and... / behind... / in front of...\n\nASKING THE WAY\nExcuse me, how do I get to the station? Is it far? Yes, it's about ten minutes on foot."
+  },
+  {
+    "title": "5e · Respiration, circulation et digestion",
+    "subject": "SVT",
+    "level": "college",
+    "year": "5e",
+    "content": "LA RESPIRATION\nL'air entre dans les poumons (inspiration) et en sort (expiration). Les échanges gazeux ont lieu dans les alvéoles pulmonaires : le dioxygène passe dans le sang et le dioxyde de carbone est rejeté.\n\nLA CIRCULATION SANGUINE\nLe cœur propulse le sang dans les artères et les veines.\nLe sang transporte le dioxygène, les nutriments et les déchets.\nLes capillaires permettent les échanges avec les organes.\n\nLA DIGESTION\nLes aliments sont broyés puis transformés en nutriments dans le tube digestif (bouche, estomac, intestin grêle).\nLes nutriments passent dans le sang au niveau de l'intestin grêle."
+  },
+  {
+    "title": "5e · Alimentation et santé",
+    "subject": "SVT",
+    "level": "college",
+    "year": "5e",
+    "content": "LES GROUPES D'ALIMENTS\nFéculents, fruits et légumes, produits laitiers, viandes/poissons/œufs, matières grasses, produits sucrés, boissons.\nChaque groupe apporte des nutriments différents (glucides, lipides, protéines, vitamines, minéraux).\n\nÉQUILIBRE ALIMENTAIRE\nUne alimentation équilibrée apporte l'énergie et les nutriments nécessaires sans excès.\nManger varié, boire de l'eau, limiter les produits sucrés et gras.\nL'activité physique et le sommeil participent à la santé.\n\nRISQUES\nMalnutrition (carence ou excès), obésité, troubles cardiovasculaires."
+  },
+  {
+    "title": "5e · Puberté et reproduction humaine",
+    "subject": "SVT",
+    "level": "college",
+    "year": "5e",
+    "content": "LA PUBERTÉ\nPériode de transformation du corps permettant de devenir capable de se reproduire.\nCaractères sexuels primaires : organes génitaux. Caractères sexuels secondaires : pilosité, voix, développement mammaire...\nLes hormones sexuelles (testostérone, œstrogènes, progestérone) déclenchent ces transformations.\n\nREPRODUCTION HUMAINE\nFécondation : rencontre d'un spermatozoïde et d'un ovule dans l'utérus (trompe).\nLa cellule-œuf se développe en embryon puis en fœtus pendant la grossesse (environ 9 mois).\nAccouchement et allaitement."
+  },
+  {
+    "title": "5e · Séismes et volcans",
+    "subject": "SVT",
+    "level": "college",
+    "year": "5e",
+    "content": "LES SÉISMES\nSecousse du sol due à la rupture de roches en profondeur (foyer).\nL'énergie libérée se propage sous forme d'ondes sismiques.\nL'épicentre est le point de la surface le plus proche du foyer.\nOn mesure la magnitude (énergie) et l'intensité (dégâts).\n\nLES VOLCANS\nLe magma remonte par une cheminée et s'accumule dans un réservoir.\nVolcan effusif : lave fluide, coulées. Volcan explosif : lave visqueuse, nuées ardentes, cendres.\nSéismes et volcans se situent surtout aux frontières des plaques tectoniques."
+  },
+  {
+    "title": "5e · Biodiversité et activité humaine",
+    "subject": "SVT",
+    "level": "college",
+    "year": "5e",
+    "content": "LA BIODIVERSITÉ\nDiversité des espèces, des gènes et des écosystèmes.\nElle est indispensable au fonctionnement des écosystèmes et aux activités humaines.\n\nLES IMPACTS HUMAINS\nDestruction et fragmentation des habitats, pollution, surexploitation, changement climatique, espèces envahissantes.\nCes activités accélèrent l'extinction des espèces.\n\nPROTÉGER\nAires protégées (parcs, réserves), lois, gestion durable des ressources, réduction des pollutions.\nChacun peut agir à son échelle (tri, économies d'eau et d'énergie, respect des milieux)."
+  },
+  {
+    "title": "5e · Masse, volume et masse volumique",
+    "subject": "Physique-Chimie",
+    "level": "college",
+    "year": "5e",
+    "content": "MASSE ET VOLUME\nLa masse se mesure avec une balance (en grammes ou kilogrammes).\nLe volume se mesure avec une éprouvette graduée (en millilitres ou litres) ; 1 L = 1 dm³.\nOn peut aussi calculer le volume d'un solide par déplacement d'eau.\n\nMASSE VOLUMIQUE\nρ = m / V (masse divisée par volume).\nUnités courantes : g/cm³, kg/m³, g/mL.\nEx. : l'eau a une masse volumique d'environ 1 g/cm³.\nUn corps plus dense que l'eau coule, un corps moins dense flotte.\n\nCONVERSIONS\n1 kg = 1 000 g ; 1 L = 1 000 mL ; 1 mL = 1 cm³."
+  },
+  {
+    "title": "5e · Particules et états de la matière",
+    "subject": "Physique-Chimie",
+    "level": "college",
+    "year": "5e",
+    "content": "LA MATIÈRE EST CONSTITUÉE DE PARTICULES\nToute matière est formée de particules infiniment petites et très nombreuses.\nLes particules sont en mouvement permanent : plus la température est élevée, plus elles bougent.\n\nÉTATS DE LA MATIÈRE\nSolide : particules rangées et compactes, mouvement limité.\nLiquide : particules proches mais désordonnées, qui glissent.\nGaz : particules très espacées et très mobiles.\n\nCHANGEMENTS D'ÉTAT\nFusion, solidification, vaporisation, condensation, sublimation.\nLorsque la température augmente, l'agitation des particules augmente."
+  },
+  {
+    "title": "5e · L'air et ses propriétés",
+    "subject": "Physique-Chimie",
+    "level": "college",
+    "year": "5e",
+    "content": "COMPOSITION DE L'AIR\nL'air est un mélange de gaz : environ 78 % de diazote, 21 % de dioxygène, 1 % d'autres gaz (argon, dioxyde de carbone...).\nLe dioxygène est nécessaire à la respiration et à la combustion.\n\nPROPRIÉTÉS DE L'AIR\nL'air est pesant et compressible : il occupe tout l'espace disponible.\nLa pression atmosphérique est due au poids de l'air ; elle se mesure avec un baromètre.\nLa pression diminue avec l'altitude.\n\nVENTS ET MÉTÉO\nLes différences de température et de pression créent les mouvements d'air (vents)."
+  },
+  {
+    "title": "5e · Circuits en série et en dérivation",
+    "subject": "Physique-Chimie",
+    "level": "college",
+    "year": "5e",
+    "content": "CIRCUIT EN SÉRIE\nLes dipôles sont reliés en boucle unique : une seule branche.\nSi un dipôle est débranché ou grillé, le circuit est ouvert et plus rien ne fonctionne.\nL'intensité du courant est la même partout dans un circuit en série.\n\nCIRCUIT EN DÉRIVATION\nPlusieurs branches sont reliées aux mêmes bornes du générateur.\nSi une branche est coupée, les autres continuent de fonctionner.\nLa tension est la même aux bornes de chaque branche.\n\nSÉCURITÉ\nNe jamais court-circuiter un générateur. Utiliser des appareils adaptés (fusibles, disjoncteurs)."
+  },
+  {
+    "title": "5e · Énergies : sources et conversions",
+    "subject": "Physique-Chimie",
+    "level": "college",
+    "year": "5e",
+    "content": "SOURCES D'ÉNERGIE\nRenouvelables : solaire, éolien, hydraulique, biomasse, géothermie.\nNon renouvelables : charbon, pétrole, gaz naturel, uranium.\n\nCONVERSIONS D'ÉNERGIE\nUn objet technique transforme une forme d'énergie en une autre.\nExemples : lampe (électrique → lumineuse + thermique), vélo (musculaire → cinétique), panneau solaire (lumineuse → électrique).\n\nÉCONOMIES D'ÉNERGIE\nRéduire la consommation : éteindre les lumières, baisser le chauffage, privilégier les transports doux, choisir des appareils économes.\nLa consommation d'énergie a un impact sur l'environnement."
+  },
+  {
+    "title": "5e · L'habitat et l'architecture",
+    "subject": "Technologie",
+    "level": "college",
+    "year": "5e",
+    "content": "L'HABITAT\nL'habitat répond au besoin de se protéger, de se loger et de vivre ensemble.\nIl évolue selon les époques, les climats, les matériaux et les modes de vie.\n\nCONTRAINTES ET SOLUTIONS\nContraintes : climat, terrain, sécurité, coût, environnement, énergie.\nSolutions techniques : matériaux isolants, orientation, ventilation, énergies renouvelables.\n\nREPRÉSENTER L'HABITAT\nPlans, coupes, élévations, maquettes et perspectives permettent de concevoir un bâtiment."
+  },
+  {
+    "title": "5e · Réseaux informatiques et Internet",
+    "subject": "Technologie",
+    "level": "college",
+    "year": "5e",
+    "content": "UN RÉSEAU INFORMATIQUE\nEnsemble d'ordinateurs et d'objets reliés entre eux pour échanger des données.\nDans un réseau, chaque machine possède une adresse IP.\n\nINTERNET\nInternet est un réseau mondial de réseaux. Le Web est un service qui utilise Internet.\nLe navigateur affiche des pages web ; le serveur héberge les sites.\nLes données circulent par paquets selon des protocoles (TCP/IP, HTTP).\n\nSE CONNECTER ET SE PROTÉGER\nRéférences : box, routeur, Wi-Fi, câble Ethernet.\nProtéger ses comptes : mots de passe forts, mises à jour, prudence avec les liens et fichiers."
+  },
+  {
+    "title": "5e · Automatismes et programmation",
+    "subject": "Technologie",
+    "level": "college",
+    "year": "5e",
+    "content": "SYSTÈME AUTOMATISÉ\nUn système automatisé réalise des tâches sans intervention humaine continue.\nIl comporte des capteurs (information), une partie commande (programme) et des actionneurs (actions).\n\nALGORITHME ET PROGRAMME\nAlgorithme : suite ordonnée d'instructions.\nProgramme : traduction de l'algorithme dans un langage (Scratch, Python...).\nStructures : séquence, condition (si... alors... sinon...), boucle (répéter...).\n\nEXEMPLE\nUn portail automatique détecte une voiture (capteur), vérifie le programme puis actionne le moteur pour ouvrir le portail."
+  },
+  {
+    "title": "5e · Objets connectés et évolution des solutions",
+    "subject": "Technologie",
+    "level": "college",
+    "year": "5e",
+    "content": "OBJETS CONNECTÉS\nUn objet connecté communique avec d'autres objets ou avec Internet pour échanger des données (capteurs, réseau, application).\nExemples : montre connectée, thermostat intelligent, lampe connectée.\n\nÉVOLUTION DES SOLUTIONS TECHNIQUES\nPour une même fonction, il existe plusieurs solutions techniques.\nOn choisit selon les performances, le coût, la durabilité, l'impact environnemental et les usages.\n\nENJEUX\nProtection des données personnelles, sécurité, consommation d'énergie, obsolescence et recyclage des objets."
+  },
+  {
+    "title": "5e · La composition et l'espace",
+    "subject": "Arts plastiques",
+    "level": "college",
+    "year": "5e",
+    "content": "COMPOSER UNE IMAGE\nComposer, c'est organiser les éléments visuels dans l'espace : lignes, formes, couleurs, valeurs, textes.\nL'équilibre peut être symétrique ou asymétrique.\nLe format (carré, portrait, paysage) influence la composition.\n\nESPACE DE PRÉSENTATION\nL'espace de l'image (plan) et l'espace réel (autour de l'œuvre) sont différents.\nLa superposition, l'échelle et la position créent des effets de profondeur ou de tension.\nLe spectateur interprète l'image selon son point de vue."
+  },
+  {
+    "title": "5e · Couleur, lumière et matière",
+    "subject": "Arts plastiques",
+    "level": "college",
+    "year": "5e",
+    "content": "COULEURS ET LUMIÈRE\nLa lumière modifie la perception des couleurs et des volumes.\nClair/obscur, ombres portées, reflets et dégradés créent le modelé.\nLes contrastes de couleurs (clair/foncé, chaud/froid) attirent l'attention.\n\nTEXTURE ET MATIÈRE\nLa texture est l'aspect de surface d'une matière (lisse, rugueuse, brillante, mate).\nOn peut créer des textures par le geste, les outils, les matériaux ou le collage."
+  },
+  {
+    "title": "5e · Le portrait et la représentation de soi",
+    "subject": "Arts plastiques",
+    "level": "college",
+    "year": "5e",
+    "content": "LE PORTRAIT\nReprésentation d'une personne réelle ou imaginaire.\nIl peut être fidèle (réaliste) ou stylisé, expressif, humoristique...\nOn peut montrer le visage, le corps, un détail ou utiliser des objets symboliques.\n\nL'AUTOPORTRAIT\nL'artiste se représente lui-même.\nIl exprime son identité, ses émotions ou questionne le regard du spectateur.\nCadrage, couleur et posture participent au sens du portrait."
+  },
+  {
+    "title": "5e · L'œuvre in situ et l'espace public",
+    "subject": "Arts plastiques",
+    "level": "college",
+    "year": "5e",
+    "content": "L'ŒUVRE IN SITU\nUne œuvre créée pour un lieu précis, en tenant compte de son espace, de son histoire et de ses usages.\nElle peut être réalisée dans une rue, un parc, un bâtiment (fresque, sculpture, installation).\n\nESPACE PUBLIC ET SPECTATEUR\nL'art dans l'espace public s'adresse à tous les passants.\nIl peut interroger la société, la mémoire ou l'environnement du lieu.\nLe spectateur devient acteur en se déplaçant, en touchant ou en interagissant avec l'œuvre."
+  },
+  {
+    "title": "5e · La forme musicale",
+    "subject": "Éducation musicale",
+    "level": "college",
+    "year": "5e",
+    "content": "STRUCTURE D'UNE ŒUVRE\nIntroduction, couplets, refrain, pont, coda.\nForme binaire (AB), ternaire (ABA), forme à couplets/refrain, rondo...\n\nRÉPÉTITION ET VARIATION\nLa répétition aide à mémoriser et structure la musique.\nLa variation modifie un élément (rythme, instrumentation, mélodie) tout en restant reconnaissable.\n\nÉCOUTE\nRepérer les différentes parties, les reprises, les contrastes et l'évolution de l'énergie au fil de l'œuvre."
+  },
+  {
+    "title": "5e · Harmonie et accompagnement",
+    "subject": "Éducation musicale",
+    "level": "college",
+    "year": "5e",
+    "content": "ACCORDS ET HARMONIE\nUn accord est un ensemble de sons joués simultanément (au moins trois notes).\nL'harmonie organise les accords pour soutenir la mélodie.\nAccord parfait majeur/mineur, degrés, cadences.\n\nACCOMPAGNEMENT\nLa basse joue les notes graves et soutient l'ensemble.\nL'accompagnement peut être plaqué, arpégé ou rythmé.\nIl donne le style et la couleur de la musique (rock, jazz, classique, variété)."
+  },
+  {
+    "title": "5e · Les musiques du monde",
+    "subject": "Éducation musicale",
+    "level": "college",
+    "year": "5e",
+    "content": "DIVERSITÉ MUSICALE\nChaque culture développe ses instruments, ses échelles, ses rythmes et ses formes.\nMusiques africaines (polyrythmie, percussions), indiennes (ragas, sitar), latino-américaines (salsa, samba), asiatiques (pentatonique, koto, gamelan)...\n\nMÉTISSAGES\nLes voyages et les échanges font se rencontrer les musiques : jazz, blues, world music, reggae...\nLes instruments et les rythmes se mêlent pour créer de nouveaux styles.\n\nÉCOUTE\nComparer les timbres, les rythmes et les usages sociaux de la musique (fête, culte, danse, transmission)."
+  },
+  {
+    "title": "5e · Musique, son et image",
+    "subject": "Éducation musicale",
+    "level": "college",
+    "year": "5e",
+    "content": "LE SON DANS L'IMAGE\nMusique de film (bande originale), bruitages, dialogues et silences participent au récit.\nLa musique peut créer une atmosphère, annoncer une action ou renforcer une émotion.\n\nRÔLES DE LA MUSIQUE\nSouligner un sentiment (peur, joie, tristesse), donner un rythme au montage, situer une époque ou un lieu.\nLe bruitage synchronise un son avec l'image (pas, porte, explosion).\n\nPUBLICITÉ ET MÉDIAS\nLa musique et le son donnent du sens et influencent la perception du spectateur."
+  },
+  {
+    "title": "5e · Endurance et gestion de l'effort",
+    "subject": "EPS",
+    "level": "college",
+    "year": "5e",
+    "content": "COURIR EN ENDURANCE\nCourir longtemps à une allure régulière, sans s'essouffler.\nOn apprend à gérer son effort, respirer régulièrement et écouter son corps.\n\nLES REPÈRES\nFréquence cardiaque, sensation de respiration, allure (minutes par kilomètre).\nUn effort modéré permet de parler en courant.\nL'échauffement est indispensable ; on termine par un retour au calme.\n\nPROGRESSION\nAugmenter progressivement la durée ou la distance, sans forcer, pour améliorer son endurance."
+  },
+  {
+    "title": "5e · Activités de raquette et d'opposition",
+    "subject": "EPS",
+    "level": "college",
+    "year": "5e",
+    "content": "LES SPORTS DE RAQUETTE\nTennis de table, badminton, tennis... On échange un volant ou une balle avec une raquette.\nObjectif : faire tomber l'objet dans le camp adverse ou le rendre difficile à renvoyer.\n\nTACTIQUE ET TECHNIQUE\nSe placer, frapper au bon moment, varier les trajectoires (long, court, croisé).\nObserver l'adversaire et ses points faibles.\nLe service et le respect des règles sont essentiels.\n\nARBITRAGE ET FAIR-PLAY\nAnnoncer le score, respecter les décisions, saluer son adversaire."
+  },
+  {
+    "title": "5e · Natation et sécurité aquatique",
+    "subject": "EPS",
+    "level": "college",
+    "year": "5e",
+    "content": "SE DÉPLACER DANS L'EAU\nApprendre à flotter, respirer et se déplacer.\nNages : brasse, crawl, dos crawlé.\nCoordonner respiration et mouvements.\n\nSÉCURITÉ AQUATIQUE\nNe jamais nager seul dans un lieu non surveillé.\nRespecter les consignes, entrer dans l'eau progressivement, connaître ses limites.\nEn cas de danger : appeler à l'aide, se mettre sur le dos pour flotter.\n\nLES BÉNÉFICES\nAméliore l'endurance, la souplesse et la coordination ; lessive les articulations."
   }
 ]
