@@ -28,16 +28,22 @@
       <input type="search" placeholder="Rechercher" aria-label="Rechercher" enterkeyhint="search" x-model="search">
       <button class="w-full mt-3" x-on:click="create()">Nouvelle fiche</button>
 
-      <p x-show="!sheets.length" class="dim mt-6">Aucune fiche pour l'instant.</p>
-      <template x-for="sheet in sheets" :key="sheet.id">
-        <div class="flex items-center gap-3 border-b border-[var(--line)]">
-          <a href="#" class="flex-1 py-3 min-w-0 no-underline" x-on:click.prevent="open(sheet)">
-            <span class="text-xl block truncate" x-text="sheet.title"></span>
-            <span class="block dim text-sm" x-text="(sheet.subject ? subjectLabel(sheet.subject) + ' · ' : '') + date(sheet.updated)"></span>
-            <span class="block dim text-sm truncate" x-text="excerpt(sheet)"></span>
-          </a>
-          <button class="text-sm" x-on:click="edit(sheet)">Modifier</button>
-          <button class="text-sm" x-on:click="remove(sheet)">Supprimer</button>
+      <p x-show="!sheets.length && !search" class="dim mt-6">Aucune fiche pour l'instant.</p>
+      <p x-show="!sheets.length && search" class="dim mt-6">Aucune fiche ne correspond à ta recherche.</p>
+      <template x-for="group in groups" :key="group.subject || 'none'">
+        <div>
+          <h3 class="text-sm uppercase tracking-wider dim mt-4 mb-1" x-text="group.subject ? subjectLabel(group.subject) : t('Sans matière')"></h3>
+          <template x-for="sheet in group.sheets" :key="sheet.id">
+            <div class="flex items-center gap-3 border-b border-[var(--line)]">
+              <a href="#" class="flex-1 py-3 min-w-0 no-underline" x-on:click.prevent="open(sheet)">
+                <span class="text-xl block truncate" x-text="sheet.title"></span>
+                <span class="block dim text-sm" x-text="(sheet.subject ? subjectLabel(sheet.subject) + ' · ' : '') + date(sheet.updated)"></span>
+                <span class="block dim text-sm truncate" x-text="excerpt(sheet)"></span>
+              </a>
+              <button class="text-sm" x-on:click="edit(sheet)">Modifier</button>
+              <button class="text-sm" x-on:click="remove(sheet)">Supprimer</button>
+            </div>
+          </template>
         </div>
       </template>
     </div>

@@ -58,12 +58,33 @@ function fiches () {
         })
     },
 
+    get groups () { return this.groupBySubject(this.sheets) },
     get current () { return this.data.sheets.find(s => s.id === this.currentId) },
 
     get subjectChoices () {
       const list = [...SUBJECTS]
       if (this.form.subject && !list.includes(this.form.subject)) list.unshift(this.form.subject)
       return list
+    },
+
+
+    groupBySubject (list) {
+      const groups = new Map()
+      for (const sheet of list) {
+        const subject = sheet.subject || ''
+        if (!groups.has(subject)) groups.set(subject, [])
+        groups.get(subject).push(sheet)
+      }
+      const order = ['Mathématiques', 'Français', 'Histoire-Géographie', 'Anglais', 'SVT', 'Physique-Chimie', 'EMC', 'SES', 'Philosophie', 'SNT', 'Espagnol']
+      return [...groups.entries()]
+        .map(([subject, sheets]) => ({ subject, sheets }))
+        .sort((a, b) => {
+          if (!a.subject !== !b.subject) return a.subject ? -1 : 1
+          const ia = order.indexOf(a.subject)
+          const ib = order.indexOf(b.subject)
+          if (ia !== -1 || ib !== -1) return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib)
+          return a.subject.localeCompare(b.subject, 'fr')
+        })
     },
 
     date (ts) { return new Date(ts).toLocaleDateString(LANG === 'en' ? 'en-GB' : 'fr-FR') },
