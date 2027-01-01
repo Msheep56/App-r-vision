@@ -3,7 +3,7 @@
 // refreshes the cache, so the app updates implicitly whenever the network is
 // available and keeps working with the last known version when it is not.
 
-const CACHE = 'studymaster-payant-v14'
+const CACHE = 'studymaster-payant-v15'
 
 // Files fetched at install time so the app works offline right after the first visit.
 const PRECACHE = [
@@ -35,7 +35,11 @@ const PRECACHE = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(PRECACHE))
+      // cache: 'reload' force le réseau pour ne pas précacher une ancienne version,
+      // et un échec sur un fichier (ex. CDN) ne bloque pas l'installation.
+      .then((cache) => Promise.all(PRECACHE.map((url) =>
+        cache.add(new Request(url, { cache: 'reload' })).catch(() => null)
+      )))
       .then(() => self.skipWaiting())
   )
 })
@@ -53,7 +57,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return
 
   event.respondWith(
-    fetch(request)
+    // no-store ignore le cache HTTP de GitHub Pages (max-age=600) : les mises à jour arrivent tout de suite.
+    fetch(request, { cache: 'no-store' })
       .then((response) => {
         if (response.ok || response.type === 'opaque') {
           const copy = response.clone()
