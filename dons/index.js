@@ -58,7 +58,7 @@ function dons () {
 
     async send (donation) {
       try {
-        const response = await fetch('../api/dons', {
+        const response = await fetch('/api/dons', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(donation)
