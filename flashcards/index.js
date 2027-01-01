@@ -7,6 +7,10 @@ function flashcards () {
     data: store.get('flashcards', { decks: [], cards: [] }),
     mode: 'decks', // decks | deck | review
     deckName: '',
+    deckSubject: '',
+    deckSearch: '',
+    subjectFilter: 'all',
+    subjects: STUDY_SUBJECTS,
     subdeckName: '',
     currentDeckId: null,
     form: { id: null, front: '', back: '' },
@@ -26,7 +30,7 @@ function flashcards () {
         orphans.forEach(c => { c.deckId = deck.id })
       }
       // Version payante : ajoute les decks préremplis et les met à jour.
-      const PRESETS_VERSION = 8
+      const PRESETS_VERSION = 9
       if (typeof PRELOADED_DECKS !== 'undefined' && (this.data.presets || 0) < PRESETS_VERSION) {
         const base = Date.now()
         let n = 0
@@ -34,7 +38,7 @@ function flashcards () {
           this.data.cards.push({ id: base + n++, deckId, front, back, due: 0, interval: 0, ease: 2.5, reps: 0 })
         })
         const addPreset = preset => {
-          const deck = { id: base + n++, name: preset.name, preset: true }
+          const deck = { id: base + n++, name: preset.name, subject: preset.subject || '', preset: true }
           this.data.decks.push(deck)
           if (preset.cards) addCards(deck.id, preset.cards)
           ;(preset.subdecks || []).forEach(sub => {
@@ -64,6 +68,19 @@ function flashcards () {
     get topDecks () { return this.data.decks.filter(d => !d.parentId) },
     get userDecks () { return this.topDecks.filter(d => !d.preset) },
     get presetDecks () { return this.topDecks.filter(d => d.preset) },
+    get filteredUserDecks () { return this.filterDecks(this.userDecks) },
+    get filteredPresetDecks () { return this.filterDecks(this.presetDecks) },
+
+    filterDecks (decks) {
+      const q = this.deckSearch.trim().toLowerCase()
+      return decks.filter(d => {
+        if (q && !d.name.toLowerCase().includes(q)) return false
+        const subject = d.subject || ''
+        if (this.subjectFilter === 'all') return true
+        if (this.subjectFilter === 'none') return !subject
+        return subject === this.subjectFilter
+      })
+    },
     get subdecks () { return this.currentDeck ? this.subdecksOf(this.currentDeck) : [] },
     get deckCards () { return this.currentDeck ? this.directCards(this.currentDeck) : [] },
     get dueCount () { return this.currentDeck ? this.cardsOf(this.currentDeck).filter(c => c.due <= Date.now()).length : 0 },
@@ -100,9 +117,10 @@ function flashcards () {
     addDeck () {
       const name = this.deckName.trim()
       if (!name) return
-      const deck = { id: Date.now(), name }
+      const deck = { id: Date.now(), name, subject: this.deckSubject }
       this.data.decks.push(deck)
       this.deckName = ''
+      this.deckSubject = ''
       document.activeElement.blur() // closes the phone keyboard
       this.open(deck)
     },
