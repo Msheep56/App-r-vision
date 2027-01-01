@@ -157,6 +157,9 @@ const EN = {
   // FlashCards
   'Nouveau deck': 'New deck',
   'Mes decks': 'My decks',
+  'Mes fiches': 'My sheets',
+  'Fiches préremplies': 'Preloaded sheets',
+  'Aucune fiche ne correspond à ta recherche.': 'No sheets match your search.',
   'Decks préremplis': 'Preloaded decks',
   "Aucun deck créé pour l'instant.": 'No custom decks yet.',
   'Nom': 'Name',

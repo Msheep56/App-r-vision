@@ -14,6 +14,7 @@
   <link rel="apple-touch-icon" href="../icon-pro-192x192.png">
   <link rel="stylesheet" href="../core.css">
   <script src="../core.js"></script>
+  <script src="./preloaded.js"></script>
   <script src="./index.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://unpkg.com/alpinejs" defer></script>
@@ -28,16 +29,40 @@
       <input type="search" placeholder="Rechercher" aria-label="Rechercher" enterkeyhint="search" x-model="search">
       <button class="w-full mt-3" x-on:click="create()">Nouvelle fiche</button>
 
-      <p x-show="!sheets.length" class="dim mt-6">Aucune fiche pour l'instant.</p>
-      <template x-for="sheet in sheets" :key="sheet.id">
-        <div class="flex items-center gap-3 border-b border-[var(--line)]">
-          <a href="#" class="flex-1 py-3 min-w-0 no-underline" x-on:click.prevent="open(sheet)">
-            <span class="text-xl block truncate" x-text="sheet.title"></span>
-            <span class="block dim text-sm" x-text="(sheet.subject ? subjectLabel(sheet.subject) + ' · ' : '') + date(sheet.updated)"></span>
-            <span class="block dim text-sm truncate" x-text="excerpt(sheet)"></span>
-          </a>
-          <button class="text-sm" x-on:click="edit(sheet)">Modifier</button>
-          <button class="text-sm" x-on:click="remove(sheet)">Supprimer</button>
+      <p x-show="!sheets.length && !search" class="dim mt-6">Aucune fiche pour l'instant.</p>
+      <p x-show="!sheets.length && search" class="dim mt-6">Aucune fiche ne correspond à ta recherche.</p>
+
+      <template x-if="userSheets.length">
+        <div>
+          <h2>Mes fiches</h2>
+          <template x-for="sheet in userSheets" :key="sheet.id">
+            <div class="flex items-center gap-3 border-b border-[var(--line)]">
+              <a href="#" class="flex-1 py-3 min-w-0 no-underline" x-on:click.prevent="open(sheet)">
+                <span class="text-xl block truncate" x-text="sheet.title"></span>
+                <span class="block dim text-sm" x-text="(sheet.subject ? subjectLabel(sheet.subject) + ' · ' : '') + date(sheet.updated)"></span>
+                <span class="block dim text-sm truncate" x-text="excerpt(sheet)"></span>
+              </a>
+              <button class="text-sm" x-on:click="edit(sheet)">Modifier</button>
+              <button class="text-sm" x-on:click="remove(sheet)">Supprimer</button>
+            </div>
+          </template>
+        </div>
+      </template>
+
+      <template x-if="presetSheets.length">
+        <div>
+          <h2>Fiches préremplies</h2>
+          <template x-for="sheet in presetSheets" :key="sheet.id">
+            <div class="flex items-center gap-3 border-b border-[var(--line)]">
+              <a href="#" class="flex-1 py-3 min-w-0 no-underline" x-on:click.prevent="open(sheet)">
+                <span class="text-xl block truncate" x-text="sheet.title"></span>
+                <span class="block dim text-sm" x-text="(sheet.subject ? subjectLabel(sheet.subject) + ' · ' : '') + date(sheet.updated)"></span>
+                <span class="block dim text-sm truncate" x-text="excerpt(sheet)"></span>
+              </a>
+              <button class="text-sm" x-on:click="edit(sheet)">Modifier</button>
+              <button class="text-sm" x-on:click="remove(sheet)">Supprimer</button>
+            </div>
+          </template>
         </div>
       </template>
     </div>
