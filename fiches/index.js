@@ -77,7 +77,7 @@ function fiches () {
     },
 
     get userSheets () { return this.sheets.filter(s => !s.preset) },
-    get presetSheets () { return this.sheets.filter(s => s.preset) },
+    get presetSheets () { return this.sheets.filter(s => s.preset && (s.level || 'college') === LEVEL) },
     get groups () { return this.groupBySubject(this.sheets) },
     get userGroups () { return this.groupBySubject(this.userSheets) },
     get presetGroups () { return this.groupBySubject(this.presetSheets) },

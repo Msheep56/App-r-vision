@@ -1,838 +1,3495 @@
 // Decks préremplis, réservés à la version payante.
 // Contenus inspirés des programmes du collège et du lycée.
+// Chaque carte : [recto, verso, niveau ("college" ou "lycee")].
 const PRELOADED_DECKS = [
   {
-    name: "Mathématiques",
-    subject: "Mathématiques",
-    subdecks: [
+    "name": "Mathématiques",
+    "subject": "Mathématiques",
+    "subdecks": [
       {
-        name: "Théorèmes",
-        cards: [
-          ["Théorème de Pythagore", "Dans un triangle rectangle : hypoténuse² = somme des carrés des deux autres côtés."],
-          ["Réciproque du théorème de Pythagore", "Si le carré du plus grand côté est égal à la somme des carrés des deux autres côtés, alors le triangle est rectangle."],
-          ["Théorème de Thalès", "Si deux droites parallèles coupent deux droites sécantes, alors les triangles formés ont des côtés proportionnels."],
-          ["Somme des angles d'un triangle", "La somme des angles d'un triangle vaut 180°."],
-          ["Théorème de l'angle inscrit", "Un angle inscrit vaut la moitié de l'angle au centre qui intercepte le même arc."],
-          ["Théorème de la droite des milieux", "Dans un triangle, la droite qui passe par les milieux de deux côtés est parallèle au troisième côté et mesure la moitié de sa longueur."],
-          ["Théorème de la médiane", "Dans un triangle rectangle, la médiane issue de l'angle droit a pour longueur la moitié de l'hypoténuse."],
-          ["Théorème des valeurs intermédiaires", "Si f est continue sur [a ; b] et si f(a) et f(b) sont de signes opposés, alors l'équation f(x) = 0 admet au moins une solution dans ]a ; b[."]
+        "name": "Théorèmes",
+        "cards": [
+          [
+            "Théorème de Pythagore",
+            "Dans un triangle rectangle : hypoténuse² = somme des carrés des deux autres côtés.",
+            "college"
+          ],
+          [
+            "Réciproque du théorème de Pythagore",
+            "Si le carré du plus grand côté est égal à la somme des carrés des deux autres côtés, alors le triangle est rectangle.",
+            "college"
+          ],
+          [
+            "Théorème de Thalès",
+            "Si deux droites parallèles coupent deux droites sécantes, alors les triangles formés ont des côtés proportionnels.",
+            "college"
+          ],
+          [
+            "Somme des angles d'un triangle",
+            "La somme des angles d'un triangle vaut 180°.",
+            "college"
+          ],
+          [
+            "Théorème de l'angle inscrit",
+            "Un angle inscrit vaut la moitié de l'angle au centre qui intercepte le même arc.",
+            "college"
+          ],
+          [
+            "Théorème de la droite des milieux",
+            "Dans un triangle, la droite qui passe par les milieux de deux côtés est parallèle au troisième côté et mesure la moitié de sa longueur.",
+            "college"
+          ],
+          [
+            "Théorème de la médiane",
+            "Dans un triangle rectangle, la médiane issue de l'angle droit a pour longueur la moitié de l'hypoténuse.",
+            "college"
+          ],
+          [
+            "Théorème des valeurs intermédiaires",
+            "Si f est continue sur [a ; b] et si f(a) et f(b) sont de signes opposés, alors l'équation f(x) = 0 admet au moins une solution dans ]a ; b[.",
+            "lycee"
+          ]
         ]
       },
       {
-        name: "Formules",
-        cards: [
-          ["Aire d'un triangle", "Base × hauteur ÷ 2"],
-          ["Aire d'un rectangle", "longueur × largeur"],
-          ["Périmètre d'un rectangle", "2 × (longueur + largeur)"],
-          ["Périmètre d'un cercle", "2 × π × rayon"],
-          ["Aire d'un disque", "π × rayon²"],
-          ["Volume d'un cube", "côté³"],
-          ["Volume d'un pavé droit", "longueur × largeur × hauteur"],
-          ["Volume d'une pyramide", "aire de base × hauteur ÷ 3"],
-          ["Volume d'un cône", "π × rayon² × hauteur ÷ 3"],
-          ["Volume d'une sphère", "4/3 × π × rayon³"],
-          ["Aire d'un trapèze", "(petite base + grande base) × hauteur ÷ 2"],
-          ["Longueur d'un arc de cercle", "2 × π × rayon × angle ÷ 360"],
-          ["Identité remarquable (a + b)²", "a² + 2ab + b²"],
-          ["Identité remarquable (a − b)²", "a² − 2ab + b²"],
-          ["Identité remarquable (a + b)(a − b)", "a² − b²"],
-          ["Discriminant du trinôme ax² + bx + c", "Δ = b² − 4ac"],
-          ["Racines du trinôme ax² + bx + c (si Δ ≥ 0)", "x = (−b ± √Δ) ÷ (2a)"],
-          ["Fonction affine", "f(x) = ax + b"],
-          ["Dérivée de x²", "2x"],
-          ["Probabilité d'un événement", "nombre de cas favorables ÷ nombre de cas possibles"]
+        "name": "Formules",
+        "cards": [
+          [
+            "Aire d'un triangle",
+            "Base × hauteur ÷ 2",
+            "college"
+          ],
+          [
+            "Aire d'un rectangle",
+            "longueur × largeur",
+            "college"
+          ],
+          [
+            "Périmètre d'un rectangle",
+            "2 × (longueur + largeur)",
+            "college"
+          ],
+          [
+            "Périmètre d'un cercle",
+            "2 × π × rayon",
+            "college"
+          ],
+          [
+            "Aire d'un disque",
+            "π × rayon²",
+            "college"
+          ],
+          [
+            "Volume d'un cube",
+            "côté³",
+            "college"
+          ],
+          [
+            "Volume d'un pavé droit",
+            "longueur × largeur × hauteur",
+            "college"
+          ],
+          [
+            "Volume d'une pyramide",
+            "aire de base × hauteur ÷ 3",
+            "college"
+          ],
+          [
+            "Volume d'un cône",
+            "π × rayon² × hauteur ÷ 3",
+            "college"
+          ],
+          [
+            "Volume d'une sphère",
+            "4/3 × π × rayon³",
+            "college"
+          ],
+          [
+            "Aire d'un trapèze",
+            "(petite base + grande base) × hauteur ÷ 2",
+            "college"
+          ],
+          [
+            "Longueur d'un arc de cercle",
+            "2 × π × rayon × angle ÷ 360",
+            "college"
+          ],
+          [
+            "Identité remarquable (a + b)²",
+            "a² + 2ab + b²",
+            "college"
+          ],
+          [
+            "Identité remarquable (a − b)²",
+            "a² − 2ab + b²",
+            "college"
+          ],
+          [
+            "Identité remarquable (a + b)(a − b)",
+            "a² − b²",
+            "college"
+          ],
+          [
+            "Discriminant du trinôme ax² + bx + c",
+            "Δ = b² − 4ac",
+            "lycee"
+          ],
+          [
+            "Racines du trinôme ax² + bx + c (si Δ ≥ 0)",
+            "x = (−b ± √Δ) ÷ (2a)",
+            "lycee"
+          ],
+          [
+            "Fonction affine",
+            "f(x) = ax + b",
+            "college"
+          ],
+          [
+            "Dérivée de x²",
+            "2x",
+            "lycee"
+          ],
+          [
+            "Probabilité d'un événement",
+            "nombre de cas favorables ÷ nombre de cas possibles",
+            "college"
+          ]
         ]
       },
       {
-        name: "Définitions",
-        cards: [
-          ["Nombre premier", "Entier positif qui a exactement deux diviseurs : 1 et lui-même."],
-          ["PGCD", "Plus grand commun diviseur de deux nombres."],
-          ["Fraction irréductible", "Fraction qu'on ne peut plus simplifier."],
-          ["Médiatrice d'un segment", "Droite perpendiculaire au segment en son milieu."],
-          ["Bissectrice d'un angle", "Demi-droite qui partage un angle en deux angles égaux."],
-          ["Nombre rationnel", "Nombre qui peut s'écrire sous la forme d'une fraction a/b avec b ≠ 0."],
-          ["Nombre irrationnel", "Nombre qui ne peut pas s'écrire sous la forme d'une fraction."],
-          ["Fonction affine", "Fonction de la forme f(x) = ax + b, représentée par une droite."],
-          ["Fonction linéaire", "Fonction de la forme f(x) = ax, qui passe par l'origine."],
-          ["Vecteur", "Objet mathématique défini par une direction, un sens et une longueur."],
-          ["Vecteurs colinéaires", "Vecteurs qui ont la même direction."],
-          ["Suite arithmétique", "Suite où l'on passe d'un terme au suivant en ajoutant toujours le même nombre (la raison)."],
-          ["Suite géométrique", "Suite où l'on passe d'un terme au suivant en multipliant toujours par le même nombre (la raison)."],
-          ["Dérivée", "Nombre qui mesure la variation d'une fonction en un point ; c'est le coefficient directeur de la tangente."],
-          ["Médiane (statistiques)", "Valeur qui sépare la série en deux parties de même effectif."],
-          ["Étendue", "Différence entre la plus grande et la plus petite valeur d'une série."]
+        "name": "Définitions",
+        "cards": [
+          [
+            "Nombre premier",
+            "Entier positif qui a exactement deux diviseurs : 1 et lui-même.",
+            "college"
+          ],
+          [
+            "PGCD",
+            "Plus grand commun diviseur de deux nombres.",
+            "college"
+          ],
+          [
+            "Fraction irréductible",
+            "Fraction qu'on ne peut plus simplifier.",
+            "college"
+          ],
+          [
+            "Médiatrice d'un segment",
+            "Droite perpendiculaire au segment en son milieu.",
+            "college"
+          ],
+          [
+            "Bissectrice d'un angle",
+            "Demi-droite qui partage un angle en deux angles égaux.",
+            "college"
+          ],
+          [
+            "Nombre rationnel",
+            "Nombre qui peut s'écrire sous la forme d'une fraction a/b avec b ≠ 0.",
+            "college"
+          ],
+          [
+            "Nombre irrationnel",
+            "Nombre qui ne peut pas s'écrire sous la forme d'une fraction.",
+            "college"
+          ],
+          [
+            "Fonction affine",
+            "Fonction de la forme f(x) = ax + b, représentée par une droite.",
+            "college"
+          ],
+          [
+            "Fonction linéaire",
+            "Fonction de la forme f(x) = ax, qui passe par l'origine.",
+            "college"
+          ],
+          [
+            "Vecteur",
+            "Objet mathématique défini par une direction, un sens et une longueur.",
+            "lycee"
+          ],
+          [
+            "Vecteurs colinéaires",
+            "Vecteurs qui ont la même direction.",
+            "lycee"
+          ],
+          [
+            "Suite arithmétique",
+            "Suite où l'on passe d'un terme au suivant en ajoutant toujours le même nombre (la raison).",
+            "lycee"
+          ],
+          [
+            "Suite géométrique",
+            "Suite où l'on passe d'un terme au suivant en multipliant toujours par le même nombre (la raison).",
+            "lycee"
+          ],
+          [
+            "Dérivée",
+            "Nombre qui mesure la variation d'une fonction en un point ; c'est le coefficient directeur de la tangente.",
+            "lycee"
+          ],
+          [
+            "Médiane (statistiques)",
+            "Valeur qui sépare la série en deux parties de même effectif.",
+            "college"
+          ],
+          [
+            "Étendue",
+            "Différence entre la plus grande et la plus petite valeur d'une série.",
+            "college"
+          ]
         ]
       }
     ]
   },
   {
-    name: "Français",
-    subject: "Français",
-    subdecks: [
+    "name": "Français",
+    "subject": "Français",
+    "subdecks": [
       {
-        name: "Figures de style",
-        cards: [
-          ["Comparaison", "Figure de style qui rapproche deux éléments avec un outil de comparaison (comme, tel que...)."],
-          ["Métaphore", "Figure de style qui rapproche deux éléments sans outil de comparaison."],
-          ["Personnification", "Figure de style qui attribue des traits humains à une chose ou à un animal."],
-          ["Hyperbole", "Figure de style qui exagère fortement."],
-          ["Allitération", "Répétition d'un même son consonantique."],
-          ["Assonance", "Répétition d'un même son vocalique."],
-          ["Litote", "Figure de style qui dit moins pour faire entendre plus (ex. : « Va, je ne te hais point »)."],
-          ["Oxymore", "Figure de style qui rapproche deux mots de sens contraire (ex. : « une obscure clarté »)."],
-          ["Antithèse", "Figure de style qui oppose deux idées ou deux mots dans une même phrase."],
-          ["Euphémisme", "Figure de style qui atténue une idée désagréable ou choquante."]
+        "name": "Figures de style",
+        "cards": [
+          [
+            "Comparaison",
+            "Figure de style qui rapproche deux éléments avec un outil de comparaison (comme, tel que...).",
+            "college"
+          ],
+          [
+            "Métaphore",
+            "Figure de style qui rapproche deux éléments sans outil de comparaison.",
+            "college"
+          ],
+          [
+            "Personnification",
+            "Figure de style qui attribue des traits humains à une chose ou à un animal.",
+            "college"
+          ],
+          [
+            "Hyperbole",
+            "Figure de style qui exagère fortement.",
+            "college"
+          ],
+          [
+            "Allitération",
+            "Répétition d'un même son consonantique.",
+            "college"
+          ],
+          [
+            "Assonance",
+            "Répétition d'un même son vocalique.",
+            "college"
+          ],
+          [
+            "Litote",
+            "Figure de style qui dit moins pour faire entendre plus (ex. : « Va, je ne te hais point »).",
+            "lycee"
+          ],
+          [
+            "Oxymore",
+            "Figure de style qui rapproche deux mots de sens contraire (ex. : « une obscure clarté »).",
+            "lycee"
+          ],
+          [
+            "Antithèse",
+            "Figure de style qui oppose deux idées ou deux mots dans une même phrase.",
+            "lycee"
+          ],
+          [
+            "Euphémisme",
+            "Figure de style qui atténue une idée désagréable ou choquante.",
+            "lycee"
+          ]
         ]
       },
       {
-        name: "Grammaire",
-        cards: [
-          ["COD", "Complément d'objet direct : répond à qui ? quoi ? sans préposition."],
-          ["COI", "Complément d'objet indirect : répond à à qui ? de qui ? à quoi ? de quoi ?"],
-          ["Proposition subordonnée relative", "Introduite par un pronom relatif (qui, que, dont, où...), elle complète un nom."],
-          ["Proposition subordonnée complétive", "Introduite par « que », elle complète un verbe (ex. : Je pense que tu réussiras)."],
-          ["Proposition subordonnée circonstancielle", "Elle exprime une circonstance : temps, cause, conséquence, but, condition, concession..."],
-          ["Attribut du sujet", "Mot ou groupe de mots relié au sujet par un verbe d'état (être, sembler, devenir...)."],
-          ["Complément du nom", "Mot ou groupe de mots qui complète un nom, souvent introduit par une préposition."],
-          ["Voix passive", "Le sujet subit l'action exprimée par le verbe (ex. : Le gâteau est mangé par Léa)."],
-          ["Phrase simple / phrase complexe", "Simple : un seul verbe conjugué. Complexe : plusieurs verbes conjugués."],
-          ["Discours direct / indirect", "Direct : paroles rapportées telles quelles entre guillemets. Indirect : paroles reformulées après un verbe de parole."]
+        "name": "Grammaire",
+        "cards": [
+          [
+            "COD",
+            "Complément d'objet direct : répond à qui ? quoi ? sans préposition.",
+            "college"
+          ],
+          [
+            "COI",
+            "Complément d'objet indirect : répond à à qui ? de qui ? à quoi ? de quoi ?",
+            "college"
+          ],
+          [
+            "Proposition subordonnée relative",
+            "Introduite par un pronom relatif (qui, que, dont, où...), elle complète un nom.",
+            "college"
+          ],
+          [
+            "Proposition subordonnée complétive",
+            "Introduite par « que », elle complète un verbe (ex. : Je pense que tu réussiras).",
+            "lycee"
+          ],
+          [
+            "Proposition subordonnée circonstancielle",
+            "Elle exprime une circonstance : temps, cause, conséquence, but, condition, concession...",
+            "lycee"
+          ],
+          [
+            "Attribut du sujet",
+            "Mot ou groupe de mots relié au sujet par un verbe d'état (être, sembler, devenir...).",
+            "college"
+          ],
+          [
+            "Complément du nom",
+            "Mot ou groupe de mots qui complète un nom, souvent introduit par une préposition.",
+            "college"
+          ],
+          [
+            "Voix passive",
+            "Le sujet subit l'action exprimée par le verbe (ex. : Le gâteau est mangé par Léa).",
+            "college"
+          ],
+          [
+            "Phrase simple / phrase complexe",
+            "Simple : un seul verbe conjugué. Complexe : plusieurs verbes conjugués.",
+            "college"
+          ],
+          [
+            "Discours direct / indirect",
+            "Direct : paroles rapportées telles quelles entre guillemets. Indirect : paroles reformulées après un verbe de parole.",
+            "college"
+          ]
         ]
       },
       {
-        name: "Conjugaison",
-        cards: [
-          ["Passé simple de « être »", "Je fus, tu fus, il fut, nous fûmes, vous fûtes, ils furent."],
-          ["Subjonctif présent de « faire »", "Que je fasse, que tu fasses, qu'il fasse, que nous fassions, que vous fassiez, qu'ils fassent."],
-          ["Plus-que-parfait de « aller »", "J'étais allé(e), tu étais allé(e), il était allé, nous étions allés..."],
-          ["Futur antérieur de « finir »", "J'aurai fini, tu auras fini, il aura fini, nous aurons fini..."],
-          ["Impératif présent de « prendre »", "Prends, prenons, prenez."],
-          ["Participe présent de « faire »", "Faisant."],
-          ["Conditionnel présent de « pouvoir »", "Je pourrais, tu pourrais, il pourrait, nous pourrions, vous pourriez, ils pourraient."],
-          ["Valeurs du présent", "Présent d'énonciation, de narration, de vérité générale, d'habitude."],
-          ["Quand utilise-t-on l'imparfait ?", "Pour décrire, exprimer une habitude ou une action en cours dans le passé."],
-          ["Quand utilise-t-on le passé simple ?", "Pour une action ponctuelle et achevée dans un récit au passé."]
+        "name": "Conjugaison",
+        "cards": [
+          [
+            "Passé simple de « être »",
+            "Je fus, tu fus, il fut, nous fûmes, vous fûtes, ils furent.",
+            "college"
+          ],
+          [
+            "Subjonctif présent de « faire »",
+            "Que je fasse, que tu fasses, qu'il fasse, que nous fassions, que vous fassiez, qu'ils fassent.",
+            "lycee"
+          ],
+          [
+            "Plus-que-parfait de « aller »",
+            "J'étais allé(e), tu étais allé(e), il était allé, nous étions allés...",
+            "lycee"
+          ],
+          [
+            "Futur antérieur de « finir »",
+            "J'aurai fini, tu auras fini, il aura fini, nous aurons fini...",
+            "lycee"
+          ],
+          [
+            "Impératif présent de « prendre »",
+            "Prends, prenons, prenez.",
+            "college"
+          ],
+          [
+            "Participe présent de « faire »",
+            "Faisant.",
+            "lycee"
+          ],
+          [
+            "Conditionnel présent de « pouvoir »",
+            "Je pourrais, tu pourrais, il pourrait, nous pourrions, vous pourriez, ils pourraient.",
+            "lycee"
+          ],
+          [
+            "Valeurs du présent",
+            "Présent d'énonciation, de narration, de vérité générale, d'habitude.",
+            "college"
+          ],
+          [
+            "Quand utilise-t-on l'imparfait ?",
+            "Pour décrire, exprimer une habitude ou une action en cours dans le passé.",
+            "college"
+          ],
+          [
+            "Quand utilise-t-on le passé simple ?",
+            "Pour une action ponctuelle et achevée dans un récit au passé.",
+            "college"
+          ]
         ]
       },
       {
-        name: "Genres littéraires",
-        cards: [
-          ["Roman", "Récit de fiction en prose, généralement long, avec des personnages et une intrigue."],
-          ["Nouvelle", "Récit court, souvent centré sur une chute ou un retournement final."],
-          ["Fable", "Court récit souvent en vers, qui se termine par une morale."],
-          ["Poésie lyrique", "Poésie qui exprime les sentiments personnels du poète."],
-          ["Théâtre", "Genre littéraire destiné à être joué ; comprend la comédie et la tragédie."],
-          ["Autobiographie", "Récit où l'auteur raconte sa propre vie."],
-          ["Essai", "Œuvre en prose qui expose et défend une opinion argumentée."],
-          ["Argumentation", "Texte qui cherche à convaincre ou à persuader le lecteur."]
+        "name": "Genres littéraires",
+        "cards": [
+          [
+            "Roman",
+            "Récit de fiction en prose, généralement long, avec des personnages et une intrigue.",
+            "college"
+          ],
+          [
+            "Nouvelle",
+            "Récit court, souvent centré sur une chute ou un retournement final.",
+            "college"
+          ],
+          [
+            "Fable",
+            "Court récit souvent en vers, qui se termine par une morale.",
+            "college"
+          ],
+          [
+            "Poésie lyrique",
+            "Poésie qui exprime les sentiments personnels du poète.",
+            "college"
+          ],
+          [
+            "Théâtre",
+            "Genre littéraire destiné à être joué ; comprend la comédie et la tragédie.",
+            "college"
+          ],
+          [
+            "Autobiographie",
+            "Récit où l'auteur raconte sa propre vie.",
+            "college"
+          ],
+          [
+            "Essai",
+            "Œuvre en prose qui expose et défend une opinion argumentée.",
+            "lycee"
+          ],
+          [
+            "Argumentation",
+            "Texte qui cherche à convaincre ou à persuader le lecteur.",
+            "lycee"
+          ]
         ]
       }
     ]
   },
   {
-    name: "Histoire-Géographie",
-    subject: "Histoire-Géographie",
-    subdecks: [
+    "name": "Histoire-Géographie",
+    "subject": "Histoire-Géographie",
+    "subdecks": [
       {
-        name: "Histoire",
-        cards: [
-          ["1492", "Christophe Colomb atteint l'Amérique."],
-          ["1515", "Bataille de Marignan."],
-          ["1789", "Début de la Révolution française (prise de la Bastille le 14 juillet)."],
-          ["1914-1918", "Première Guerre mondiale."],
-          ["1939-1945", "Seconde Guerre mondiale."],
-          ["18 juin 1940", "Appel du général de Gaulle depuis Londres."],
-          ["1962", "Fin de la guerre d'Algérie (accords d'Évian)."],
-          ["1989", "Chute du mur de Berlin."],
-          ["Traité de Versailles", "Signé en 1919, il met fin à la Première Guerre mondiale."],
-          ["Mai 68", "Mouvement de protestation sociale et étudiant en France."],
-          ["Révolution néolithique", "Passage de la chasse et de la cueillette à l'agriculture et à l'élevage, et sédentarisation."],
-          ["Empire romain au IIe siècle", "Il entoure la mer Méditerranée et s'étend de la Bretagne à l'Égypte."],
-          ["Humanisme (XVIe siècle)", "Mouvement qui place l'homme au centre des préoccupations et renoue avec l'Antiquité."],
-          ["Lumières (XVIIIe siècle)", "Mouvement de pensée qui défend la raison, la liberté et l'égalité."],
-          ["Révolution industrielle", "Transformation économique et sociale liée à la machine à vapeur et aux usines (XIXe siècle)."],
-          ["Guerre froide", "Affrontement indirect entre les États-Unis et l'URSS de 1947 à 1991."],
-          ["Décolonisation", "Processus par lequel les colonies accèdent à l'indépendance après 1945."],
-          ["Construction européenne", "Traité de Rome en 1957 (CEE) puis traité de Maastricht en 1992 (Union européenne)."]
+        "name": "Histoire",
+        "cards": [
+          [
+            "1492",
+            "Christophe Colomb atteint l'Amérique.",
+            "college"
+          ],
+          [
+            "1515",
+            "Bataille de Marignan.",
+            "college"
+          ],
+          [
+            "1789",
+            "Début de la Révolution française (prise de la Bastille le 14 juillet).",
+            "college"
+          ],
+          [
+            "1914-1918",
+            "Première Guerre mondiale.",
+            "college"
+          ],
+          [
+            "1939-1945",
+            "Seconde Guerre mondiale.",
+            "college"
+          ],
+          [
+            "18 juin 1940",
+            "Appel du général de Gaulle depuis Londres.",
+            "college"
+          ],
+          [
+            "1962",
+            "Fin de la guerre d'Algérie (accords d'Évian).",
+            "college"
+          ],
+          [
+            "1989",
+            "Chute du mur de Berlin.",
+            "college"
+          ],
+          [
+            "Traité de Versailles",
+            "Signé en 1919, il met fin à la Première Guerre mondiale.",
+            "college"
+          ],
+          [
+            "Mai 68",
+            "Mouvement de protestation sociale et étudiant en France.",
+            "college"
+          ],
+          [
+            "Révolution néolithique",
+            "Passage de la chasse et de la cueillette à l'agriculture et à l'élevage, et sédentarisation.",
+            "college"
+          ],
+          [
+            "Empire romain au IIe siècle",
+            "Il entoure la mer Méditerranée et s'étend de la Bretagne à l'Égypte.",
+            "college"
+          ],
+          [
+            "Humanisme (XVIe siècle)",
+            "Mouvement qui place l'homme au centre des préoccupations et renoue avec l'Antiquité.",
+            "college"
+          ],
+          [
+            "Lumières (XVIIIe siècle)",
+            "Mouvement de pensée qui défend la raison, la liberté et l'égalité.",
+            "college"
+          ],
+          [
+            "Révolution industrielle",
+            "Transformation économique et sociale liée à la machine à vapeur et aux usines (XIXe siècle).",
+            "college"
+          ],
+          [
+            "Guerre froide",
+            "Affrontement indirect entre les États-Unis et l'URSS de 1947 à 1991.",
+            "lycee"
+          ],
+          [
+            "Décolonisation",
+            "Processus par lequel les colonies accèdent à l'indépendance après 1945.",
+            "lycee"
+          ],
+          [
+            "Construction européenne",
+            "Traité de Rome en 1957 (CEE) puis traité de Maastricht en 1992 (Union européenne).",
+            "lycee"
+          ]
         ]
       },
       {
-        name: "Géographie",
-        cards: [
-          ["Développement durable", "Développement qui répond aux besoins du présent sans compromettre ceux des générations futures."],
-          ["Mondialisation", "Mise en relation croissante des territoires et des économies à l'échelle mondiale."],
-          ["Métropole", "Grande ville qui concentre des activités et des fonctions de commandement."],
-          ["Espace Schengen", "Espace où la libre circulation des personnes est assurée entre les pays membres."],
-          ["Transition démographique", "Passage d'une population à forte natalité et forte mortalité à une population à faible natalité et faible mortalité."],
-          ["Étalement urbain", "Extension des villes vers les périphéries, souvent au détriment des espaces ruraux."],
-          ["Croissance démographique", "Augmentation de la population d'un territoire."],
-          ["Ressources renouvelables", "Ressources qui se reconstituent naturellement (soleil, vent, eau...)."],
-          ["Littoralisation", "Concentration croissante des populations et des activités sur les littoraux."],
-          ["Changement climatique", "Modification durable du climat, notamment liée aux émissions de gaz à effet de serre."],
-          ["Espace productif", "Territoire où se concentrent les activités de production de biens et de services."],
-          ["Désertification", "Dégradation des terres dans les zones arides ou semi-arides."]
+        "name": "Géographie",
+        "cards": [
+          [
+            "Développement durable",
+            "Développement qui répond aux besoins du présent sans compromettre ceux des générations futures.",
+            "college"
+          ],
+          [
+            "Mondialisation",
+            "Mise en relation croissante des territoires et des économies à l'échelle mondiale.",
+            "lycee"
+          ],
+          [
+            "Métropole",
+            "Grande ville qui concentre des activités et des fonctions de commandement.",
+            "college"
+          ],
+          [
+            "Espace Schengen",
+            "Espace où la libre circulation des personnes est assurée entre les pays membres.",
+            "lycee"
+          ],
+          [
+            "Transition démographique",
+            "Passage d'une population à forte natalité et forte mortalité à une population à faible natalité et faible mortalité.",
+            "lycee"
+          ],
+          [
+            "Étalement urbain",
+            "Extension des villes vers les périphéries, souvent au détriment des espaces ruraux.",
+            "college"
+          ],
+          [
+            "Croissance démographique",
+            "Augmentation de la population d'un territoire.",
+            "college"
+          ],
+          [
+            "Ressources renouvelables",
+            "Ressources qui se reconstituent naturellement (soleil, vent, eau...).",
+            "college"
+          ],
+          [
+            "Littoralisation",
+            "Concentration croissante des populations et des activités sur les littoraux.",
+            "lycee"
+          ],
+          [
+            "Changement climatique",
+            "Modification durable du climat, notamment liée aux émissions de gaz à effet de serre.",
+            "college"
+          ],
+          [
+            "Espace productif",
+            "Territoire où se concentrent les activités de production de biens et de services.",
+            "college"
+          ],
+          [
+            "Désertification",
+            "Dégradation des terres dans les zones arides ou semi-arides.",
+            "college"
+          ]
         ]
       },
       {
-        name: "EMC",
-        cards: [
-          ["Valeurs de la République", "Liberté, égalité, fraternité, laïcité, solidarité."],
-          ["Laïcité", "Principe de séparation des Églises et de l'État, garantissant la liberté de conscience."],
-          ["Citoyenneté", "Statut qui donne des droits et des devoirs et permet de participer à la vie de la cité."],
-          ["Démocratie", "Régime où le pouvoir appartient au peuple, qui l'exerce par le vote."],
-          ["Constitution", "Texte fondamental qui organise les institutions et fixe les droits et libertés."],
-          ["Suffrage universel", "Droit de vote accordé à tous les citoyens majeurs, sans condition de revenu ou de sexe."],
-          ["État de droit", "État où la puissance publique est soumise au droit."],
-          ["Déclaration des droits de l'homme et du citoyen", "Texte de 1789 qui affirme les droits naturels de l'homme : liberté, égalité, propriété, sûreté, résistance à l'oppression."],
-          ["Solidarité", "Entraide entre les membres d'une société, notamment par la protection sociale."],
-          ["Liberté d'expression", "Droit d'exprimer ses opinions, dans les limites fixées par la loi."]
+        "name": "EMC",
+        "cards": [
+          [
+            "Valeurs de la République",
+            "Liberté, égalité, fraternité, laïcité, solidarité.",
+            "college"
+          ],
+          [
+            "Laïcité",
+            "Principe de séparation des Églises et de l'État, garantissant la liberté de conscience.",
+            "college"
+          ],
+          [
+            "Citoyenneté",
+            "Statut qui donne des droits et des devoirs et permet de participer à la vie de la cité.",
+            "college"
+          ],
+          [
+            "Démocratie",
+            "Régime où le pouvoir appartient au peuple, qui l'exerce par le vote.",
+            "lycee"
+          ],
+          [
+            "Constitution",
+            "Texte fondamental qui organise les institutions et fixe les droits et libertés.",
+            "lycee"
+          ],
+          [
+            "Suffrage universel",
+            "Droit de vote accordé à tous les citoyens majeurs, sans condition de revenu ou de sexe.",
+            "college"
+          ],
+          [
+            "État de droit",
+            "État où la puissance publique est soumise au droit.",
+            "lycee"
+          ],
+          [
+            "Déclaration des droits de l'homme et du citoyen",
+            "Texte de 1789 qui affirme les droits naturels de l'homme : liberté, égalité, propriété, sûreté, résistance à l'oppression.",
+            "college"
+          ],
+          [
+            "Solidarité",
+            "Entraide entre les membres d'une société, notamment par la protection sociale.",
+            "college"
+          ],
+          [
+            "Liberté d'expression",
+            "Droit d'exprimer ses opinions, dans les limites fixées par la loi.",
+            "lycee"
+          ]
         ]
       }
     ]
   },
   {
-    name: "Anglais",
-    subject: "Anglais",
-    subdecks: [
+    "name": "Anglais",
+    "subject": "Anglais",
+    "subdecks": [
       {
-        name: "Verbes irréguliers",
-        cards: [
-          ["be", "was / were – been (être)"],
-          ["beat", "beat – beaten (battre)"],
-          ["become", "became – become (devenir)"],
-          ["begin", "began – begun (commencer)"],
-          ["bend", "bent – bent (plier)"],
-          ["bet", "bet – bet (parier)"],
-          ["bind", "bound – bound (lier)"],
-          ["bite", "bit – bitten (mordre)"],
-          ["bleed", "bled – bled (saigner)"],
-          ["blow", "blew – blown (souffler)"],
-          ["break", "broke – broken (casser)"],
-          ["breed", "bred – bred (élever)"],
-          ["bring", "brought – brought (apporter)"],
-          ["broadcast", "broadcast – broadcast (diffuser)"],
-          ["build", "built – built (construire)"],
-          ["burn", "burnt – burnt (brûler)"],
-          ["burst", "burst – burst (éclater)"],
-          ["buy", "bought – bought (acheter)"],
-          ["cast", "cast – cast (jeter)"],
-          ["catch", "caught – caught (attraper)"],
-          ["choose", "chose – chosen (choisir)"],
-          ["cling", "clung – clung (s'accrocher)"],
-          ["come", "came – come (venir)"],
-          ["cost", "cost – cost (coûter)"],
-          ["creep", "crept – crept (ramper)"],
-          ["cut", "cut – cut (couper)"],
-          ["deal", "dealt – dealt (traiter)"],
-          ["dig", "dug – dug (creuser)"],
-          ["do", "did – done (faire)"],
-          ["draw", "drew – drawn (dessiner)"],
-          ["dream", "dreamt – dreamt (rêver)"],
-          ["drink", "drank – drunk (boire)"],
-          ["drive", "drove – driven (conduire)"],
-          ["dwell", "dwelt – dwelt (habiter)"],
-          ["eat", "ate – eaten (manger)"],
-          ["fall", "fell – fallen (tomber)"],
-          ["feed", "fed – fed (nourrir)"],
-          ["feel", "felt – felt (se sentir)"],
-          ["fight", "fought – fought (se battre)"],
-          ["find", "found – found (trouver)"],
-          ["flee", "fled – fled (fuir)"],
-          ["fly", "flew – flown (voler)"],
-          ["forbid", "forbade – forbidden (interdire)"],
-          ["forget", "forgot – forgotten (oublier)"],
-          ["forgive", "forgave – forgiven (pardonner)"],
-          ["freeze", "froze – frozen (geler)"],
-          ["get", "got – got (obtenir)"],
-          ["give", "gave – given (donner)"],
-          ["go", "went – gone (aller)"],
-          ["grind", "ground – ground (moudre)"],
-          ["grow", "grew – grown (grandir)"],
-          ["hang", "hung – hung (suspendre)"],
-          ["have", "had – had (avoir)"],
-          ["hear", "heard – heard (entendre)"],
-          ["hide", "hid – hidden (cacher)"],
-          ["hit", "hit – hit (frapper)"],
-          ["hold", "held – held (tenir)"],
-          ["hurt", "hurt – hurt (blesser)"],
-          ["keep", "kept – kept (garder)"],
-          ["kneel", "knelt – knelt (s'agenouiller)"],
-          ["know", "knew – known (savoir)"],
-          ["lay", "laid – laid (poser)"],
-          ["lead", "led – led (mener)"],
-          ["lean", "leant – leant (se pencher)"],
-          ["learn", "learnt – learnt (apprendre)"],
-          ["leave", "left – left (quitter)"],
-          ["lend", "lent – lent (prêter)"],
-          ["let", "let – let (laisser)"],
-          ["lie", "lay – lain (être allongé)"],
-          ["light", "lit – lit (allumer)"],
-          ["lose", "lost – lost (perdre)"],
-          ["make", "made – made (fabriquer)"],
-          ["mean", "meant – meant (signifier)"],
-          ["meet", "met – met (rencontrer)"],
-          ["pay", "paid – paid (payer)"],
-          ["put", "put – put (mettre)"],
-          ["read", "read – read (lire)"],
-          ["ride", "rode – ridden (monter)"],
-          ["ring", "rang – rung (sonner)"],
-          ["rise", "rose – risen (se lever)"],
-          ["run", "ran – run (courir)"],
-          ["say", "said – said (dire)"],
-          ["see", "saw – seen (voir)"],
-          ["seek", "sought – sought (chercher)"],
-          ["sell", "sold – sold (vendre)"],
-          ["send", "sent – sent (envoyer)"],
-          ["set", "set – set (placer)"],
-          ["shake", "shook – shaken (secouer)"],
-          ["shine", "shone – shone (briller)"],
-          ["shoot", "shot – shot (tirer)"],
-          ["show", "showed – shown (montrer)"],
-          ["shrink", "shrank – shrunk (rétrécir)"],
-          ["shut", "shut – shut (fermer)"],
-          ["sing", "sang – sung (chanter)"],
-          ["sink", "sank – sunk (couler)"],
-          ["sit", "sat – sat (s'asseoir)"],
-          ["sleep", "slept – slept (dormir)"],
-          ["slide", "slid – slid (glisser)"],
-          ["speak", "spoke – spoken (parler)"],
-          ["spend", "spent – spent (dépenser)"],
-          ["spill", "spilt – spilt (renverser)"],
-          ["spin", "spun – spun (tourner)"],
-          ["split", "split – split (fendre)"],
-          ["spread", "spread – spread (répandre)"],
-          ["spring", "sprang – sprung (bondir)"],
-          ["stand", "stood – stood (se tenir debout)"],
-          ["steal", "stole – stolen (voler)"],
-          ["stick", "stuck – stuck (coller)"],
-          ["sting", "stung – stung (piquer)"],
-          ["strike", "struck – struck (frapper)"],
-          ["swear", "swore – sworn (jurer)"],
-          ["sweep", "swept – swept (balayer)"],
-          ["swim", "swam – swum (nager)"],
-          ["swing", "swung – swung (se balancer)"],
-          ["take", "took – taken (prendre)"],
-          ["teach", "taught – taught (enseigner)"],
-          ["tear", "tore – torn (déchirer)"],
-          ["tell", "told – told (raconter)"],
-          ["think", "thought – thought (penser)"],
-          ["throw", "threw – thrown (lancer)"],
-          ["understand", "understood – understood (comprendre)"],
-          ["wake", "woke – woken (se réveiller)"],
-          ["wear", "wore – worn (porter)"],
-          ["weep", "wept – wept (pleurer)"],
-          ["win", "won – won (gagner)"],
-          ["wind", "wound – wound (enrouler)"],
-          ["withdraw", "withdrew – withdrawn (retirer)"],
-          ["write", "wrote – written (écrire)"]
+        "name": "Verbes irréguliers",
+        "cards": [
+          [
+            "be",
+            "was / were – been (être)",
+            "college"
+          ],
+          [
+            "beat",
+            "beat – beaten (battre)",
+            "lycee"
+          ],
+          [
+            "become",
+            "became – become (devenir)",
+            "college"
+          ],
+          [
+            "begin",
+            "began – begun (commencer)",
+            "college"
+          ],
+          [
+            "bend",
+            "bent – bent (plier)",
+            "college"
+          ],
+          [
+            "bet",
+            "bet – bet (parier)",
+            "college"
+          ],
+          [
+            "bind",
+            "bound – bound (lier)",
+            "lycee"
+          ],
+          [
+            "bite",
+            "bit – bitten (mordre)",
+            "college"
+          ],
+          [
+            "bleed",
+            "bled – bled (saigner)",
+            "college"
+          ],
+          [
+            "blow",
+            "blew – blown (souffler)",
+            "college"
+          ],
+          [
+            "break",
+            "broke – broken (casser)",
+            "college"
+          ],
+          [
+            "breed",
+            "bred – bred (élever)",
+            "lycee"
+          ],
+          [
+            "bring",
+            "brought – brought (apporter)",
+            "college"
+          ],
+          [
+            "broadcast",
+            "broadcast – broadcast (diffuser)",
+            "lycee"
+          ],
+          [
+            "build",
+            "built – built (construire)",
+            "college"
+          ],
+          [
+            "burn",
+            "burnt – burnt (brûler)",
+            "college"
+          ],
+          [
+            "burst",
+            "burst – burst (éclater)",
+            "college"
+          ],
+          [
+            "buy",
+            "bought – bought (acheter)",
+            "college"
+          ],
+          [
+            "cast",
+            "cast – cast (jeter)",
+            "lycee"
+          ],
+          [
+            "catch",
+            "caught – caught (attraper)",
+            "college"
+          ],
+          [
+            "choose",
+            "chose – chosen (choisir)",
+            "college"
+          ],
+          [
+            "cling",
+            "clung – clung (s'accrocher)",
+            "lycee"
+          ],
+          [
+            "come",
+            "came – come (venir)",
+            "college"
+          ],
+          [
+            "cost",
+            "cost – cost (coûter)",
+            "college"
+          ],
+          [
+            "creep",
+            "crept – crept (ramper)",
+            "lycee"
+          ],
+          [
+            "cut",
+            "cut – cut (couper)",
+            "college"
+          ],
+          [
+            "deal",
+            "dealt – dealt (traiter)",
+            "lycee"
+          ],
+          [
+            "dig",
+            "dug – dug (creuser)",
+            "college"
+          ],
+          [
+            "do",
+            "did – done (faire)",
+            "college"
+          ],
+          [
+            "draw",
+            "drew – drawn (dessiner)",
+            "college"
+          ],
+          [
+            "dream",
+            "dreamt – dreamt (rêver)",
+            "lycee"
+          ],
+          [
+            "drink",
+            "drank – drunk (boire)",
+            "college"
+          ],
+          [
+            "drive",
+            "drove – driven (conduire)",
+            "college"
+          ],
+          [
+            "dwell",
+            "dwelt – dwelt (habiter)",
+            "lycee"
+          ],
+          [
+            "eat",
+            "ate – eaten (manger)",
+            "college"
+          ],
+          [
+            "fall",
+            "fell – fallen (tomber)",
+            "college"
+          ],
+          [
+            "feed",
+            "fed – fed (nourrir)",
+            "college"
+          ],
+          [
+            "feel",
+            "felt – felt (se sentir)",
+            "college"
+          ],
+          [
+            "fight",
+            "fought – fought (se battre)",
+            "college"
+          ],
+          [
+            "find",
+            "found – found (trouver)",
+            "college"
+          ],
+          [
+            "flee",
+            "fled – fled (fuir)",
+            "lycee"
+          ],
+          [
+            "fly",
+            "flew – flown (voler)",
+            "college"
+          ],
+          [
+            "forbid",
+            "forbade – forbidden (interdire)",
+            "lycee"
+          ],
+          [
+            "forget",
+            "forgot – forgotten (oublier)",
+            "college"
+          ],
+          [
+            "forgive",
+            "forgave – forgiven (pardonner)",
+            "lycee"
+          ],
+          [
+            "freeze",
+            "froze – frozen (geler)",
+            "college"
+          ],
+          [
+            "get",
+            "got – got (obtenir)",
+            "college"
+          ],
+          [
+            "give",
+            "gave – given (donner)",
+            "college"
+          ],
+          [
+            "go",
+            "went – gone (aller)",
+            "college"
+          ],
+          [
+            "grind",
+            "ground – ground (moudre)",
+            "lycee"
+          ],
+          [
+            "grow",
+            "grew – grown (grandir)",
+            "college"
+          ],
+          [
+            "hang",
+            "hung – hung (suspendre)",
+            "lycee"
+          ],
+          [
+            "have",
+            "had – had (avoir)",
+            "college"
+          ],
+          [
+            "hear",
+            "heard – heard (entendre)",
+            "college"
+          ],
+          [
+            "hide",
+            "hid – hidden (cacher)",
+            "college"
+          ],
+          [
+            "hit",
+            "hit – hit (frapper)",
+            "college"
+          ],
+          [
+            "hold",
+            "held – held (tenir)",
+            "college"
+          ],
+          [
+            "hurt",
+            "hurt – hurt (blesser)",
+            "college"
+          ],
+          [
+            "keep",
+            "kept – kept (garder)",
+            "college"
+          ],
+          [
+            "kneel",
+            "knelt – knelt (s'agenouiller)",
+            "lycee"
+          ],
+          [
+            "know",
+            "knew – known (savoir)",
+            "college"
+          ],
+          [
+            "lay",
+            "laid – laid (poser)",
+            "lycee"
+          ],
+          [
+            "lead",
+            "led – led (mener)",
+            "college"
+          ],
+          [
+            "lean",
+            "leant – leant (se pencher)",
+            "lycee"
+          ],
+          [
+            "learn",
+            "learnt – learnt (apprendre)",
+            "college"
+          ],
+          [
+            "leave",
+            "left – left (quitter)",
+            "college"
+          ],
+          [
+            "lend",
+            "lent – lent (prêter)",
+            "college"
+          ],
+          [
+            "let",
+            "let – let (laisser)",
+            "college"
+          ],
+          [
+            "lie",
+            "lay – lain (être allongé)",
+            "lycee"
+          ],
+          [
+            "light",
+            "lit – lit (allumer)",
+            "lycee"
+          ],
+          [
+            "lose",
+            "lost – lost (perdre)",
+            "college"
+          ],
+          [
+            "make",
+            "made – made (fabriquer)",
+            "college"
+          ],
+          [
+            "mean",
+            "meant – meant (signifier)",
+            "college"
+          ],
+          [
+            "meet",
+            "met – met (rencontrer)",
+            "college"
+          ],
+          [
+            "pay",
+            "paid – paid (payer)",
+            "college"
+          ],
+          [
+            "put",
+            "put – put (mettre)",
+            "college"
+          ],
+          [
+            "read",
+            "read – read (lire)",
+            "college"
+          ],
+          [
+            "ride",
+            "rode – ridden (monter)",
+            "college"
+          ],
+          [
+            "ring",
+            "rang – rung (sonner)",
+            "college"
+          ],
+          [
+            "rise",
+            "rose – risen (se lever)",
+            "college"
+          ],
+          [
+            "run",
+            "ran – run (courir)",
+            "college"
+          ],
+          [
+            "say",
+            "said – said (dire)",
+            "college"
+          ],
+          [
+            "see",
+            "saw – seen (voir)",
+            "college"
+          ],
+          [
+            "seek",
+            "sought – sought (chercher)",
+            "lycee"
+          ],
+          [
+            "sell",
+            "sold – sold (vendre)",
+            "college"
+          ],
+          [
+            "send",
+            "sent – sent (envoyer)",
+            "college"
+          ],
+          [
+            "set",
+            "set – set (placer)",
+            "college"
+          ],
+          [
+            "shake",
+            "shook – shaken (secouer)",
+            "college"
+          ],
+          [
+            "shine",
+            "shone – shone (briller)",
+            "college"
+          ],
+          [
+            "shoot",
+            "shot – shot (tirer)",
+            "college"
+          ],
+          [
+            "show",
+            "showed – shown (montrer)",
+            "college"
+          ],
+          [
+            "shrink",
+            "shrank – shrunk (rétrécir)",
+            "lycee"
+          ],
+          [
+            "shut",
+            "shut – shut (fermer)",
+            "college"
+          ],
+          [
+            "sing",
+            "sang – sung (chanter)",
+            "college"
+          ],
+          [
+            "sink",
+            "sank – sunk (couler)",
+            "lycee"
+          ],
+          [
+            "sit",
+            "sat – sat (s'asseoir)",
+            "college"
+          ],
+          [
+            "sleep",
+            "slept – slept (dormir)",
+            "college"
+          ],
+          [
+            "slide",
+            "slid – slid (glisser)",
+            "lycee"
+          ],
+          [
+            "speak",
+            "spoke – spoken (parler)",
+            "college"
+          ],
+          [
+            "spend",
+            "spent – spent (dépenser)",
+            "college"
+          ],
+          [
+            "spill",
+            "spilt – spilt (renverser)",
+            "lycee"
+          ],
+          [
+            "spin",
+            "spun – spun (tourner)",
+            "lycee"
+          ],
+          [
+            "split",
+            "split – split (fendre)",
+            "lycee"
+          ],
+          [
+            "spread",
+            "spread – spread (répandre)",
+            "lycee"
+          ],
+          [
+            "spring",
+            "sprang – sprung (bondir)",
+            "lycee"
+          ],
+          [
+            "stand",
+            "stood – stood (se tenir debout)",
+            "college"
+          ],
+          [
+            "steal",
+            "stole – stolen (voler)",
+            "college"
+          ],
+          [
+            "stick",
+            "stuck – stuck (coller)",
+            "lycee"
+          ],
+          [
+            "sting",
+            "stung – stung (piquer)",
+            "lycee"
+          ],
+          [
+            "strike",
+            "struck – struck (frapper)",
+            "lycee"
+          ],
+          [
+            "swear",
+            "swore – sworn (jurer)",
+            "lycee"
+          ],
+          [
+            "sweep",
+            "swept – swept (balayer)",
+            "lycee"
+          ],
+          [
+            "swim",
+            "swam – swum (nager)",
+            "college"
+          ],
+          [
+            "swing",
+            "swung – swung (se balancer)",
+            "lycee"
+          ],
+          [
+            "take",
+            "took – taken (prendre)",
+            "college"
+          ],
+          [
+            "teach",
+            "taught – taught (enseigner)",
+            "college"
+          ],
+          [
+            "tear",
+            "tore – torn (déchirer)",
+            "lycee"
+          ],
+          [
+            "tell",
+            "told – told (raconter)",
+            "college"
+          ],
+          [
+            "think",
+            "thought – thought (penser)",
+            "college"
+          ],
+          [
+            "throw",
+            "threw – thrown (lancer)",
+            "college"
+          ],
+          [
+            "understand",
+            "understood – understood (comprendre)",
+            "college"
+          ],
+          [
+            "wake",
+            "woke – woken (se réveiller)",
+            "college"
+          ],
+          [
+            "wear",
+            "wore – worn (porter)",
+            "college"
+          ],
+          [
+            "weep",
+            "wept – wept (pleurer)",
+            "lycee"
+          ],
+          [
+            "win",
+            "won – won (gagner)",
+            "college"
+          ],
+          [
+            "wind",
+            "wound – wound (enrouler)",
+            "lycee"
+          ],
+          [
+            "withdraw",
+            "withdrew – withdrawn (retirer)",
+            "lycee"
+          ],
+          [
+            "write",
+            "wrote – written (écrire)",
+            "college"
+          ]
         ]
       },
       {
-        name: "Grammaire",
-        cards: [
-          ["Present simple", "Habitude ou vérité générale (ex. : I play football every day)."],
-          ["Present continuous", "Action en cours au moment où l'on parle (be + verbe-ing)."],
-          ["Past simple", "Action passée terminée (ex. : I visited London last year)."],
-          ["Present perfect", "Action passée dont le résultat compte encore au présent (have/has + participe passé)."],
-          ["Futur avec will", "Décision spontanée ou prédiction (ex. : I will help you)."],
-          ["Futur avec going to", "Intention ou prédiction fondée sur un indice visible (ex. : It is going to rain)."],
-          ["Comparatif", "Adjectif court + -er ... than ; adjectif long : more + adjectif ... than."],
-          ["Superlatif", "Adjectif court : the + -est ; adjectif long : the most + adjectif."],
-          ["Modaux can / must / should", "can = capacité, must = obligation, should = conseil."],
-          ["Since / for", "since + date de départ ; for + durée (ex. : for two years)."],
-          ["There is / there are", "there is + singulier ; there are + pluriel."],
-          ["Question au passé", "Auxiliaire did + sujet + base verbale (ex. : Did you see him ?)."]
+        "name": "Grammaire",
+        "cards": [
+          [
+            "Present simple",
+            "Habitude ou vérité générale (ex. : I play football every day).",
+            "college"
+          ],
+          [
+            "Present continuous",
+            "Action en cours au moment où l'on parle (be + verbe-ing).",
+            "college"
+          ],
+          [
+            "Past simple",
+            "Action passée terminée (ex. : I visited London last year).",
+            "college"
+          ],
+          [
+            "Present perfect",
+            "Action passée dont le résultat compte encore au présent (have/has + participe passé).",
+            "lycee"
+          ],
+          [
+            "Futur avec will",
+            "Décision spontanée ou prédiction (ex. : I will help you).",
+            "college"
+          ],
+          [
+            "Futur avec going to",
+            "Intention ou prédiction fondée sur un indice visible (ex. : It is going to rain).",
+            "college"
+          ],
+          [
+            "Comparatif",
+            "Adjectif court + -er ... than ; adjectif long : more + adjectif ... than.",
+            "college"
+          ],
+          [
+            "Superlatif",
+            "Adjectif court : the + -est ; adjectif long : the most + adjectif.",
+            "college"
+          ],
+          [
+            "Modaux can / must / should",
+            "can = capacité, must = obligation, should = conseil.",
+            "lycee"
+          ],
+          [
+            "Since / for",
+            "since + date de départ ; for + durée (ex. : for two years).",
+            "lycee"
+          ],
+          [
+            "There is / there are",
+            "there is + singulier ; there are + pluriel.",
+            "college"
+          ],
+          [
+            "Question au passé",
+            "Auxiliaire did + sujet + base verbale (ex. : Did you see him ?).",
+            "college"
+          ]
         ]
       },
       {
-        name: "Vocabulaire",
-        cards: [
-          ["book", "livre"],
-          ["school", "école"],
-          ["homework", "devoirs"],
-          ["breakfast", "petit-déjeuner"],
-          ["dinner", "dîner"],
-          ["brother / sister", "frère / sœur"],
-          ["weather", "temps (météo)"],
-          ["job", "métier"],
-          ["healthy", "en bonne santé"],
-          ["holiday", "vacances"],
-          ["to learn", "apprendre"],
-          ["to understand", "comprendre"]
+        "name": "Vocabulaire",
+        "cards": [
+          [
+            "book",
+            "livre",
+            "college"
+          ],
+          [
+            "school",
+            "école",
+            "college"
+          ],
+          [
+            "homework",
+            "devoirs",
+            "college"
+          ],
+          [
+            "breakfast",
+            "petit-déjeuner",
+            "college"
+          ],
+          [
+            "dinner",
+            "dîner",
+            "college"
+          ],
+          [
+            "brother / sister",
+            "frère / sœur",
+            "college"
+          ],
+          [
+            "weather",
+            "temps (météo)",
+            "college"
+          ],
+          [
+            "job",
+            "métier",
+            "college"
+          ],
+          [
+            "healthy",
+            "en bonne santé",
+            "college"
+          ],
+          [
+            "holiday",
+            "vacances",
+            "college"
+          ],
+          [
+            "to learn",
+            "apprendre",
+            "college"
+          ],
+          [
+            "to understand",
+            "comprendre",
+            "college"
+          ]
         ]
       }
     ]
   },
   {
-    name: "SVT",
-    subject: "SVT",
-    subdecks: [
+    "name": "SVT",
+    "subject": "SVT",
+    "subdecks": [
       {
-        name: "Biologie",
-        cards: [
-          ["Cellule", "Plus petite unité vivante du vivant."],
-          ["ADN", "Molécule support de l'information génétique."],
-          ["Chromosome", "Structure qui contient l'ADN dans le noyau."],
-          ["Mitose", "Division cellulaire qui produit deux cellules filles identiques."],
-          ["Gène", "Portion d'ADN qui détermine un caractère."],
-          ["Vaccin", "Substance qui permet au corps de se protéger contre une maladie."],
-          ["Membrane plasmique", "Frontière de la cellule qui contrôle les échanges."],
-          ["Photosynthèse", "Production de matière organique par les végétaux grâce à la lumière, au CO₂ et à l'eau."],
-          ["Respiration cellulaire", "Consommation de dioxygène et de glucose pour produire de l'énergie."],
-          ["Système immunitaire", "Ensemble des défenses de l'organisme contre les agents infectieux."],
-          ["Digestion", "Décomposition des aliments en nutriments assimilables par l'organisme."],
-          ["Circulation sanguine", "Transport du sang par le cœur et les vaisseaux dans tout l'organisme."],
-          ["Neurone", "Cellule du système nerveux qui transmet des messages sous forme de signaux électriques."],
-          ["Hormone", "Substance produite par une glande et transportée par le sang pour agir sur un organe."]
+        "name": "Biologie",
+        "cards": [
+          [
+            "Cellule",
+            "Plus petite unité vivante du vivant.",
+            "college"
+          ],
+          [
+            "ADN",
+            "Molécule support de l'information génétique.",
+            "college"
+          ],
+          [
+            "Chromosome",
+            "Structure qui contient l'ADN dans le noyau.",
+            "college"
+          ],
+          [
+            "Mitose",
+            "Division cellulaire qui produit deux cellules filles identiques.",
+            "college"
+          ],
+          [
+            "Gène",
+            "Portion d'ADN qui détermine un caractère.",
+            "college"
+          ],
+          [
+            "Vaccin",
+            "Substance qui permet au corps de se protéger contre une maladie.",
+            "college"
+          ],
+          [
+            "Membrane plasmique",
+            "Frontière de la cellule qui contrôle les échanges.",
+            "college"
+          ],
+          [
+            "Photosynthèse",
+            "Production de matière organique par les végétaux grâce à la lumière, au CO₂ et à l'eau.",
+            "college"
+          ],
+          [
+            "Respiration cellulaire",
+            "Consommation de dioxygène et de glucose pour produire de l'énergie.",
+            "college"
+          ],
+          [
+            "Système immunitaire",
+            "Ensemble des défenses de l'organisme contre les agents infectieux.",
+            "lycee"
+          ],
+          [
+            "Digestion",
+            "Décomposition des aliments en nutriments assimilables par l'organisme.",
+            "college"
+          ],
+          [
+            "Circulation sanguine",
+            "Transport du sang par le cœur et les vaisseaux dans tout l'organisme.",
+            "college"
+          ],
+          [
+            "Neurone",
+            "Cellule du système nerveux qui transmet des messages sous forme de signaux électriques.",
+            "lycee"
+          ],
+          [
+            "Hormone",
+            "Substance produite par une glande et transportée par le sang pour agir sur un organe.",
+            "lycee"
+          ]
         ]
       },
       {
-        name: "Géologie",
-        cards: [
-          ["Cycle de l'eau", "Mouvement continu de l'eau entre évaporation, condensation, précipitations et ruissellement."],
-          ["Roche magmatique", "Roche née du refroidissement du magma (ex. : granite, basalte)."],
-          ["Roche sédimentaire", "Roche formée par l'accumulation et la compaction de sédiments (ex. : calcaire, grès)."],
-          ["Roche métamorphique", "Roche transformée par une forte pression ou température (ex. : marbre)."],
-          ["Séisme", "Secousse du sol due à la rupture de roches en profondeur."],
-          ["Volcan", "Relief formé par l'émission de magma, de cendres et de gaz."],
-          ["Tectonique des plaques", "Théorie selon laquelle la lithosphère est découpée en plaques mobiles."],
-          ["Érosion", "Usure et transport des roches par l'eau, le vent ou la glace."],
-          ["Cycle des roches", "Transformations successives entre roches magmatiques, sédimentaires et métamorphiques."],
-          ["Magma", "Roche fondue en profondeur."],
-          ["Faille", "Fracture de l'écorce terrestre avec déplacement des deux blocs."],
-          ["Nappe phréatique", "Réserve d'eau souterraine contenue dans les roches perméables."]
+        "name": "Géologie",
+        "cards": [
+          [
+            "Cycle de l'eau",
+            "Mouvement continu de l'eau entre évaporation, condensation, précipitations et ruissellement.",
+            "college"
+          ],
+          [
+            "Roche magmatique",
+            "Roche née du refroidissement du magma (ex. : granite, basalte).",
+            "college"
+          ],
+          [
+            "Roche sédimentaire",
+            "Roche formée par l'accumulation et la compaction de sédiments (ex. : calcaire, grès).",
+            "college"
+          ],
+          [
+            "Roche métamorphique",
+            "Roche transformée par une forte pression ou température (ex. : marbre).",
+            "college"
+          ],
+          [
+            "Séisme",
+            "Secousse du sol due à la rupture de roches en profondeur.",
+            "college"
+          ],
+          [
+            "Volcan",
+            "Relief formé par l'émission de magma, de cendres et de gaz.",
+            "college"
+          ],
+          [
+            "Tectonique des plaques",
+            "Théorie selon laquelle la lithosphère est découpée en plaques mobiles.",
+            "college"
+          ],
+          [
+            "Érosion",
+            "Usure et transport des roches par l'eau, le vent ou la glace.",
+            "college"
+          ],
+          [
+            "Cycle des roches",
+            "Transformations successives entre roches magmatiques, sédimentaires et métamorphiques.",
+            "lycee"
+          ],
+          [
+            "Magma",
+            "Roche fondue en profondeur.",
+            "lycee"
+          ],
+          [
+            "Faille",
+            "Fracture de l'écorce terrestre avec déplacement des deux blocs.",
+            "lycee"
+          ],
+          [
+            "Nappe phréatique",
+            "Réserve d'eau souterraine contenue dans les roches perméables.",
+            "college"
+          ]
         ]
       },
       {
-        name: "Écologie",
-        cards: [
-          ["Écosystème", "Ensemble formé par un milieu et les êtres vivants qui l'habitent."],
-          ["Chaîne alimentaire", "Suite d'êtres vivants où chacun mange le précédent."],
-          ["Biodiversité", "Diversité des êtres vivants dans un milieu."],
-          ["Cycle du carbone", "Circulation du carbone entre l'atmosphère, les êtres vivants et le sol."],
-          ["Effet de serre", "Piégeage d'une partie du rayonnement infrarouge par certains gaz de l'atmosphère."],
-          ["Développement durable", "Développement qui concilie économie, société et environnement."],
-          ["Énergies renouvelables", "Énergies qui se reconstituent naturellement (solaire, éolien, hydraulique...)."],
-          ["Pollution", "Introduction de substances nuisibles dans l'environnement."],
-          ["Producteur primaire", "Être vivant qui fabrique sa matière organique par photosynthèse (ex. : plantes)."],
-          ["Consommateur", "Être vivant qui se nourrit d'autres êtres vivants."],
-          ["Décomposeur", "Être vivant qui recycle la matière morte (ex. : champignons, bactéries)."],
-          ["Niche écologique", "Ensemble des conditions et ressources nécessaires à une espèce."]
+        "name": "Écologie",
+        "cards": [
+          [
+            "Écosystème",
+            "Ensemble formé par un milieu et les êtres vivants qui l'habitent.",
+            "college"
+          ],
+          [
+            "Chaîne alimentaire",
+            "Suite d'êtres vivants où chacun mange le précédent.",
+            "college"
+          ],
+          [
+            "Biodiversité",
+            "Diversité des êtres vivants dans un milieu.",
+            "college"
+          ],
+          [
+            "Cycle du carbone",
+            "Circulation du carbone entre l'atmosphère, les êtres vivants et le sol.",
+            "lycee"
+          ],
+          [
+            "Effet de serre",
+            "Piégeage d'une partie du rayonnement infrarouge par certains gaz de l'atmosphère.",
+            "lycee"
+          ],
+          [
+            "Développement durable",
+            "Développement qui concilie économie, société et environnement.",
+            "lycee"
+          ],
+          [
+            "Énergies renouvelables",
+            "Énergies qui se reconstituent naturellement (solaire, éolien, hydraulique...).",
+            "lycee"
+          ],
+          [
+            "Pollution",
+            "Introduction de substances nuisibles dans l'environnement.",
+            "college"
+          ],
+          [
+            "Producteur primaire",
+            "Être vivant qui fabrique sa matière organique par photosynthèse (ex. : plantes).",
+            "college"
+          ],
+          [
+            "Consommateur",
+            "Être vivant qui se nourrit d'autres êtres vivants.",
+            "college"
+          ],
+          [
+            "Décomposeur",
+            "Être vivant qui recycle la matière morte (ex. : champignons, bactéries).",
+            "college"
+          ],
+          [
+            "Niche écologique",
+            "Ensemble des conditions et ressources nécessaires à une espèce.",
+            "lycee"
+          ]
         ]
       }
     ]
   },
   {
-    name: "Physique-Chimie",
-    subject: "Physique-Chimie",
-    subdecks: [
+    "name": "Physique-Chimie",
+    "subject": "Physique-Chimie",
+    "subdecks": [
       {
-        name: "Physique",
-        cards: [
-          ["Formule de la vitesse", "v = d ÷ t"],
-          ["Poids d'un objet", "P = m × g"],
-          ["Loi d'Ohm", "U = R × I"],
-          ["Énergie cinétique", "Ec = 1/2 × m × v²"],
-          ["Énergie potentielle de pesanteur", "Ep = m × g × h"],
-          ["Puissance électrique", "P = U × I"],
-          ["Loi des mailles", "La somme des tensions le long d'une maille est nulle."],
-          ["Loi des nœuds", "La somme des intensités qui arrivent à un nœud est égale à la somme de celles qui en repartent."],
-          ["Fréquence et période", "f = 1 ÷ T"],
-          ["Vitesse de la lumière dans le vide", "Environ 300 000 km/s."],
-          ["Vitesse du son dans l'air", "Environ 340 m/s."],
-          ["Loi de la gravitation universelle", "F = G × (m₁ × m₂) ÷ d²"],
-          ["Principe d'inertie", "Un objet immobile reste immobile et un objet en mouvement reste en mouvement si les forces qui s'exercent sur lui se compensent."],
-          ["Énergie et puissance", "E = P × t"]
+        "name": "Physique",
+        "cards": [
+          [
+            "Formule de la vitesse",
+            "v = d ÷ t",
+            "college"
+          ],
+          [
+            "Poids d'un objet",
+            "P = m × g",
+            "college"
+          ],
+          [
+            "Loi d'Ohm",
+            "U = R × I",
+            "college"
+          ],
+          [
+            "Énergie cinétique",
+            "Ec = 1/2 × m × v²",
+            "college"
+          ],
+          [
+            "Énergie potentielle de pesanteur",
+            "Ep = m × g × h",
+            "college"
+          ],
+          [
+            "Puissance électrique",
+            "P = U × I",
+            "college"
+          ],
+          [
+            "Loi des mailles",
+            "La somme des tensions le long d'une maille est nulle.",
+            "college"
+          ],
+          [
+            "Loi des nœuds",
+            "La somme des intensités qui arrivent à un nœud est égale à la somme de celles qui en repartent.",
+            "college"
+          ],
+          [
+            "Fréquence et période",
+            "f = 1 ÷ T",
+            "college"
+          ],
+          [
+            "Vitesse de la lumière dans le vide",
+            "Environ 300 000 km/s.",
+            "college"
+          ],
+          [
+            "Vitesse du son dans l'air",
+            "Environ 340 m/s.",
+            "college"
+          ],
+          [
+            "Loi de la gravitation universelle",
+            "F = G × (m₁ × m₂) ÷ d²",
+            "lycee"
+          ],
+          [
+            "Principe d'inertie",
+            "Un objet immobile reste immobile et un objet en mouvement reste en mouvement si les forces qui s'exercent sur lui se compensent.",
+            "lycee"
+          ],
+          [
+            "Énergie et puissance",
+            "E = P × t",
+            "college"
+          ]
         ]
       },
       {
-        name: "Chimie",
-        cards: [
-          ["Molécule d'eau", "H₂O"],
-          ["Symbole du fer", "Fe"],
-          ["Symbole du sodium", "Na"],
-          ["Atome", "Constitué d'un noyau (protons et neutrons) et d'électrons."],
-          ["Ion", "Atome ou groupe d'atomes qui a gagné ou perdu des électrons."],
-          ["Réaction chimique", "Transformation au cours de laquelle des réactifs deviennent des produits."],
-          ["Acide", "Espèce chimique qui libère des ions H⁺ dans l'eau."],
-          ["Base", "Espèce chimique qui capte des ions H⁺ dans l'eau."],
-          ["pH neutre", "pH = 7"],
-          ["Conservation de la masse", "Lors d'une réaction chimique, la masse des réactifs consommés est égale à celle des produits formés."],
-          ["Tableau périodique", "Tableau qui classe les éléments chimiques par numéro atomique croissant."],
-          ["Mélange homogène", "Mélange dont on ne distingue pas les constituants à l'œil nu."],
-          ["Mélange hétérogène", "Mélange dont on distingue au moins deux constituants à l'œil nu."],
-          ["Dioxyde de carbone", "CO₂"],
-          ["Chlorure de sodium", "NaCl"],
-          ["Mole", "Quantité de matière contenant 6,02 × 10²³ entités (nombre d'Avogadro)."]
+        "name": "Chimie",
+        "cards": [
+          [
+            "Molécule d'eau",
+            "H₂O",
+            "college"
+          ],
+          [
+            "Symbole du fer",
+            "Fe",
+            "college"
+          ],
+          [
+            "Symbole du sodium",
+            "Na",
+            "college"
+          ],
+          [
+            "Atome",
+            "Constitué d'un noyau (protons et neutrons) et d'électrons.",
+            "college"
+          ],
+          [
+            "Ion",
+            "Atome ou groupe d'atomes qui a gagné ou perdu des électrons.",
+            "college"
+          ],
+          [
+            "Réaction chimique",
+            "Transformation au cours de laquelle des réactifs deviennent des produits.",
+            "lycee"
+          ],
+          [
+            "Acide",
+            "Espèce chimique qui libère des ions H⁺ dans l'eau.",
+            "lycee"
+          ],
+          [
+            "Base",
+            "Espèce chimique qui capte des ions H⁺ dans l'eau.",
+            "lycee"
+          ],
+          [
+            "pH neutre",
+            "pH = 7",
+            "college"
+          ],
+          [
+            "Conservation de la masse",
+            "Lors d'une réaction chimique, la masse des réactifs consommés est égale à celle des produits formés.",
+            "college"
+          ],
+          [
+            "Tableau périodique",
+            "Tableau qui classe les éléments chimiques par numéro atomique croissant.",
+            "college"
+          ],
+          [
+            "Mélange homogène",
+            "Mélange dont on ne distingue pas les constituants à l'œil nu.",
+            "college"
+          ],
+          [
+            "Mélange hétérogène",
+            "Mélange dont on distingue au moins deux constituants à l'œil nu.",
+            "college"
+          ],
+          [
+            "Dioxyde de carbone",
+            "CO₂",
+            "college"
+          ],
+          [
+            "Chlorure de sodium",
+            "NaCl",
+            "college"
+          ],
+          [
+            "Mole",
+            "Quantité de matière contenant 6,02 × 10²³ entités (nombre d'Avogadro).",
+            "lycee"
+          ]
         ]
       },
       {
-        name: "Unités et grandeurs",
-        cards: [
-          ["Unité de l'intensité électrique", "L'ampère (A)"],
-          ["Unité de la tension électrique", "Le volt (V)"],
-          ["Unité de la résistance électrique", "L'ohm (Ω)"],
-          ["Unité de l'énergie", "Le joule (J)"],
-          ["Unité de la puissance", "Le watt (W)"],
-          ["Unité de la force", "Le newton (N)"],
-          ["Unité de la masse", "Le kilogramme (kg)"],
-          ["Unité du volume", "Le mètre cube (m³) ou le litre (L)"],
-          ["Unité de la température", "Le kelvin (K) ou le degré Celsius (°C)"],
-          ["Unité de la fréquence", "Le hertz (Hz)"],
-          ["Unité de la masse volumique", "Le kilogramme par mètre cube (kg/m³)"]
+        "name": "Unités et grandeurs",
+        "cards": [
+          [
+            "Unité de l'intensité électrique",
+            "L'ampère (A)",
+            "college"
+          ],
+          [
+            "Unité de la tension électrique",
+            "Le volt (V)",
+            "college"
+          ],
+          [
+            "Unité de la résistance électrique",
+            "L'ohm (Ω)",
+            "college"
+          ],
+          [
+            "Unité de l'énergie",
+            "Le joule (J)",
+            "college"
+          ],
+          [
+            "Unité de la puissance",
+            "Le watt (W)",
+            "college"
+          ],
+          [
+            "Unité de la force",
+            "Le newton (N)",
+            "college"
+          ],
+          [
+            "Unité de la masse",
+            "Le kilogramme (kg)",
+            "college"
+          ],
+          [
+            "Unité du volume",
+            "Le mètre cube (m³) ou le litre (L)",
+            "college"
+          ],
+          [
+            "Unité de la température",
+            "Le kelvin (K) ou le degré Celsius (°C)",
+            "college"
+          ],
+          [
+            "Unité de la fréquence",
+            "Le hertz (Hz)",
+            "college"
+          ],
+          [
+            "Unité de la masse volumique",
+            "Le kilogramme par mètre cube (kg/m³)",
+            "college"
+          ]
         ]
       },
       {
-        name: "Atomes",
-        cards: [
-          ["1", "H Hydrogène"],
-          ["2", "He Hélium"],
-          ["3", "Li Lithium"],
-          ["4", "Be Béryllium"],
-          ["5", "B Bore"],
-          ["6", "C Carbone"],
-          ["7", "N Azote"],
-          ["8", "O Oxygène"],
-          ["9", "F Fluor"],
-          ["10", "Ne Néon"],
-          ["11", "Na Sodium"],
-          ["12", "Mg Magnésium"],
-          ["13", "Al Aluminium"],
-          ["14", "Si Silicium"],
-          ["15", "P Phosphore"],
-          ["16", "S Soufre"],
-          ["17", "Cl Chlore"],
-          ["18", "Ar Argon"],
-          ["19", "K Potassium"],
-          ["20", "Ca Calcium"],
-          ["21", "Sc Scandium"],
-          ["22", "Ti Titane"],
-          ["23", "V Vanadium"],
-          ["24", "Cr Chrome"],
-          ["25", "Mn Manganèse"],
-          ["26", "Fe Fer"],
-          ["27", "Co Cobalt"],
-          ["28", "Ni Nickel"],
-          ["29", "Cu Cuivre"],
-          ["30", "Zn Zinc"],
-          ["31", "Ga Gallium"],
-          ["32", "Ge Germanium"],
-          ["33", "As Arsenic"],
-          ["34", "Se Sélénium"],
-          ["35", "Br Brome"],
-          ["36", "Kr Krypton"],
-          ["37", "Rb Rubidium"],
-          ["38", "Sr Strontium"],
-          ["39", "Y Yttrium"],
-          ["40", "Zr Zirconium"],
-          ["41", "Nb Niobium"],
-          ["42", "Mo Molybdène"],
-          ["43", "Tc Technétium"],
-          ["44", "Ru Ruthénium"],
-          ["45", "Rh Rhodium"],
-          ["46", "Pd Palladium"],
-          ["47", "Ag Argent"],
-          ["48", "Cd Cadmium"],
-          ["49", "In Indium"],
-          ["50", "Sn Étain"],
-          ["51", "Sb Antimoine"],
-          ["52", "Te Tellure"],
-          ["53", "I Iode"],
-          ["54", "Xe Xénon"],
-          ["55", "Cs Césium"],
-          ["56", "Ba Baryum"],
-          ["57", "La Lanthane"],
-          ["58", "Ce Cérium"],
-          ["59", "Pr Praséodyme"],
-          ["60", "Nd Néodyme"],
-          ["61", "Pm Prométhium"],
-          ["62", "Sm Samarium"],
-          ["63", "Eu Europium"],
-          ["64", "Gd Gadolinium"],
-          ["65", "Tb Terbium"],
-          ["66", "Dy Dysprosium"],
-          ["67", "Ho Holmium"],
-          ["68", "Er Erbium"],
-          ["69", "Tm Thulium"],
-          ["70", "Yb Ytterbium"],
-          ["71", "Lu Lutécium"],
-          ["72", "Hf Hafnium"],
-          ["73", "Ta Tantale"],
-          ["74", "W Tungstène"],
-          ["75", "Re Rhénium"],
-          ["76", "Os Osmium"],
-          ["77", "Ir Iridium"],
-          ["78", "Pt Platine"],
-          ["79", "Au Or"],
-          ["80", "Hg Mercure"],
-          ["81", "Tl Thallium"],
-          ["82", "Pb Plomb"],
-          ["83", "Bi Bismuth"],
-          ["84", "Po Polonium"],
-          ["85", "At Astate"],
-          ["86", "Rn Radon"],
-          ["87", "Fr Francium"],
-          ["88", "Ra Radium"],
-          ["89", "Ac Actinium"],
-          ["90", "Th Thorium"],
-          ["91", "Pa Protactinium"],
-          ["92", "U Uranium"],
-          ["93", "Np Neptunium"],
-          ["94", "Pu Plutonium"],
-          ["95", "Am Américium"],
-          ["96", "Cm Curium"],
-          ["97", "Bk Berkélium"],
-          ["98", "Cf Californium"],
-          ["99", "Es Einsteinium"],
-          ["100", "Fm Fermium"],
-          ["101", "Md Mendélévium"],
-          ["102", "No Nobélium"],
-          ["103", "Lr Lawrencium"],
-          ["104", "Rf Rutherfordium"],
-          ["105", "Db Dubnium"],
-          ["106", "Sg Seaborgium"],
-          ["107", "Bh Bohrium"],
-          ["108", "Hs Hassium"],
-          ["109", "Mt Meitnerium"],
-          ["110", "Ds Darmstadtium"],
-          ["111", "Rg Roentgenium"],
-          ["112", "Cn Copernicium"],
-          ["113", "Nh Nihonium"],
-          ["114", "Fl Flérovium"],
-          ["115", "Mc Moscovium"],
-          ["116", "Lv Livermorium"],
-          ["117", "Ts Tennesse"],
-          ["118", "Og Oganesson"]
+        "name": "Atomes",
+        "cards": [
+          [
+            "1",
+            "H Hydrogène",
+            "college"
+          ],
+          [
+            "2",
+            "He Hélium",
+            "college"
+          ],
+          [
+            "3",
+            "Li Lithium",
+            "college"
+          ],
+          [
+            "4",
+            "Be Béryllium",
+            "college"
+          ],
+          [
+            "5",
+            "B Bore",
+            "college"
+          ],
+          [
+            "6",
+            "C Carbone",
+            "college"
+          ],
+          [
+            "7",
+            "N Azote",
+            "college"
+          ],
+          [
+            "8",
+            "O Oxygène",
+            "college"
+          ],
+          [
+            "9",
+            "F Fluor",
+            "college"
+          ],
+          [
+            "10",
+            "Ne Néon",
+            "college"
+          ],
+          [
+            "11",
+            "Na Sodium",
+            "college"
+          ],
+          [
+            "12",
+            "Mg Magnésium",
+            "college"
+          ],
+          [
+            "13",
+            "Al Aluminium",
+            "college"
+          ],
+          [
+            "14",
+            "Si Silicium",
+            "college"
+          ],
+          [
+            "15",
+            "P Phosphore",
+            "college"
+          ],
+          [
+            "16",
+            "S Soufre",
+            "college"
+          ],
+          [
+            "17",
+            "Cl Chlore",
+            "college"
+          ],
+          [
+            "18",
+            "Ar Argon",
+            "college"
+          ],
+          [
+            "19",
+            "K Potassium",
+            "college"
+          ],
+          [
+            "20",
+            "Ca Calcium",
+            "college"
+          ],
+          [
+            "21",
+            "Sc Scandium",
+            "college"
+          ],
+          [
+            "22",
+            "Ti Titane",
+            "college"
+          ],
+          [
+            "23",
+            "V Vanadium",
+            "college"
+          ],
+          [
+            "24",
+            "Cr Chrome",
+            "college"
+          ],
+          [
+            "25",
+            "Mn Manganèse",
+            "college"
+          ],
+          [
+            "26",
+            "Fe Fer",
+            "college"
+          ],
+          [
+            "27",
+            "Co Cobalt",
+            "college"
+          ],
+          [
+            "28",
+            "Ni Nickel",
+            "college"
+          ],
+          [
+            "29",
+            "Cu Cuivre",
+            "college"
+          ],
+          [
+            "30",
+            "Zn Zinc",
+            "college"
+          ],
+          [
+            "31",
+            "Ga Gallium",
+            "college"
+          ],
+          [
+            "32",
+            "Ge Germanium",
+            "college"
+          ],
+          [
+            "33",
+            "As Arsenic",
+            "college"
+          ],
+          [
+            "34",
+            "Se Sélénium",
+            "college"
+          ],
+          [
+            "35",
+            "Br Brome",
+            "college"
+          ],
+          [
+            "36",
+            "Kr Krypton",
+            "college"
+          ],
+          [
+            "37",
+            "Rb Rubidium",
+            "lycee"
+          ],
+          [
+            "38",
+            "Sr Strontium",
+            "lycee"
+          ],
+          [
+            "39",
+            "Y Yttrium",
+            "lycee"
+          ],
+          [
+            "40",
+            "Zr Zirconium",
+            "lycee"
+          ],
+          [
+            "41",
+            "Nb Niobium",
+            "lycee"
+          ],
+          [
+            "42",
+            "Mo Molybdène",
+            "lycee"
+          ],
+          [
+            "43",
+            "Tc Technétium",
+            "lycee"
+          ],
+          [
+            "44",
+            "Ru Ruthénium",
+            "lycee"
+          ],
+          [
+            "45",
+            "Rh Rhodium",
+            "lycee"
+          ],
+          [
+            "46",
+            "Pd Palladium",
+            "lycee"
+          ],
+          [
+            "47",
+            "Ag Argent",
+            "lycee"
+          ],
+          [
+            "48",
+            "Cd Cadmium",
+            "lycee"
+          ],
+          [
+            "49",
+            "In Indium",
+            "lycee"
+          ],
+          [
+            "50",
+            "Sn Étain",
+            "lycee"
+          ],
+          [
+            "51",
+            "Sb Antimoine",
+            "lycee"
+          ],
+          [
+            "52",
+            "Te Tellure",
+            "lycee"
+          ],
+          [
+            "53",
+            "I Iode",
+            "lycee"
+          ],
+          [
+            "54",
+            "Xe Xénon",
+            "lycee"
+          ],
+          [
+            "55",
+            "Cs Césium",
+            "lycee"
+          ],
+          [
+            "56",
+            "Ba Baryum",
+            "lycee"
+          ],
+          [
+            "57",
+            "La Lanthane",
+            "lycee"
+          ],
+          [
+            "58",
+            "Ce Cérium",
+            "lycee"
+          ],
+          [
+            "59",
+            "Pr Praséodyme",
+            "lycee"
+          ],
+          [
+            "60",
+            "Nd Néodyme",
+            "lycee"
+          ],
+          [
+            "61",
+            "Pm Prométhium",
+            "lycee"
+          ],
+          [
+            "62",
+            "Sm Samarium",
+            "lycee"
+          ],
+          [
+            "63",
+            "Eu Europium",
+            "lycee"
+          ],
+          [
+            "64",
+            "Gd Gadolinium",
+            "lycee"
+          ],
+          [
+            "65",
+            "Tb Terbium",
+            "lycee"
+          ],
+          [
+            "66",
+            "Dy Dysprosium",
+            "lycee"
+          ],
+          [
+            "67",
+            "Ho Holmium",
+            "lycee"
+          ],
+          [
+            "68",
+            "Er Erbium",
+            "lycee"
+          ],
+          [
+            "69",
+            "Tm Thulium",
+            "lycee"
+          ],
+          [
+            "70",
+            "Yb Ytterbium",
+            "lycee"
+          ],
+          [
+            "71",
+            "Lu Lutécium",
+            "lycee"
+          ],
+          [
+            "72",
+            "Hf Hafnium",
+            "lycee"
+          ],
+          [
+            "73",
+            "Ta Tantale",
+            "lycee"
+          ],
+          [
+            "74",
+            "W Tungstène",
+            "lycee"
+          ],
+          [
+            "75",
+            "Re Rhénium",
+            "lycee"
+          ],
+          [
+            "76",
+            "Os Osmium",
+            "lycee"
+          ],
+          [
+            "77",
+            "Ir Iridium",
+            "lycee"
+          ],
+          [
+            "78",
+            "Pt Platine",
+            "lycee"
+          ],
+          [
+            "79",
+            "Au Or",
+            "lycee"
+          ],
+          [
+            "80",
+            "Hg Mercure",
+            "lycee"
+          ],
+          [
+            "81",
+            "Tl Thallium",
+            "lycee"
+          ],
+          [
+            "82",
+            "Pb Plomb",
+            "lycee"
+          ],
+          [
+            "83",
+            "Bi Bismuth",
+            "lycee"
+          ],
+          [
+            "84",
+            "Po Polonium",
+            "lycee"
+          ],
+          [
+            "85",
+            "At Astate",
+            "lycee"
+          ],
+          [
+            "86",
+            "Rn Radon",
+            "lycee"
+          ],
+          [
+            "87",
+            "Fr Francium",
+            "lycee"
+          ],
+          [
+            "88",
+            "Ra Radium",
+            "lycee"
+          ],
+          [
+            "89",
+            "Ac Actinium",
+            "lycee"
+          ],
+          [
+            "90",
+            "Th Thorium",
+            "lycee"
+          ],
+          [
+            "91",
+            "Pa Protactinium",
+            "lycee"
+          ],
+          [
+            "92",
+            "U Uranium",
+            "lycee"
+          ],
+          [
+            "93",
+            "Np Neptunium",
+            "lycee"
+          ],
+          [
+            "94",
+            "Pu Plutonium",
+            "lycee"
+          ],
+          [
+            "95",
+            "Am Américium",
+            "lycee"
+          ],
+          [
+            "96",
+            "Cm Curium",
+            "lycee"
+          ],
+          [
+            "97",
+            "Bk Berkélium",
+            "lycee"
+          ],
+          [
+            "98",
+            "Cf Californium",
+            "lycee"
+          ],
+          [
+            "99",
+            "Es Einsteinium",
+            "lycee"
+          ],
+          [
+            "100",
+            "Fm Fermium",
+            "lycee"
+          ],
+          [
+            "101",
+            "Md Mendélévium",
+            "lycee"
+          ],
+          [
+            "102",
+            "No Nobélium",
+            "lycee"
+          ],
+          [
+            "103",
+            "Lr Lawrencium",
+            "lycee"
+          ],
+          [
+            "104",
+            "Rf Rutherfordium",
+            "lycee"
+          ],
+          [
+            "105",
+            "Db Dubnium",
+            "lycee"
+          ],
+          [
+            "106",
+            "Sg Seaborgium",
+            "lycee"
+          ],
+          [
+            "107",
+            "Bh Bohrium",
+            "lycee"
+          ],
+          [
+            "108",
+            "Hs Hassium",
+            "lycee"
+          ],
+          [
+            "109",
+            "Mt Meitnerium",
+            "lycee"
+          ],
+          [
+            "110",
+            "Ds Darmstadtium",
+            "lycee"
+          ],
+          [
+            "111",
+            "Rg Roentgenium",
+            "lycee"
+          ],
+          [
+            "112",
+            "Cn Copernicium",
+            "lycee"
+          ],
+          [
+            "113",
+            "Nh Nihonium",
+            "lycee"
+          ],
+          [
+            "114",
+            "Fl Flérovium",
+            "lycee"
+          ],
+          [
+            "115",
+            "Mc Moscovium",
+            "lycee"
+          ],
+          [
+            "116",
+            "Lv Livermorium",
+            "lycee"
+          ],
+          [
+            "117",
+            "Ts Tennesse",
+            "lycee"
+          ],
+          [
+            "118",
+            "Og Oganesson",
+            "lycee"
+          ]
         ]
       }
     ]
   },
   {
-    name: "Capitales",
-    subject: "Histoire-Géographie",
-    subdecks: [
+    "name": "Capitales",
+    "subject": "Histoire-Géographie",
+    "subdecks": [
       {
-        name: "Afrique",
-        cards: [
-          ["Afrique du Sud", "Pretoria (administrative), Le Cap (législative), Bloemfontein (judiciaire)"],
-          ["Algérie", "Alger"],
-          ["Angola", "Luanda"],
-          ["Bénin", "Porto-Novo"],
-          ["Botswana", "Gaborone"],
-          ["Burkina Faso", "Ouagadougou"],
-          ["Burundi", "Gitega"],
-          ["Cabo Verde", "Praia"],
-          ["Cameroun", "Yaoundé"],
-          ["République centrafricaine", "Bangui"],
-          ["Comores", "Moroni"],
-          ["Congo", "Brazzaville"],
-          ["République démocratique du Congo", "Kinshasa"],
-          ["Côte d'Ivoire", "Yamoussoukro"],
-          ["Djibouti", "Djibouti"],
-          ["Égypte", "Le Caire"],
-          ["Érythrée", "Asmara"],
-          ["Eswatini", "Mbabane (administrative), Lobamba (royale et législative)"],
-          ["Éthiopie", "Addis-Abeba"],
-          ["Gabon", "Libreville"],
-          ["Gambie", "Banjul"],
-          ["Ghana", "Accra"],
-          ["Guinée", "Conakry"],
-          ["Guinée-Bissau", "Bissau"],
-          ["Guinée équatoriale", "Malabo"],
-          ["Kenya", "Nairobi"],
-          ["Lesotho", "Maseru"],
-          ["Libéria", "Monrovia"],
-          ["Libye", "Tripoli"],
-          ["Madagascar", "Antananarivo"],
-          ["Malawi", "Lilongwe"],
-          ["Mali", "Bamako"],
-          ["Maroc", "Rabat"],
-          ["Maurice", "Port-Louis"],
-          ["Mauritanie", "Nouakchott"],
-          ["Mozambique", "Maputo"],
-          ["Namibie", "Windhoek"],
-          ["Niger", "Niamey"],
-          ["Nigéria", "Abuja"],
-          ["Ouganda", "Kampala"],
-          ["Rwanda", "Kigali"],
-          ["Sao Tomé-et-Principe", "São Tomé"],
-          ["Sénégal", "Dakar"],
-          ["Seychelles", "Victoria"],
-          ["Sierra Leone", "Freetown"],
-          ["Somalie", "Mogadiscio"],
-          ["Soudan", "Khartoum"],
-          ["Soudan du Sud", "Djouba"],
-          ["République-Unie de Tanzanie", "Dodoma"],
-          ["Tchad", "N'Djaména"],
-          ["Togo", "Lomé"],
-          ["Tunisie", "Tunis"],
-          ["Zambie", "Lusaka"],
-          ["Zimbabwe", "Harare"]
+        "name": "Afrique",
+        "cards": [
+          [
+            "Afrique du Sud",
+            "Pretoria (administrative), Le Cap (législative), Bloemfontein (judiciaire)",
+            "college"
+          ],
+          [
+            "Algérie",
+            "Alger",
+            "college"
+          ],
+          [
+            "Angola",
+            "Luanda",
+            "college"
+          ],
+          [
+            "Bénin",
+            "Porto-Novo",
+            "college"
+          ],
+          [
+            "Botswana",
+            "Gaborone",
+            "college"
+          ],
+          [
+            "Burkina Faso",
+            "Ouagadougou",
+            "college"
+          ],
+          [
+            "Burundi",
+            "Gitega",
+            "college"
+          ],
+          [
+            "Cabo Verde",
+            "Praia",
+            "college"
+          ],
+          [
+            "Cameroun",
+            "Yaoundé",
+            "college"
+          ],
+          [
+            "République centrafricaine",
+            "Bangui",
+            "college"
+          ],
+          [
+            "Comores",
+            "Moroni",
+            "college"
+          ],
+          [
+            "Congo",
+            "Brazzaville",
+            "college"
+          ],
+          [
+            "République démocratique du Congo",
+            "Kinshasa",
+            "college"
+          ],
+          [
+            "Côte d'Ivoire",
+            "Yamoussoukro",
+            "college"
+          ],
+          [
+            "Djibouti",
+            "Djibouti",
+            "college"
+          ],
+          [
+            "Égypte",
+            "Le Caire",
+            "college"
+          ],
+          [
+            "Érythrée",
+            "Asmara",
+            "college"
+          ],
+          [
+            "Eswatini",
+            "Mbabane (administrative), Lobamba (royale et législative)",
+            "college"
+          ],
+          [
+            "Éthiopie",
+            "Addis-Abeba",
+            "college"
+          ],
+          [
+            "Gabon",
+            "Libreville",
+            "college"
+          ],
+          [
+            "Gambie",
+            "Banjul",
+            "college"
+          ],
+          [
+            "Ghana",
+            "Accra",
+            "college"
+          ],
+          [
+            "Guinée",
+            "Conakry",
+            "college"
+          ],
+          [
+            "Guinée-Bissau",
+            "Bissau",
+            "college"
+          ],
+          [
+            "Guinée équatoriale",
+            "Malabo",
+            "college"
+          ],
+          [
+            "Kenya",
+            "Nairobi",
+            "college"
+          ],
+          [
+            "Lesotho",
+            "Maseru",
+            "college"
+          ],
+          [
+            "Libéria",
+            "Monrovia",
+            "college"
+          ],
+          [
+            "Libye",
+            "Tripoli",
+            "college"
+          ],
+          [
+            "Madagascar",
+            "Antananarivo",
+            "college"
+          ],
+          [
+            "Malawi",
+            "Lilongwe",
+            "college"
+          ],
+          [
+            "Mali",
+            "Bamako",
+            "college"
+          ],
+          [
+            "Maroc",
+            "Rabat",
+            "college"
+          ],
+          [
+            "Maurice",
+            "Port-Louis",
+            "college"
+          ],
+          [
+            "Mauritanie",
+            "Nouakchott",
+            "college"
+          ],
+          [
+            "Mozambique",
+            "Maputo",
+            "college"
+          ],
+          [
+            "Namibie",
+            "Windhoek",
+            "college"
+          ],
+          [
+            "Niger",
+            "Niamey",
+            "college"
+          ],
+          [
+            "Nigéria",
+            "Abuja",
+            "college"
+          ],
+          [
+            "Ouganda",
+            "Kampala",
+            "college"
+          ],
+          [
+            "Rwanda",
+            "Kigali",
+            "college"
+          ],
+          [
+            "Sao Tomé-et-Principe",
+            "São Tomé",
+            "college"
+          ],
+          [
+            "Sénégal",
+            "Dakar",
+            "college"
+          ],
+          [
+            "Seychelles",
+            "Victoria",
+            "college"
+          ],
+          [
+            "Sierra Leone",
+            "Freetown",
+            "college"
+          ],
+          [
+            "Somalie",
+            "Mogadiscio",
+            "college"
+          ],
+          [
+            "Soudan",
+            "Khartoum",
+            "college"
+          ],
+          [
+            "Soudan du Sud",
+            "Djouba",
+            "college"
+          ],
+          [
+            "République-Unie de Tanzanie",
+            "Dodoma",
+            "college"
+          ],
+          [
+            "Tchad",
+            "N'Djaména",
+            "college"
+          ],
+          [
+            "Togo",
+            "Lomé",
+            "college"
+          ],
+          [
+            "Tunisie",
+            "Tunis",
+            "college"
+          ],
+          [
+            "Zambie",
+            "Lusaka",
+            "college"
+          ],
+          [
+            "Zimbabwe",
+            "Harare",
+            "college"
+          ]
         ]
       },
       {
-        name: "Amérique du Nord",
-        cards: [
-          ["Antigua-et-Barbuda", "Saint John's"],
-          ["Bahamas", "Nassau"],
-          ["Barbade", "Bridgetown"],
-          ["Belize", "Belmopan"],
-          ["Canada", "Ottawa"],
-          ["Costa Rica", "San José"],
-          ["Cuba", "La Havane"],
-          ["Dominique", "Roseau"],
-          ["El Salvador", "San Salvador"],
-          ["États-Unis d'Amérique", "Washington"],
-          ["Grenade", "Saint-Georges"],
-          ["Guatemala", "Guatemala"],
-          ["Haïti", "Port-au-Prince"],
-          ["Honduras", "Tegucigalpa"],
-          ["Jamaïque", "Kingston"],
-          ["Mexique", "Mexico"],
-          ["Nicaragua", "Managua"],
-          ["Panama", "Panama"],
-          ["République dominicaine", "Saint-Domingue"],
-          ["Saint-Kitts-et-Nevis", "Basseterre"],
-          ["Sainte-Lucie", "Castries"],
-          ["Saint-Vincent-et-les Grenadines", "Kingstown"],
-          ["Trinité-et-Tobago", "Port-d'Espagne"]
+        "name": "Amérique du Nord",
+        "cards": [
+          [
+            "Antigua-et-Barbuda",
+            "Saint John's",
+            "college"
+          ],
+          [
+            "Bahamas",
+            "Nassau",
+            "college"
+          ],
+          [
+            "Barbade",
+            "Bridgetown",
+            "college"
+          ],
+          [
+            "Belize",
+            "Belmopan",
+            "college"
+          ],
+          [
+            "Canada",
+            "Ottawa",
+            "college"
+          ],
+          [
+            "Costa Rica",
+            "San José",
+            "college"
+          ],
+          [
+            "Cuba",
+            "La Havane",
+            "college"
+          ],
+          [
+            "Dominique",
+            "Roseau",
+            "college"
+          ],
+          [
+            "El Salvador",
+            "San Salvador",
+            "college"
+          ],
+          [
+            "États-Unis d'Amérique",
+            "Washington",
+            "college"
+          ],
+          [
+            "Grenade",
+            "Saint-Georges",
+            "college"
+          ],
+          [
+            "Guatemala",
+            "Guatemala",
+            "college"
+          ],
+          [
+            "Haïti",
+            "Port-au-Prince",
+            "college"
+          ],
+          [
+            "Honduras",
+            "Tegucigalpa",
+            "college"
+          ],
+          [
+            "Jamaïque",
+            "Kingston",
+            "college"
+          ],
+          [
+            "Mexique",
+            "Mexico",
+            "college"
+          ],
+          [
+            "Nicaragua",
+            "Managua",
+            "college"
+          ],
+          [
+            "Panama",
+            "Panama",
+            "college"
+          ],
+          [
+            "République dominicaine",
+            "Saint-Domingue",
+            "college"
+          ],
+          [
+            "Saint-Kitts-et-Nevis",
+            "Basseterre",
+            "college"
+          ],
+          [
+            "Sainte-Lucie",
+            "Castries",
+            "college"
+          ],
+          [
+            "Saint-Vincent-et-les Grenadines",
+            "Kingstown",
+            "college"
+          ],
+          [
+            "Trinité-et-Tobago",
+            "Port-d'Espagne",
+            "college"
+          ]
         ]
       },
       {
-        name: "Amérique du Sud",
-        cards: [
-          ["Argentine", "Buenos Aires"],
-          ["Bolivie", "Sucre (constitutionnelle), La Paz (siège du gouvernement)"],
-          ["Brésil", "Brasilia"],
-          ["Chili", "Santiago"],
-          ["Colombie", "Bogota"],
-          ["Équateur", "Quito"],
-          ["Guyana", "Georgetown"],
-          ["Paraguay", "Asunción"],
-          ["Pérou", "Lima"],
-          ["Suriname", "Paramaribo"],
-          ["Uruguay", "Montevideo"],
-          ["Venezuela", "Caracas"]
+        "name": "Amérique du Sud",
+        "cards": [
+          [
+            "Argentine",
+            "Buenos Aires",
+            "lycee"
+          ],
+          [
+            "Bolivie",
+            "Sucre (constitutionnelle), La Paz (siège du gouvernement)",
+            "lycee"
+          ],
+          [
+            "Brésil",
+            "Brasilia",
+            "lycee"
+          ],
+          [
+            "Chili",
+            "Santiago",
+            "lycee"
+          ],
+          [
+            "Colombie",
+            "Bogota",
+            "lycee"
+          ],
+          [
+            "Équateur",
+            "Quito",
+            "lycee"
+          ],
+          [
+            "Guyana",
+            "Georgetown",
+            "lycee"
+          ],
+          [
+            "Paraguay",
+            "Asunción",
+            "lycee"
+          ],
+          [
+            "Pérou",
+            "Lima",
+            "lycee"
+          ],
+          [
+            "Suriname",
+            "Paramaribo",
+            "lycee"
+          ],
+          [
+            "Uruguay",
+            "Montevideo",
+            "lycee"
+          ],
+          [
+            "Venezuela",
+            "Caracas",
+            "lycee"
+          ]
         ]
       },
       {
-        name: "Asie",
-        cards: [
-          ["Afghanistan", "Kaboul"],
-          ["Arabie saoudite", "Riyad"],
-          ["Arménie", "Erevan"],
-          ["Azerbaïdjan", "Bakou"],
-          ["Bahreïn", "Manama"],
-          ["Bangladesh", "Dacca"],
-          ["Bhoutan", "Thimphou"],
-          ["Myanmar", "Naypyidaw"],
-          ["Brunéi Darussalam", "Bandar Seri Begawan"],
-          ["Cambodge", "Phnom Penh"],
-          ["Chine", "Pékin"],
-          ["République de Corée", "Séoul"],
-          ["République populaire démocratique de Corée", "Pyongyang"],
-          ["Émirats arabes unis", "Abou Dabi"],
-          ["Géorgie", "Tbilissi"],
-          ["Inde", "New Delhi"],
-          ["Indonésie", "Jakarta"],
-          ["Iran", "Téhéran"],
-          ["Iraq", "Bagdad"],
-          ["Israël", "Jérusalem"],
-          ["Japon", "Tokyo"],
-          ["Jordanie", "Amman"],
-          ["Kazakhstan", "Astana"],
-          ["Kirghizistan", "Bichkek"],
-          ["Koweït", "Koweït"],
-          ["Liban", "Beyrouth"],
-          ["Malaisie", "Kuala Lumpur"],
-          ["Maldives", "Malé"],
-          ["Mongolie", "Oulan-Bator"],
-          ["Népal", "Katmandou"],
-          ["Oman", "Mascate"],
-          ["Ouzbékistan", "Tachkent"],
-          ["Pakistan", "Islamabad"],
-          ["Philippines", "Manille"],
-          ["Qatar", "Doha"],
-          ["République arabe syrienne", "Damas"],
-          ["République démocratique populaire lao", "Vientiane"],
-          ["Singapour", "Singapour"],
-          ["Sri Lanka", "Sri Jayawardenepura Kotte (officielle), Colombo (économique)"],
-          ["Tadjikistan", "Douchanbé"],
-          ["Thaïlande", "Bangkok"],
-          ["Timor-Leste", "Dili"],
-          ["Turkménistan", "Achgabat"],
-          ["Türkiye", "Ankara"],
-          ["Viet Nam", "Hanoï"],
-          ["Yémen", "Sanaa"]
+        "name": "Asie",
+        "cards": [
+          [
+            "Afghanistan",
+            "Kaboul",
+            "lycee"
+          ],
+          [
+            "Arabie saoudite",
+            "Riyad",
+            "lycee"
+          ],
+          [
+            "Arménie",
+            "Erevan",
+            "lycee"
+          ],
+          [
+            "Azerbaïdjan",
+            "Bakou",
+            "lycee"
+          ],
+          [
+            "Bahreïn",
+            "Manama",
+            "lycee"
+          ],
+          [
+            "Bangladesh",
+            "Dacca",
+            "lycee"
+          ],
+          [
+            "Bhoutan",
+            "Thimphou",
+            "lycee"
+          ],
+          [
+            "Myanmar",
+            "Naypyidaw",
+            "lycee"
+          ],
+          [
+            "Brunéi Darussalam",
+            "Bandar Seri Begawan",
+            "lycee"
+          ],
+          [
+            "Cambodge",
+            "Phnom Penh",
+            "lycee"
+          ],
+          [
+            "Chine",
+            "Pékin",
+            "lycee"
+          ],
+          [
+            "République de Corée",
+            "Séoul",
+            "lycee"
+          ],
+          [
+            "République populaire démocratique de Corée",
+            "Pyongyang",
+            "lycee"
+          ],
+          [
+            "Émirats arabes unis",
+            "Abou Dabi",
+            "lycee"
+          ],
+          [
+            "Géorgie",
+            "Tbilissi",
+            "lycee"
+          ],
+          [
+            "Inde",
+            "New Delhi",
+            "lycee"
+          ],
+          [
+            "Indonésie",
+            "Jakarta",
+            "lycee"
+          ],
+          [
+            "Iran",
+            "Téhéran",
+            "lycee"
+          ],
+          [
+            "Iraq",
+            "Bagdad",
+            "lycee"
+          ],
+          [
+            "Israël",
+            "Jérusalem",
+            "lycee"
+          ],
+          [
+            "Japon",
+            "Tokyo",
+            "lycee"
+          ],
+          [
+            "Jordanie",
+            "Amman",
+            "lycee"
+          ],
+          [
+            "Kazakhstan",
+            "Astana",
+            "lycee"
+          ],
+          [
+            "Kirghizistan",
+            "Bichkek",
+            "lycee"
+          ],
+          [
+            "Koweït",
+            "Koweït",
+            "lycee"
+          ],
+          [
+            "Liban",
+            "Beyrouth",
+            "lycee"
+          ],
+          [
+            "Malaisie",
+            "Kuala Lumpur",
+            "lycee"
+          ],
+          [
+            "Maldives",
+            "Malé",
+            "lycee"
+          ],
+          [
+            "Mongolie",
+            "Oulan-Bator",
+            "lycee"
+          ],
+          [
+            "Népal",
+            "Katmandou",
+            "lycee"
+          ],
+          [
+            "Oman",
+            "Mascate",
+            "lycee"
+          ],
+          [
+            "Ouzbékistan",
+            "Tachkent",
+            "lycee"
+          ],
+          [
+            "Pakistan",
+            "Islamabad",
+            "lycee"
+          ],
+          [
+            "Philippines",
+            "Manille",
+            "lycee"
+          ],
+          [
+            "Qatar",
+            "Doha",
+            "lycee"
+          ],
+          [
+            "République arabe syrienne",
+            "Damas",
+            "lycee"
+          ],
+          [
+            "République démocratique populaire lao",
+            "Vientiane",
+            "lycee"
+          ],
+          [
+            "Singapour",
+            "Singapour",
+            "lycee"
+          ],
+          [
+            "Sri Lanka",
+            "Sri Jayawardenepura Kotte (officielle), Colombo (économique)",
+            "lycee"
+          ],
+          [
+            "Tadjikistan",
+            "Douchanbé",
+            "lycee"
+          ],
+          [
+            "Thaïlande",
+            "Bangkok",
+            "lycee"
+          ],
+          [
+            "Timor-Leste",
+            "Dili",
+            "lycee"
+          ],
+          [
+            "Turkménistan",
+            "Achgabat",
+            "lycee"
+          ],
+          [
+            "Türkiye",
+            "Ankara",
+            "lycee"
+          ],
+          [
+            "Viet Nam",
+            "Hanoï",
+            "lycee"
+          ],
+          [
+            "Yémen",
+            "Sanaa",
+            "lycee"
+          ]
         ]
       },
       {
-        name: "Europe",
-        cards: [
-          ["Albanie", "Tirana"],
-          ["Allemagne", "Berlin"],
-          ["Andorre", "Andorre-la-Vieille"],
-          ["Autriche", "Vienne"],
-          ["Bélarus", "Minsk"],
-          ["Belgique", "Bruxelles"],
-          ["Bosnie-Herzégovine", "Sarajevo"],
-          ["Bulgarie", "Sofia"],
-          ["Chypre", "Nicosie"],
-          ["Croatie", "Zagreb"],
-          ["Danemark", "Copenhague"],
-          ["Espagne", "Madrid"],
-          ["Estonie", "Tallinn"],
-          ["Finlande", "Helsinki"],
-          ["France", "Paris"],
-          ["Grèce", "Athènes"],
-          ["Hongrie", "Budapest"],
-          ["Irlande", "Dublin"],
-          ["Islande", "Reykjavik"],
-          ["Italie", "Rome"],
-          ["Lettonie", "Riga"],
-          ["Liechtenstein", "Vaduz"],
-          ["Lituanie", "Vilnius"],
-          ["Luxembourg", "Luxembourg"],
-          ["Macédoine du Nord", "Skopje"],
-          ["Malte", "La Valette"],
-          ["République de Moldova", "Chișinău"],
-          ["Monaco", "Monaco"],
-          ["Monténégro", "Podgorica"],
-          ["Norvège", "Oslo"],
-          ["Pays-Bas", "Amsterdam (capitale), La Haye (siège du gouvernement)"],
-          ["Pologne", "Varsovie"],
-          ["Portugal", "Lisbonne"],
-          ["Tchéquie", "Prague"],
-          ["Roumanie", "Bucarest"],
-          ["Royaume-Uni de Grande-Bretagne et d'Irlande du Nord", "Londres"],
-          ["Fédération de Russie", "Moscou"],
-          ["Saint-Marin", "Saint-Marin"],
-          ["Serbie", "Belgrade"],
-          ["Slovaquie", "Bratislava"],
-          ["Slovénie", "Ljubljana"],
-          ["Suède", "Stockholm"],
-          ["Suisse", "Berne"],
-          ["Ukraine", "Kiev"]
+        "name": "Europe",
+        "cards": [
+          [
+            "Albanie",
+            "Tirana",
+            "college"
+          ],
+          [
+            "Allemagne",
+            "Berlin",
+            "college"
+          ],
+          [
+            "Andorre",
+            "Andorre-la-Vieille",
+            "college"
+          ],
+          [
+            "Autriche",
+            "Vienne",
+            "college"
+          ],
+          [
+            "Bélarus",
+            "Minsk",
+            "college"
+          ],
+          [
+            "Belgique",
+            "Bruxelles",
+            "college"
+          ],
+          [
+            "Bosnie-Herzégovine",
+            "Sarajevo",
+            "college"
+          ],
+          [
+            "Bulgarie",
+            "Sofia",
+            "college"
+          ],
+          [
+            "Chypre",
+            "Nicosie",
+            "college"
+          ],
+          [
+            "Croatie",
+            "Zagreb",
+            "college"
+          ],
+          [
+            "Danemark",
+            "Copenhague",
+            "college"
+          ],
+          [
+            "Espagne",
+            "Madrid",
+            "college"
+          ],
+          [
+            "Estonie",
+            "Tallinn",
+            "college"
+          ],
+          [
+            "Finlande",
+            "Helsinki",
+            "college"
+          ],
+          [
+            "France",
+            "Paris",
+            "college"
+          ],
+          [
+            "Grèce",
+            "Athènes",
+            "college"
+          ],
+          [
+            "Hongrie",
+            "Budapest",
+            "college"
+          ],
+          [
+            "Irlande",
+            "Dublin",
+            "college"
+          ],
+          [
+            "Islande",
+            "Reykjavik",
+            "college"
+          ],
+          [
+            "Italie",
+            "Rome",
+            "college"
+          ],
+          [
+            "Lettonie",
+            "Riga",
+            "college"
+          ],
+          [
+            "Liechtenstein",
+            "Vaduz",
+            "college"
+          ],
+          [
+            "Lituanie",
+            "Vilnius",
+            "college"
+          ],
+          [
+            "Luxembourg",
+            "Luxembourg",
+            "college"
+          ],
+          [
+            "Macédoine du Nord",
+            "Skopje",
+            "college"
+          ],
+          [
+            "Malte",
+            "La Valette",
+            "college"
+          ],
+          [
+            "République de Moldova",
+            "Chișinău",
+            "college"
+          ],
+          [
+            "Monaco",
+            "Monaco",
+            "college"
+          ],
+          [
+            "Monténégro",
+            "Podgorica",
+            "college"
+          ],
+          [
+            "Norvège",
+            "Oslo",
+            "college"
+          ],
+          [
+            "Pays-Bas",
+            "Amsterdam (capitale), La Haye (siège du gouvernement)",
+            "college"
+          ],
+          [
+            "Pologne",
+            "Varsovie",
+            "college"
+          ],
+          [
+            "Portugal",
+            "Lisbonne",
+            "college"
+          ],
+          [
+            "Tchéquie",
+            "Prague",
+            "college"
+          ],
+          [
+            "Roumanie",
+            "Bucarest",
+            "college"
+          ],
+          [
+            "Royaume-Uni de Grande-Bretagne et d'Irlande du Nord",
+            "Londres",
+            "college"
+          ],
+          [
+            "Fédération de Russie",
+            "Moscou",
+            "college"
+          ],
+          [
+            "Saint-Marin",
+            "Saint-Marin",
+            "college"
+          ],
+          [
+            "Serbie",
+            "Belgrade",
+            "college"
+          ],
+          [
+            "Slovaquie",
+            "Bratislava",
+            "college"
+          ],
+          [
+            "Slovénie",
+            "Ljubljana",
+            "college"
+          ],
+          [
+            "Suède",
+            "Stockholm",
+            "college"
+          ],
+          [
+            "Suisse",
+            "Berne",
+            "college"
+          ],
+          [
+            "Ukraine",
+            "Kiev",
+            "college"
+          ]
         ]
       },
       {
-        name: "Océanie",
-        cards: [
-          ["Australie", "Canberra"],
-          ["Fidji", "Suva"],
-          ["Îles Marshall", "Majuro"],
-          ["Îles Salomon", "Honiara"],
-          ["Kiribati", "Tarawa"],
-          ["Micronésie (États fédérés de)", "Palikir"],
-          ["Naoero", "Yaren (de facto)"],
-          ["Nouvelle-Zélande", "Wellington"],
-          ["Palaos", "Ngerulmud"],
-          ["Papouasie-Nouvelle-Guinée", "Port-Moresby"],
-          ["Samoa", "Apia"],
-          ["Tonga", "Nuku'alofa"],
-          ["Tuvalu", "Funafuti"],
-          ["Vanuatu", "Port-Vila"]
+        "name": "Océanie",
+        "cards": [
+          [
+            "Australie",
+            "Canberra",
+            "lycee"
+          ],
+          [
+            "Fidji",
+            "Suva",
+            "lycee"
+          ],
+          [
+            "Îles Marshall",
+            "Majuro",
+            "lycee"
+          ],
+          [
+            "Îles Salomon",
+            "Honiara",
+            "lycee"
+          ],
+          [
+            "Kiribati",
+            "Tarawa",
+            "lycee"
+          ],
+          [
+            "Micronésie (États fédérés de)",
+            "Palikir",
+            "lycee"
+          ],
+          [
+            "Naoero",
+            "Yaren (de facto)",
+            "lycee"
+          ],
+          [
+            "Nouvelle-Zélande",
+            "Wellington",
+            "lycee"
+          ],
+          [
+            "Palaos",
+            "Ngerulmud",
+            "lycee"
+          ],
+          [
+            "Papouasie-Nouvelle-Guinée",
+            "Port-Moresby",
+            "lycee"
+          ],
+          [
+            "Samoa",
+            "Apia",
+            "lycee"
+          ],
+          [
+            "Tonga",
+            "Nuku'alofa",
+            "lycee"
+          ],
+          [
+            "Tuvalu",
+            "Funafuti",
+            "lycee"
+          ],
+          [
+            "Vanuatu",
+            "Port-Vila",
+            "lycee"
+          ]
         ]
       }
     ]

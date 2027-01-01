@@ -33,12 +33,12 @@ function flashcards () {
         orphans.forEach(c => { c.deckId = deck.id })
       }
       // Version payante : ajoute les decks préremplis et les met à jour.
-      const PRESETS_VERSION = 9
+      const PRESETS_VERSION = 10
       if (typeof PRELOADED_DECKS !== 'undefined' && (this.data.presets || 0) < PRESETS_VERSION) {
         const base = Date.now()
         let n = 0
-        const addCards = (deckId, cards) => cards.forEach(([front, back]) => {
-          this.data.cards.push({ id: base + n++, deckId, front, back, due: 0, interval: 0, ease: 2.5, reps: 0 })
+        const addCards = (deckId, cards) => cards.forEach(([front, back, level]) => {
+          this.data.cards.push({ id: base + n++, deckId, front, back, level: level || null, due: 0, interval: 0, ease: 2.5, reps: 0 })
         })
         const addPreset = preset => {
           const deck = { id: base + n++, name: preset.name, subject: preset.subject || '', preset: true }
@@ -68,7 +68,7 @@ function flashcards () {
 
     get currentDeck () { return this.data.decks.find(d => d.id === this.currentDeckId) },
     get parentDeck () { return this.currentDeck && this.currentDeck.parentId ? this.data.decks.find(d => d.id === this.currentDeck.parentId) : null },
-    get topDecks () { return this.data.decks.filter(d => !d.parentId) },
+    get topDecks () { return this.data.decks.filter(d => !d.parentId && (!d.preset || this.cardsOf(d).length > 0)) },
     get userDecks () { return this.topDecks.filter(d => !d.preset) },
     get presetDecks () { return this.topDecks.filter(d => d.preset) },
     get filteredUserDecks () { return this.filterDecks(this.userDecks) },
@@ -93,7 +93,7 @@ function flashcards () {
     },
 
     visibleSubdecks (deck) {
-      const subs = this.subdecksOf(deck)
+      const subs = this.availableSubdecks(deck)
       if (!subs.length) return []
       const q = this.deckSearch.trim().toLowerCase()
       if (!q || deck.name.toLowerCase().includes(q)) return subs
@@ -117,15 +117,16 @@ function flashcards () {
         return subject === this.subjectFilter
       })
     },
-    get subdecks () { return this.currentDeck ? this.subdecksOf(this.currentDeck) : [] },
+    get subdecks () { return this.currentDeck ? this.availableSubdecks(this.currentDeck) : [] },
     get deckCards () { return this.currentDeck ? this.directCards(this.currentDeck) : [] },
     get dueCount () { return this.currentDeck ? this.cardsOf(this.currentDeck).filter(c => c.due <= Date.now()).length : 0 },
     get current () { return this.data.cards.find(c => c.id === this.queue[0]) },
     get question () { return !this.current ? '' : this.reverse ? this.current.back : this.current.front },
     get answer () { return !this.current ? '' : this.reverse ? this.current.front : this.current.back },
 
-    directCards (deck) { return this.data.cards.filter(c => c.deckId === deck.id) },
+    directCards (deck) { return this.data.cards.filter(c => c.deckId === deck.id && (!c.level || c.level === LEVEL || c.level === 'both')) },
     subdecksOf (deck) { return this.data.decks.filter(d => d.parentId === deck.id) },
+    availableSubdecks (deck) { return this.subdecksOf(deck).filter(sub => !sub.preset || this.cardsOf(sub).length > 0) },
     cardsOf (deck) {
       return this.directCards(deck).concat(
         ...this.subdecksOf(deck).map(sub => this.cardsOf(sub))
