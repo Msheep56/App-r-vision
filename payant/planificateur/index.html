@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="StudyMaster Pro">
+  <title>Planificateur de révision - StudyMaster Pro</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" href="../favicon-pro.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../icon-pro-192x192.png">
+  <link rel="stylesheet" href="../core.css">
+  <script src="../core.js"></script>
+  <script src="./index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://unpkg.com/alpinejs" defer></script>
+</head>
+<body x-data="planificateur()">
+  <main>
+    <p class="mt-6"><a href="../" class="no-underline text-xl">← StudyMaster Pro</a></p>
+    <h1 class="center">Planificateur de révision</h1>
+
+    <label class="block mt-6"><span class="dim">Date de l'examen</span>
+      <input type="date" x-model="examDate" x-on:change="change()">
+    </label>
+
+    <h2>Matières à réviser</h2>
+    <div class="flex gap-2 text-sm">
+      <button type="button" class="flex-1" x-on:click="selectAll()">Tout sélectionner</button>
+      <button type="button" class="flex-1" x-on:click="clearAll()">Tout désélectionner</button>
+    </div>
+    <div class="grid grid-cols-2 gap-1 mt-3 text-sm">
+      <template x-for="s in subjects" :key="s">
+        <label class="flex items-center gap-2">
+          <input type="checkbox" class="w-auto" :value="s" x-model="selected" x-on:change="save()">
+          <span x-text="subjectLabel(s)"></span>
+        </label>
+      </template>
+    </div>
+
+    <button class="w-full mt-4" x-on:click="generate()">Générer le planning</button>
+    <p x-show="error" x-text="error" class="text-sm mt-3" role="alert"></p>
+
+    <template x-if="plan.length">
+      <div class="mt-8">
+        <h2>Planning jusqu'au <span x-text="formatDate(examDate)"></span></h2>
+        <p class="dim text-sm" x-text="daysLabel"></p>
+        <template x-for="day in plan" :key="day.date">
+          <div class="flex items-center gap-3 py-2 border-b border-[var(--line)]">
+            <span class="dim text-sm flex-1" x-text="formatDay(day.date)"></span>
+            <span class="text-sm" x-text="subjectLabel(day.subject)"></span>
+          </div>
+        </template>
+      </div>
+    </template>
+
+    <p x-show="!plan.length && !error" class="dim mt-6">Aucun planning pour l'instant. Choisis une date et des matières puis génère ton planning.</p>
+  </main>
+</body>
+</html>

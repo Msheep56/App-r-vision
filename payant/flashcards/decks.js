@@ -3,6 +3,7 @@
 const PRELOADED_DECKS = [
   {
     name: "Mathématiques",
+    subject: "Mathématiques",
     subdecks: [
       {
         name: "Théorèmes",
@@ -67,6 +68,7 @@ const PRELOADED_DECKS = [
   },
   {
     name: "Français",
+    subject: "Français",
     subdecks: [
       {
         name: "Figures de style",
@@ -130,6 +132,7 @@ const PRELOADED_DECKS = [
   },
   {
     name: "Histoire-Géographie",
+    subject: "Histoire-Géographie",
     subdecks: [
       {
         name: "Histoire",
@@ -190,6 +193,7 @@ const PRELOADED_DECKS = [
   },
   {
     name: "Anglais",
+    subject: "Anglais",
     subdecks: [
       {
         name: "Verbes irréguliers",
@@ -362,6 +366,7 @@ const PRELOADED_DECKS = [
   },
   {
     name: "SVT",
+    subject: "SVT",
     subdecks: [
       {
         name: "Biologie",
@@ -420,6 +425,7 @@ const PRELOADED_DECKS = [
   },
   {
     name: "Physique-Chimie",
+    subject: "Physique-Chimie",
     subdecks: [
       {
         name: "Physique",
@@ -604,6 +610,7 @@ const PRELOADED_DECKS = [
   },
   {
     name: "Capitales",
+    subject: "Histoire-Géographie",
     subdecks: [
       {
         name: "Afrique",

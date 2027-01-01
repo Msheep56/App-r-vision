@@ -7,6 +7,10 @@ function flashcards () {
     data: store.get('flashcards', { decks: [], cards: [] }),
     mode: 'decks', // decks | deck | review
     deckName: '',
+    deckSubject: '',
+    deckSearch: '',
+    subjectFilter: 'all',
+    subjects: STUDY_SUBJECTS,
     currentDeckId: null,
     form: { id: null, front: '', back: '' },
     imageTarget: null, // front | back | null
@@ -39,6 +43,18 @@ function flashcards () {
     },
 
     get currentDeck () { return this.data.decks.find(d => d.id === this.currentDeckId) },
+    get filteredDecks () { return this.filterDecks(this.data.decks) },
+
+    filterDecks (decks) {
+      const q = this.deckSearch.trim().toLowerCase()
+      return decks.filter(d => {
+        if (q && !d.name.toLowerCase().includes(q)) return false
+        const subject = d.subject || ''
+        if (this.subjectFilter === 'all') return true
+        if (this.subjectFilter === 'none') return !subject
+        return subject === this.subjectFilter
+      })
+    },
     get deckCards () { return this.currentDeck ? this.cardsOf(this.currentDeck) : [] },
     get dueCount () { return this.deckCards.filter(c => c.due <= Date.now()).length },
     get current () { return this.data.cards.find(c => c.id === this.queue[0]) },
@@ -68,9 +84,10 @@ function flashcards () {
     addDeck () {
       const name = this.deckName.trim()
       if (!name) return
-      const deck = { id: Date.now(), name }
+      const deck = { id: Date.now(), name, subject: this.deckSubject }
       this.data.decks.push(deck)
       this.deckName = ''
+      this.deckSubject = ''
       document.activeElement.blur() // closes the phone keyboard
       this.open(deck)
     },

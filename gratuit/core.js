@@ -71,6 +71,39 @@ const LANG = store.get('lang', 'fr') === 'en' ? 'en' : 'fr'
 const EN = {
   // Accueil
   'Réviser': 'Review',
+  'Rechercher un deck': 'Search decks',
+  'Toutes les matières': 'All subjects',
+  'Sans matière': 'No subject',
+  'Matière': 'Subject',
+  "Aucun deck ne correspond à ta recherche.": 'No decks match your search.',
+  'Aucun résultat.': 'No results.',
+  'Planificateur de révision': 'Revision planner',
+  'Planificateur de révision - StudyMaster': 'Revision planner - StudyMaster',
+  'Planificateur de révision - StudyMaster Pro': 'Revision planner - StudyMaster Pro',
+
+  'Pomodoro': 'Pomodoro',
+  'Travail': 'Focus',
+  'Repos': 'Break',
+  "Travail terminé, place à la pause !": 'Focus session done, time for a break!',
+  "Pause terminée, prêt pour un nouveau cycle.": 'Break over, ready for a new cycle.',
+  "Sessions aujourd'hui": "Today's sessions",
+  "Temps de travail aujourd'hui": "Focus time today",
+  'Total': 'Total',
+  'Sessions': 'Sessions',
+  'Aucune session terminée pour l\'instant.': 'No completed session yet.',
+  'Cycle : 25 min de travail, 5 min de pause.': 'Cycle: 25 min focus, 5 min break.',
+  "Date de l'examen": 'Exam date',
+  'Matières à réviser': 'Subjects to revise',
+  'Tout sélectionner': 'Select all',
+  'Tout désélectionner': 'Deselect all',
+  'Générer le planning': 'Generate schedule',
+  "Choisis une date d'examen.": 'Choose an exam date.',
+  "La date d'examen doit être dans le futur.": 'The exam date must be in the future.',
+  'Choisis au moins une matière.': 'Choose at least one subject.',
+  "Planning jusqu'au": 'Schedule until',
+  "Aucun planning pour l'instant. Choisis une date et des matières puis génère ton planning.": "No schedule yet. Choose an exam date and subjects, then generate your schedule.",
+  "Aujourd'hui": 'Today',
+  'Demain': 'Tomorrow',
   'Fiches de révision': 'Revision sheets',
   'Compte à rebours': 'Countdown',
   'Installer sur mobile': 'Install on mobile',
@@ -211,6 +244,28 @@ const EN = {
 
 function t (fr) {
   return LANG === 'en' && EN[fr] ? EN[fr] : fr
+}
+
+
+// Matières scolaires communes (fiches, decks, planificateur).
+var STUDY_SUBJECTS = [
+  'Français', 'Mathématiques', 'Histoire-Géographie', 'EMC', 'Philosophie', 'Anglais',
+  'Espagnol', 'Allemand', 'Italien', 'Latin', 'Grec ancien', 'SVT', 'Physique-Chimie',
+  "Sciences de l'ingénieur", 'Enseignement scientifique', 'SNT', 'NSI / Informatique',
+  'Technologie', 'SES', 'Économie', 'Droit', 'Arts plastiques', 'Éducation musicale', 'EPS', 'Autre'
+]
+var SUBJECTS_EN = {
+  'Français': 'French', 'Mathématiques': 'Mathematics', 'Histoire-Géographie': 'History-Geography',
+  'EMC': 'Civic education', 'Philosophie': 'Philosophy', 'Anglais': 'English', 'Espagnol': 'Spanish',
+  'Allemand': 'German', 'Italien': 'Italian', 'Latin': 'Latin', 'Grec ancien': 'Ancient Greek',
+  'SVT': 'Biology-Geology', 'Physique-Chimie': 'Physics-Chemistry',
+  "Sciences de l'ingénieur": 'Engineering science', 'Enseignement scientifique': 'Scientific education',
+  'SNT': 'Digital sciences', 'NSI / Informatique': 'Computer science', 'Technologie': 'Technology',
+  'SES': 'Economics-Sociology', 'Économie': 'Economics', 'Droit': 'Law', 'Arts plastiques': 'Visual arts',
+  'Éducation musicale': 'Music', 'EPS': 'PE', 'Autre': 'Other'
+}
+function subjectLabel (subject) {
+  return LANG === 'en' ? (SUBJECTS_EN[subject] || subject) : subject
 }
 
 function setLang (lang) {
