@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="StudyMaster">
+  <title>Timer - StudyMaster</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../icon-192x192.png">
+  <link rel="stylesheet" href="../core.css">
+  <script src="../core.js"></script>
+  <script src="./index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://unpkg.com/alpinejs" defer></script>
+</head>
+<body x-data="timer()">
+  <main>
+    <p class="mt-6"><a href="../" class="no-underline text-xl">← StudyMaster</a></p>
+    <h1 class="center">Timer</h1>
+
+    <div class="text-6xl text-center tabular-nums my-10" x-text="display"></div>
+
+    <div class="flex gap-3">
+      <button class="flex-1" x-on:click="running ? stop() : start()" x-text="running ? 'Pause' : 'Démarrer'"></button>
+      <button x-on:click="reset()" :disabled="!elapsed && !running" class="disabled:opacity-40">Réinitialiser</button>
+    </div>
+    <p class="dim text-sm text-center mt-4">Le timer s'arrête automatiquement si tu quittes l'application.</p>
+  </main>
+</body>
+</html>
