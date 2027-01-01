@@ -42,7 +42,7 @@ function fiches () {
     init () {
       if (!this.data.sheets) this.data.sheets = []
       // Version payante : ajoute les fiches préremplies sans toucher aux fiches de l'utilisateur.
-      const PRELOADED_SHEETS_VERSION = 7
+      const PRELOADED_SHEETS_VERSION = 8
       if (typeof PRELOADED_SHEETS !== 'undefined' && (this.data.sheetsVersion || 0) < PRELOADED_SHEETS_VERSION) {
         const base = Date.now()
         const userSheets = this.data.sheets.filter(s => !s.preset)

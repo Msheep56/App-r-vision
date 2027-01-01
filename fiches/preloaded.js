@@ -2119,5 +2119,390 @@ const PRELOADED_SHEETS = [
     "level": "lycee",
     "year": "2nde",
     "content": "EXPRIMER UNE IDÉE AVEC SON CORPS\nUtiliser le corps, le regard, les gestes et le rythme pour créer un message ou une émotion.\nExplorer différentes qualités de mouvement (lent, rapide, ample, sec, fluide).\n\nCRÉATION COLLECTIVE\nImproviser, composer une chorégraphie ou une performance.\nSynchronisation avec le groupe et la musique, occupation de l'espace.\n\nREGARD ET RÉCEPTION\nPrésenter sa création devant un public, donner et recevoir un avis constructif."
+  },
+  {
+    "title": "1re · La poésie du Moyen Âge au XVIIIe siècle",
+    "subject": "Français",
+    "level": "lycee",
+    "year": "1re",
+    "content": "FORMES ET COURANTS\nMoyen Âge : chansons de geste, poésie lyrique des troubadours et trouvères.\nRenaissance : poésie amoureuse et savante (Ronsard, Du Bellay, la Pléiade).\nBaroque (fin XVIe–XVIIe) : mouvements, métamorphoses, illusion, goût de l'éphémère.\nClassicisme (XVIIe) : ordre, mesure, clarté, imitation des Anciens (Boileau, Racine).\n\nPROCÉDÉS\nVers réguliers, rimes, sonorités, figures de style, images, registres lyrique et satirique.\nLa poésie sert à célébrer, émouvoir, louer, blâmer ou méditer."
+  },
+  {
+    "title": "1re · La littérature d'idées du XVIe au XVIIIe siècle",
+    "subject": "Français",
+    "level": "lycee",
+    "year": "1re",
+    "content": "HUMANISME (XVIe)\nConfiance dans l'homme et la raison, retour aux textes antiques, goût du savoir.\nAuteurs : Rabelais, Montaigne, Érasme.\n\nLUMIÈRES (XVIIIe)\nCritique de l'absolutisme et des préjugés, défense de la tolérance et de la liberté de penser.\nVoltaire, Rousseau, Montesquieu, Diderot et l'Encyclopédie.\n\nFORMES ARGUMENTATIVES\nEssai, lettre philosophique, conte philosophique, dialogue, pamphlet, satire.\nProcédés : ironie, argumentation indirecte, apologue, exemples historiques."
+  },
+  {
+    "title": "1re · Le roman du Moyen Âge au XXIe siècle",
+    "subject": "Français",
+    "level": "lycee",
+    "year": "1re",
+    "content": "ÉVOLUTION DU ROMAN\nMoyen Âge : roman de chevalerie (quête, merveilleux).\nXIXe : réalisme et naturalisme (Balzac, Flaubert, Zola) ; roman d'aventures.\nXXe–XXIe : renouvellement des formes (Proust, Céline, Camus, romans contemporains).\n\nPERSONNAGE ET POINT DE VUE\nHéros, anti-héros, narrateur omniscient, focalisation interne ou externe.\nLe roman explore la société, la psychologie et l'écriture.\n\nANALYSE\nÉtudier l'incipit, la description, le dialogue, la construction du personnage et la visée du récit."
+  },
+  {
+    "title": "1re · Le théâtre du XVIIe au XXIe siècle",
+    "subject": "Français",
+    "level": "lycee",
+    "year": "1re",
+    "content": "TRAGÉDIE ET COMÉDIE\nTragédie : fatalité, personnages nobles, catharsis, registre soutenu.\nComédie : ridicules, satire sociale, rire, dénouement heureux.\nLe classicisme impose : unité de temps, de lieu, d'action, vraisemblance, bienséance.\n\nTHÉÂTRE MODERNE ET CONTEMPORAIN\nDrame romantique (Hugo), théâtre de l'absurde (Beckett, Ionesco), théâtre engagé (Brecht).\nLa mise en scène et les didascalies prennent une grande importance.\n\nOUTILS D'ANALYSE\nRépliques, monologues, apartés, didascalies, quiproquo, double énonciation."
+  },
+  {
+    "title": "1re · Méthode du commentaire de texte",
+    "subject": "Français",
+    "level": "lycee",
+    "year": "1re",
+    "content": "ÉTAPES\n1. Lire plusieurs fois le texte et repérer l'idée principale.\n2. Analyser les procédés : figures de style, champs lexicaux, temps, rythme, sonorités, point de vue, registre.\n3. Construire un plan en deux ou trois axes qui suit le mouvement du texte.\n4. Rédiger une introduction, un développement organisé et une conclusion.\n\nINTRODUCTION\nPrésenter le texte (auteur, œuvre, date, genre), situer le passage, dégager la problématique et annoncer les axes.\n\nDÉVELOPPEMENT\nChaque partie comporte des citations précises analysées et reliées à un effet de sens.\nÉviter la paraphrase et le simple repérage sans interprétation."
+  },
+  {
+    "title": "1re · Méthode de la dissertation littéraire",
+    "subject": "Français",
+    "level": "lycee",
+    "year": "1re",
+    "content": "ANALYSER LE SUJET\nRepérer les mots-clés, le type de question (citation, jugement à discuter), formuler une problématique.\n\nCONSTRUIRE UN PLAN\nPlan dialectique : thèse → antithèse → synthèse.\nPlan thématique : plusieurs aspects du sujet.\nChaque partie contient des sous-parties avec arguments et exemples précis.\n\nRÉDIGER\nIntroduction : accroche, analyse des termes, problématique, annonce du plan.\nDéveloppement : idée → argument → exemple littéraire analysé.\nConclusion : réponse claire à la problématique et ouverture.\nTransitions entre les parties."
+  },
+  {
+    "title": "1re · Second degré : polynômes et équations",
+    "subject": "Mathématiques",
+    "level": "lycee",
+    "year": "1re",
+    "content": "TRINÔME DU SECOND DEGRÉ\nf(x) = ax² + bx + c (a ≠ 0).\nDiscriminant : Δ = b² − 4ac.\n\nRACINES\nSi Δ > 0 : deux racines x₁ = (−b − √Δ)/(2a) et x₂ = (−b + √Δ)/(2a).\nSi Δ = 0 : une racine double x = −b/(2a).\nSi Δ < 0 : aucune racine réelle.\n\nSIGNE ET FORME CANONIQUE\nForme canonique : a(x − α)² + β avec α = −b/(2a).\nSigne : du signe de a à l'extérieur des racines, signe contraire entre les racines.\nLe sommet de la parabole est (α ; β)."
+  },
+  {
+    "title": "1re · Suites numériques",
+    "subject": "Mathématiques",
+    "level": "lycee",
+    "year": "1re",
+    "content": "SUITES ARITHMÉTIQUES\nuₙ₊₁ = uₙ + r ; terme général uₙ = u₀ + n r.\nSomme des n premiers termes : S = (n+1)(u₀ + uₙ)/2 (de 0 à n).\n\nSUITES GÉOMÉTRIQUES\nuₙ₊₁ = q uₙ ; terme général uₙ = u₀ × qⁿ.\nSomme : S = u₀ × (1 − q^(n+1))/(1 − q) si q ≠ 1.\n\nVARIATIONS\nÉtudier le signe de uₙ₊₁ − uₙ (ou comparer uₙ₊₁/uₙ à 1 si uₙ > 0).\nSens donnés par r pour une suite arithmétique, par q pour une suite géométrique."
+  },
+  {
+    "title": "1re · Dérivation et applications",
+    "subject": "Mathématiques",
+    "level": "lycee",
+    "year": "1re",
+    "content": "NOMBRE DÉRIVÉ\nf'(a) = lim (f(a+h) − f(a))/h quand h → 0.\nf'(a) est le coefficient directeur de la tangente à la courbe en a.\nÉquation de la tangente : y = f'(a)(x − a) + f(a).\n\nFORMULES\n(xⁿ)' = n xⁿ⁻¹ ; (√x)' = 1/(2√x) ; (1/x)' = −1/x² ; (eˣ)' = eˣ.\n(u+v)' = u'+v' ; (uv)' = u'v + uv' ; (u/v)' = (u'v − uv')/v² ; (u(v))' = u'(v) × v'.\n\nVARIATIONS\nLe signe de f' donne les variations de f ; les changements de signe donnent les extremums."
+  },
+  {
+    "title": "1re · Fonction exponentielle",
+    "subject": "Mathématiques",
+    "level": "lycee",
+    "year": "1re",
+    "content": "DÉFINITION\nLa fonction exponentielle est l'unique fonction f dérivable telle que f' = f et f(0) = 1.\nNotation exp(x) ou eˣ.\n\nPROPRIÉTÉS\ne^(a+b) = eᵃ × eᵇ ; e^(−a) = 1/eᵃ ; (eᵃ)ⁿ = e^(na).\ne⁰ = 1 ; eˣ > 0 pour tout réel x.\nLa fonction exp est strictement croissante sur ℝ.\nln(eˣ) = x et e^(ln x) = x pour x > 0.\n\nLIMITES ET DÉRIVÉE\nlim (x→+∞) eˣ = +∞ ; lim (x→−∞) eˣ = 0.\n(e^u)' = u' e^u."
+  },
+  {
+    "title": "1re · Trigonométrie et produit scalaire",
+    "subject": "Mathématiques",
+    "level": "lycee",
+    "year": "1re",
+    "content": "CERCLE TRIGONOMÉTRIQUE\ncos²θ + sin²θ = 1 ; tan θ = sin θ / cos θ.\nValeurs remarquables : 0, π/6, π/4, π/3, π/2.\nFormules d'addition : cos(a+b) = cos a cos b − sin a sin b ; sin(a+b) = sin a cos b + cos a sin b.\n\nPRODUIT SCALAIRE\nu · v = x x' + y y' = ||u|| ||v|| cos(u,v).\nSi u · v = 0, les vecteurs sont orthogonaux."
+  },
+  {
+    "title": "1re · Probabilités et statistiques",
+    "subject": "Mathématiques",
+    "level": "lycee",
+    "year": "1re",
+    "content": "PROBABILITÉS CONDITIONNELLES\nP(A | B) = P(A ∩ B) / P(B) si P(B) ≠ 0.\nP(A ∩ B) = P(B) × P(A | B).\nArbre pondéré : on multiplie les probabilités le long d'un chemin, on additionne les chemins.\n\nINDÉPENDANCE\nA et B sont indépendants si P(A ∩ B) = P(A) × P(B) (ou P(A | B) = P(A)).\n\nSTATISTIQUES\nÉtudier les séries : moyenne, médiane, quartiles, écart interquartile, diagramme en boîte.\nComparer deux séries et interpréter la dispersion."
+  },
+  {
+    "title": "1re · L'Europe face aux révolutions (1789-1848)",
+    "subject": "Histoire-Géographie",
+    "level": "lycee",
+    "year": "1re",
+    "content": "RÉVOLUTION FRANÇAISE ET EMPIRE\n1789 : Déclaration des droits de l'homme et du citoyen ; abolition des privilèges.\n1792 : République ; 1793–1794 : Terreur ; 1799 : coup d'État de Bonaparte.\n1804 : Code civil et Empire ; 1815 : chute de Napoléon.\n\nLE PRINTEMPS DES PEUPLES (1848)\nVague de révolutions en Europe contre les monarchies absolues ; revendications nationales et libérales.\nÉchec relatif mais diffusion des idées de liberté et de nation.\nHéritages : droits civiques, souveraineté nationale, nation."
+  },
+  {
+    "title": "1re · La France dans l'entre-deux-guerres",
+    "subject": "Histoire-Géographie",
+    "level": "lycee",
+    "year": "1re",
+    "content": "UNE FRANCE FRAGILISÉE\nSortie de la Première Guerre mondiale meurtrie (environ 1,4 million de morts), endettée.\nReconstruction économique, mais crises politiques et sociales.\n\nCRISE ET TENSIONS\nCrise de 1929, montée des ligues d'extrême droite, crises économiques et sociales.\nFront populaire (1936) : Léon Blum, accords Matignon (congés payés, semaine de 40 h, augmentation des salaires).\nMontée des tensions internationales à la fin des années 1930 → Seconde Guerre mondiale."
+  },
+  {
+    "title": "1re · La Seconde Guerre mondiale et la reconstruction",
+    "subject": "Histoire-Géographie",
+    "level": "lycee",
+    "year": "1re",
+    "content": "LE CONFLIT (1939-1945)\n1er septembre 1939 : invasion de la Pologne. 1940 : débâcle française, régime de Vichy, appel du 18 juin de De Gaulle.\n1941 : entrée en guerre de l'URSS et des États-Unis. 1942–1943 : tournant (Stalingrad, Midway, El Alamein).\n6 juin 1944 : débarquement de Normandie. 8 mai 1945 : capitulation allemande.\n\nSHOAH ET BILAN\nGénocide des Juifs d'Europe (environ 6 millions de victimes), camps, ghettos.\nBilan humain et matériel colossal ; première utilisation de la bombe atomique (Hiroshima, Nagasaki).\nReconstruction : ONU (1945), Plan Marshall, construction européenne."
+  },
+  {
+    "title": "1re · Le monde depuis 1945 : guerre froide et décolonisation",
+    "subject": "Histoire-Géographie",
+    "level": "lycee",
+    "year": "1re",
+    "content": "LA GUERRE FROIDE (1947-1991)\nAffrontement indirect entre les États-Unis et l'URSS : blocs, endiguement, course aux armements.\n1948–1949 : blocus de Berlin ; 1961 : mur de Berlin ; 1962 : crise des missiles de Cuba.\n1989 : chute du mur ; 1991 : fin de l'URSS.\n\nDÉCOLONISATION ET TIERS-MONDE\n1947 : indépendance de l'Inde ; 1955 : conférence de Bandung ; 1960 : indépendances africaines.\nGuerre d'Algérie (1954-1962), accords d'Évian.\nÉmergence du tiers-monde et du mouvement des non-alignés."
+  },
+  {
+    "title": "1re · La métropolisation et les villes",
+    "subject": "Histoire-Géographie",
+    "level": "lycee",
+    "year": "1re",
+    "content": "MÉTROPOLISATION\nConcentration croissante des populations, des activités et des fonctions de commandement dans les grandes villes.\nLes métropoles mondiales (New York, Londres, Tokyo, Paris...) sont connectées entre elles.\n\nORGANISATION DES VILLES\nCentre d'affaires, quartiers résidentiels, quartiers populaires, périphéries.\nÉtalement urbain et périurbanisation ; mobilités et transports.\nInégalités socio-spatiales et ségrégation.\n\nENJEUX\nDéveloppement durable, logement, transports, qualité de vie, artificialisation des sols."
+  },
+  {
+    "title": "1re · Espaces productifs et flux mondialisés",
+    "subject": "Histoire-Géographie",
+    "level": "lycee",
+    "year": "1re",
+    "content": "LES ESPACES PRODUCTIFS\nAgriculture, industrie, services et tourisme organisent les territoires.\nLes activités se concentrent dans des pôles dynamiques (métropoles, littoraux, technopôles).\n\nFLUX ET ÉCHANGES\nMarchandises (porte-conteneurs), capitaux, informations et personnes.\nLes firmes transnationales organisent des chaînes de valeur mondiales.\nLes hubs (ports, aéroports, plateformes logistiques) captent les flux.\n\nINÉGALITÉS\nDes territoires intégrés et dynamiques face à des espaces périphériques ou en reconversion.\nDépendance aux marchés mondiaux et vulnérabilité aux crises."
+  },
+  {
+    "title": "1re · Environnement et développement durable",
+    "subject": "Histoire-Géographie",
+    "level": "lycee",
+    "year": "1re",
+    "content": "ENJEUX ENVIRONNEMENTAUX\nChangement climatique, perte de biodiversité, pollution, épuisement des ressources.\nLes activités humaines sont responsables de ces pressions.\n\nDÉVELOPPEMENT DURABLE\nConcilier croissance économique, justice sociale et protection de l'environnement.\nTransition écologique : énergies renouvelables, sobriété, économie circulaire, adaptation.\n\nACTEURS ET ÉCHELLES\nÉtats, collectivités, entreprises, citoyens, ONG, accords internationaux (COP, Accord de Paris 2015).\nLes solutions varient selon les territoires et les niveaux de développement."
+  },
+  {
+    "title": "1re · La bioéthique et le progrès scientifique",
+    "subject": "EMC",
+    "level": "lycee",
+    "year": "1re",
+    "content": "LES ENJEUX BIOÉTHIQUES\nLes progrès scientifiques (génétique, médecine, données de santé) posent des questions éthiques.\nBioéthique : réflexion sur les limites et les valeurs dans les pratiques médicales et biologiques.\n\nLE CADRE FRANÇAIS\nLois de bioéthique (révisées régulièrement) encadrent la recherche, le don d'organes, l'assistance médicale à la procréation, la génétique.\nLe Comité consultatif national d'éthique (CCNE) donne des avis.\n\nDÉBAT CITOYEN\nLes choix bioéthiques concernent toute la société : information, débat public, participation citoyenne."
+  },
+  {
+    "title": "1re · Égalité entre les femmes et les hommes",
+    "subject": "EMC",
+    "level": "lycee",
+    "year": "1re",
+    "content": "UNE LONGUE LUTTE\nDroit de vote des femmes (1944), contraception (1967), IVG (1975), parité en politique (loi de 2000).\nL'égalité est un principe constitutionnel.\n\nINÉGALITÉS PERSISTANTES\nÉcarts de salaires, plafond de verre, répartition des tâches domestiques, violences sexistes et sexuelles.\n\nAGIR\nLois et sanctions, éducation à l'égalité, associations, campagnes de sensibilisation.\nLe sexisme et les stéréotypes se combattent dès l'école et dans les médias."
+  },
+  {
+    "title": "1re · Protection de l'environnement et citoyenneté",
+    "subject": "EMC",
+    "level": "lycee",
+    "year": "1re",
+    "content": "UN ENJEU PLANÉTAIRE\nChangement climatique, pollution, biodiversité, ressources.\nLa protection de l'environnement est une responsabilité individuelle et collective.\n\nCADRE JURIDIQUE ET POLITIQUE\nCharte de l'environnement (2005), lois sur la transition énergétique, accords internationaux.\nLe principe pollueur-payeur et le principe de précaution.\n\nAGIR EN CITOYEN\nRéduire son empreinte, trier, consommer responsable, s'engager dans une association, participer aux débats publics."
+  },
+  {
+    "title": "1re · Droits humains et solidarité internationale",
+    "subject": "EMC",
+    "level": "lycee",
+    "year": "1re",
+    "content": "DROITS HUMAINS\nDéclaration universelle des droits de l'homme (1948), Convention européenne des droits de l'homme.\nDroits civils, politiques, économiques, sociaux et culturels.\n\nORGANISATIONS INTERNATIONALES\nONU, Conseil de l'Europe, Cour européenne des droits de l'homme, ONG (Amnesty International, Médecins sans frontières...).\n\nSOLIDARITÉ INTERNATIONALE\nAide humanitaire, coopération au développement, justice internationale (CPI).\nAgir contre les inégalités mondiales et protéger les plus vulnérables."
+  },
+  {
+    "title": "1re · Present perfect et past perfect approfondis",
+    "subject": "Anglais",
+    "level": "lycee",
+    "year": "1re",
+    "content": "PRESENT PERFECT SIMPLE ET CONTINUOUS\nSimple : expérience, bilan, résultat présent.\nContinuous : action commencée dans le passé qui continue ou vient de s'arrêter, insistance sur la durée.\nI have been working here for two years.\n\nPAST PERFECT ET PAST PERFECT CONTINUOUS\nPast perfect : action antérieure à une autre action passée.\nPast perfect continuous : insiste sur la durée ou la continuité d'une action antérieure.\nShe had been waiting for an hour when the bus finally arrived.\n\nMARQUEURS\nfor, since, ago, by the time, when, already, yet, ever, never."
+  },
+  {
+    "title": "1re · Modaux et modalisation",
+    "subject": "Anglais",
+    "level": "lycee",
+    "year": "1re",
+    "content": "LES MODAUX\ncan/could, may/might, must, should, ought to, will/would, shall.\nIls expriment capacité, permission, probabilité, obligation, conseil, prévision.\n\nDEGRÉS DE CERTITUDE\nHe must be ill (très probable) ; he may/might be ill (possible) ; he can't be ill (impossible).\nShould + have + participe passé : regret ou reproche (You should have called me).\n\nMODALISATION AVEC LES ADVERBES\nperhaps, probably, certainly, obviously, definitely, likely.\nIt will probably rain tomorrow."
+  },
+  {
+    "title": "1re · Voix passive et discours indirect",
+    "subject": "Anglais",
+    "level": "lycee",
+    "year": "1re",
+    "content": "PASSIVE VOICE\nbe + participe passé au temps voulu (+ by + agent).\nThe speech was given by the president. The results will be announced tomorrow.\nOn utilise le passif quand l'agent est inconnu ou sans importance.\n\nREPORTED SPEECH\nBackshift : present → past ; present perfect/past simple → past perfect ; will → would ; can → could ; must → had to.\nQuestions rapportées : ordre affirmatif.\nOrdres rapportés : tell someone to do / not to do.\nHe told me to wait."
+  },
+  {
+    "title": "1re · Propositions relatives et phrase complexe",
+    "subject": "Anglais",
+    "level": "lycee",
+    "year": "1re",
+    "content": "RELATIVE CLAUSES\nwho (personne), which (chose), whose (possession), where (lieu), when (temps), that.\nDefining : information essentielle, sans virgules.\nNon-defining : information supplémentaire, entre virgules.\nThe book which I bought yesterday is fascinating.\n\nLIENS LOGIQUES\nalthough, even though, whereas, while, because, since, as, so that (but), in order to.\nConnecteurs de cause, conséquence, but, opposition, concession.\n\nSTRUCTURES\nIt is important that... ; I wish I were... ; so + adjectif + that."
+  },
+  {
+    "title": "1re · Argumenter et débattre",
+    "subject": "Anglais",
+    "level": "lycee",
+    "year": "1re",
+    "content": "EXPRESSIONS POUR ARGUMENTER\nIn my view, from my point of view, I strongly believe that...\nIt seems to me that... / On the contrary...\nFirst of all, secondly, finally, in addition, moreover, however, nevertheless.\n\nNUANCER\nIt is true that... but... ; although... ; despite + nom / in spite of + nom.\nOn the one hand... on the other hand...\n\nCONCLUSION\nTo sum up, in conclusion, all things considered, on balance.\nEx. : To sum up, both solutions have advantages, but I believe the first one is more sustainable."
+  },
+  {
+    "title": "1re · Société, environnement et technologies",
+    "subject": "Anglais",
+    "level": "lycee",
+    "year": "1re",
+    "content": "SOCIÉTÉ\nequality, diversity, poverty, inequality, social mobility, discrimination, human rights, citizenship.\nTo be aware of, to fight against, to struggle for, to raise awareness.\n\nENVIRONNEMENT\nclimate change, global warming, carbon footprint, renewable energy, deforestation, pollution, biodiversity.\nTo reduce, to recycle, to preserve, to protect, to adapt to.\nSustainable development, ecological transition.\n\nSCIENCES ET TECHNOLOGIES\ninnovation, research, artificial intelligence, data, privacy, ethical issues.\nTo develop, to improve, to replace, to depend on.\nEx. : Artificial intelligence raises important ethical questions."
+  },
+  {
+    "title": "1re · La Terre, les êtres vivants et l'énergie",
+    "subject": "SVT",
+    "level": "lycee",
+    "year": "1re",
+    "content": "FLUX D'ÉNERGIE\nLe soleil est la source d'énergie principale des écosystèmes.\nLes végétaux chlorophylliens captent l'énergie lumineuse et produisent de la matière organique (photosynthèse).\nLes autres êtres vivants consomment cette matière organique (respiration).\n\nCYCLE DE LA MATIÈRE\nLe carbone circule entre l'atmosphère, les êtres vivants, les sols et les océans.\nLes décomposeurs recyclent la matière morte.\nLes écosystèmes sont caractérisés par un flux d'énergie et des cycles de matière."
+  },
+  {
+    "title": "1re · Reproduction sexuée et brassage génétique",
+    "subject": "SVT",
+    "level": "lycee",
+    "year": "1re",
+    "content": "MÉIOSE\nDivision cellulaire qui produit des cellules reproductrices (gamètes) à moitié du nombre de chromosomes (23 chez l'humain).\nElle mélange les chromosomes et les allèles : brassage génétique.\n\nFÉCONDATION\nRéunion d'un spermatozoïde et d'un ovule : rétablit le nombre de chromosomes (46).\nLa diversité génétique de la descendance vient du brassage inter et intrachromosomique et de la fécondation aléatoire.\n\nCONSÉQUENCES\nChaque individu est génétiquement unique (sauf jumeaux monozygotes)."
+  },
+  {
+    "title": "1re · Le système immunitaire",
+    "subject": "SVT",
+    "level": "lycee",
+    "year": "1re",
+    "content": "RÉPONSE IMMUNITAIRE\nInnée : barrières naturelles puis réaction inflammatoire et phagocytose (rapide, non spécifique).\nAdaptative : lymphocytes T et B, production d'anticorps spécifiques, mémoire immunitaire.\nLa coopération entre les deux réponses assure la défense de l'organisme.\n\nVACCINATION\nStimulation de la mémoire immunitaire avec un antigène inoffensif.\nRéponse plus rapide et plus intense lors d'un contact ultérieur avec le pathogène.\n\nDYSFONCTIONNEMENTS\nAllergies (réaction excessive), maladies auto-immunes (attaque du soi), VIH/SIDA (destruction des lymphocytes T4)."
+  },
+  {
+    "title": "1re · Géologie : une planète active",
+    "subject": "SVT",
+    "level": "lycee",
+    "year": "1re",
+    "content": "LA TECTONIQUE DES PLAQUES\nLa lithosphère est découpée en plaques mobiles sur l'asthénosphère.\nMouvements : divergence aux dorsales, convergence aux zones de subduction et de collision, coulissage aux failles.\n\nMAGMATISME ET MÉTAMORPHISME\nLe magma se forme par fusion partielle des roches en profondeur.\nVolcanisme aux dorsales et aux zones de subduction.\nMétamorphisme : transformation des roches à l'état solide sous l'effet de la pression et de la température.\n\nCYCLE DES ROCHES\nMagmatiques, sédimentaires et métamorphiques se transforment au cours du temps."
+  },
+  {
+    "title": "1re · Écologie et développement durable",
+    "subject": "SVT",
+    "level": "lycee",
+    "year": "1re",
+    "content": "BIODIVERSITÉ ET ÉCOSYSTÈMES\nDiversité des espèces, des milieux et des interactions.\nLes écosystèmes fournissent des services (nourriture, eau, régulation du climat, pollinisation).\n\nPRESSIONS HUMAINES\nPollution, destruction des habitats, surexploitation, changement climatique, espèces envahissantes.\nConséquences sur la biodiversité et les sociétés humaines.\n\nGESTION DURABLE\nAires protégées, gestion des ressources, restauration des milieux, éducation et participation citoyenne.\nLe développement durable concilie protection de l'environnement et besoins des sociétés."
+  },
+  {
+    "title": "1re · Mouvement et forces : deuxième loi de Newton",
+    "subject": "Physique-Chimie",
+    "level": "lycee",
+    "year": "1re",
+    "content": "DEUXIÈME LOI DE NEWTON\nΣ F = m × a (somme des forces en N, masse en kg, accélération en m/s²).\nLe vecteur accélération a la même direction et le même sens que la somme des forces.\n\nCHUTE LIBRE\nSans frottements, tous les objets chutent avec la même accélération g ≈ 9,8 m/s².\nLe poids P = m × g.\n\nMOUVEMENT DANS UN CHAMP UNIFORME\nProjectile : vitesse horizontale constante et accélération verticale due à la pesanteur.\nMouvement circulaire uniforme : accélération centripète dirigée vers le centre."
+  },
+  {
+    "title": "1re · Travail, énergie et conservation",
+    "subject": "Physique-Chimie",
+    "level": "lycee",
+    "year": "1re",
+    "content": "TRAVAIL D'UNE FORCE\nW = F × d × cos(α) (force constante, en joules).\nTravail moteur si la force favorise le mouvement, résistant sinon.\nLe poids travaille lors d'une chute : W = m g h.\n\nÉNERGIE MÉCANIQUE\nEm = Ec + Ep.\nEc = ½ m v² ; Ep = m g h (près de la Terre).\nSi les forces non conservatives sont négligeables, Em se conserve.\n\nFORCES CONSERVATIVES ET NON CONSERVATIVES\nLe poids est conservatif ; les frottements sont non conservatifs et dissipent de l'énergie sous forme de chaleur."
+  },
+  {
+    "title": "1re · Lumière et spectroscopie",
+    "subject": "Physique-Chimie",
+    "level": "lycee",
+    "year": "1re",
+    "content": "SPECTRES LUMINEUX\nSpectre continu (source chaude), spectre de raies d'émission (gaz excité), spectre d'absorption (gaz froid traversé par la lumière).\nChaque élément chimique possède un spectre de raies qui lui est propre : c'est une empreinte.\n\nLONGUEUR D'ONDE ET ÉNERGIE\nLa lumière est une onde ; la longueur d'onde λ caractérise la couleur (visible : environ 400 à 800 nm).\nÉnergie d'un photon : E = h × c / λ (h constante de Planck).\nPlus la longueur d'onde est petite, plus l'énergie est grande.\n\nLOIS DE SNEL-DESCARTES\nRéfraction : n₁ sin(i₁) = n₂ sin(i₂). Indice de réfraction n = c / v."
+  },
+  {
+    "title": "1re · Structure et propriétés des molécules",
+    "subject": "Physique-Chimie",
+    "level": "lycee",
+    "year": "1re",
+    "content": "LIAISON COVALENTE\nMise en commun d'électrons entre atomes pour former une molécule.\nLiaison simple, double ou triple selon le nombre de doublets partagés.\nReprésentation de Lewis : atomes, doublets liants et non liants.\n\nGÉOMÉTRIE ET POLARITÉ\nLa géométrie d'une molécule dépend des doublets liants et non liants (modèle VSEPR simplifié).\nMolécule polaire si répartition asymétrique des charges ; apolaire sinon.\nLes interactions entre molécules (liaisons hydrogène, forces de Van der Waals) expliquent les propriétés physiques (solubilité, température d'ébullition).\n\nFONCTIONS ORGANIQUES\nGroupes caractéristiques : alcool, aldéhyde, cétone, acide carboxylique, ester..."
+  },
+  {
+    "title": "1re · Transformations chimiques et avancement",
+    "subject": "Physique-Chimie",
+    "level": "lycee",
+    "year": "1re",
+    "content": "TABLEAU D'AVANCEMENT\nIl suit l'évolution des quantités de matière des réactifs et des produits au cours d'une transformation.\nÉtat initial, en cours (avancement x), état final.\n\nRÉACTIF LIMITANT\nLe réactif entièrement consommé en premier limite la transformation.\nL'avancement maximal correspond à l'épuisement du réactif limitant.\n\nRENDEMENT\nRendement = quantité de produit réellement obtenue / quantité maximale théorique.\nLes pertes et réactions parasites réduisent le rendement."
+  },
+  {
+    "title": "1re · Marchés et défaillances du marché",
+    "subject": "SES",
+    "level": "lycee",
+    "year": "1re",
+    "content": "LE MARCHÉ CONCURRENTIEL\nOffre et demande déterminent le prix d'équilibre.\nConcurrence pure et parfaite : atomicité, homogénéité, transparence, libre entrée, mobilité des facteurs.\n\nDÉFAILLANCES DU MARCHÉ\nMonopoles et pouvoirs de marché.\nExternalités : effets positifs ou négatifs sur des tiers non compensés par le marché.\nBiens communs (rivalité et non-exclusion) et biens publics.\nAsymétries d'information (sélection adverse, aléa moral).\n\nRÉGULATION\nL'État intervient : lois, taxes, subventions, réglementation, biens publics."
+  },
+  {
+    "title": "1re · Le financement de l'économie",
+    "subject": "SES",
+    "level": "lycee",
+    "year": "1re",
+    "content": "LES BESOINS DE FINANCEMENT\nLes agents économiques (entreprises, ménages, États) ont besoin de capitaux pour investir, consommer ou se financer.\nLe financement peut être interne (autofinancement) ou externe.\n\nFINANCEMENT EXTERNE\nFinancement indirect : crédit bancaire (banques).\nFinancement direct : émission d'actions ou d'obligations sur les marchés financiers.\n\nMARCHÉS FINANCIERS\nMarché primaire (émissions) et secondaire (échanges de titres).\nRôle des taux d'intérêt et des anticipations.\nLes bulles spéculatives et crises financières montrent les limites."
+  },
+  {
+    "title": "1re · Monnaie et politique monétaire",
+    "subject": "SES",
+    "level": "lycee",
+    "year": "1re",
+    "content": "CRÉATION MONÉTAIRE\nLes banques commerciales créent de la monnaie en accordant des crédits.\nLa banque centrale émet la monnaie fiduciaire et régule la monnaie scripturale.\n\nPOLITIQUE MONÉTAIRE\nLa banque centrale (BCE en zone euro) fixe les taux directeurs pour agir sur l'inflation, la croissance et l'emploi.\nPolitique expansionniste (baisse des taux) ou restrictive (hausse des taux).\n\nINFLATION ET DÉFLATION\nInflation : hausse durable des prix qui érode le pouvoir d'achat.\nDéflation : baisse générale des prix, risque de blocage de l'économie."
+  },
+  {
+    "title": "1re · Socialisation, normes et rôles",
+    "subject": "SES",
+    "level": "lycee",
+    "year": "1re",
+    "content": "LA SOCIALISATION\nProcessus par lequel un individu apprend les normes et valeurs de sa société.\nSocialisation primaire (famille, école) et secondaire (travail, pairs, médias).\n\nNORMES, VALEURS ET RÔLES\nValeurs : principes idéaux (liberté, égalité, réussite).\nNormes : règles concrètes de comportement.\nRôles : comportements attendus selon le statut (élève, parent, professionnel).\n\nSOCIALISATION DIFFÉRENCIÉE\nSelon le genre, le milieu social, l'âge.\nStéréotypes et préjugés peuvent être intériorisés puis remis en question."
+  },
+  {
+    "title": "1re · Inégalités et justice sociale",
+    "subject": "SES",
+    "level": "lycee",
+    "year": "1re",
+    "content": "INÉGALITÉS ÉCONOMIQUES ET SOCIALES\nInégalités de revenus et de patrimoine ; inégalités scolaires, de santé, de genre, territoriales.\nMesures : rapport interdécile, coefficient de Gini.\n\nJUSTICE SOCIALE\nÉgalité des chances, égalité des droits, équité.\nRedistribution verticale (impôts progressifs, prestations sociales) et horizontale.\nServices collectifs (éducation, santé) réduisent les inégalités.\n\nDÉBATS\nEfficacité économique et équité ; rôle de l'État-providence ; discriminations positives."
+  },
+  {
+    "title": "1re · Représentation des données",
+    "subject": "NSI / Informatique",
+    "level": "lycee",
+    "year": "1re",
+    "content": "TYPES DE DONNÉES\nEntiers (int), nombres à virgule flottante (float), chaînes de caractères (str), booléens (bool).\nEn Python, les types sont associés aux valeurs.\n\nREPRÉSENTATION BINAIRE\nUn entier est stocké en binaire (base 2).\nConversion binaire → décimal : somme des puissances de 2.\nUn flottant est une approximation (limites de précision, erreurs d'arrondi).\nUne chaîne est une séquence de caractères codés (Unicode/ASCII).\n\nOPÉRATIONS\nDivision entière //, modulo %, comparaisons, conversions int(), float(), str()."
+  },
+  {
+    "title": "1re · Python : conditions et boucles",
+    "subject": "NSI / Informatique",
+    "level": "lycee",
+    "year": "1re",
+    "content": "ALGORITHMIQUE DE BASE\nUne variable stocke une valeur ; une instruction modifie l'état du programme.\nEntrées/sorties : input(), print().\n\nCONDITIONS\nif condition: ... elif ...: ... else: ...\nComparaisons : ==, !=, <, <=, >, >=.\nOpérateurs logiques : and, or, not.\n\nBOUCLES\nfor i in range(n): ... (répétition connue).\nwhile condition: ... (répétition tant que la condition est vraie).\nAttention aux boucles infinies et à l'indentation en Python."
+  },
+  {
+    "title": "1re · Listes et dictionnaires",
+    "subject": "NSI / Informatique",
+    "level": "lycee",
+    "year": "1re",
+    "content": "LISTES\nSéquence ordonnée et modifiable d'éléments.\nAccès par indice : liste[0] ; longueur : len(liste).\nParcours : for x in liste: ... ou for i in range(len(liste)): ...\nMéthodes : append(), pop(), remove(), sort().\n\nDICTIONNAIRES\nCollection de couples clé → valeur, sans ordre garanti (ordre d'insertion conservé depuis Python 3.7).\nAccès : d['clé'] ; ajout/modification : d['clé'] = valeur.\nParcours : for cle in d: ... ou d.items().\n\nCOMPLEXITÉ INTUITIVE\nRechercher dans une liste coûte O(n) ; dans un dictionnaire, environ O(1)."
+  },
+  {
+    "title": "1re · Recherche et tri",
+    "subject": "NSI / Informatique",
+    "level": "lycee",
+    "year": "1re",
+    "content": "RECHERCHE LINÉAIRE\nParcourir les éléments un par un jusqu'à trouver la valeur.\nComplexité O(n) : le temps augmente avec la taille des données.\n\nRECHERCHE DICHOTOMIQUE\nSur une liste triée : comparer la valeur au milieu et éliminer la moitié à chaque étape.\nComplexité O(log n), beaucoup plus rapide sur de grands tableaux.\n\nTRI\nTri par sélection, tri par insertion, tri par bulles (algorithmes simples).\nTri par comparaison : complexité en O(n log n) pour les algorithmes efficaces (tri fusion, tri rapide).\nUn algorithme de tri échange les éléments jusqu'à obtenir l'ordre croissant."
+  },
+  {
+    "title": "1re · Subjonctif et expressions de volonté",
+    "subject": "Espagnol",
+    "level": "lycee",
+    "year": "1re",
+    "content": "SUBJONCTIF PRÉSENT\nFormation : base de la 1re personne du présent + terminaisons inversées.\nIrréguliers : ser → sea, estar → esté, ir → vaya, tener → tenga, hacer → haga, poder → pueda, querer → quiera.\n\nEMPLOIS\nVolonté : quiero que vengas (je veux que tu viennes).\nSouhait : ojalá llueva (pourvu qu'il pleuve).\nÉmotion : me alegra que estés aquí.\nDoute, obligation, but (para que), concession (aunque).\n\nSUBJONCTIF IMPARFAIT\nBase de la 3e personne du pluriel du passé simple + -ra, -ras, -ra, -ramos, -rais, -ran."
+  },
+  {
+    "title": "1re · Temps du passé et récit",
+    "subject": "Espagnol",
+    "level": "lycee",
+    "year": "1re",
+    "content": "PASSÉ SIMPLE (PRETÉRITO)\nActions ponctuelles et achevées : ayer fui al cine.\nConjugaison : -é/-aste/-ó/-amos/-asteis/-aron ; -í/-iste/-ió/-imos/-isteis/-ieron.\nIrréguliers : ser/ir (fui...), estar (estuve...), tener (tuve...), hacer (hice...), poder (pude...), decir (dije...).\n\nIMPARFAIT\nDescriptions et habitudes : cuando era niño, jugaba al fútbol.\n-ser → era, ir → iba, ver → veía.\n\nPLUS-QUE-PARFAIT\nhabía + participe passé : action antérieure à une autre action passée.\n\nRÉCIT\nPassé simple pour les actions, imparfait pour le décor et les descriptions."
+  },
+  {
+    "title": "1re · Phrases hypothétiques",
+    "subject": "Espagnol",
+    "level": "lycee",
+    "year": "1re",
+    "content": "HYPOTHÈSE RÉELLE\nSi + présent de l'indicatif + futur/présent : Si llueve, cogeré el paraguas.\n\nHYPOTHÈSE POSSIBLE OU IRRÉELLE DANS LE PRÉSENT\nSi + imparfait de l'indicatif + conditionnel présent : Si tuviera dinero, viajaría.\n\nHYPOTHÈSE IRRÉELLE DANS LE PASSÉ\nSi + plus-que-parfait du subjonctif + conditionnel passé (ou plus-que-parfait) :\nSi hubiera sabido, habría venido.\n\nAUTRES EXPRESSIONS\nOjalá + subjonctif (souhait), como si + subjonctif imparfait."
+  },
+  {
+    "title": "1re · Argumenter et débattre",
+    "subject": "Espagnol",
+    "level": "lycee",
+    "year": "1re",
+    "content": "EXPRIMER SON OPINION\nCreo que..., pienso que..., me parece que..., en mi opinión...\nEstoy de acuerdo / no estoy de acuerdo. Estoy a favor de / en contra de.\n\nCONNECTEURS\npor un lado... por otro lado... ; además ; sin embargo ; por lo tanto ; aunque ; porque ; ya que.\nPara empezar, luego, por último, en conclusión.\n\nNUANCER\nEs verdad que... pero... ; no cabe duda de que... ; es posible que + subjonctif.\nEx. : Es posible que la solución sea compleja."
+  },
+  {
+    "title": "1re · Planifier et gérer un entraînement",
+    "subject": "EPS",
+    "level": "lycee",
+    "year": "1re",
+    "content": "PRINCIPES D'ENTRAÎNEMENT\nSurcharge progressive, récupération, régularité, spécificité, réversibilité.\nAlterner séances intenses et récupération.\n\nCONSTRUIRE UNE SÉANCE\nÉchauffement (général puis spécifique), corps de séance, retour au calme.\nDosage de l'intensité (fréquence cardiaque, ressenti, allure).\n\nSUIVRE SES PROGRÈS\nTenir un carnet d'entraînement, fixer des objectifs réalistes, adapter l'effort.\nPrévenir les blessures et le surentraînement."
+  },
+  {
+    "title": "1re · Stratégie collective et arbitrage",
+    "subject": "EPS",
+    "level": "lycee",
+    "year": "1re",
+    "content": "STRATÉGIE D'ÉQUIPE\nDéfinir un projet de jeu : rôles, placement, organisation offensive et défensive.\nS'adapter à l'adversaire et aux situations de jeu.\n\nARBITRAGE\nConnaître les règles, observer, décider et communiquer clairement.\nAccepter les décisions et gérer les tensions.\n\nFAIR-PLAY\nRespecter l'adversaire, les partenaires et l'arbitre.\nL'esprit sportif prime sur le résultat."
+  },
+  {
+    "title": "1re · Activités physiques et santé",
+    "subject": "EPS",
+    "level": "lycee",
+    "year": "1re",
+    "content": "BÉNÉFICES DE L'ACTIVITÉ PHYSIQUE\nAméliore la condition physique, le système cardiovasculaire, la santé mentale et le bien-être.\nPrévient certaines maladies et réduit le stress.\n\nHYGIÈNE DE VIE\nAlimentation équilibrée, hydratation, sommeil, absence de tabac/alcool.\nAdapter l'activité à son état de santé.\n\nSÉCURITÉ\nÉchauffement, respect des règles, matériel adapté, connaissance de ses limites.\nEn cas de douleur ou de malaise, arrêter et alerter."
   }
 ]
