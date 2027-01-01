@@ -41,7 +41,7 @@
       </form>
 
       <h2>Decks</h2>
-      <input type="search" placeholder="Rechercher un deck" aria-label="Rechercher un deck" enterkeyhint="search" x-model="deckSearch">
+      <input type="search" placeholder="Rechercher un deck ou une carte" aria-label="Rechercher un deck ou une carte" enterkeyhint="search" x-model="deckSearch">
       <select class="mt-3" x-model="subjectFilter" aria-label="Matière">
         <option value="all" x-text="t('Toutes les matières')"></option>
         <option value="none" x-text="t('Sans matière')"></option>
@@ -106,7 +106,9 @@
 
           <h2 x-show="deckCards.length">Cartes</h2>
           <div x-show="deckCards.length">
-            <template x-for="card in deckCards" :key="card.id">
+            <input type="search" placeholder="Rechercher une carte" aria-label="Rechercher une carte" enterkeyhint="search" x-model="cardSearch">
+            <p x-show="!filteredCards.length" class="dim">Aucune carte ne correspond à ta recherche.</p>
+            <template x-for="card in filteredCards" :key="card.id">
               <div class="flex items-center gap-3 py-2 border-b border-[var(--line)]">
                 <div class="flex-1 min-w-0">
                   <p class="truncate" x-text="plain(card.front)"></p>

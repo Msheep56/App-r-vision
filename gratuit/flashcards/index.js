@@ -9,6 +9,7 @@ function flashcards () {
     deckName: '',
     deckSubject: '',
     deckSearch: '',
+    cardSearch: '',
     subjectFilter: 'all',
     subjects: STUDY_SUBJECTS,
     currentDeckId: null,
@@ -44,11 +45,20 @@ function flashcards () {
 
     get currentDeck () { return this.data.decks.find(d => d.id === this.currentDeckId) },
     get filteredDecks () { return this.filterDecks(this.data.decks) },
+    get filteredCards () {
+      const q = this.cardSearch.trim().toLowerCase()
+      if (!q) return this.deckCards
+      return this.deckCards.filter(c => this.matchesQuery(c, q))
+    },
+
+    matchesQuery (card, q) {
+      return (this.plain(card.front) + ' ' + this.plain(card.back)).toLowerCase().includes(q)
+    },
 
     filterDecks (decks) {
       const q = this.deckSearch.trim().toLowerCase()
       return decks.filter(d => {
-        if (q && !d.name.toLowerCase().includes(q)) return false
+        if (q && !d.name.toLowerCase().includes(q) && !this.cardsOf(d).some(c => this.matchesQuery(c, q))) return false
         const subject = d.subject || ''
         if (this.subjectFilter === 'all') return true
         if (this.subjectFilter === 'none') return !subject
@@ -94,6 +104,7 @@ function flashcards () {
 
     open (deck) {
       this.currentDeckId = deck.id
+      this.cardSearch = ''
       this.reset()
       this.mode = 'deck'
     },

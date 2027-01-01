@@ -72,6 +72,12 @@ const EN = {
   // Accueil
   'Réviser': 'Review',
   'Rechercher un deck': 'Search decks',
+  'Rechercher un deck ou une carte': 'Search decks or cards',
+  'Rechercher un deck, un sous-deck ou une carte': 'Search decks, subdecks or cards',
+  'Rechercher une carte': 'Search cards',
+  'Rechercher un sous-deck': 'Search subdecks',
+  'Aucune carte ne correspond à ta recherche.': 'No cards match your search.',
+  'Aucun sous-deck ne correspond à ta recherche.': 'No subdecks match your search.',
   'Toutes les matières': 'All subjects',
   'Sans matière': 'No subject',
   'Matière': 'Subject',
