@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="StudyMaster" />
+    <title>StudyMaster</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="icon-192x192.png" />
+    <link rel="stylesheet" href="core.css" />
+    <script src="core.js"></script>
+  </head>
+  <body>
+    <main>
+      <img class="logo" src="logo.png" alt="" />
+      <h1 class="center">StudyMaster</h1>
+      <h2>Réviser</h2>
+      <nav>
+        <a href="flashcards/">FlashCards</a>
+        <a href="fiches/">Fiches de révision</a>
+        <a href="compte-a-rebours/">Compte à rebours</a>
+      </nav>
+
+      <section id="installer" hidden>
+        <h2>Installer sur mobile</h2>
+        <button id="installer-bouton" hidden>Installer l'application</button>
+        <p id="installer-aide" class="dim">
+          Android : ouvrir cette page dans Chrome, puis menu ⋮ → « Installer l'application ».<br>
+          iPhone : ouvrir cette page dans Safari, puis Partager → « Sur l'écran d'accueil ».
+        </p>
+      </section>
+    </main>
+    <script>
+      const zone = document.getElementById('installer')
+      const bouton = document.getElementById('installer-bouton')
+      const aide = document.getElementById('installer-aide')
+      const montreBouton = () => {
+        aide.hidden = true
+        bouton.hidden = false
+        zone.hidden = false
+      }
+      if (!window.appDejaInstallee()) {
+        zone.hidden = false
+        if (window.appInstallable()) montreBouton()
+        document.addEventListener('app:installable', montreBouton)
+        document.addEventListener('app:installed', () => { zone.hidden = true })
+        bouton.onclick = () => window.installerApp()
+      }
+    </script>
+  </body>
+</html>

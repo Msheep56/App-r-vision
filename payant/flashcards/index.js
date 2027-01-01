@@ -1,0 +1,250 @@
+const DAY = 864e5
+
+// Flashcards with spaced repetition, inspired by AnkiDroid.
+// Decks: { id, name }. Cards: { id, deckId, front, back, due, interval, ease, reps }.
+function flashcards () {
+  return {
+    data: store.get('flashcards', { decks: [], cards: [] }),
+    mode: 'decks', // decks | deck | review
+    deckName: '',
+    subdeckName: '',
+    currentDeckId: null,
+    form: { id: null, front: '', back: '' },
+    imageTarget: null, // front | back | null
+    imageUrl: '',
+    queue: [], // ids of the cards left to review
+    revealed: false,
+    reverse: false, // false: recto → verso, true: verso → recto
+
+    init () {
+      if (!this.data.decks) this.data.decks = []
+      // Cards from before decks existed go to a default deck.
+      const orphans = this.data.cards.filter(c => c.deckId == null)
+      if (orphans.length) {
+        const deck = { id: Date.now(), name: 'Général' }
+        this.data.decks.unshift(deck)
+        orphans.forEach(c => { c.deckId = deck.id })
+      }
+      // Version payante : ajoute les decks préremplis et les met à jour.
+      const PRESETS_VERSION = 5
+      if (typeof PRELOADED_DECKS !== 'undefined' && (this.data.presets || 0) < PRESETS_VERSION) {
+        const base = Date.now()
+        let n = 0
+        const addCards = (deckId, cards) => cards.forEach(([front, back]) => {
+          this.data.cards.push({ id: base + n++, deckId, front, back, due: 0, interval: 0, ease: 2.5, reps: 0 })
+        })
+        const addPreset = preset => {
+          const deck = { id: base + n++, name: preset.name }
+          this.data.decks.push(deck)
+          if (preset.cards) addCards(deck.id, preset.cards)
+          ;(preset.subdecks || []).forEach(sub => {
+            const subdeck = { id: base + n++, name: sub.name, parentId: deck.id }
+            this.data.decks.push(subdeck)
+            addCards(subdeck.id, sub.cards)
+          })
+        }
+        if (this.data.presets) {
+          // Met à jour les anciens decks préremplis sans toucher aux decks créés par l'utilisateur.
+          const names = new Set(PRELOADED_DECKS.map(p => p.name).concat(['Histoire']))
+          const oldIds = this.data.decks.filter(d => !d.parentId && names.has(d.name)).map(d => d.id)
+          for (let i = 0; i < oldIds.length; i++) {
+            this.data.decks.filter(d => d.parentId === oldIds[i]).forEach(d => oldIds.push(d.id))
+          }
+          this.data.decks = this.data.decks.filter(d => !oldIds.includes(d.id))
+          this.data.cards = this.data.cards.filter(c => !oldIds.includes(c.deckId))
+        }
+        PRELOADED_DECKS.forEach(addPreset)
+        this.data.presets = PRESETS_VERSION
+      }
+      Alpine.effect(() => store.set('flashcards', this.data))
+    },
+
+    get currentDeck () { return this.data.decks.find(d => d.id === this.currentDeckId) },
+    get parentDeck () { return this.currentDeck && this.currentDeck.parentId ? this.data.decks.find(d => d.id === this.currentDeck.parentId) : null },
+    get topDecks () { return this.data.decks.filter(d => !d.parentId) },
+    get subdecks () { return this.currentDeck ? this.subdecksOf(this.currentDeck) : [] },
+    get deckCards () { return this.currentDeck ? this.directCards(this.currentDeck) : [] },
+    get dueCount () { return this.currentDeck ? this.cardsOf(this.currentDeck).filter(c => c.due <= Date.now()).length : 0 },
+    get current () { return this.data.cards.find(c => c.id === this.queue[0]) },
+    get question () { return !this.current ? '' : this.reverse ? this.current.back : this.current.front },
+    get answer () { return !this.current ? '' : this.reverse ? this.current.front : this.current.back },
+
+    directCards (deck) { return this.data.cards.filter(c => c.deckId === deck.id) },
+    subdecksOf (deck) { return this.data.decks.filter(d => d.parentId === deck.id) },
+    cardsOf (deck) {
+      return this.directCards(deck).concat(
+        ...this.subdecksOf(deck).map(sub => this.cardsOf(sub))
+      )
+    },
+
+    deckSummary (deck) {
+      const cards = this.cardsOf(deck)
+      if (!cards.length) return 'aucune carte'
+      const due = cards.filter(c => c.due <= Date.now()).length
+      return cards.length + ' carte' + (cards.length > 1 ? 's' : '') + ' · ' + (due ? due + ' à réviser' : 'rien à réviser')
+    },
+
+    // --- Decks ---
+
+    addDeck () {
+      const name = this.deckName.trim()
+      if (!name) return
+      const deck = { id: Date.now(), name }
+      this.data.decks.push(deck)
+      this.deckName = ''
+      document.activeElement.blur() // closes the phone keyboard
+      this.open(deck)
+    },
+
+    addSubdeck () {
+      const name = this.subdeckName.trim()
+      if (!name || !this.currentDeck || this.currentDeck.parentId) return
+      this.data.decks.push({ id: Date.now(), name, parentId: this.currentDeck.id })
+      this.subdeckName = ''
+      document.activeElement.blur() // closes the phone keyboard
+    },
+
+    open (deck) {
+      this.currentDeckId = deck.id
+      this.subdeckName = ''
+      this.reset()
+      this.mode = 'deck'
+    },
+
+    back () {
+      if (this.parentDeck) this.open(this.parentDeck)
+      else this.mode = 'decks'
+    },
+
+    removeDeck (deck) {
+      const ids = [deck.id]
+      for (let i = 0; i < ids.length; i++) {
+        this.data.decks.filter(d => d.parentId === ids[i]).forEach(d => ids.push(d.id))
+      }
+      const n = this.data.cards.filter(c => ids.includes(c.deckId)).length
+      const cards = n ? ' et ses ' + n + ' carte' + (n > 1 ? 's' : '') : ''
+      if (!confirm('Supprimer le deck « ' + deck.name + ' »' + cards + ' ?')) return
+      this.data.decks = this.data.decks.filter(d => !ids.includes(d.id))
+      this.data.cards = this.data.cards.filter(c => !ids.includes(c.deckId))
+      if (ids.includes(this.currentDeckId)) this.currentDeckId = null
+    },
+
+    // --- Images (markdown syntax ![description](https://...)) ---
+
+    plain (text) {
+      return (text || '').replace(/!\[[^\]]*\]\((https?:\/\/[^\s)]+)\)/g, '[image]')
+    },
+
+    blocks (content) {
+      const blocks = []
+      const re = /!\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)/g
+      const source = content || ''
+      let last = 0
+      let match
+      while ((match = re.exec(source))) {
+        const text = source.slice(last, match.index).trim()
+        if (text) blocks.push({ type: 'text', value: text })
+        blocks.push({ type: 'image', src: match[2], alt: match[1] || 'image' })
+        last = re.lastIndex
+      }
+      const rest = source.slice(last).trim()
+      if (rest) blocks.push({ type: 'text', value: rest })
+      return blocks
+    },
+
+    openImage (field) {
+      this.imageTarget = field
+      this.imageUrl = ''
+    },
+
+    insertImage () {
+      const url = this.imageUrl.trim()
+      if (!this.imageTarget || !/^https?:\/\/\S+$/.test(url)) return
+      const value = this.form[this.imageTarget].trimEnd()
+      this.form[this.imageTarget] = (value ? value + ' ' : '') + '![image](' + url + ')'
+      this.imageUrl = ''
+      this.imageTarget = null
+    },
+
+    // --- Cards ---
+
+    status (card) {
+      if (!card.reps) return 'nouvelle'
+      if (card.due <= Date.now()) return 'à réviser'
+      return 'dans ' + Math.ceil((card.due - Date.now()) / DAY) + ' j'
+    },
+
+    edit (card) {
+      this.form = { id: card.id, front: card.front, back: card.back }
+      this.imageTarget = null
+      this.imageUrl = ''
+      window.scrollTo(0, 0)
+      this.$nextTick(() => this.$refs.front.focus())
+    },
+
+    reset () {
+      this.form = { id: null, front: '', back: '' }
+      this.imageTarget = null
+      this.imageUrl = ''
+    },
+
+    save () {
+      const front = this.form.front.trim()
+      const back = this.form.back.trim()
+      if (!front || !back) return
+      if (this.form.id !== null) {
+        const card = this.data.cards.find(c => c.id === this.form.id)
+        if (card) { card.front = front; card.back = back }
+      } else {
+        this.data.cards.push({ id: Date.now(), deckId: this.currentDeckId, front, back, due: 0, interval: 0, ease: 2.5, reps: 0 })
+      }
+      this.reset()
+      document.activeElement.blur() // closes the phone keyboard
+    },
+
+    remove (card) {
+      if (!confirm('Supprimer « ' + card.front + ' » ?')) return
+      this.data.cards = this.data.cards.filter(c => c.id !== card.id)
+      if (this.form.id === card.id) this.reset()
+    },
+
+    // --- Review ---
+
+    start () {
+      const now = Date.now()
+      this.queue = this.cardsOf(this.currentDeck).filter(c => c.due <= now).sort((a, b) => a.due - b.due).map(c => c.id)
+      this.revealed = false
+      this.mode = 'review'
+    },
+
+    // SM-2 inspired: interval in days, ease factor (2.5 at first).
+    schedule (card, rating) {
+      const ease = card.ease || 2.5
+      const interval = card.interval || 0
+      if (rating === 'again') return { interval: 0, ease: Math.max(1.3, ease - 0.2) }
+      if (rating === 'hard') return { interval: Math.max(interval + 1, Math.round(interval * 1.2)), ease: Math.max(1.3, ease - 0.15) }
+      if (rating === 'easy') return { interval: interval ? Math.max(interval + 1, Math.round(interval * ease * 1.3)) : 4, ease: ease + 0.15 }
+      return { interval: interval ? Math.max(interval + 1, Math.round(interval * ease)) : 1, ease }
+    },
+
+    // Text shown under each rating button.
+    next (rating) {
+      if (!this.current) return ''
+      const days = this.schedule(this.current, rating).interval
+      return days ? days + ' j' : '<1 min'
+    },
+
+    grade (rating) {
+      const card = this.current
+      if (!card) return
+      const s = this.schedule(card, rating)
+      card.interval = s.interval
+      card.ease = s.ease
+      card.reps = (card.reps || 0) + 1
+      card.due = Date.now() + s.interval * DAY
+      if (rating === 'again') this.queue.push(this.queue.shift()) // comes back at the end of this session
+      else this.queue.shift()
+      this.revealed = false
+    }
+  }
+}

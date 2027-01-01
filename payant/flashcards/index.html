@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="StudyMaster">
+  <title>FlashCards - StudyMaster</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../icon-192x192.png">
+  <link rel="stylesheet" href="../core.css">
+  <script src="../core.js"></script>
+  <script src="./decks.js"></script>
+  <script src="./index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://unpkg.com/alpinejs" defer></script>
+</head>
+<body x-data="flashcards()">
+  <main>
+    <a href="../" class="no-underline text-2xl">← StudyMaster</a>
+
+    <!-- Liste des decks et création -->
+    <div x-show="mode === 'decks'">
+      <h2>Nouveau deck</h2>
+      <form x-on:submit.prevent="addDeck()">
+        <label class="block"><span class="dim">Nom</span>
+          <input type="text" required maxlength="60" enterkeyhint="done" x-model="deckName">
+        </label>
+        <button class="w-full mt-3">Créer le deck</button>
+      </form>
+
+      <h2>Decks</h2>
+      <p x-show="!topDecks.length" class="dim">Aucun deck pour l'instant.</p>
+      <template x-for="deck in topDecks" :key="deck.id">
+        <div class="flex items-center gap-3 border-b border-[var(--line)]">
+          <a href="#" class="flex-1 py-2 no-underline" x-on:click.prevent="open(deck)">
+            <span class="text-xl" x-text="deck.name"></span>
+            <span class="block dim text-sm" x-text="deckSummary(deck)"></span>
+          </a>
+          <button class="text-sm" x-on:click="removeDeck(deck)">Supprimer</button>
+        </div>
+      </template>
+    </div>
+
+    <!-- Un deck : ses cartes -->
+    <div x-show="mode === 'deck'" x-cloak>
+      <p class="mt-6"><a href="#" x-on:click.prevent="back()" x-text="'← ' + (parentDeck ? parentDeck.name : 'Decks')"></a></p>
+
+      <template x-if="currentDeck">
+        <div>
+          <h1 x-text="currentDeck.name"></h1>
+          <div class="flex items-center gap-4">
+            <p class="flex-1 dim" x-text="deckSummary(currentDeck)"></p>
+            <button x-on:click="start()" :disabled="!dueCount" class="disabled:opacity-40 disabled:cursor-default">Réviser</button>
+          </div>
+
+          <div x-show="!currentDeck.parentId">
+            <h2>Sous-decks</h2>
+            <p x-show="!subdecks.length" class="dim">Aucun sous-deck.</p>
+            <template x-for="sub in subdecks" :key="sub.id">
+              <div class="flex items-center gap-3 border-b border-[var(--line)]">
+                <a href="#" class="flex-1 py-2 no-underline" x-on:click.prevent="open(sub)">
+                  <span class="text-xl" x-text="sub.name"></span>
+                  <span class="block dim text-sm" x-text="deckSummary(sub)"></span>
+                </a>
+                <button class="text-sm" x-on:click="removeDeck(sub)">Supprimer</button>
+              </div>
+            </template>
+            <form class="mt-3" x-on:submit.prevent="addSubdeck()">
+              <label class="block"><span class="dim">Nouveau sous-deck</span>
+                <input type="text" required maxlength="60" enterkeyhint="done" x-model="subdeckName">
+              </label>
+              <button class="w-full mt-3">Créer le sous-deck</button>
+            </form>
+          </div>
+
+          <h2 x-text="form.id !== null ? 'Modifier la carte' : 'Nouvelle carte'"></h2>
+          <form x-on:submit.prevent="save()">
+            <label class="block"><span class="dim">Recto</span>
+              <input type="text" required maxlength="500" enterkeyhint="next" x-model="form.front" x-ref="front">
+            </label>
+            <div class="text-right mt-1">
+              <button type="button" class="text-sm" x-on:click="openImage('front')">Ajouter une image</button>
+            </div>
+            <label class="block mt-3"><span class="dim">Verso</span>
+              <input type="text" required maxlength="500" enterkeyhint="done" x-model="form.back">
+            </label>
+            <div class="text-right mt-1">
+              <button type="button" class="text-sm" x-on:click="openImage('back')">Ajouter une image</button>
+            </div>
+            <div x-show="imageTarget" x-cloak class="mt-2">
+              <label class="block"><span class="dim">Adresse de l'image (<span x-text="imageTarget === 'front' ? 'recto' : 'verso'"></span>)</span>
+                <input type="url" inputmode="url" placeholder="https://" enterkeyhint="done" x-model="imageUrl" x-on:keydown.enter.prevent="insertImage()">
+              </label>
+              <div class="flex gap-3 mt-2">
+                <button type="button" class="flex-1 text-sm disabled:opacity-40" x-on:click="insertImage()" :disabled="!/^https?:\/\/\S+$/.test(imageUrl.trim())">Insérer</button>
+                <button type="button" class="text-sm" x-on:click="imageTarget = null; imageUrl = ''">Annuler</button>
+              </div>
+            </div>
+            <div class="flex gap-3 mt-4">
+              <button class="flex-1" x-text="form.id !== null ? 'Enregistrer' : 'Ajouter'"></button>
+              <button type="button" x-show="form.id !== null" x-on:click="reset()">Annuler</button>
+            </div>
+          </form>
+
+          <h2 x-show="deckCards.length">Cartes</h2>
+          <div x-show="deckCards.length">
+            <template x-for="card in deckCards" :key="card.id">
+              <div class="flex items-center gap-3 py-2 border-b border-[var(--line)]">
+                <div class="flex-1 min-w-0">
+                  <p class="truncate" x-text="plain(card.front)"></p>
+                  <p class="truncate dim text-sm" x-text="plain(card.back)"></p>
+                  <p class="dim text-xs" x-text="status(card)"></p>
+                </div>
+                <button class="text-sm" x-on:click="edit(card)">Modifier</button>
+                <button class="text-sm" x-on:click="remove(card)">Supprimer</button>
+              </div>
+            </template>
+          </div>
+        </div>
+      </template>
+    </div>
+
+    <!-- Révision -->
+    <div x-show="mode === 'review'" x-cloak>
+      <div class="flex items-center gap-4 mt-6" x-show="queue.length">
+        <p class="flex-1 dim" x-text="queue.length + ' à réviser'"></p>
+        <button class="text-sm" x-on:click="mode = 'deck'">Arrêter</button>
+      </div>
+
+      <!-- Sens de la question -->
+      <div class="grid grid-cols-2 gap-2 mt-3 text-sm" x-show="queue.length">
+        <button :class="{ on: !reverse }" x-on:click="reverse = false; revealed = false">Recto → Verso</button>
+        <button :class="{ on: reverse }" x-on:click="reverse = true; revealed = false">Verso → Recto</button>
+      </div>
+
+      <template x-if="current">
+        <div>
+          <div class="border border-[var(--dim)] px-4 py-6 mt-3 min-h-40 flex flex-col justify-center text-center">
+            <template x-for="(block, i) in blocks(question)" :key="i">
+              <div>
+                <template x-if="block.type === 'text'">
+                  <p class="text-2xl whitespace-pre-line break-words" x-text="block.value"></p>
+                </template>
+                <template x-if="block.type === 'image'">
+                  <img :src="block.src" :alt="block.alt" loading="lazy" class="block max-w-full max-h-72 h-auto mx-auto my-2">
+                </template>
+              </div>
+            </template>
+            <template x-if="revealed">
+              <div>
+                <div class="border-t border-[var(--line)] my-4"></div>
+                <template x-for="(block, i) in blocks(answer)" :key="'a' + i">
+                  <div>
+                    <template x-if="block.type === 'text'">
+                      <p class="text-xl dim whitespace-pre-line break-words" x-text="block.value"></p>
+                    </template>
+                    <template x-if="block.type === 'image'">
+                      <img :src="block.src" :alt="block.alt" loading="lazy" class="block max-w-full max-h-72 h-auto mx-auto my-2">
+                    </template>
+                  </div>
+                </template>
+              </div>
+            </template>
+          </div>
+
+          <button x-show="!revealed" class="w-full mt-4" x-on:click="revealed = true">Afficher la réponse</button>
+
+          <div x-show="revealed" x-cloak class="grid grid-cols-4 gap-2 mt-4 text-sm">
+            <button class="w-full py-2 px-1" x-on:click="grade('again')">À revoir<span class="block dim" x-text="next('again')"></span></button>
+            <button class="w-full py-2 px-1" x-on:click="grade('hard')">Difficile<span class="block dim" x-text="next('hard')"></span></button>
+            <button class="w-full py-2 px-1" x-on:click="grade('good')">Bien<span class="block dim" x-text="next('good')"></span></button>
+            <button class="w-full py-2 px-1" x-on:click="grade('easy')">Facile<span class="block dim" x-text="next('easy')"></span></button>
+          </div>
+        </div>
+      </template>
+
+      <template x-if="!current">
+        <div class="text-center mt-8">
+          <p>Terminé ✓</p>
+          <button class="mt-4" x-on:click="mode = 'deck'">Retour aux cartes</button>
+        </div>
+      </template>
+    </div>
+  </main>
+</body>
+</html>

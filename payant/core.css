@@ -1,0 +1,28 @@
+/* Theme shared by all pages. In the "components" layer so Tailwind utilities still override it. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  :root {
+    color-scheme: dark;
+    --bg: #000;
+    --fg: #d4d4d4;
+    --dim: #777;
+    --line: #333;
+  }
+  body { background: var(--bg); color: var(--fg); font: 18px/1.5 ui-serif, Georgia, serif; }
+  main { max-width: 32rem; margin: 0 auto; padding: 1rem; }
+  h1 { font-size: 1.75rem; letter-spacing: .05em; margin: 1rem 0 1.5rem; }
+  h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .15em; color: var(--dim); margin: 2rem 0 .5rem; }
+  p { margin: .75rem 0; }
+  a { text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: .2em; }
+  nav a { display: block; padding: .75rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  button, .button { display: inline-block; border: 1px solid var(--dim); padding: .5rem 1rem; cursor: pointer; }
+  button:active, .button:active { background: var(--line); }
+  input, select, textarea { width: 100%; border-bottom: 1px solid var(--dim); padding: .25rem 0; outline: none; }
+  input:focus, select:focus, textarea:focus { border-color: var(--fg); }
+  .center { text-align: center; }
+  .logo { display: block; width: 6rem; height: 6rem; margin: 0 auto 1rem; border-radius: 1.25rem; }
+  .dim { color: var(--dim); }
+  .on { background: var(--fg); color: var(--bg); }
+  [x-cloak], [hidden] { display: none !important; }
+}
