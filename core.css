@@ -21,6 +21,7 @@
   input, select, textarea { width: 100%; border-bottom: 1px solid var(--dim); padding: .25rem 0; outline: none; }
   input:focus, select:focus, textarea:focus { border-color: var(--fg); }
   .center { text-align: center; }
+  .logo { display: block; width: 6rem; height: 6rem; margin: 0 auto 1rem; border-radius: 1.25rem; }
   .dim { color: var(--dim); }
   .on { background: var(--fg); color: var(--bg); }
   [x-cloak], [hidden] { display: none !important; }
