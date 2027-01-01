@@ -181,6 +181,8 @@ const EN = {
   'Ajouter': 'Add',
   'Cartes': 'Cards',
   'Sous-decks': 'Subdecks',
+  'Afficher les sous-decks': 'Show subdecks',
+  'Masquer les sous-decks': 'Hide subdecks',
   'Aucun sous-deck.': 'No subdecks.',
   'Nouveau sous-deck': 'New subdeck',
   'Créer le sous-deck': 'Create subdeck',

@@ -64,4 +64,29 @@
     line-height: 1;
     background: var(--bg);
   }
+  /* En-têtes de groupes dépliables (matières). */
+  .group-toggle {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: .5rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    color: var(--fg);
+    text-align: left;
+    cursor: pointer;
+  }
+  .group-heading {
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    color: var(--dim);
+  }
+  .group-arrow {
+    color: var(--dim);
+    line-height: 1;
+  }
 }
