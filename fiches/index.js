@@ -42,7 +42,7 @@ function fiches () {
     init () {
       if (!this.data.sheets) this.data.sheets = []
       // Version payante : ajoute les fiches préremplies sans toucher aux fiches de l'utilisateur.
-      const PRELOADED_SHEETS_VERSION = 2
+      const PRELOADED_SHEETS_VERSION = 3
       if (typeof PRELOADED_SHEETS !== 'undefined' && (this.data.sheetsVersion || 0) < PRELOADED_SHEETS_VERSION) {
         const base = Date.now()
         const userSheets = this.data.sheets.filter(s => !s.preset)
@@ -51,6 +51,7 @@ function fiches () {
           title: sheet.title,
           subject: sheet.subject,
           level: sheet.level || 'college',
+          year: sheet.year || '',
           content: sheet.content,
           updated: base - i,
           preset: true
@@ -77,7 +78,7 @@ function fiches () {
     },
 
     get userSheets () { return this.sheets.filter(s => !s.preset) },
-    get presetSheets () { return this.sheets.filter(s => s.preset && (s.level || 'college') === LEVEL) },
+    get presetSheets () { return this.sheets.filter(s => s.preset && (s.level || 'college') === LEVEL && (!s.year || s.year === YEAR)) },
     get groups () { return this.groupBySubject(this.sheets) },
     get userGroups () { return this.groupBySubject(this.userSheets) },
     get presetGroups () { return this.groupBySubject(this.presetSheets) },

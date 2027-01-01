@@ -1,6 +1,6 @@
 // Decks préremplis, réservés à la version payante.
 // Contenus inspirés des programmes du collège et du lycée.
-// Chaque carte : [recto, verso, niveau ("college" ou "lycee")].
+// Chaque carte : [recto, verso, niveau ("college" ou "lycee"), année (ex. "6e")].
 const PRELOADED_DECKS = [
   {
     "name": "Mathématiques",
@@ -240,6 +240,125 @@ const PRELOADED_DECKS = [
             "college"
           ]
         ]
+      },
+      {
+        "name": "6e · Nombres entiers et opérations",
+        "cards": [
+          [
+            "Quelle est la priorité dans 5 + 2 × 3 ?",
+            "La multiplication d'abord : 5 + 6 = 11.",
+            "college",
+            "6e"
+          ],
+          [
+            "Qu'est-ce qu'un nombre premier ?",
+            "Un entier positif qui a exactement deux diviseurs : 1 et lui-même.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Les nombres décimaux",
+        "cards": [
+          [
+            "Que fait 4,5 × 10 ?",
+            "Cela donne 45 (la virgule se déplace d'un rang vers la droite).",
+            "college",
+            "6e"
+          ],
+          [
+            "Comment comparer 7,09 et 7,1 ?",
+            "7,09 < 7,1 car 7,10 > 7,09.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Les fractions",
+        "cards": [
+          [
+            "Comment additionner 1/2 et 1/3 ?",
+            "On met au même dénominateur : 3/6 + 2/6 = 5/6.",
+            "college",
+            "6e"
+          ],
+          [
+            "Que représente le dénominateur d'une fraction ?",
+            "Le nombre de parts égales dans lesquelles on partage le tout.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · La proportionnalité",
+        "cards": [
+          [
+            "Comment calculer 15 % de 80 ?",
+            "15/100 × 80 = 0,15 × 80 = 12.",
+            "college",
+            "6e"
+          ],
+          [
+            "Qu'est-ce que le coefficient de proportionnalité ?",
+            "Le nombre par lequel on multiplie une grandeur pour obtenir l'autre.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Géométrie : points, droites et cercles",
+        "cards": [
+          [
+            "Quelle est la différence entre un cercle et un disque ?",
+            "Le cercle est le contour ; le disque est la surface intérieure.",
+            "college",
+            "6e"
+          ],
+          [
+            "Que signifie le symbole ⊥ ?",
+            "La perpendicularité : deux droites qui forment un angle droit.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Angles, symétrie et aires",
+        "cards": [
+          [
+            "Quelle est l'aire d'un triangle de base 6 cm et de hauteur 4 cm ?",
+            "6 × 4 ÷ 2 = 12 cm².",
+            "college",
+            "6e"
+          ],
+          [
+            "Quelles grandeurs la symétrie axiale conserve-t-elle ?",
+            "Les longueurs, les angles et les aires.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Tableaux, graphiques et statistiques",
+        "cards": [
+          [
+            "Comment calcule-t-on une moyenne ?",
+            "On additionne toutes les valeurs puis on divise par leur nombre.",
+            "college",
+            "6e"
+          ],
+          [
+            "Qu'est-ce qu'un effectif ?",
+            "Le nombre de fois qu'une valeur apparaît dans une série statistique.",
+            "college",
+            "6e"
+          ]
+        ]
       }
     ]
   },
@@ -454,6 +573,108 @@ const PRELOADED_DECKS = [
             "Argumentation",
             "Texte qui cherche à convaincre ou à persuader le lecteur.",
             "lycee"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Le conte et le schéma narratif",
+        "cards": [
+          [
+            "Quelles sont les 5 étapes du schéma narratif ?",
+            "Situation initiale, élément perturbateur, péripéties, dénouement, situation finale.",
+            "college",
+            "6e"
+          ],
+          [
+            "Quels temps dominent dans un récit au passé ?",
+            "L'imparfait pour le décor et les descriptions, le passé simple pour les actions.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · La fable et la morale",
+        "cards": [
+          [
+            "Qu'est-ce qu'une fable ?",
+            "Un court récit souvent en vers qui se termine par une morale.",
+            "college",
+            "6e"
+          ],
+          [
+            "Qu'est-ce qu'une morale implicite ?",
+            "Une morale que le lecteur doit déduire lui-même du récit.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Les classes grammaticales",
+        "cards": [
+          [
+            "Cite trois classes de mots variables.",
+            "Nom, déterminant, adjectif, pronom ou verbe.",
+            "college",
+            "6e"
+          ],
+          [
+            "Quelle est la classe grammaticale du mot « rapidement » ?",
+            "C'est un adverbe (mot invariable).",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Les fonctions grammaticales",
+        "cards": [
+          [
+            "Comment reconnaître le COD ?",
+            "Il répond à « qui ? » ou « quoi ? » sans préposition et complète directement le verbe.",
+            "college",
+            "6e"
+          ],
+          [
+            "Qu'est-ce qu'un attribut du sujet ?",
+            "Un mot ou groupe de mots relié au sujet par un verbe d'état.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Présent, imparfait et passé simple",
+        "cards": [
+          [
+            "Quelles sont les terminaisons du passé simple pour un verbe en -er ?",
+            "-ai, -as, -a, -âmes, -âtes, -èrent.",
+            "college",
+            "6e"
+          ],
+          [
+            "Quelle est la valeur principale de l'imparfait dans un récit ?",
+            "Il décrit le décor, les personnages ou une action d'arrière-plan.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Les figures de style de base",
+        "cards": [
+          [
+            "Quelle est la différence entre comparaison et métaphore ?",
+            "La comparaison utilise un outil de comparaison, la métaphore non.",
+            "college",
+            "6e"
+          ],
+          [
+            "« Le soleil sourit » est quelle figure de style ?",
+            "Une personnification.",
+            "college",
+            "6e"
           ]
         ]
       }
@@ -675,6 +896,125 @@ const PRELOADED_DECKS = [
             "Liberté d'expression",
             "Droit d'exprimer ses opinions, dans les limites fixées par la loi.",
             "lycee"
+          ]
+        ]
+      },
+      {
+        "name": "6e · La Préhistoire et la révolution néolithique",
+        "cards": [
+          [
+            "Quels changements caractérisent la révolution néolithique ?",
+            "Sédentarisation, agriculture, élevage, villages, poterie et pierre polie.",
+            "college",
+            "6e"
+          ],
+          [
+            "Pourquoi l'invention de l'écriture marque-t-elle la fin de la Préhistoire ?",
+            "Parce qu'elle permet de conserver des traces et marque le début de l'Histoire.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · L'Orient ancien : Mésopotamie et Égypte",
+        "cards": [
+          [
+            "Où et quand l'écriture est-elle née ?",
+            "En Mésopotamie, vers 3300 av. J.-C. (écriture cunéiforme).",
+            "college",
+            "6e"
+          ],
+          [
+            "Quel est le rôle du pharaon en Égypte antique ?",
+            "C'est un roi divin qui gouverne le pays et assure l'ordre.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · La Grèce antique : cités et démocratie",
+        "cards": [
+          [
+            "Qui sont les citoyens à Athènes au Ve siècle av. J.-C. ?",
+            "Les hommes libres, nés de parents athéniens, majeurs et ayant fait leur service militaire.",
+            "college",
+            "6e"
+          ],
+          [
+            "Quelle est la différence entre démocratie directe et représentative ?",
+            "Directe : le peuple vote lui-même les lois ; représentative : il élit des représentants.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Rome : de la République à l'Empire",
+        "cards": [
+          [
+            "En quelle année Auguste devient-il empereur ?",
+            "En 27 av. J.-C.",
+            "college",
+            "6e"
+          ],
+          [
+            "Qu'est-ce que la romanisation ?",
+            "La diffusion de la culture romaine (langue, droit, monuments, mode de vie) dans les territoires conquis.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Se repérer sur la Terre",
+        "cards": [
+          [
+            "Qu'est-ce que la latitude ?",
+            "La position d'un lieu par rapport à l'équateur (nord ou sud).",
+            "college",
+            "6e"
+          ],
+          [
+            "Quel méridien sert de référence pour la longitude ?",
+            "Le méridien de Greenwich (0°).",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Les climats et les paysages",
+        "cards": [
+          [
+            "Quels facteurs influencent le climat d'un lieu ?",
+            "La latitude, l'altitude, la distance à la mer, les courants marins et les vents.",
+            "college",
+            "6e"
+          ],
+          [
+            "Quels sont les grands types de climats tempérés ?",
+            "Océanique, continental et méditerranéen.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Habiter la ville et les campagnes",
+        "cards": [
+          [
+            "Qu'est-ce que la périurbanisation ?",
+            "L'extension des villes et de l'habitat vers les campagnes autour des villes.",
+            "college",
+            "6e"
+          ],
+          [
+            "Quels espaces trouve-t-on dans une ville ?",
+            "Centre-ville, quartiers résidentiels, zones industrielles/commerciales, banlieues.",
+            "college",
+            "6e"
           ]
         ]
       }
@@ -1458,6 +1798,91 @@ const PRELOADED_DECKS = [
             "college"
           ]
         ]
+      },
+      {
+        "name": "6e · Se présenter et parler de soi",
+        "cards": [
+          [
+            "Comment dire « J'ai douze ans » en anglais ?",
+            "I am twelve years old.",
+            "college",
+            "6e"
+          ],
+          [
+            "Quelle est la forme du verbe be avec « they » ?",
+            "They are.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · La famille, les nombres et l'heure",
+        "cards": [
+          [
+            "Comment dire « Il est huit heures et demie » ?",
+            "It's half past eight.",
+            "college",
+            "6e"
+          ],
+          [
+            "Que signifie « sister » ?",
+            "Sœur.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · L'école et la routine quotidienne",
+        "cards": [
+          [
+            "Comment conjuguer le present simple avec « she » ?",
+            "On ajoute -s au verbe : she plays, she works (he/she/it).",
+            "college",
+            "6e"
+          ],
+          [
+            "Traduire « Je me lève à sept heures ».",
+            "I get up at seven o'clock.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Décrire : couleurs, vêtements et physique",
+        "cards": [
+          [
+            "Traduire « une voiture rouge ».",
+            "A red car.",
+            "college",
+            "6e"
+          ],
+          [
+            "Comment décrire les cheveux de quelqu'un ?",
+            "He/She has got long curly hair, etc.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Les questions et there is / there are",
+        "cards": [
+          [
+            "Quand utiliser there is et there are ?",
+            "There is pour le singulier, there are pour le pluriel.",
+            "college",
+            "6e"
+          ],
+          [
+            "Comment demander « Où habites-tu ? » en anglais ?",
+            "Where do you live?",
+            "college",
+            "6e"
+          ]
+        ]
       }
     ]
   },
@@ -1667,6 +2092,91 @@ const PRELOADED_DECKS = [
             "Niche écologique",
             "Ensemble des conditions et ressources nécessaires à une espèce.",
             "lycee"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Le vivant et sa classification",
+        "cards": [
+          [
+            "Quels sont les caractères communs à tous les êtres vivants ?",
+            "Ils naissent, se nourrissent, respirent, grandissent, se reproduisent et meurent.",
+            "college",
+            "6e"
+          ],
+          [
+            "Comment sont organisés les groupes de la classification ?",
+            "En groupes emboîtés selon les caractères partagés.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · La cellule et l'organisation du vivant",
+        "cards": [
+          [
+            "Quelle particularité possède une cellule végétale ?",
+            "Elle possède une paroi, des chloroplastes et une grande vacuole.",
+            "college",
+            "6e"
+          ],
+          [
+            "Où se trouve l'information génétique dans la cellule ?",
+            "Dans le noyau, sous forme d'ADN.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Les milieux de vie et leur peuplement",
+        "cards": [
+          [
+            "Qu'est-ce qu'un facteur abiotique ?",
+            "Un élément non vivant du milieu : température, lumière, eau, sol...",
+            "college",
+            "6e"
+          ],
+          [
+            "Cite un exemple d'adaptation d'un être vivant à son milieu.",
+            "Les racines des plantes, le plumage des oiseaux, la forme des feuilles...",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Chaînes et réseaux alimentaires",
+        "cards": [
+          [
+            "Qu'est-ce qu'un producteur primaire ?",
+            "Un être vivant (souvent végétal) qui produit sa matière organique par photosynthèse.",
+            "college",
+            "6e"
+          ],
+          [
+            "Que devient la matière morte dans un écosystème ?",
+            "Elle est décomposée par les décomposeurs (bactéries, champignons).",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Reproduction et cycles de vie",
+        "cards": [
+          [
+            "Quels sont les organes reproducteurs d'une fleur ?",
+            "Les étamines (organe mâle) et le pistil (organe femelle).",
+            "college",
+            "6e"
+          ],
+          [
+            "Quelle est la différence entre reproduction sexuée et asexuée ?",
+            "La sexuée fait intervenir deux cellules reproductrices, l'asexuée un seul parent.",
+            "college",
+            "6e"
           ]
         ]
       }
@@ -2488,6 +2998,91 @@ const PRELOADED_DECKS = [
             "118",
             "Og Oganesson",
             "lycee"
+          ]
+        ]
+      },
+      {
+        "name": "6e · L'eau et les mélanges",
+        "cards": [
+          [
+            "Quelle est la différence entre mélange homogène et hétérogène ?",
+            "Dans un mélange homogène on ne distingue pas les constituants, dans un mélange hétérogène oui.",
+            "college",
+            "6e"
+          ],
+          [
+            "Quelle technique permet de séparer l'eau et le sable ?",
+            "La décantation puis la filtration.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Les changements d'état de l'eau",
+        "cards": [
+          [
+            "À quelle température l'eau pure bout-elle ?",
+            "À 100 °C (sous pression atmosphérique normale).",
+            "college",
+            "6e"
+          ],
+          [
+            "Comment appelle-t-on le passage de liquide à solide ?",
+            "La solidification.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Les circuits électriques",
+        "cards": [
+          [
+            "Qu'est-ce qu'un circuit en série ?",
+            "Un circuit où les composants sont reliés sur un seul chemin : le courant est le même partout.",
+            "college",
+            "6e"
+          ],
+          [
+            "Cite deux matériaux isolants.",
+            "Le plastique et le bois sec (ou le verre).",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Les énergies et leurs transformations",
+        "cards": [
+          [
+            "Cite trois sources d'énergie renouvelables.",
+            "Solaire, éolien et hydraulique (ou biomasse, géothermie).",
+            "college",
+            "6e"
+          ],
+          [
+            "Quelle transformation a lieu dans un panneau solaire photovoltaïque ?",
+            "L'énergie lumineuse est transformée en énergie électrique.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · La lumière et les ombres",
+        "cards": [
+          [
+            "Comment la lumière se propage-t-elle ?",
+            "En ligne droite dans un milieu homogène.",
+            "college",
+            "6e"
+          ],
+          [
+            "Quelle est la différence entre ombre propre et ombre portée ?",
+            "L'ombre propre est sur l'objet, l'ombre portée est projetée sur une surface derrière lui.",
+            "college",
+            "6e"
           ]
         ]
       }
@@ -3489,6 +4084,359 @@ const PRELOADED_DECKS = [
             "Vanuatu",
             "Port-Vila",
             "lycee"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "EMC",
+    "subject": "EMC",
+    "subdecks": [
+      {
+        "name": "6e · Le collège : droits et devoirs",
+        "cards": [
+          [
+            "Quel document fixe les règles de vie au collège ?",
+            "Le règlement intérieur.",
+            "college",
+            "6e"
+          ],
+          [
+            "Cite trois devoirs de l'élève au collège.",
+            "Assiduité, ponctualité et respect des personnes et des biens.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · La laïcité et les valeurs de la République",
+        "cards": [
+          [
+            "Quelle est la devise de la République française ?",
+            "Liberté, Égalité, Fraternité.",
+            "college",
+            "6e"
+          ],
+          [
+            "Que garantit la laïcité ?",
+            "La liberté de conscience et l'égalité de tous devant la loi, sans religion officielle.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Égalité et respect des différences",
+        "cards": [
+          [
+            "Qu'est-ce qu'une discrimination ?",
+            "Traiter une personne différemment et défavorablement en raison d'un critère interdit par la loi.",
+            "college",
+            "6e"
+          ],
+          [
+            "Que faire en cas de harcèlement ?",
+            "En parler rapidement à un adulte de confiance, au collège ou en famille.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Le délégué et la vie démocratique au collège",
+        "cards": [
+          [
+            "Quel est le rôle des délégués de classe ?",
+            "Représenter les élèves et participer au dialogue avec les adultes, notamment au conseil de classe.",
+            "college",
+            "6e"
+          ],
+          [
+            "Qui participe au conseil de classe ?",
+            "Les professeurs, les délégués élèves, les délégués parents et l'équipe éducative.",
+            "college",
+            "6e"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Technologie",
+    "subject": "Technologie",
+    "subdecks": [
+      {
+        "name": "6e · Les objets techniques et leurs fonctions",
+        "cards": [
+          [
+            "Quelle est la différence entre fonction d'usage et fonction d'estime ?",
+            "La fonction d'usage indique à quoi sert l'objet, la fonction d'estime ce qui plaît à l'utilisateur.",
+            "college",
+            "6e"
+          ],
+          [
+            "Pourquoi les objets techniques évoluent-ils ?",
+            "Pour répondre à de nouveaux besoins, aux progrès techniques et aux contraintes environnementales.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Représenter et concevoir un objet",
+        "cards": [
+          [
+            "Qu'est-ce qu'un cahier des charges ?",
+            "Un document qui fixe les contraintes et les fonctions que doit respecter un objet technique.",
+            "college",
+            "6e"
+          ],
+          [
+            "Quelles sont les étapes de la démarche de projet ?",
+            "Identifier le besoin, rechercher des solutions, choisir, fabriquer, tester et améliorer.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Matériaux et énergies",
+        "cards": [
+          [
+            "Cite trois familles de matériaux.",
+            "Les métaux, les plastiques et le bois.",
+            "college",
+            "6e"
+          ],
+          [
+            "Pourquoi le recyclage est-il important ?",
+            "Il économise les ressources et réduit les déchets et l'impact environnemental.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Programmer un objet ou un système",
+        "cards": [
+          [
+            "Qu'est-ce qu'une boucle en programmation ?",
+            "Une instruction qui répète plusieurs fois des actions.",
+            "college",
+            "6e"
+          ],
+          [
+            "Quelle est la différence entre capteur et actionneur ?",
+            "Le capteur mesure une information, l'actionneur réalise une action.",
+            "college",
+            "6e"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Arts plastiques",
+    "subject": "Arts plastiques",
+    "subdecks": [
+      {
+        "name": "6e · La couleur",
+        "cards": [
+          [
+            "Quelles sont les trois couleurs primaires ?",
+            "Le rouge, le jaune et le bleu.",
+            "college",
+            "6e"
+          ],
+          [
+            "Quelle couleur obtient-on en mélangeant bleu et jaune ?",
+            "Du vert.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Le dessin et l'observation",
+        "cards": [
+          [
+            "Qu'est-ce que le modelé en dessin ?",
+            "L'ensemble des zones claires et sombres qui donnent du volume à une forme.",
+            "college",
+            "6e"
+          ],
+          [
+            "Comment représenter la profondeur en dessin ?",
+            "En utilisant la perspective, la taille des objets et la superposition.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · L'image et le cadrage",
+        "cards": [
+          [
+            "Qu'est-ce qu'un gros plan ?",
+            "Un cadrage qui montre en détail une partie du sujet (visage, objet).",
+            "college",
+            "6e"
+          ],
+          [
+            "Que change un point de vue en contre-plongée ?",
+            "Il donne une impression de grandeur, de puissance au sujet filmé ou photographié.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · La matière, le volume et l'espace",
+        "cards": [
+          [
+            "Qu'est-ce qu'une installation en art ?",
+            "Une œuvre qui occupe et transforme un espace, souvent avec des objets et la participation du spectateur.",
+            "college",
+            "6e"
+          ],
+          [
+            "Cite deux techniques pour créer une œuvre en volume.",
+            "Le modelage et l'assemblage (ou la sculpture, la maquette).",
+            "college",
+            "6e"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Éducation musicale",
+    "subject": "Éducation musicale",
+    "subdecks": [
+      {
+        "name": "6e · La voix et le chant choral",
+        "cards": [
+          [
+            "Classe les voix de la plus aiguë à la plus grave.",
+            "Soprano, alto, ténor, basse.",
+            "college",
+            "6e"
+          ],
+          [
+            "Qu'est-ce que chanter en polyphonie ?",
+            "Chanter plusieurs voix différentes en même temps.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Les instruments de l'orchestre",
+        "cards": [
+          [
+            "Cite trois grandes familles d'instruments de l'orchestre.",
+            "Les cordes, les vents et les percussions.",
+            "college",
+            "6e"
+          ],
+          [
+            "À quelle famille appartient la clarinette ?",
+            "Aux vents (bois).",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Le rythme et la pulsation",
+        "cards": [
+          [
+            "Qu'est-ce que la pulsation ?",
+            "Le battement régulier qui sert de repère rythmique dans la musique.",
+            "college",
+            "6e"
+          ],
+          [
+            "Que signifie « crescendo » ?",
+            "Augmenter progressivement l'intensité du son.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Écouter une œuvre",
+        "cards": [
+          [
+            "Quels sont les quatre paramètres du son ?",
+            "La hauteur, la durée, l'intensité et le timbre.",
+            "college",
+            "6e"
+          ],
+          [
+            "Qu'est-ce que le timbre d'un instrument ?",
+            "La couleur sonore qui permet de reconnaître un instrument.",
+            "college",
+            "6e"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "EPS",
+    "subject": "EPS",
+    "subdecks": [
+      {
+        "name": "6e · Sécurité et échauffement",
+        "cards": [
+          [
+            "Pourquoi faut-il s'échauffer avant un effort physique ?",
+            "Pour préparer le corps, augmenter le rythme cardiaque et réduire le risque de blessure.",
+            "college",
+            "6e"
+          ],
+          [
+            "Que fait-on après l'effort ?",
+            "Un retour au calme avec respiration et étirements doux.",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · L'athlétisme : courir, sauter, lancer",
+        "cards": [
+          [
+            "Quelles sont les quatre phases du saut en longueur ?",
+            "Course d'élan, impulsion, suspension (vol), réception.",
+            "college",
+            "6e"
+          ],
+          [
+            "Comment mesure-t-on la performance en course ?",
+            "Par le temps réalisé (chronomètre).",
+            "college",
+            "6e"
+          ]
+        ]
+      },
+      {
+        "name": "6e · Sports collectifs et esprit d'équipe",
+        "cards": [
+          [
+            "Qu'est-ce que le fair-play ?",
+            "Le respect des règles, de l'adversaire et de l'arbitre, avec un esprit sportif.",
+            "college",
+            "6e"
+          ],
+          [
+            "Cite trois sports collectifs.",
+            "Football, basketball et handball (ou rugby, volley...).",
+            "college",
+            "6e"
           ]
         ]
       }

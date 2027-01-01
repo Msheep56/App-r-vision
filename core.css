@@ -96,4 +96,11 @@
     margin: .75rem 0;
   }
   .level-switch button { text-align: center; }
+  .year-switch {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: .5rem 0;
+  }
+  .year-switch select { flex: 1; }
 }
