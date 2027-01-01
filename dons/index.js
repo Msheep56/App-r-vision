@@ -1,6 +1,8 @@
 // Page de dons : montant, message, puis paiement PayPal (dons ponctuels).
 // Le montant et le message sont enregistrés via POST /api/dons avant le départ vers PayPal.
+// Un lien vers Ko-fi est aussi proposé comme alternative.
 const PAYPAL_ME = 'tricksho'
+const KOFI_USER = 'tricksho'
 
 function dons () {
   return {
@@ -38,6 +40,11 @@ function dons () {
       const amount = this.last ? this.last.amount : this.effectiveAmount
       const text = Number.isInteger(amount) ? String(amount) : amount.toFixed(2)
       return 'https://paypal.me/' + PAYPAL_ME + '/' + text + 'EUR'
+    },
+
+    // Page Ko-fi : https://ko-fi.com/tricksho
+    get kofiUrl () {
+      return 'https://ko-fi.com/' + KOFI_USER
     },
 
     choose (value) {

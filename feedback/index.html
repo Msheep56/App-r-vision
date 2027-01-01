@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="StudyMaster Pro">
+  <title>Laisser un feedback - StudyMaster Pro</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" href="../favicon-pro.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../icon-pro-192x192.png">
+  <link rel="stylesheet" href="../core.css">
+  <script src="../core.js"></script>
+  <script src="./index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://unpkg.com/alpinejs" defer></script>
+</head>
+<body x-data="feedback()">
+  <main>
+    <p class="mt-6"><a href="../" class="no-underline text-xl">← StudyMaster Pro</a></p>
+    <h1 class="center">Laisser un feedback</h1>
+
+    <p class="text-center">Une idée d'amélioration, un bug à signaler, un avis ? Envoie-nous ton feedback : il sert directement à améliorer StudyMaster Pro.</p>
+
+    <div x-show="step === 'form'">
+      <form x-on:submit.prevent="submit()">
+        <h2>Type de feedback</h2>
+        <div class="grid grid-cols-3 gap-2 text-sm">
+          <template x-for="c in categories" :key="c.value">
+            <button type="button" class="w-full" :class="{ on: category === c.value }" x-on:click="choose(c.value)" x-text="c.label"></button>
+          </template>
+        </div>
+
+        <h2>Ton message</h2>
+        <label class="block">
+          <span class="dim">Prénom ou pseudo (optionnel)</span>
+          <input type="text" maxlength="60" autocomplete="nickname" enterkeyhint="next" placeholder="Ex. : Alex" x-model="name">
+        </label>
+        <label class="block mt-3">
+          <span class="dim">Message</span>
+          <textarea rows="5" maxlength="1000" enterkeyhint="done" placeholder="Une idée, un bug, un avis sur l'application…" x-model="message"></textarea>
+        </label>
+        <p class="dim text-xs text-right mt-1" x-text="message.length + ' / 1000'"></p>
+
+        <button type="submit" class="w-full mt-6 disabled:opacity-40 disabled:cursor-default" :disabled="!valid || sending"
+          x-text="sending ? t('Envoi…') : t('Envoyer mon feedback')"></button>
+        <p x-show="error" x-cloak class="text-sm mt-3" role="alert" x-text="error"></p>
+        <p class="dim text-sm text-center mt-4">Pas de compte à créer : ton feedback est envoyé anonymement, sauf si tu signes avec ton prénom ou pseudo.</p>
+      </form>
+    </div>
+
+    <div x-show="step === 'confirm'" x-cloak class="text-center mt-10">
+      <p class="text-4xl">✓</p>
+      <p class="text-2xl mt-3">Merci pour ton feedback<span x-show="last?.name" x-text="', ' + (last?.name || '')"></span> !</p>
+      <p class="text-sm mt-3">Message envoyé ✓</p>
+      <template x-if="last?.message">
+        <div class="text-left border-l-2 border-[var(--dim)] pl-3 mt-4">
+          <p class="dim text-sm mb-1" x-text="t('Ton feedback') + ' · ' + (last?.categoryLabel || '')"></p>
+          <p class="whitespace-pre-line break-words" x-text="last.message"></p>
+          <p class="dim text-sm mt-1" x-show="last?.name" x-text="'— ' + (last?.name || '')"></p>
+        </div>
+      </template>
+      <button type="button" class="mt-6" x-on:click="again()">Envoyer un autre feedback</button>
+    </div>
+
+    <h2>Envie de soutenir le projet ?</h2>
+    <p class="dim">Tu peux aussi <a href="../dons/">faire un don</a> pour aider StudyMaster Pro à rester sans publicité.</p>
+  </main>
+</body>
+</html>

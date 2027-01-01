@@ -28,6 +28,8 @@ const PRECACHE = [
   './compte-a-rebours/index.js',
   './dons/',
   './dons/index.js',
+  './feedback/',
+  './feedback/index.js',
   'https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4',
   'https://unpkg.com/alpinejs'
 ]

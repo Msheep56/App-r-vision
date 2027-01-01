@@ -29,6 +29,11 @@
       <strong class="text-[var(--fg)]">Paiement via PayPal :</strong> ton message est enregistré, puis tu finalises ton don directement sur PayPal.
     </p>
 
+    <div class="mt-3 border border-[var(--dim)] px-3 py-3 text-center">
+      <p class="text-sm dim mt-0 mb-2">Tu préfères Ko-fi ? Tu peux aussi faire un don directement sur Ko-fi.</p>
+      <a :href="kofiUrl" rel="noopener" class="button block w-full text-center no-underline">♥ Faire un don sur Ko-fi</a>
+    </div>
+
     <div x-show="step === 'form'">
       <form x-on:submit.prevent="submit()">
         <h2>Montant du don</h2>
