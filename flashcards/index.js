@@ -24,6 +24,19 @@ function flashcards () {
         this.data.decks.unshift(deck)
         orphans.forEach(c => { c.deckId = deck.id })
       }
+      // Version payante : ajoute les decks préremplis une seule fois.
+      if (!this.data.presets && typeof PRELOADED_DECKS !== 'undefined') {
+        const base = Date.now()
+        let n = 0
+        PRELOADED_DECKS.forEach(preset => {
+          const deck = { id: base + n++, name: preset.name }
+          this.data.decks.push(deck)
+          preset.cards.forEach(([front, back]) => {
+            this.data.cards.push({ id: base + n++, deckId: deck.id, front, back, due: 0, interval: 0, ease: 2.5, reps: 0 })
+          })
+        })
+        this.data.presets = 1
+      }
       Alpine.effect(() => store.set('flashcards', this.data))
     },
 
