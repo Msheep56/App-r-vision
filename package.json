@@ -1,0 +1,14 @@
+{
+  "name": "app-revision",
+  "version": "0.1.0",
+  "description": "Application de révision",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
