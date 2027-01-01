@@ -2,761 +2,603 @@
 // Contenus inspirés des programmes du collège et du lycée.
 const PRELOADED_SHEETS = [
   {
-    title: "Théorème de Pythagore et trigonométrie",
-    level: "college",
-    subject: "Mathématiques",
-    content: `THÉORÈME DE PYTHAGORE
-Dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés :
-a² + b² = c² (c = hypoténuse).
-
-Réciproque : si a² + b² = c², alors le triangle est rectangle.
-Contraposée : si a² + b² ≠ c², le triangle n'est pas rectangle.
-
-TRIGONOMÉTRIE (triangle rectangle)
-cos(angle) = côté adjacent / hypoténuse
-sin(angle) = côté opposé / hypoténuse
-tan(angle) = côté opposé / côté adjacent
-Relations utiles : cos² + sin² = 1 ; tan = sin / cos.
-
-Valeurs à connaître : cos 0° = 1, cos 60° = 0,5 ; sin 30° = 0,5, sin 90° = 1 ; tan 45° = 1.`
+    "title": "Théorème de Pythagore et trigonométrie",
+    "level": "college",
+    "subject": "Mathématiques",
+    "content": "THÉORÈME DE PYTHAGORE\nDans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés :\na² + b² = c² (c = hypoténuse).\n\nRéciproque : si a² + b² = c², alors le triangle est rectangle.\nContraposée : si a² + b² ≠ c², le triangle n'est pas rectangle.\n\nTRIGONOMÉTRIE (triangle rectangle)\ncos(angle) = côté adjacent / hypoténuse\nsin(angle) = côté opposé / hypoténuse\ntan(angle) = côté opposé / côté adjacent\nRelations utiles : cos² + sin² = 1 ; tan = sin / cos.\n\nValeurs à connaître : cos 0° = 1, cos 60° = 0,5 ; sin 30° = 0,5, sin 90° = 1 ; tan 45° = 1."
   },
   {
-    title: "Fonctions linéaires et affines",
-    level: "lycee",
-    subject: "Mathématiques",
-    content: `FONCTION LINÉAIRE
-f(x) = ax : la droite passe par l'origine (0 ; 0).
-a est le coefficient directeur : si a > 0 la fonction est croissante, si a < 0 elle est décroissante.
-
-FONCTION AFFINE
-f(x) = ax + b : la droite coupe l'axe des ordonnées en (0 ; b).
-b est l'ordonnée à l'origine.
-Pour calculer a à partir de deux points A(xA ; yA) et B(xB ; yB) :
-a = (yB − yA) / (xB − xA).
-
-EXEMPLES
-f(x) = 2x + 3 : a = 2, b = 3.
-Tableau de valeurs : x = 0 → 3 ; x = 1 → 5 ; x = −1 → 1.
-Sens de variation : f(x) = −3x + 1 est décroissante car a < 0.`
+    "title": "Fonctions linéaires et affines",
+    "level": "lycee",
+    "subject": "Mathématiques",
+    "content": "FONCTION LINÉAIRE\nf(x) = ax : la droite passe par l'origine (0 ; 0).\na est le coefficient directeur : si a > 0 la fonction est croissante, si a < 0 elle est décroissante.\n\nFONCTION AFFINE\nf(x) = ax + b : la droite coupe l'axe des ordonnées en (0 ; b).\nb est l'ordonnée à l'origine.\nPour calculer a à partir de deux points A(xA ; yA) et B(xB ; yB) :\na = (yB − yA) / (xB − xA).\n\nEXEMPLES\nf(x) = 2x + 3 : a = 2, b = 3.\nTableau de valeurs : x = 0 → 3 ; x = 1 → 5 ; x = −1 → 1.\nSens de variation : f(x) = −3x + 1 est décroissante car a < 0."
   },
   {
-    title: "Équations, inéquations et systèmes",
-    level: "college",
-    subject: "Mathématiques",
-    content: `RÉSOUDRE UNE ÉQUATION
-On peut ajouter, soustraire, multiplier ou diviser (par un nombre non nul) les deux membres par un même nombre.
-Exemple : 3x − 5 = 7 → 3x = 12 → x = 4.
-
-INÉQUATIONS
-Même méthode, mais si on multiplie ou divise par un nombre négatif, on change le sens de l'inégalité.
-Exemple : −2x > 6 → x < −3.
-
-SYSTÈMES D'ÉQUATIONS
-Méthode par substitution ou par combinaison.
-Exemple : x + y = 10 et x − y = 2 → en additionnant : 2x = 12 donc x = 6, puis y = 4.
-Solution : (6 ; 4).
-
-ÉQUATION PRODUIT
-A × B = 0 équivaut à A = 0 ou B = 0.`
+    "title": "Équations, inéquations et systèmes",
+    "level": "college",
+    "subject": "Mathématiques",
+    "content": "RÉSOUDRE UNE ÉQUATION\nOn peut ajouter, soustraire, multiplier ou diviser (par un nombre non nul) les deux membres par un même nombre.\nExemple : 3x − 5 = 7 → 3x = 12 → x = 4.\n\nINÉQUATIONS\nMême méthode, mais si on multiplie ou divise par un nombre négatif, on change le sens de l'inégalité.\nExemple : −2x > 6 → x < −3.\n\nSYSTÈMES D'ÉQUATIONS\nMéthode par substitution ou par combinaison.\nExemple : x + y = 10 et x − y = 2 → en additionnant : 2x = 12 donc x = 6, puis y = 4.\nSolution : (6 ; 4).\n\nÉQUATION PRODUIT\nA × B = 0 équivaut à A = 0 ou B = 0."
   },
   {
-    title: "Statistiques et probabilités",
-    level: "college",
-    subject: "Mathématiques",
-    content: `STATISTIQUES
-Moyenne = somme des valeurs ÷ effectif total.
-Médiane = valeur qui partage la série en deux effectifs égaux.
-Étendue = valeur maximale − valeur minimale.
-Quartiles : Q1 et Q3 partagent la série en quatre parties de même effectif ; écart interquartile = Q3 − Q1.
-
-PROBABILITÉS
-Probabilité d'un événement = nombre de cas favorables ÷ nombre de cas possibles (équiprobabilité).
-0 ≤ P(A) ≤ 1.
-P(événement contraire) = 1 − P(A).
-P(A ou B) = P(A) + P(B) − P(A et B).
-Un arbre pondéré aide à calculer des probabilités conditionnelles : on multiplie le long des branches, on additionne les chemins.`
+    "title": "Statistiques et probabilités",
+    "level": "college",
+    "subject": "Mathématiques",
+    "content": "STATISTIQUES\nMoyenne = somme des valeurs ÷ effectif total.\nMédiane = valeur qui partage la série en deux effectifs égaux.\nÉtendue = valeur maximale − valeur minimale.\nQuartiles : Q1 et Q3 partagent la série en quatre parties de même effectif ; écart interquartile = Q3 − Q1.\n\nPROBABILITÉS\nProbabilité d'un événement = nombre de cas favorables ÷ nombre de cas possibles (équiprobabilité).\n0 ≤ P(A) ≤ 1.\nP(événement contraire) = 1 − P(A).\nP(A ou B) = P(A) + P(B) − P(A et B).\nUn arbre pondéré aide à calculer des probabilités conditionnelles : on multiplie le long des branches, on additionne les chemins."
   },
   {
-    title: "Dérivation et étude de fonctions",
-    level: "lycee",
-    subject: "Mathématiques",
-    content: `NOMBRE DÉRIVÉ
-f'(a) est le coefficient directeur de la tangente à la courbe de f au point d'abscisse a.
-Équation de la tangente : y = f'(a)(x − a) + f(a).
-
-DÉRIVÉES USUELLES
-(xⁿ)' = n xⁿ⁻¹ ; (1/x)' = −1/x² ; (√x)' = 1/(2√x)
-(eˣ)' = eˣ ; (ln x)' = 1/x
-(u + v)' = u' + v' ; (uv)' = u'v + uv' ; (u/v)' = (u'v − uv') / v².
-
-ÉTUDE D'UNE FONCTION
-Signe de f' → variations de f : f' > 0 ⇒ f croissante ; f' < 0 ⇒ f décroissante.
-Un changement de signe de f' donne un extremum (maximum ou minimum).
-Limites et tableau de variations permettent de tracer la courbe.`
+    "title": "Dérivation et étude de fonctions",
+    "level": "lycee",
+    "subject": "Mathématiques",
+    "content": "NOMBRE DÉRIVÉ\nf'(a) est le coefficient directeur de la tangente à la courbe de f au point d'abscisse a.\nÉquation de la tangente : y = f'(a)(x − a) + f(a).\n\nDÉRIVÉES USUELLES\n(xⁿ)' = n xⁿ⁻¹ ; (1/x)' = −1/x² ; (√x)' = 1/(2√x)\n(eˣ)' = eˣ ; (ln x)' = 1/x\n(u + v)' = u' + v' ; (uv)' = u'v + uv' ; (u/v)' = (u'v − uv') / v².\n\nÉTUDE D'UNE FONCTION\nSigne de f' → variations de f : f' > 0 ⇒ f croissante ; f' < 0 ⇒ f décroissante.\nUn changement de signe de f' donne un extremum (maximum ou minimum).\nLimites et tableau de variations permettent de tracer la courbe."
   },
   {
-    title: "Suites numériques",
-    level: "lycee",
-    subject: "Mathématiques",
-    content: `DÉFINITIONS
-Une suite (uₙ) associe à chaque entier naturel n un nombre réel uₙ.
-Suite croissante : uₙ₊₁ ≥ uₙ ; décroissante : uₙ₊₁ ≤ uₙ.
-
-SUITE ARITHMÉTIQUE
-On ajoute toujours la même raison r : uₙ₊₁ = uₙ + r.
-Terme général : uₙ = u₀ + n r.
-Somme des n premiers termes : S = (nombre de termes) × (premier + dernier) / 2.
-
-SUITE GÉOMÉTRIQUE
-On multiplie toujours par la même raison q : uₙ₊₁ = q uₙ.
-Terme général : uₙ = u₀ × qⁿ.
-Somme : S = u₀ × (1 − q^(n+1)) / (1 − q) si q ≠ 1.
-
-Moyens : démontrer par récurrence, étudier le signe de uₙ₊₁ − uₙ ou comparer uₙ₊₁ / uₙ à 1.`
+    "title": "Suites numériques",
+    "level": "lycee",
+    "subject": "Mathématiques",
+    "content": "DÉFINITIONS\nUne suite (uₙ) associe à chaque entier naturel n un nombre réel uₙ.\nSuite croissante : uₙ₊₁ ≥ uₙ ; décroissante : uₙ₊₁ ≤ uₙ.\n\nSUITE ARITHMÉTIQUE\nOn ajoute toujours la même raison r : uₙ₊₁ = uₙ + r.\nTerme général : uₙ = u₀ + n r.\nSomme des n premiers termes : S = (nombre de termes) × (premier + dernier) / 2.\n\nSUITE GÉOMÉTRIQUE\nOn multiplie toujours par la même raison q : uₙ₊₁ = q uₙ.\nTerme général : uₙ = u₀ × qⁿ.\nSomme : S = u₀ × (1 − q^(n+1)) / (1 − q) si q ≠ 1.\n\nMoyens : démontrer par récurrence, étudier le signe de uₙ₊₁ − uₙ ou comparer uₙ₊₁ / uₙ à 1."
   },
   {
-    title: "Les figures de style",
-    level: "college",
-    subject: "Français",
-    content: `FIGURES D'ANALOGIE
-Comparaison : rapproche deux éléments avec un outil (comme, tel que, semblable à).
-Métaphore : rapproche deux éléments sans outil de comparaison.
-Personnification : attribue des traits humains à une chose ou un animal.
-Allégorie : représente une idée abstraite sous une forme concrète.
-
-FIGURES D'INSISTANCE
-Hyperbole : exagération.
-Anaphore : répétition d'un mot ou groupe en début de phrase ou de vers.
-Gradation : énumération d'intensité croissante ou décroissante.
-Répétition / parallélisme.
-
-FIGURES D'OPPOSITION
-Antithèse : oppose deux idées ou deux mots.
-Oxymore : rapproche deux termes de sens contraire dans le même groupe.
-Litote : dit moins pour faire entendre plus (« Va, je ne te hais point »).
-Euphémisme : atténue une idée désagréable.
-
-FIGURES DE SONORITÉ
-Allitération : répétition de consonnes. Assonance : répétition de voyelles.
-Onomatopée : mot imitant un bruit.`
+    "title": "Les figures de style",
+    "level": "college",
+    "subject": "Français",
+    "content": "FIGURES D'ANALOGIE\nComparaison : rapproche deux éléments avec un outil (comme, tel que, semblable à).\nMétaphore : rapproche deux éléments sans outil de comparaison.\nPersonnification : attribue des traits humains à une chose ou un animal.\nAllégorie : représente une idée abstraite sous une forme concrète.\n\nFIGURES D'INSISTANCE\nHyperbole : exagération.\nAnaphore : répétition d'un mot ou groupe en début de phrase ou de vers.\nGradation : énumération d'intensité croissante ou décroissante.\nRépétition / parallélisme.\n\nFIGURES D'OPPOSITION\nAntithèse : oppose deux idées ou deux mots.\nOxymore : rapproche deux termes de sens contraire dans le même groupe.\nLitote : dit moins pour faire entendre plus (« Va, je ne te hais point »).\nEuphémisme : atténue une idée désagréable.\n\nFIGURES DE SONORITÉ\nAllitération : répétition de consonnes. Assonance : répétition de voyelles.\nOnomatopée : mot imitant un bruit."
   },
   {
-    title: "Registres littéraires",
-    level: "lycee",
-    subject: "Français",
-    content: `REGISTRE LYRIQUE
-Exprime des sentiments personnels (amour, mélancolie, joie) ; marques : première personne, exclamations, rythme musical.
-
-REGISTRE PATHÉTIQUE
-Cherche à émouvoir et à faire naître la compassion du lecteur (souffrance, malheur).
-
-REGISTRE TRAGIQUE
-Montre un héros confronté à un destin inéluctable, à la fatalité, à la mort ; inspire terreur et pitié.
-
-REGISTRE COMIQUE
-Fait rire : comique de mots (jeux de mots), de gestes, de situation, de caractère, de mœurs.
-
-REGISTRE SATIRIQUE
-Se moque pour critiquer les défauts d'une personne ou d'une société ; ironie, caricature.
-
-REGISTRE ÉPIQUE
-Célèbre des exploits héroïques dans un cadre grandiose ; amplification, hyperboles.
-
-REGISTRE FANTASTIQUE
-Introduit un élément surnaturel dans un cadre réaliste et laisse le lecteur hésiter.
-
-REGISTRE RÉALISTE
-Représente le réel avec précision et objectivité (descriptions détaillées, personnages ordinaires).`
+    "title": "Registres littéraires",
+    "level": "lycee",
+    "subject": "Français",
+    "content": "REGISTRE LYRIQUE\nExprime des sentiments personnels (amour, mélancolie, joie) ; marques : première personne, exclamations, rythme musical.\n\nREGISTRE PATHÉTIQUE\nCherche à émouvoir et à faire naître la compassion du lecteur (souffrance, malheur).\n\nREGISTRE TRAGIQUE\nMontre un héros confronté à un destin inéluctable, à la fatalité, à la mort ; inspire terreur et pitié.\n\nREGISTRE COMIQUE\nFait rire : comique de mots (jeux de mots), de gestes, de situation, de caractère, de mœurs.\n\nREGISTRE SATIRIQUE\nSe moque pour critiquer les défauts d'une personne ou d'une société ; ironie, caricature.\n\nREGISTRE ÉPIQUE\nCélèbre des exploits héroïques dans un cadre grandiose ; amplification, hyperboles.\n\nREGISTRE FANTASTIQUE\nIntroduit un élément surnaturel dans un cadre réaliste et laisse le lecteur hésiter.\n\nREGISTRE RÉALISTE\nReprésente le réel avec précision et objectivité (descriptions détaillées, personnages ordinaires)."
   },
   {
-    title: "Genres littéraires",
-    level: "college",
-    subject: "Français",
-    content: `LE ROMAN
-Récit de fiction en prose, long, avec personnages, intrigue et cadre. Sous-genres : réaliste, policier, historique, science-fiction, autobiographique, d'aventure.
-
-LA NOUVELLE
-Récit bref, souvent centré sur une chute ou un retournement final ; peu de personnages.
-
-LE CONTE ET LA FABLE
-Conte : récit merveilleux ou fantastique, souvent destiné à la jeunesse.
-Fable : court récit (souvent en vers) qui se termine par une morale ; personnages souvent des animaux.
-
-LE THÉÂTRE
-Texte destiné à la représentation : comédie (rire, dénouement heureux) et tragédie (destin, mort, catharsis). Les didascalies donnent les indications de mise en scène.
-
-LA POÉSIE
-Texte en vers ou en prose poétique ; importance du rythme, des sonorités, des images. Formes : sonnet, ballade, poème en prose.
-
-L'AUTOBIOGRAPHIE
-L'auteur raconte sa propre vie ; pacte autobiographique (identité auteur/narrateur/personnage).
-
-L'ESSAI
-Texte argumentatif en prose qui expose et défend une thèse.`
+    "title": "Genres littéraires",
+    "level": "college",
+    "subject": "Français",
+    "content": "LE ROMAN\nRécit de fiction en prose, long, avec personnages, intrigue et cadre. Sous-genres : réaliste, policier, historique, science-fiction, autobiographique, d'aventure.\n\nLA NOUVELLE\nRécit bref, souvent centré sur une chute ou un retournement final ; peu de personnages.\n\nLE CONTE ET LA FABLE\nConte : récit merveilleux ou fantastique, souvent destiné à la jeunesse.\nFable : court récit (souvent en vers) qui se termine par une morale ; personnages souvent des animaux.\n\nLE THÉÂTRE\nTexte destiné à la représentation : comédie (rire, dénouement heureux) et tragédie (destin, mort, catharsis). Les didascalies donnent les indications de mise en scène.\n\nLA POÉSIE\nTexte en vers ou en prose poétique ; importance du rythme, des sonorités, des images. Formes : sonnet, ballade, poème en prose.\n\nL'AUTOBIOGRAPHIE\nL'auteur raconte sa propre vie ; pacte autobiographique (identité auteur/narrateur/personnage).\n\nL'ESSAI\nTexte argumentatif en prose qui expose et défend une thèse."
   },
   {
-    title: "Conjugaison et valeurs des temps",
-    level: "college",
-    subject: "Français",
-    content: `PRÉSENT
-Emplois : énonciation (action en cours), vérité générale, habitude, narration (présent de narration), futur proche.
-
-IMPARFAIT
-Formation : radical du présent avec « nous » + terminaisons -ais, -ais, -ait, -ions, -iez, -aient.
-Valeurs : description, arrière-plan, habitude dans le passé, action en cours.
-
-PASSÉ SIMPLE
-Actions ponctuelles et achevées dans un récit au passé ; premier plan.
-
-PASSÉ COMPOSÉ
-Action passée terminée liée au présent (passé composé = auxiliaire avoir/être au présent + participe passé).
-
-PLUS-QUE-PARFAIT
-Action antérieure à une autre action passée (auxiliaire à l'imparfait + participe passé).
-
-FUTUR SIMPLE / FUTUR ANTÉRIEUR
-Futur simple : action à venir ; futur antérieur : action future antérieure à une autre action future.
-
-CONDITIONNEL PRÉSENT
-Souhait, hypothèse, politesse, futur dans le passé.
-
-SUBJONCTIF PRÉSENT
-Après « que » exprimant le souhait, le doute, l'obligation, l'émotion (il faut que, je veux que...).`
+    "title": "Conjugaison et valeurs des temps",
+    "level": "college",
+    "subject": "Français",
+    "content": "PRÉSENT\nEmplois : énonciation (action en cours), vérité générale, habitude, narration (présent de narration), futur proche.\n\nIMPARFAIT\nFormation : radical du présent avec « nous » + terminaisons -ais, -ais, -ait, -ions, -iez, -aient.\nValeurs : description, arrière-plan, habitude dans le passé, action en cours.\n\nPASSÉ SIMPLE\nActions ponctuelles et achevées dans un récit au passé ; premier plan.\n\nPASSÉ COMPOSÉ\nAction passée terminée liée au présent (passé composé = auxiliaire avoir/être au présent + participe passé).\n\nPLUS-QUE-PARFAIT\nAction antérieure à une autre action passée (auxiliaire à l'imparfait + participe passé).\n\nFUTUR SIMPLE / FUTUR ANTÉRIEUR\nFutur simple : action à venir ; futur antérieur : action future antérieure à une autre action future.\n\nCONDITIONNEL PRÉSENT\nSouhait, hypothèse, politesse, futur dans le passé.\n\nSUBJONCTIF PRÉSENT\nAprès « que » exprimant le souhait, le doute, l'obligation, l'émotion (il faut que, je veux que...)."
   },
   {
-    title: "Méthode du commentaire de texte",
-    level: "lycee",
-    subject: "Français",
-    content: `1. LIRE ET COMPRENDRE
-Lire le texte plusieurs fois, repérer le genre, le type de texte, l'auteur, le contexte éventuel et l'idée principale.
-
-2. ANALYSER
-Repérer les procédés : figures de style, champs lexicaux, registres, temps verbaux, rythme des phrases, sonorités, point de vue, ponctuation. Toujours relier un procédé à un effet de sens.
-
-3. CONSTRUIRE UN PLAN
-Choisir un plan en deux ou trois axes qui suit le mouvement du texte (exemple : description → émotion → réflexion). Chaque partie contient des sous-parties avec citations.
-
-4. RÉDIGER
-Introduction : présentation du texte (auteur, genre, date), situation du passage, problématique, annonce du plan.
-Développement : une idée par paragraphe, appuyée par une citation analysée.
-Conclusion : bilan et ouverture.
-
-CONSEIL
-Réutiliser les citations entre guillemets et expliquer leur effet ; éviter la paraphrase.`
+    "title": "Méthode du commentaire de texte",
+    "level": "lycee",
+    "subject": "Français",
+    "content": "1. LIRE ET COMPRENDRE\nLire le texte plusieurs fois, repérer le genre, le type de texte, l'auteur, le contexte éventuel et l'idée principale.\n\n2. ANALYSER\nRepérer les procédés : figures de style, champs lexicaux, registres, temps verbaux, rythme des phrases, sonorités, point de vue, ponctuation. Toujours relier un procédé à un effet de sens.\n\n3. CONSTRUIRE UN PLAN\nChoisir un plan en deux ou trois axes qui suit le mouvement du texte (exemple : description → émotion → réflexion). Chaque partie contient des sous-parties avec citations.\n\n4. RÉDIGER\nIntroduction : présentation du texte (auteur, genre, date), situation du passage, problématique, annonce du plan.\nDéveloppement : une idée par paragraphe, appuyée par une citation analysée.\nConclusion : bilan et ouverture.\n\nCONSEIL\nRéutiliser les citations entre guillemets et expliquer leur effet ; éviter la paraphrase."
   },
   {
-    title: "Méthode de la dissertation",
-    level: "lycee",
-    subject: "Français",
-    content: `1. ANALYSER LE SUJET
-Repérer les mots-clés, les consignes (« discutez », « illustrez », « vous demandez-vous si... »), dégager la problématique.
-
-2. TROUVER DES IDÉES
-Mobiliser les œuvres, la culture personnelle et les lectures ; noter exemples et citations.
-
-3. ORGANISER SON PLAN
-Plan dialectique : thèse (réponse 1) → antithèse (réponse 2) → synthèse/dépassement.
-Plan thématique : plusieurs aspects du sujet.
-Chaque partie comporte plusieurs paragraphes argumentés.
-
-4. RÉDIGER
-Introduction : accroche, définition des termes, problématique, annonce du plan.
-Développement : idée → argument → exemple précis (référence culturelle) → analyse.
-Conclusion : réponse à la problématique + ouverture.
-Transitions entre les parties.
-
-ILLUSTRER
-Les exemples peuvent venir de la littérature, du cinéma, des Sciences humaines ; ils doivent être précis et analysés.`
+    "title": "Méthode de la dissertation",
+    "level": "lycee",
+    "subject": "Français",
+    "content": "1. ANALYSER LE SUJET\nRepérer les mots-clés, les consignes (« discutez », « illustrez », « vous demandez-vous si... »), dégager la problématique.\n\n2. TROUVER DES IDÉES\nMobiliser les œuvres, la culture personnelle et les lectures ; noter exemples et citations.\n\n3. ORGANISER SON PLAN\nPlan dialectique : thèse (réponse 1) → antithèse (réponse 2) → synthèse/dépassement.\nPlan thématique : plusieurs aspects du sujet.\nChaque partie comporte plusieurs paragraphes argumentés.\n\n4. RÉDIGER\nIntroduction : accroche, définition des termes, problématique, annonce du plan.\nDéveloppement : idée → argument → exemple précis (référence culturelle) → analyse.\nConclusion : réponse à la problématique + ouverture.\nTransitions entre les parties.\n\nILLUSTRER\nLes exemples peuvent venir de la littérature, du cinéma, des Sciences humaines ; ils doivent être précis et analysés."
   },
   {
-    title: "L'argumentation",
-    level: "lycee",
-    subject: "Français",
-    content: `FILET D'UNE ARGUMENTATION
-Thèse (idée défendue) → arguments (raisons) → exemples (faits, citations) → conclusion.
-
-TYPES D'ARGUMENTS
-Argument de valeur, argument logique, argument d'autorité (citation, spécialiste), argument par l'exemple, argument par les conséquences.
-
-CONNECTEURS LOGIQUES
-Addition : de plus, en outre, par ailleurs.
-Opposition : mais, cependant, toutefois, néanmoins.
-Cause : car, parce que, puisque, en effet.
-Conséquence : donc, ainsi, par conséquent.
-Illustration : par exemple, notamment, ainsi.
-Conclusion : en conclusion, en définitive, finalement.
-
-REGISTRES ET PROCÉDÉS
-Convaincre : s'adresser à la raison (logique, exemples, chiffres).
-Persuader : s'adresser aux sentiments (registre pathétique, éthique, appel à la solidarité).
-Procédés : questions rhétoriques, hyperboles, apostrophes, exclamations, ironie.`
+    "title": "L'argumentation",
+    "level": "lycee",
+    "subject": "Français",
+    "content": "FILET D'UNE ARGUMENTATION\nThèse (idée défendue) → arguments (raisons) → exemples (faits, citations) → conclusion.\n\nTYPES D'ARGUMENTS\nArgument de valeur, argument logique, argument d'autorité (citation, spécialiste), argument par l'exemple, argument par les conséquences.\n\nCONNECTEURS LOGIQUES\nAddition : de plus, en outre, par ailleurs.\nOpposition : mais, cependant, toutefois, néanmoins.\nCause : car, parce que, puisque, en effet.\nConséquence : donc, ainsi, par conséquent.\nIllustration : par exemple, notamment, ainsi.\nConclusion : en conclusion, en définitive, finalement.\n\nREGISTRES ET PROCÉDÉS\nConvaincre : s'adresser à la raison (logique, exemples, chiffres).\nPersuader : s'adresser aux sentiments (registre pathétique, éthique, appel à la solidarité).\nProcédés : questions rhétoriques, hyperboles, apostrophes, exclamations, ironie."
   },
   {
-    title: "Repères historiques du collège",
-    level: "college",
-    subject: "Histoire-Géographie",
-    content: `ANTIQUITÉ
-IIIe millénaire av. J.-C. : début de l'écriture. Athènes au Ve siècle av. J.-C. : apogée de la démocratie grecque. 52 av. J.-C. : Alésia, victoire de César sur Vercingétorix. 476 : chute de l'Empire romain d'Occident.
-
-MOYEN ÂGE
-496 : baptême de Clovis. 800 : couronnement de Charlemagne. XIIe siècle : âge d'or de la féodalité, essor des villes et du commerce. 1453 : chute de Constantinople.
-
-ÉPOQUE MODERNE
-1492 : Christophe Colomb atteint l'Amérique. 1572 : massacre de la Saint-Barthélemy. 1598 : édit de Nantes. 1661–1715 : règne personnel de Louis XIV.
-
-RÉVOLUTIONS ET XIXe SIÈCLE
-1789 : Révolution française. 1815 : congrès de Vienne. 1848 : abolition de l'esclavage en France. 1885 : loi Jules Ferry sur l'école.`
+    "title": "Repères historiques du collège",
+    "level": "college",
+    "subject": "Histoire-Géographie",
+    "content": "ANTIQUITÉ\nIIIe millénaire av. J.-C. : début de l'écriture. Athènes au Ve siècle av. J.-C. : apogée de la démocratie grecque. 52 av. J.-C. : Alésia, victoire de César sur Vercingétorix. 476 : chute de l'Empire romain d'Occident.\n\nMOYEN ÂGE\n496 : baptême de Clovis. 800 : couronnement de Charlemagne. XIIe siècle : âge d'or de la féodalité, essor des villes et du commerce. 1453 : chute de Constantinople.\n\nÉPOQUE MODERNE\n1492 : Christophe Colomb atteint l'Amérique. 1572 : massacre de la Saint-Barthélemy. 1598 : édit de Nantes. 1661–1715 : règne personnel de Louis XIV.\n\nRÉVOLUTIONS ET XIXe SIÈCLE\n1789 : Révolution française. 1815 : congrès de Vienne. 1848 : abolition de l'esclavage en France. 1885 : loi Jules Ferry sur l'école."
   },
   {
-    title: "La Révolution française et l'Empire",
-    level: "college",
-    subject: "Histoire-Géographie",
-    content: `1789 : DÉCLENCHEMENT
-Mai : États généraux. 20 juin : serment du Jeu de paume. 14 juillet : prise de la Bastille. 4 août : abolition des privilèges. 26 août : Déclaration des droits de l'homme et du citoyen.
-
-1791–1792 : RÉVOLUTION POLITIQUE
-1791 : première Constitution ; monarchie constitutionnelle.
-1792 : proclamation de la République (21 septembre) ; bataille de Valmy.
-
-1793–1794 : LA TERREUR
-Exécution de Louis XVI (21 janvier 1793). Robespierre et le Comité de salut public. Chute de Robespierre : 9 thermidor an II (28 juillet 1794).
-
-1795–1799 : LE DIRECTOIRE
-Régime instable ; montée en puissance de Napoléon Bonaparte.
-
-1799–1815 : NAPOLÉON
-Coup d'État du 18 brumaire (1799) ; Consulat ; sacre de Napoléon empereur (1804) ; Code civil (1804).
-Défaite de Waterloo (1815) : fin de l'Empire.`
+    "title": "La Révolution française et l'Empire",
+    "level": "college",
+    "subject": "Histoire-Géographie",
+    "content": "1789 : DÉCLENCHEMENT\nMai : États généraux. 20 juin : serment du Jeu de paume. 14 juillet : prise de la Bastille. 4 août : abolition des privilèges. 26 août : Déclaration des droits de l'homme et du citoyen.\n\n1791–1792 : RÉVOLUTION POLITIQUE\n1791 : première Constitution ; monarchie constitutionnelle.\n1792 : proclamation de la République (21 septembre) ; bataille de Valmy.\n\n1793–1794 : LA TERREUR\nExécution de Louis XVI (21 janvier 1793). Robespierre et le Comité de salut public. Chute de Robespierre : 9 thermidor an II (28 juillet 1794).\n\n1795–1799 : LE DIRECTOIRE\nRégime instable ; montée en puissance de Napoléon Bonaparte.\n\n1799–1815 : NAPOLÉON\nCoup d'État du 18 brumaire (1799) ; Consulat ; sacre de Napoléon empereur (1804) ; Code civil (1804).\nDéfaite de Waterloo (1815) : fin de l'Empire."
   },
   {
-    title: "Les deux Guerres mondiales",
-    level: "college",
-    subject: "Histoire-Géographie",
-    content: `PREMIÈRE GUERRE MONDIALE (1914–1918)
-Causes : nationalismes, alliances (Triple-Entente / Triple-Alliance), course aux armements. 28 juin 1914 : assassinat de François-Ferdinand à Sarajevo.
-Guerre de tranchées, guerre totale, mobilisation des civils et des économies. 1917 : entrée en guerre des États-Unis, révolution russe. 11 novembre 1918 : armistice. Traité de Versailles (1919).
-
-SECONDE GUERRE MONDIALE (1939–1945)
-1er septembre 1939 : invasion de la Pologne ; 1939–1945 : conflit mondial.
-Régimes totalitaires : nazisme, fascisme. Shoah : génocide des Juifs d'Europe par les nazis (environ 6 millions de victimes), camps de concentration et d'extermination.
-1940 : défaite française, appel du 18 juin du général de Gaulle, Régime de Vichy.
-1941 : opération Barbarossa, attaque de Pearl Harbor. 1942–1943 : tournant (Stalingrad, Midway, débarquement en Afrique du Nord). 6 juin 1944 : débarquement de Normandie. 8 mai 1945 : capitulation allemande ; 2 septembre 1945 : capitulation japonaise.`
+    "title": "Les deux Guerres mondiales",
+    "level": "college",
+    "subject": "Histoire-Géographie",
+    "content": "PREMIÈRE GUERRE MONDIALE (1914–1918)\nCauses : nationalismes, alliances (Triple-Entente / Triple-Alliance), course aux armements. 28 juin 1914 : assassinat de François-Ferdinand à Sarajevo.\nGuerre de tranchées, guerre totale, mobilisation des civils et des économies. 1917 : entrée en guerre des États-Unis, révolution russe. 11 novembre 1918 : armistice. Traité de Versailles (1919).\n\nSECONDE GUERRE MONDIALE (1939–1945)\n1er septembre 1939 : invasion de la Pologne ; 1939–1945 : conflit mondial.\nRégimes totalitaires : nazisme, fascisme. Shoah : génocide des Juifs d'Europe par les nazis (environ 6 millions de victimes), camps de concentration et d'extermination.\n1940 : défaite française, appel du 18 juin du général de Gaulle, Régime de Vichy.\n1941 : opération Barbarossa, attaque de Pearl Harbor. 1942–1943 : tournant (Stalingrad, Midway, débarquement en Afrique du Nord). 6 juin 1944 : débarquement de Normandie. 8 mai 1945 : capitulation allemande ; 2 septembre 1945 : capitulation japonaise."
   },
   {
-    title: "Guerre froide et décolonisation",
-    level: "lycee",
-    subject: "Histoire-Géographie",
-    content: `LA GUERRE FROIDE (1947–1991)
-Affrontement indirect entre les États-Unis (bloc de l'Ouest, capitaliste) et l'URSS (bloc de l'Est, communiste).
-1947 : doctrine Truman et plan Marshall. 1948–1949 : blocus de Berlin. 1961 : mur de Berlin. 1962 : crise des missiles de Cuba. 1989 : chute du mur de Berlin. 1991 : disparition de l'URSS.
-
-DÉCOLONISATION
-Après 1945, les empires coloniaux s'effondrent. 1947 : indépendance de l'Inde. 1954 : fin de la guerre d'Indochine (accords de Genève). 1956 : indépendance du Maroc et de la Tunisie. 1960 : indépendance de nombreux pays africains. 1962 : accords d'Évian, fin de la guerre d'Algérie.
-
-NON-ALIGNEMENT
-Conférence de Bandung (1955) : affirmation des jeunes États indépendants face aux deux blocs.`
+    "title": "Guerre froide et décolonisation",
+    "level": "lycee",
+    "subject": "Histoire-Géographie",
+    "content": "LA GUERRE FROIDE (1947–1991)\nAffrontement indirect entre les États-Unis (bloc de l'Ouest, capitaliste) et l'URSS (bloc de l'Est, communiste).\n1947 : doctrine Truman et plan Marshall. 1948–1949 : blocus de Berlin. 1961 : mur de Berlin. 1962 : crise des missiles de Cuba. 1989 : chute du mur de Berlin. 1991 : disparition de l'URSS.\n\nDÉCOLONISATION\nAprès 1945, les empires coloniaux s'effondrent. 1947 : indépendance de l'Inde. 1954 : fin de la guerre d'Indochine (accords de Genève). 1956 : indépendance du Maroc et de la Tunisie. 1960 : indépendance de nombreux pays africains. 1962 : accords d'Évian, fin de la guerre d'Algérie.\n\nNON-ALIGNEMENT\nConférence de Bandung (1955) : affirmation des jeunes États indépendants face aux deux blocs."
   },
   {
-    title: "La construction européenne",
-    level: "lycee",
-    subject: "Histoire-Géographie",
-    content: `1950 : déclaration Schuman proposant de mettre en commun le charbon et l'acier.
-1951 : traité de Paris → CECA (Communauté européenne du charbon et de l'acier) entre 6 pays fondateurs : France, RFA, Italie, Belgique, Pays-Bas, Luxembourg.
-1957 : traité de Rome → CEE (Communauté économique européenne) et Euratom.
-1992 : traité de Maastricht → création de l'Union européenne et projet de monnaie unique.
-1995 : espace Schengen (libre circulation des personnes).
-2002 : mise en circulation de l'euro.
-Traité de Lisbonne (2007, en vigueur 2009) : réforme des institutions, personnalité juridique de l'UE.
-Brexit : référendum britannique de 2016 ; sortie du Royaume-Uni de l'UE en 2020.
-
-VALEURS
-Paix, respect des droits de l'homme, démocratie, État de droit, solidarité.`
+    "title": "La construction européenne",
+    "level": "lycee",
+    "subject": "Histoire-Géographie",
+    "content": "1950 : déclaration Schuman proposant de mettre en commun le charbon et l'acier.\n1951 : traité de Paris → CECA (Communauté européenne du charbon et de l'acier) entre 6 pays fondateurs : France, RFA, Italie, Belgique, Pays-Bas, Luxembourg.\n1957 : traité de Rome → CEE (Communauté économique européenne) et Euratom.\n1992 : traité de Maastricht → création de l'Union européenne et projet de monnaie unique.\n1995 : espace Schengen (libre circulation des personnes).\n2002 : mise en circulation de l'euro.\nTraité de Lisbonne (2007, en vigueur 2009) : réforme des institutions, personnalité juridique de l'UE.\nBrexit : référendum britannique de 2016 ; sortie du Royaume-Uni de l'UE en 2020.\n\nVALEURS\nPaix, respect des droits de l'homme, démocratie, État de droit, solidarité."
   },
   {
-    title: "Mondialisation et métropoles",
-    level: "lycee",
-    subject: "Histoire-Géographie",
-    content: `MONDIALISATION
-Processus de mise en relation croissante des territoires, des économies et des sociétés à l'échelle mondiale.
-Acteurs : firmes transnationales, États, organisations internationales, ONG, individus.
-Flux : marchandises, capitaux, informations, personnes.
-Espaces : pôles dominants (Triade : Amérique du Nord, Europe, Asie orientale), pays émergents, régions marginalisées.
-
-MÉTROPOLES
-Grandes villes qui concentrent les activités et les fonctions de commandement. La métropolisation renforce les inégalités entre quartiers et entre villes.
-
-LITTORALISATION
-Concentration des populations et des activités sur les littoraux, facteur de tensions et d'enjeux environnementaux.
-
-INÉGALITÉS
-Fracture numérique, inégalités de développement, dépendance aux matières premières.`
+    "title": "Mondialisation et métropoles",
+    "level": "lycee",
+    "subject": "Histoire-Géographie",
+    "content": "MONDIALISATION\nProcessus de mise en relation croissante des territoires, des économies et des sociétés à l'échelle mondiale.\nActeurs : firmes transnationales, États, organisations internationales, ONG, individus.\nFlux : marchandises, capitaux, informations, personnes.\nEspaces : pôles dominants (Triade : Amérique du Nord, Europe, Asie orientale), pays émergents, régions marginalisées.\n\nMÉTROPOLES\nGrandes villes qui concentrent les activités et les fonctions de commandement. La métropolisation renforce les inégalités entre quartiers et entre villes.\n\nLITTORALISATION\nConcentration des populations et des activités sur les littoraux, facteur de tensions et d'enjeux environnementaux.\n\nINÉGALITÉS\nFracture numérique, inégalités de développement, dépendance aux matières premières."
   },
   {
-    title: "Développement durable et climat",
-    level: "college",
-    subject: "Histoire-Géographie",
-    content: `DÉVELOPPEMENT DURABLE
-Développement qui répond aux besoins du présent sans compromettre la capacité des générations futures à répondre aux leurs (rapport Brundtland, 1987).
-Trois piliers : économique, social, environnemental.
-
-CHANGEMENT CLIMATIQUE
-Causes : émissions de gaz à effet de serre liées aux activités humaines (énergies fossiles, déforestation, agriculture, transport).
-Conséquences : hausse des températures, fonte des glaciers, montée des eaux, événements extrêmes, atteintes à la biodiversité.
-Coopération internationale : COP, Accord de Paris (2015) visant à limiter le réchauffement bien en dessous de 2 °C.
-
-SOLUTIONS
-Transition énergétique, énergies renouvelables, sobriété, adaptation des territoires, protection des écosystèmes.`
+    "title": "Développement durable et climat",
+    "level": "college",
+    "subject": "Histoire-Géographie",
+    "content": "DÉVELOPPEMENT DURABLE\nDéveloppement qui répond aux besoins du présent sans compromettre la capacité des générations futures à répondre aux leurs (rapport Brundtland, 1987).\nTrois piliers : économique, social, environnemental.\n\nCHANGEMENT CLIMATIQUE\nCauses : émissions de gaz à effet de serre liées aux activités humaines (énergies fossiles, déforestation, agriculture, transport).\nConséquences : hausse des températures, fonte des glaciers, montée des eaux, événements extrêmes, atteintes à la biodiversité.\nCoopération internationale : COP, Accord de Paris (2015) visant à limiter le réchauffement bien en dessous de 2 °C.\n\nSOLUTIONS\nTransition énergétique, énergies renouvelables, sobriété, adaptation des territoires, protection des écosystèmes."
   },
   {
-    title: "Valeurs et symboles de la République",
-    level: "college",
-    subject: "EMC",
-    content: `DEVISE ET SYMBOLES
-Liberté, Égalité, Fraternité.
-Drapeau tricolore (bleu, blanc, rouge), Marseillaise, Marianne, devise, 14 juillet, coq gaulois.
-
-LAÏCITÉ
-Principe de séparation des Églises et de l'État, garanti par la loi de 1905. Elle assure la liberté de conscience et l'égalité de tous devant la loi.
-
-DROITS ET DEVOIRS DU CITOYEN
-Droits : liberté d'expression, de vote, de circulation, droit à l'éducation, à la santé, à la protection sociale.
-Devoirs : respecter la loi et les autres, payer ses impôts, participer à la défense, voter.
-
-ÉTAT DE DROIT
-La puissance publique est soumise au droit ; la justice est indépendante et protège les libertés.`
+    "title": "Valeurs et symboles de la République",
+    "level": "college",
+    "subject": "EMC",
+    "content": "DEVISE ET SYMBOLES\nLiberté, Égalité, Fraternité.\nDrapeau tricolore (bleu, blanc, rouge), Marseillaise, Marianne, devise, 14 juillet, coq gaulois.\n\nLAÏCITÉ\nPrincipe de séparation des Églises et de l'État, garanti par la loi de 1905. Elle assure la liberté de conscience et l'égalité de tous devant la loi.\n\nDROITS ET DEVOIRS DU CITOYEN\nDroits : liberté d'expression, de vote, de circulation, droit à l'éducation, à la santé, à la protection sociale.\nDevoirs : respecter la loi et les autres, payer ses impôts, participer à la défense, voter.\n\nÉTAT DE DROIT\nLa puissance publique est soumise au droit ; la justice est indépendante et protège les libertés."
   },
   {
-    title: "Les temps en anglais",
-    level: "lycee",
-    subject: "Anglais",
-    content: `PRESENT SIMPLE
-Habitudes, vérités générales : I play tennis every Sunday. He works in London.
-Négation : do/does not + verbe. Question : Do/Does + sujet + verbe ?
-
-PRESENT CONTINUOUS
-Action en cours ou temporaire : be + verbe-ing. I am reading now. They are staying in Paris this week.
-
-PAST SIMPLE
-Action passée terminée : I visited Rome last year. Verbes irréguliers : go → went, see → saw.
-Négation : didn't + base verbale. Question : Did + sujet + base verbale ?
-
-PRESENT PERFECT
-Action passée dont le résultat compte au présent : have/has + participe passé. I have lost my keys.
-Avec : just, already, yet, ever, never, since, for.
-
-FUTUR
-will + base verbale : décision spontanée, prédiction.
-be going to + base verbale : intention, prédiction fondée sur un indice.
-
-MODAUX
-can (capacité), must (obligation), should (conseil), may (permission/possibilité).`
+    "title": "Les temps en anglais",
+    "level": "lycee",
+    "subject": "Anglais",
+    "content": "PRESENT SIMPLE\nHabitudes, vérités générales : I play tennis every Sunday. He works in London.\nNégation : do/does not + verbe. Question : Do/Does + sujet + verbe ?\n\nPRESENT CONTINUOUS\nAction en cours ou temporaire : be + verbe-ing. I am reading now. They are staying in Paris this week.\n\nPAST SIMPLE\nAction passée terminée : I visited Rome last year. Verbes irréguliers : go → went, see → saw.\nNégation : didn't + base verbale. Question : Did + sujet + base verbale ?\n\nPRESENT PERFECT\nAction passée dont le résultat compte au présent : have/has + participe passé. I have lost my keys.\nAvec : just, already, yet, ever, never, since, for.\n\nFUTUR\nwill + base verbale : décision spontanée, prédiction.\nbe going to + base verbale : intention, prédiction fondée sur un indice.\n\nMODAUX\ncan (capacité), must (obligation), should (conseil), may (permission/possibilité)."
   },
   {
-    title: "Verbes irréguliers essentiels",
-    level: "college",
-    subject: "Anglais",
-    content: `be – was/were – been (être)
-have – had – had (avoir)
-do – did – done (faire)
-go – went – gone (aller)
-see – saw – seen (voir)
-come – came – come (venir)
-take – took – taken (prendre)
-give – gave – given (donner)
-get – got – got (obtenir)
-make – made – made (fabriquer)
-know – knew – known (savoir)
-think – thought – thought (penser)
-say – said – said (dire)
-tell – told – told (raconter)
-find – found – found (trouver)
-lose – lost – lost (perdre)
-leave – left – left (quitter)
-feel – felt – felt (se sentir)
-buy – bought – bought (acheter)
-bring – brought – brought (apporter)
-speak – spoke – spoken (parler)
-write – wrote – written (écrire)
-read – read – read (lire)
-eat – ate – eaten (manger)
-drink – drank – drunk (boire)
-sleep – slept – slept (dormir)
-run – ran – run (courir)
-sing – sang – sung (chanter)
-swim – swam – swum (nager)
-teach – taught – taught (enseigner)`
+    "title": "Verbes irréguliers essentiels",
+    "level": "college",
+    "subject": "Anglais",
+    "content": "be – was/were – been (être)\nhave – had – had (avoir)\ndo – did – done (faire)\ngo – went – gone (aller)\nsee – saw – seen (voir)\ncome – came – come (venir)\ntake – took – taken (prendre)\ngive – gave – given (donner)\nget – got – got (obtenir)\nmake – made – made (fabriquer)\nknow – knew – known (savoir)\nthink – thought – thought (penser)\nsay – said – said (dire)\ntell – told – told (raconter)\nfind – found – found (trouver)\nlose – lost – lost (perdre)\nleave – left – left (quitter)\nfeel – felt – felt (se sentir)\nbuy – bought – bought (acheter)\nbring – brought – brought (apporter)\nspeak – spoke – spoken (parler)\nwrite – wrote – written (écrire)\nread – read – read (lire)\neat – ate – eaten (manger)\ndrink – drank – drunk (boire)\nsleep – slept – slept (dormir)\nrun – ran – run (courir)\nsing – sang – sung (chanter)\nswim – swam – swum (nager)\nteach – taught – taught (enseigner)"
   },
   {
-    title: "Connecteurs et vocabulaire utile en anglais",
-    level: "lycee",
-    subject: "Anglais",
-    content: `CONNECTEURS LOGIQUES
-Addition : moreover, furthermore, in addition, also.
-Opposition : however, nevertheless, on the other hand, whereas.
-Cause : because, since, as, due to.
-Conséquence : therefore, thus, as a result, consequently.
-Exemple : for example, for instance, such as.
-Conclusion : to sum up, in conclusion, finally.
-
-EXPRESSIONS UTILES
-In my opinion... / I think that... (à mon avis)
-First of all... / Firstly... (tout d'abord)
-On the one hand... on the other hand... (d'une part... d'autre part...)
-It is important to note that... (il est important de noter que)
-According to... (selon...)
-
-VOCABULAIRE DE LA CLASSE
-homework (devoirs), subject (matière), exam (examen), to revise (réviser), to improve (améliorer), knowledge (connaissances), skills (compétences), goal (objectif).`
+    "title": "Connecteurs et vocabulaire utile en anglais",
+    "level": "lycee",
+    "subject": "Anglais",
+    "content": "CONNECTEURS LOGIQUES\nAddition : moreover, furthermore, in addition, also.\nOpposition : however, nevertheless, on the other hand, whereas.\nCause : because, since, as, due to.\nConséquence : therefore, thus, as a result, consequently.\nExemple : for example, for instance, such as.\nConclusion : to sum up, in conclusion, finally.\n\nEXPRESSIONS UTILES\nIn my opinion... / I think that... (à mon avis)\nFirst of all... / Firstly... (tout d'abord)\nOn the one hand... on the other hand... (d'une part... d'autre part...)\nIt is important to note that... (il est important de noter que)\nAccording to... (selon...)\n\nVOCABULAIRE DE LA CLASSE\nhomework (devoirs), subject (matière), exam (examen), to revise (réviser), to improve (améliorer), knowledge (connaissances), skills (compétences), goal (objectif)."
   },
   {
-    title: "La cellule, l'ADN et la génétique",
-    level: "college",
-    subject: "SVT",
-    content: `LA CELLULE
-Unité structurale et fonctionnelle du vivant. Elle possède une membrane plasmique, un cytoplasme et, chez les eucaryotes, un noyau.
-Mitose : division cellulaire qui produit deux cellules filles identiques (même nombre de chromosomes).
-
-ADN ET GÈNES
-L'ADN est le support de l'information génétique. Il est constitué de deux brins enroulés en double hélice.
-Un gène est une portion d'ADN qui détermine un caractère.
-Les chromosomes sont constitués d'ADN et de protéines ; l'espèce humaine possède 46 chromosomes (23 paires).
-
-GÉNÉTIQUE
-Allèle : version d'un gène. Génotype : ensemble des allèles d'un individu. Phénotype : ensemble des caractères observables.
-Allèle dominant / récessif. Croisement : échiquier de croisement.
-Mutation : modification de la séquence de l'ADN, source de diversité génétique.`
+    "title": "La cellule, l'ADN et la génétique",
+    "level": "college",
+    "subject": "SVT",
+    "content": "LA CELLULE\nUnité structurale et fonctionnelle du vivant. Elle possède une membrane plasmique, un cytoplasme et, chez les eucaryotes, un noyau.\nMitose : division cellulaire qui produit deux cellules filles identiques (même nombre de chromosomes).\n\nADN ET GÈNES\nL'ADN est le support de l'information génétique. Il est constitué de deux brins enroulés en double hélice.\nUn gène est une portion d'ADN qui détermine un caractère.\nLes chromosomes sont constitués d'ADN et de protéines ; l'espèce humaine possède 46 chromosomes (23 paires).\n\nGÉNÉTIQUE\nAllèle : version d'un gène. Génotype : ensemble des allèles d'un individu. Phénotype : ensemble des caractères observables.\nAllèle dominant / récessif. Croisement : échiquier de croisement.\nMutation : modification de la séquence de l'ADN, source de diversité génétique."
   },
   {
-    title: "Photosynthèse et respiration cellulaire",
-    level: "college",
-    subject: "SVT",
-    content: `PHOTOSYNTHÈSE
-Les végétaux chlorophylliens fabriquent de la matière organique à partir de matière minérale (eau, dioxyde de carbone) et d'énergie lumineuse, en présence de chlorophylle (chloroplastes).
-Équation simplifiée : 6 CO₂ + 6 H₂O + lumière → C₆H₁₂O₆ + 6 O₂.
-Elle se déroule dans les chloroplastes et libère du dioxygène.
-
-RESPIRATION CELLULAIRE
-Dégradation de la matière organique (glucose) en présence de dioxygène pour produire de l'énergie utilisable par la cellule.
-Équation simplifiée : C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + énergie.
-Elle se déroule dans les mitochondries et se produit chez tous les êtres vivants (végétaux compris).
-
-LIEN
-La photosynthèse produit la matière organique et le dioxygène ; la respiration les consomme pour libérer l'énergie nécessaire au fonctionnement des cellules.`
+    "title": "Photosynthèse et respiration cellulaire",
+    "level": "college",
+    "subject": "SVT",
+    "content": "PHOTOSYNTHÈSE\nLes végétaux chlorophylliens fabriquent de la matière organique à partir de matière minérale (eau, dioxyde de carbone) et d'énergie lumineuse, en présence de chlorophylle (chloroplastes).\nÉquation simplifiée : 6 CO₂ + 6 H₂O + lumière → C₆H₁₂O₆ + 6 O₂.\nElle se déroule dans les chloroplastes et libère du dioxygène.\n\nRESPIRATION CELLULAIRE\nDégradation de la matière organique (glucose) en présence de dioxygène pour produire de l'énergie utilisable par la cellule.\nÉquation simplifiée : C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + énergie.\nElle se déroule dans les mitochondries et se produit chez tous les êtres vivants (végétaux compris).\n\nLIEN\nLa photosynthèse produit la matière organique et le dioxygène ; la respiration les consomme pour libérer l'énergie nécessaire au fonctionnement des cellules."
   },
   {
-    title: "Géologie : plaques, séismes et volcans",
-    level: "college",
-    subject: "SVT",
-    content: `TECTONIQUE DES PLAQUES
-La lithosphère est découpée en plaques mobiles qui se déplacent de quelques centimètres par an.
-Frontières divergentes : écartement (dorsales océaniques), création de croûte océanique.
-Frontières convergentes : subduction (une plaque plonge sous une autre) ou collision (chaînes de montagnes).
-Frontières transformantes : coulissage (failles).
-
-SÉISMES
-Rupture de roches en profondeur (foyer), libération d'énergie, ondes sismiques. L'épicentre est le point en surface. Les séismes se concentrent aux frontières de plaques.
-
-VOLCANISME
-Magma remonte en surface. Volcan effusif (lave fluide, coulées) et volcan explosif (lave visqueuse, nuées ardentes, cendres). Volcans situés surtout aux zones de subduction et aux dorsales.
-
-ROCHES
-Magmatiques (granite, basalte), sédimentaires (calcaire, grès), métamorphiques (marbre). Cycle des roches.`
+    "title": "Géologie : plaques, séismes et volcans",
+    "level": "college",
+    "subject": "SVT",
+    "content": "TECTONIQUE DES PLAQUES\nLa lithosphère est découpée en plaques mobiles qui se déplacent de quelques centimètres par an.\nFrontières divergentes : écartement (dorsales océaniques), création de croûte océanique.\nFrontières convergentes : subduction (une plaque plonge sous une autre) ou collision (chaînes de montagnes).\nFrontières transformantes : coulissage (failles).\n\nSÉISMES\nRupture de roches en profondeur (foyer), libération d'énergie, ondes sismiques. L'épicentre est le point en surface. Les séismes se concentrent aux frontières de plaques.\n\nVOLCANISME\nMagma remonte en surface. Volcan effusif (lave fluide, coulées) et volcan explosif (lave visqueuse, nuées ardentes, cendres). Volcans situés surtout aux zones de subduction et aux dorsales.\n\nROCHES\nMagmatiques (granite, basalte), sédimentaires (calcaire, grès), métamorphiques (marbre). Cycle des roches."
   },
   {
-    title: "Écologie et biodiversité",
-    level: "college",
-    subject: "SVT",
-    content: `ÉCOSYSTÈME
-Ensemble formé par un milieu (biotope) et les êtres vivants qui l'habitent (biocénose), ainsi que leurs interactions.
-
-CHAÎNES ALIMENTAIRES
-Producteurs primaires (plantes photosynthétiques) → consommateurs primaires (herbivores) → consommateurs secondaires (carnivores) → décomposeurs.
-Chaque niveau transfère une partie de l'énergie ; une grande partie est perdue.
-
-CYCLES
-Cycle de la matière (carbone, azote, eau) assuré par les échanges entre êtres vivants et milieu.
-Flux d'énergie : origine solaire pour presque tous les écosystèmes.
-
-BIODIVERSITÉ
-Diversité des espèces, des gènes et des écosystèmes. Menaces : destruction des habitats, pollution, surexploitation, changement climatique.
-Protection : aires protégées, réduction des pollutions, développement durable.`
+    "title": "Écologie et biodiversité",
+    "level": "college",
+    "subject": "SVT",
+    "content": "ÉCOSYSTÈME\nEnsemble formé par un milieu (biotope) et les êtres vivants qui l'habitent (biocénose), ainsi que leurs interactions.\n\nCHAÎNES ALIMENTAIRES\nProducteurs primaires (plantes photosynthétiques) → consommateurs primaires (herbivores) → consommateurs secondaires (carnivores) → décomposeurs.\nChaque niveau transfère une partie de l'énergie ; une grande partie est perdue.\n\nCYCLES\nCycle de la matière (carbone, azote, eau) assuré par les échanges entre êtres vivants et milieu.\nFlux d'énergie : origine solaire pour presque tous les écosystèmes.\n\nBIODIVERSITÉ\nDiversité des espèces, des gènes et des écosystèmes. Menaces : destruction des habitats, pollution, surexploitation, changement climatique.\nProtection : aires protégées, réduction des pollutions, développement durable."
   },
   {
-    title: "Électricité : lois et grandeurs",
-    level: "college",
-    subject: "Physique-Chimie",
-    content: `GRANDEURS ET UNITÉS
-Tension U en volts (V), intensité I en ampères (A), résistance R en ohms (Ω), puissance P en watts (W), énergie E en joules (J) ou en kilowattheures (kWh).
-
-LOI D'OHM
-U = R × I. La résistance R = U / I.
-
-PUISSANCE ET ÉNERGIE
-P = U × I (en courant continu) ; E = P × t (t en secondes pour obtenir des joules).
-1 kWh = 3,6 × 10⁶ J.
-
-CIRCUITS
-Loi des nœuds : la somme des intensités qui arrivent à un nœud est égale à la somme de celles qui en repartent.
-Loi des mailles : la somme des tensions le long d'une maille est nulle.
-Circuit en série : même intensité partout ; en dérivation : même tension aux bornes de chaque branche.
-
-SÉCURITÉ
-Court-circuit, surintensité, fusibles, disjoncteur, mise à la terre.`
+    "title": "Électricité : lois et grandeurs",
+    "level": "college",
+    "subject": "Physique-Chimie",
+    "content": "GRANDEURS ET UNITÉS\nTension U en volts (V), intensité I en ampères (A), résistance R en ohms (Ω), puissance P en watts (W), énergie E en joules (J) ou en kilowattheures (kWh).\n\nLOI D'OHM\nU = R × I. La résistance R = U / I.\n\nPUISSANCE ET ÉNERGIE\nP = U × I (en courant continu) ; E = P × t (t en secondes pour obtenir des joules).\n1 kWh = 3,6 × 10⁶ J.\n\nCIRCUITS\nLoi des nœuds : la somme des intensités qui arrivent à un nœud est égale à la somme de celles qui en repartent.\nLoi des mailles : la somme des tensions le long d'une maille est nulle.\nCircuit en série : même intensité partout ; en dérivation : même tension aux bornes de chaque branche.\n\nSÉCURITÉ\nCourt-circuit, surintensité, fusibles, disjoncteur, mise à la terre."
   },
   {
-    title: "Mouvement, vitesse et énergie",
-    level: "college",
-    subject: "Physique-Chimie",
-    content: `VITESSE
-v = d / t (distance parcourue divisée par la durée). Unités : m/s ou km/h. 1 m/s = 3,6 km/h.
-Mouvement rectiligne uniforme : vitesse constante, trajectoire droite.
-
-ÉNERGIE CINÉTIQUE
-Ec = ½ × m × v² (m en kg, v en m/s, Ec en J). Elle augmente avec la masse et le carré de la vitesse.
-
-ÉNERGIE POTENTIELLE DE PESANTEUR
-Ep = m × g × h (g ≈ 9,8 N/kg sur Terre ; h en mètres). Elle augmente avec l'altitude.
-
-ÉNERGIE MÉCANIQUE
-Em = Ec + Ep. En l'absence de frottements, l'énergie mécanique se conserve : quand Ec diminue, Ep augmente (et inversement).
-
-TRANSFERTS D'ÉNERGIE
-L'énergie ne se crée pas et ne disparaît pas : elle se transfère et se transforme (travail, chaleur, rayonnement).`
+    "title": "Mouvement, vitesse et énergie",
+    "level": "college",
+    "subject": "Physique-Chimie",
+    "content": "VITESSE\nv = d / t (distance parcourue divisée par la durée). Unités : m/s ou km/h. 1 m/s = 3,6 km/h.\nMouvement rectiligne uniforme : vitesse constante, trajectoire droite.\n\nÉNERGIE CINÉTIQUE\nEc = ½ × m × v² (m en kg, v en m/s, Ec en J). Elle augmente avec la masse et le carré de la vitesse.\n\nÉNERGIE POTENTIELLE DE PESANTEUR\nEp = m × g × h (g ≈ 9,8 N/kg sur Terre ; h en mètres). Elle augmente avec l'altitude.\n\nÉNERGIE MÉCANIQUE\nEm = Ec + Ep. En l'absence de frottements, l'énergie mécanique se conserve : quand Ec diminue, Ep augmente (et inversement).\n\nTRANSFERTS D'ÉNERGIE\nL'énergie ne se crée pas et ne disparaît pas : elle se transfère et se transforme (travail, chaleur, rayonnement)."
   },
   {
-    title: "Atomes, ions et molécules",
-    level: "college",
-    subject: "Physique-Chimie",
-    content: `L'ATOME
-Constitué d'un noyau (protons chargés positivement + neutrons neutres) et d'électrons (charge négative) qui se déplacent autour.
-Numéro atomique Z = nombre de protons = nombre d'électrons dans un atome neutre.
-Un atome est électriquement neutre.
-
-TABLEAU PÉRIODIQUE
-Les éléments sont classés par numéro atomique croissant ; une ligne = période, une colonne = famille (même nombre d'électrons sur la couche externe).
-
-IONS
-Un ion monoatomique est un atome qui a perdu ou gagné un ou plusieurs électrons.
-Cation (charge positive) : perte d'électrons (ex. Na⁺). Anion (charge négative) : gain d'électrons (ex. Cl⁻).
-Un ion monoatomique porte une charge égale à la différence entre protons et électrons.
-
-MOLÉCULES
-Un atome ou groupe d'atomes liés. Formule brute indique la nature et le nombre d'atomes (H₂O, CO₂, CH₄).`
+    "title": "Atomes, ions et molécules",
+    "level": "college",
+    "subject": "Physique-Chimie",
+    "content": "L'ATOME\nConstitué d'un noyau (protons chargés positivement + neutrons neutres) et d'électrons (charge négative) qui se déplacent autour.\nNuméro atomique Z = nombre de protons = nombre d'électrons dans un atome neutre.\nUn atome est électriquement neutre.\n\nTABLEAU PÉRIODIQUE\nLes éléments sont classés par numéro atomique croissant ; une ligne = période, une colonne = famille (même nombre d'électrons sur la couche externe).\n\nIONS\nUn ion monoatomique est un atome qui a perdu ou gagné un ou plusieurs électrons.\nCation (charge positive) : perte d'électrons (ex. Na⁺). Anion (charge négative) : gain d'électrons (ex. Cl⁻).\nUn ion monoatomique porte une charge égale à la différence entre protons et électrons.\n\nMOLÉCULES\nUn atome ou groupe d'atomes liés. Formule brute indique la nature et le nombre d'atomes (H₂O, CO₂, CH₄)."
   },
   {
-    title: "Transformations chimiques et pH",
-    level: "college",
-    subject: "Physique-Chimie",
-    content: `TRANSFORMATION CHIMIQUE
-Les réactifs sont consommés et les produits sont formés. Équation : réactifs → produits.
-Conservation de la masse et de la charge : l'équation doit être équilibrée (même nombre de chaque type d'atomes de part et d'autre).
-
-COMBUSTION
-Combustion du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. Une combustion a besoin de dioxygène ; elle libère de l'énergie.
-
-pH ET SOLUTIONS
-Le pH mesure l'acidité d'une solution (échelle de 0 à 14).
-pH < 7 : acide ; pH = 7 : neutre ; pH > 7 : basique.
-Ion H⁺ (ion hydrogène) responsable de l'acidité, ion OH⁻ (hydroxyde) responsable de la basicité.
-Acide : libère des ions H⁺ dans l'eau. Base : capte des ions H⁺.
-Réaction acide + base → sel + eau (neutralisation).`
+    "title": "Transformations chimiques et pH",
+    "level": "college",
+    "subject": "Physique-Chimie",
+    "content": "TRANSFORMATION CHIMIQUE\nLes réactifs sont consommés et les produits sont formés. Équation : réactifs → produits.\nConservation de la masse et de la charge : l'équation doit être équilibrée (même nombre de chaque type d'atomes de part et d'autre).\n\nCOMBUSTION\nCombustion du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. Une combustion a besoin de dioxygène ; elle libère de l'énergie.\n\npH ET SOLUTIONS\nLe pH mesure l'acidité d'une solution (échelle de 0 à 14).\npH < 7 : acide ; pH = 7 : neutre ; pH > 7 : basique.\nIon H⁺ (ion hydrogène) responsable de l'acidité, ion OH⁻ (hydroxyde) responsable de la basicité.\nAcide : libère des ions H⁺ dans l'eau. Base : capte des ions H⁺.\nRéaction acide + base → sel + eau (neutralisation)."
   },
   {
-    title: "Lois de Newton et gravitation",
-    level: "lycee",
-    subject: "Physique-Chimie",
-    content: `PREMIÈRE LOI (PRINCIPE D'INERTIE)
-Si la somme des forces s'exerçant sur un objet est nulle, alors l'objet est immobile ou en mouvement rectiligne uniforme. Réciproquement, si le mouvement est rectiligne uniforme ou l'objet immobile, la somme des forces est nulle.
-
-DEUXIÈME LOI
-Σ F = m × a (somme des forces en N, masse en kg, accélération en m/s²).
-Le vecteur accélération a la même direction et le même sens que la somme des forces.
-
-TROISIÈME LOI (ACTIONS RÉCIPROQUES)
-Si A exerce une force sur B, alors B exerce sur A une force de même valeur, même direction et sens opposé : F(A→B) = −F(B→A).
-
-GRAVITATION UNIVERSELLE
-F = G × (m₁ × m₂) / d². La force est attractive, proportionnelle aux masses et inversement proportionnelle au carré de la distance.
-Poids : P = m × g ; g ≈ 9,8 N/kg à la surface de la Terre.`
+    "title": "Lois de Newton et gravitation",
+    "level": "lycee",
+    "subject": "Physique-Chimie",
+    "content": "PREMIÈRE LOI (PRINCIPE D'INERTIE)\nSi la somme des forces s'exerçant sur un objet est nulle, alors l'objet est immobile ou en mouvement rectiligne uniforme. Réciproquement, si le mouvement est rectiligne uniforme ou l'objet immobile, la somme des forces est nulle.\n\nDEUXIÈME LOI\nΣ F = m × a (somme des forces en N, masse en kg, accélération en m/s²).\nLe vecteur accélération a la même direction et le même sens que la somme des forces.\n\nTROISIÈME LOI (ACTIONS RÉCIPROQUES)\nSi A exerce une force sur B, alors B exerce sur A une force de même valeur, même direction et sens opposé : F(A→B) = −F(B→A).\n\nGRAVITATION UNIVERSELLE\nF = G × (m₁ × m₂) / d². La force est attractive, proportionnelle aux masses et inversement proportionnelle au carré de la distance.\nPoids : P = m × g ; g ≈ 9,8 N/kg à la surface de la Terre."
   },
   {
-    title: "Agents économiques et marché",
-    level: "lycee",
-    subject: "SES",
-    content: `LES AGENTS ÉCONOMIQUES
-Ménages : consomment et épargnent ; fournissent le travail.
-Entreprises : produisent des biens et services, investissent, embauchent.
-État et administrations publiques : produisent des services publics, prélèvent impôts et cotisations, redistribuent.
-Banques et institutions financières : financent les agents économiques.
-Reste du monde : échanges internationaux.
-
-LE CIRCUIT ÉCONOMIQUE
-Les agents échangent sur des marchés : marché des biens et services, marché du travail, marché des capitaux. Les flux réels (biens, travail) et monétaires (paiements, revenus) circulent en sens inverse.
-
-MARCHÉ ET PRIX
-Sur un marché concurrentiel, l'offre est croissante avec le prix et la demande décroissante. L'équilibre se situe à l'intersection de l'offre et de la demande.
-Facteurs de déplacement : revenus, préférences, coûts de production, nombre d'offreurs, innovations.
-Défaillances du marché : monopoles, externalités, biens communs, asymétries d'information.`
+    "title": "Agents économiques et marché",
+    "level": "lycee",
+    "subject": "SES",
+    "content": "LES AGENTS ÉCONOMIQUES\nMénages : consomment et épargnent ; fournissent le travail.\nEntreprises : produisent des biens et services, investissent, embauchent.\nÉtat et administrations publiques : produisent des services publics, prélèvent impôts et cotisations, redistribuent.\nBanques et institutions financières : financent les agents économiques.\nReste du monde : échanges internationaux.\n\nLE CIRCUIT ÉCONOMIQUE\nLes agents échangent sur des marchés : marché des biens et services, marché du travail, marché des capitaux. Les flux réels (biens, travail) et monétaires (paiements, revenus) circulent en sens inverse.\n\nMARCHÉ ET PRIX\nSur un marché concurrentiel, l'offre est croissante avec le prix et la demande décroissante. L'équilibre se situe à l'intersection de l'offre et de la demande.\nFacteurs de déplacement : revenus, préférences, coûts de production, nombre d'offreurs, innovations.\nDéfaillances du marché : monopoles, externalités, biens communs, asymétries d'information."
   },
   {
-    title: "Philosophie : méthode et notions",
-    level: "lycee",
-    subject: "Philosophie",
-    content: `MÉTHODE DE LA DISSERTATION
-1. Analyser le sujet : définir chaque terme, repérer les présupposés, formuler une problématique.
-2. Construire un plan : thèse → antithèse → synthèse, ou plan progressif.
-3. Argumenter : chaque partie mobilise des arguments philosophiques et des exemples précis, avec des références (Platon, Descartes, Kant, Rousseau, Nietzsche, Sartre...).
-4. Conclusion : réponse claire à la problématique, sans ouverture artificielle.
-
-NOTIONS À CONNAÎTRE
-La liberté : libre arbitre, déterminisme, liberté politique.
-La vérité : opinion, raison, vérité scientifique, relativisme.
-La conscience : sujet, identité, inconscient.
-Le bonheur : désir, plaisir, devoir, sagesse.
-La justice : loi, égalité, mérite, droit naturel.
-L'art : imitation, création, beauté, jugement de goût.
-
-CONSEIL
-Toujours relier une notion à une thèse et à un exemple ; éviter les généralités vagues.`
+    "title": "Philosophie : méthode et notions",
+    "level": "lycee",
+    "subject": "Philosophie",
+    "content": "MÉTHODE DE LA DISSERTATION\n1. Analyser le sujet : définir chaque terme, repérer les présupposés, formuler une problématique.\n2. Construire un plan : thèse → antithèse → synthèse, ou plan progressif.\n3. Argumenter : chaque partie mobilise des arguments philosophiques et des exemples précis, avec des références (Platon, Descartes, Kant, Rousseau, Nietzsche, Sartre...).\n4. Conclusion : réponse claire à la problématique, sans ouverture artificielle.\n\nNOTIONS À CONNAÎTRE\nLa liberté : libre arbitre, déterminisme, liberté politique.\nLa vérité : opinion, raison, vérité scientifique, relativisme.\nLa conscience : sujet, identité, inconscient.\nLe bonheur : désir, plaisir, devoir, sagesse.\nLa justice : loi, égalité, mérite, droit naturel.\nL'art : imitation, création, beauté, jugement de goût.\n\nCONSEIL\nToujours relier une notion à une thèse et à un exemple ; éviter les généralités vagues."
   },
   {
-    title: "SNT : Internet, web et données",
-    level: "lycee",
-    subject: "SNT",
-    content: `INTERNET ET LE WEB
-Internet est un réseau de réseaux ; le Web est un service qui utilise Internet (pages reliées par des liens hypertextes).
-Une URL permet d'accéder à une ressource. Le protocole HTTP(S) permet l'échange entre client et serveur.
-
-ADRESSES ET ROUTAGE
-Chaque machine possède une adresse IP. Le DNS traduit les noms de domaine en adresses IP.
-Les données circulent par paquets, acheminés par des routeurs selon des protocoles (TCP/IP).
-
-PAGES WEB
-HTML décrit la structure et le contenu ; CSS met en forme ; JavaScript ajoute de l'interactivité.
-Un document HTML est constitué de balises (head, body, titres, paragraphes, liens, images).
-
-DONNÉES PERSONNELLES
-Collecte, traitement et protection (RGPD, CNIL). Bonnes pratiques : mots de passe solides, attention aux traces laissées en ligne, consentement éclairé.`
+    "title": "SNT : Internet, web et données",
+    "level": "lycee",
+    "subject": "SNT",
+    "content": "INTERNET ET LE WEB\nInternet est un réseau de réseaux ; le Web est un service qui utilise Internet (pages reliées par des liens hypertextes).\nUne URL permet d'accéder à une ressource. Le protocole HTTP(S) permet l'échange entre client et serveur.\n\nADRESSES ET ROUTAGE\nChaque machine possède une adresse IP. Le DNS traduit les noms de domaine en adresses IP.\nLes données circulent par paquets, acheminés par des routeurs selon des protocoles (TCP/IP).\n\nPAGES WEB\nHTML décrit la structure et le contenu ; CSS met en forme ; JavaScript ajoute de l'interactivité.\nUn document HTML est constitué de balises (head, body, titres, paragraphes, liens, images).\n\nDONNÉES PERSONNELLES\nCollecte, traitement et protection (RGPD, CNIL). Bonnes pratiques : mots de passe solides, attention aux traces laissées en ligne, consentement éclairé."
   },
   {
-    title: "Espagnol : bases et conjugaison",
-    level: "college",
-    subject: "Espagnol",
-    content: `PRÉSENT DE L'INDICATIF
-Verbes en -ar : hablo, hablas, habla, hablamos, habláis, hablan.
-Verbes en -er : como, comes, come, comemos, coméis, comen.
-Verbes en -ir : vivo, vives, vive, vivimos, vivís, viven.
-Verbes irréguliers : ser (soy, eres, es, somos, sois, son), estar (estoy, estás, está, estamos, estáis, están), ir (voy, vas, va, vamos, vais, van), tener (tengo, tienes, tiene, tenemos, tenéis, tienen).
-
-SER OU ESTAR ?
-Ser : identité, profession, nationalité, caractéristique durable.
-Estar : état passager, localisation, sentiment ponctuel.
-
-AUTRES BASES
-Hay = il y a (invariable).
-Gustar : me gusta / me gustan (aimer).
-Futur proche : ir a + infinitif (voy a estudiar).
-Passé composé : haber au présent + participe passé (he estudiado).
-Question : ¿...? avec ¿qué?, ¿dónde?, ¿cuándo?, ¿cómo?, ¿por qué?`
+    "title": "Espagnol : bases et conjugaison",
+    "level": "college",
+    "subject": "Espagnol",
+    "content": "PRÉSENT DE L'INDICATIF\nVerbes en -ar : hablo, hablas, habla, hablamos, habláis, hablan.\nVerbes en -er : como, comes, come, comemos, coméis, comen.\nVerbes en -ir : vivo, vives, vive, vivimos, vivís, viven.\nVerbes irréguliers : ser (soy, eres, es, somos, sois, son), estar (estoy, estás, está, estamos, estáis, están), ir (voy, vas, va, vamos, vais, van), tener (tengo, tienes, tiene, tenemos, tenéis, tienen).\n\nSER OU ESTAR ?\nSer : identité, profession, nationalité, caractéristique durable.\nEstar : état passager, localisation, sentiment ponctuel.\n\nAUTRES BASES\nHay = il y a (invariable).\nGustar : me gusta / me gustan (aimer).\nFutur proche : ir a + infinitif (voy a estudiar).\nPassé composé : haber au présent + participe passé (he estudiado).\nQuestion : ¿...? avec ¿qué?, ¿dónde?, ¿cuándo?, ¿cómo?, ¿por qué?"
+  },
+  {
+    "title": "6e · Le conte et le schéma narratif",
+    "subject": "Français",
+    "level": "college",
+    "year": "6e",
+    "content": "LE CONTE\nRécit court, souvent merveilleux, avec des personnages stéréotypés (héros, adjuvant, opposant) et une morale parfois implicite.\n\nLE SCHÉMA NARRATIF\n1. Situation initiale (imparfait)\n2. Élément déclencheur / perturbateur\n3. Péripéties (actions au passé simple)\n4. Dénouement\n5. Situation finale\n\nTEMPS DU RÉCIT\nImparfait : descriptions et arrière-plan. Passé simple : actions successives. Présent de narration possible."
+  },
+  {
+    "title": "6e · La fable et la morale",
+    "subject": "Français",
+    "level": "college",
+    "year": "6e",
+    "content": "LA FABLE\nCourt récit souvent en vers, qui met en scène des animaux ou des objets personnifiés pour donner une leçon.\n\nLA MORALE\nElle peut être explicite (exprimée clairement au début ou à la fin) ou implicite (à déduire du récit).\nAuteurs célèbres : Ésope (Antiquité grecque), Jean de La Fontaine (XVIIe siècle)."
+  },
+  {
+    "title": "6e · Les classes grammaticales",
+    "subject": "Français",
+    "level": "college",
+    "year": "6e",
+    "content": "LES MOTS VARIABLES\nNom (propre ou commun), déterminant, adjectif qualificatif, pronom, verbe.\n\nLES MOTS INVARIABLES\nAdverbe, préposition, conjonction de coordination (mais, ou, et, donc, or, ni, car), conjonction de subordination, interjection.\n\nMÉTHODE\nPour identifier la classe d'un mot, on regarde ce qu'il désigne, s'il varie en genre/nombre ou en personne/temps, et comment il s'utilise dans la phrase."
+  },
+  {
+    "title": "6e · Les fonctions grammaticales",
+    "subject": "Français",
+    "level": "college",
+    "year": "6e",
+    "content": "LES FONCTIONS LIÉES AU VERBE\nSujet : il fait ou subit l'action, il commande l'accord du verbe.\nCOD : complément d'objet direct, répond à qui ? quoi ? sans préposition.\nCOI : complément d'objet indirect, répond à à qui ? de qui ? à quoi ? de quoi ?\nAttribut du sujet : relié au sujet par un verbe d'état (être, sembler, devenir, paraître...).\n\nLES COMPLÉMENTS CIRCONSTANCIELS\nIls indiquent le temps, le lieu, la cause, la manière... et peuvent souvent être supprimés ou déplacés."
+  },
+  {
+    "title": "6e · Présent, imparfait et passé simple",
+    "subject": "Français",
+    "level": "college",
+    "year": "6e",
+    "content": "LE PRÉSENT\nActions en cours, vérités générales, habitudes, présent de narration.\n\nL'IMPARFAIT\nRadical du présent avec « nous » + terminaisons : -ais, -ais, -ait, -ions, -iez, -aient.\nValeurs : description, arrière-plan, habitude dans le passé.\n\nLE PASSÉ SIMPLE\nActions ponctuelles et achevées dans le récit.\nTerminaisons des verbes en -er : -ai, -as, -a, -âmes, -âtes, -èrent.\nVerbes irréguliers : être (je fus...), avoir (j'eus...), faire (je fis...)."
+  },
+  {
+    "title": "6e · Les figures de style de base",
+    "subject": "Français",
+    "level": "college",
+    "year": "6e",
+    "content": "COMPARAISON\nRapproche deux éléments avec un outil de comparaison : comme, tel que, semblable à, pareil à.\nEx. : « Il est fort comme un lion. »\n\nMÉTAPHORE\nRapproche deux éléments sans outil de comparaison.\nEx. : « Cet homme est un lion. »\n\nPERSONNIFICATION\nAttribue des traits humains à une chose, un animal ou une idée.\nEx. : « Le vent murmure. »\n\nHYPERBOLE\nExagère pour insister. ÉNUMÉRATION : liste de mots ou d'expressions."
+  },
+  {
+    "title": "6e · Nombres entiers et opérations",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "6e",
+    "content": "PRIORITÉS OPÉRATOIRES\n1. Parenthèses ; 2. Multiplications et divisions ; 3. Additions et soustractions.\nEx. : 3 + 4 × 2 = 3 + 8 = 11.\n\nMULTIPLES, DIVISEURS, NOMBRES PREMIERS\nUn nombre premier a exactement deux diviseurs : 1 et lui-même (2, 3, 5, 7, 11...).\nCritères : divisible par 2 (pair), 3 (somme des chiffres), 5 (finit par 0 ou 5), 9, 10.\n\nDIVISION EUCLIDIENNE\nDividende = diviseur × quotient + reste, avec reste < diviseur."
+  },
+  {
+    "title": "6e · Les nombres décimaux",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "6e",
+    "content": "ÉCRITURE DÉCIMALE\nPartie entière et partie décimale séparées par une virgule : 12,45 = 12 + 4/10 + 5/100.\nMultiplier par 10, 100, 1000 déplace la virgule vers la droite.\nDiviser par 10, 100, 1000 déplace la virgule vers la gauche.\n\nCOMPARAISON\nOn compare d'abord les parties entières, puis chiffre par chiffre après la virgule.\nEncadrement : 3 < 3,7 < 4.\n\nOPÉRATIONS\nPour additionner ou soustraire, on aligne les virgules et on complète avec des zéros."
+  },
+  {
+    "title": "6e · Les fractions",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "6e",
+    "content": "DÉFINITION\nUne fraction a/b représente a parts d'un tout partagé en b parts égales (b ≠ 0).\na est le numérateur, b le dénominateur.\n\nFRACTIONS ÉGALES\na/b = (a × k)/(b × k) = (a ÷ k)/(b ÷ k) pour k ≠ 0.\nOn peut simplifier une fraction en divisant numérateur et dénominateur par un même nombre.\n\nCOMPARAISON ET CALCULS\nMême dénominateur : on compare les numérateurs.\nPour additionner, on met au même dénominateur.\nPrendre une fraction d'une quantité : (a/b) × N."
+  },
+  {
+    "title": "6e · La proportionnalité",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "6e",
+    "content": "RECONNAÎTRE UNE SITUATION DE PROPORTIONNALITÉ\nDeux grandeurs sont proportionnelles si l'on passe de l'une à l'autre en multipliant toujours par le même nombre (coefficient de proportionnalité).\nUn tableau est de proportionnalité si chaque colonne s'obtient en multipliant la première par un même nombre.\n\nPOURCENTAGES\nPrendre t % d'un nombre, c'est multiplier par t/100.\nEx. : 20 % de 50 = 0,20 × 50 = 10.\n\nÉCHELLES\nÉchelle = distance sur le plan / distance réelle (mêmes unités)."
+  },
+  {
+    "title": "6e · Géométrie : points, droites et cercles",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "6e",
+    "content": "VOCABULAIRE DE BASE\nPoint, droite (infinie), demi-droite, segment (limité par deux points), milieu d'un segment.\nNotation : (AB) droite, [AB] segment, [AB) demi-droite d'origine A.\n\nDROITES PARTICULIÈRES\nDroites perpendiculaires : elles se coupent en formant un angle droit.\nDroites parallèles : elles ne se coupent jamais (elles gardent la même distance).\n\nLE CERCLE\nCercle de centre O et de rayon r : ensemble des points situés à distance r de O.\nDiamètre = 2 × rayon. La corde est un segment joignant deux points du cercle."
+  },
+  {
+    "title": "6e · Angles, symétrie et aires",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "6e",
+    "content": "LES ANGLES\nUn angle se mesure en degrés (°). Angle droit = 90°, plat = 180°, aigu < 90°, obtus entre 90° et 180°.\nOn mesure un angle avec un rapporteur.\n\nSYMÉTRIE AXIALE\nDeux figures sont symétriques par rapport à une droite si elles se superposent par pliage le long de cette droite. La symétrie axiale conserve les longueurs, les angles et les aires.\n\nPÉRIMÈTRES ET AIRES\nPérimètre d'un rectangle : 2 × (L + l).\nAire d'un rectangle : L × l.\nAire d'un carré : c × c.\nAire d'un triangle : (base × hauteur) ÷ 2.\nPérimètre d'un cercle : 2 × π × r."
+  },
+  {
+    "title": "6e · Tableaux, graphiques et statistiques",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "6e",
+    "content": "LIRE DES DONNÉES\nTableau à double entrée, diagramme en bâtons, diagramme circulaire, graphique.\nOn repère les titres, les légendes et les unités.\n\nEFFECTIF ET FRÉQUENCE\nEffectif : nombre de fois qu'une valeur apparaît.\nEffectif total : somme de tous les effectifs.\nFréquence = effectif ÷ effectif total (souvent exprimée en % ou en fraction).\n\nMOYENNE\nMoyenne = somme des valeurs ÷ nombre de valeurs (ou somme des effectifs × valeurs ÷ effectif total)."
+  },
+  {
+    "title": "6e · La Préhistoire et la révolution néolithique",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "6e",
+    "content": "LA PRÉHISTOIRE\nPaléolithique : les hommes sont nomades, vivent de la chasse, de la pêche et de la cueillette. Maîtrise du feu, outils en pierre taillée, art pariétal (Lascaux, Chauvet).\n\nLA RÉVOLUTION NÉOLITHIQUE (vers 8000 av. J.-C. au Proche-Orient)\nLes hommes deviennent sédentaires : agriculture, élevage, villages, poterie, tissage, pierre polie.\nLa sédentarisation permet une augmentation de la population et la naissance des premiers États.\nL'écriture apparaît vers 3300 av. J.-C. en Mésopotamie : c'est la fin de la Préhistoire et le début de l'Histoire."
+  },
+  {
+    "title": "6e · L'Orient ancien : Mésopotamie et Égypte",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "6e",
+    "content": "LA MÉSOPOTAMIE\nEntre le Tigre et l'Euphrate (actuel Irak). Cités-États (Our, Ur, Babylone), rois puissants, ziggourats.\nInvention de l'écriture cunéiforme sur tablettes d'argile.\nLe code de Hammurabi (vers 1750 av. J.-C.) est un ensemble de lois gravées dans la pierre.\n\nL'ÉGYPTE DES PHARAONS\nLe Nil et ses crues permettent l'agriculture. Le pharaon est un roi divin tout-puissant.\nHiéroglyphes, pyramides, temples, momification, culte des dieux, scribes et paysans."
+  },
+  {
+    "title": "6e · La Grèce antique : cités et démocratie",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "6e",
+    "content": "LE MONDE GREC\nDe nombreuses cités-États indépendantes (Athènes, Sparte, Thèbes...) autour de la mer Méditerranée.\nMythes, dieux de l'Olympe, Jeux olympiques en l'honneur de Zeus à Olympie.\n\nATHÈNES ET LA DÉMOCRATIE\nAu Ve siècle av. J.-C., sous Périclès, Athènes invente la démocratie directe.\nCitoyens : hommes libres, nés de parents athéniens, âgés de plus de 20 ans.\nLes citoyens votent à l'Assemblée du peuple (Ecclésia), siègent à la Boulè et peuvent être jurés.\nFemmes, esclaves et métèques sont exclus de la citoyenneté."
+  },
+  {
+    "title": "6e · Rome : de la République à l'Empire",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "6e",
+    "content": "LA FONDATION DE ROME\nSelon la légende, Rome est fondée en 753 av. J.-C. par Romulus. Elle est d'abord une monarchie, puis une République (509 av. J.-C.).\n\nLA RÉPUBLIQUE\nLe pouvoir est partagé entre les consuls, le Sénat et les assemblées. Conquêtes progressives en Italie puis en Méditerranée (guerres puniques contre Carthage).\nJules César, général victorieux, est assassiné en 44 av. J.-C.\n\nL'EMPIRE\nOctave-Auguste devient le premier empereur en 27 av. J.-C. La « paix romaine » favorise le commerce et l'urbanisation.\nLa romanisation diffuse le latin, le droit et les monuments romains dans l'Empire.\nLe christianisme, né en Judée au Ier siècle, se diffuse et devient religion officielle en 380."
+  },
+  {
+    "title": "6e · Se repérer sur la Terre",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "6e",
+    "content": "LA TERRE ET LES CARTES\nLa Terre est une sphère. Un planisphère représente la surface de la Terre à plat.\nPoints cardinaux : nord, sud, est, ouest. L'échelle permet de connaître les distances réelles.\n\nCOORDONNÉES GÉOGRAPHIQUES\nL'équateur partage la Terre en deux hémisphères (nord et sud).\nLes méridiens relient les pôles ; le méridien de Greenwich sert de référence (0°).\nLatitude : position par rapport à l'équateur (nord ou sud).\nLongitude : position par rapport au méridien de Greenwich (est ou ouest).\n\nSE REPÉRER\nUn lieu se situe grâce à ses coordonnées : latitude et longitude."
+  },
+  {
+    "title": "6e · Les climats et les paysages",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "6e",
+    "content": "LES ZONES CLIMATIQUES\nLa Terre est divisée en grandes zones climatiques : chaude (intertropicale), tempérées, froides (polaires).\nLe climat dépend de la latitude, de l'altitude, de l'éloignement de la mer et des courants marins.\n\nLES GRANDS TYPES DE CLIMATS\nÉquatorial, tropical, désertique, méditerranéen, océanique, continental, polaire, montagnard.\nChaque climat est caractérisé par des températures et des précipitations.\n\nPAYSAGES ET PEUPLEMENT\nLes climats influencent les paysages (forêt, désert, savane, toundra) et la répartition de la population : les zones les plus peuplées sont souvent tempérées ou littorales."
+  },
+  {
+    "title": "6e · Habiter la ville et les campagnes",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "6e",
+    "content": "HABITER LA VILLE\nPlus de la moitié de l'humanité vit en ville. Les villes concentrent les habitations, les commerces, les services et les emplois.\nLe centre-ville, les quartiers résidentiels, les zones industrielles et commerciales et les banlieues forment des espaces différents.\nLes mobilités (transports en commun, voiture, vélo) organisent la vie urbaine.\n\nHABITER LES CAMPAGNES\nLes campagnes sont des espaces agricoles, mais aussi résidentiels et touristiques.\nCertaines sont dynamiques (périurbanisation), d'autres connaissent un déclin démographique.\nLes inégalités d'accès aux services (santé, école, transports) existent entre villes et campagnes."
+  },
+  {
+    "title": "6e · Le collège : droits et devoirs",
+    "subject": "EMC",
+    "level": "college",
+    "year": "6e",
+    "content": "LE RÈGLEMENT INTÉRIEUR\nIl fixe les règles de vie du collège et protège les droits de chacun.\nDroits des élèves : apprendre, s'exprimer, être respecté, être protégé.\nDevoirs : assiduité, ponctualité, respect des personnes et des biens, travail scolaire.\n\nLE RESPECT ET LA LUTTE CONTRE LE HARCÈLEMENT\nChacun a le droit d'étudier dans un climat serein. Le harcèlement et les violences sont interdits et doivent être signalés.\nAdultes et élèves sont responsables de leurs actes."
+  },
+  {
+    "title": "6e · La laïcité et les valeurs de la République",
+    "subject": "EMC",
+    "level": "college",
+    "year": "6e",
+    "content": "LES VALEURS DE LA RÉPUBLIQUE\nLiberté, Égalité, Fraternité : c'est la devise de la France.\nLa République est indivisible, laïque, démocratique et sociale.\n\nLA LAÏCITÉ\nLa loi de 1905 sépare les Églises et l'État.\nLa laïcité garantit la liberté de conscience : chacun est libre de croire ou de ne pas croire.\nL'État ne privilégie aucune religion et l'école publique est laïque.\n\nLES SYMBOLES\nDrapeau tricolore, Marseillaise, Marianne, 14 juillet, coq gaulois."
+  },
+  {
+    "title": "6e · Égalité et respect des différences",
+    "subject": "EMC",
+    "level": "college",
+    "year": "6e",
+    "content": "L'ÉGALITÉ\nLa loi garantit l'égalité entre les femmes et les hommes et interdit les discriminations.\nDiscriminer, c'est traiter une personne différemment en raison de son origine, de son sexe, de sa religion, d'un handicap...\n\nRESPECTER LES DIFFÉRENCES\nChacun a droit au respect de sa dignité. Les propos racistes, sexistes ou homophobes sont interdits par la loi.\nLutter contre les stéréotypes et les préjugés permet de vivre ensemble.\n\nLE HARCÈLEMENT\nIl peut être verbal, physique ou numérique. En parler à un adulte est essentiel."
+  },
+  {
+    "title": "6e · Le délégué et la vie démocratique au collège",
+    "subject": "EMC",
+    "level": "college",
+    "year": "6e",
+    "content": "LES DÉLÉGUÉS DE CLASSE\nÉlus par les élèves pour un an. Ils représentent la classe et dialoguent avec les adultes.\nIls participent au conseil de classe et à différentes réunions.\n\nLE CONSEIL DE CLASSE\nIl réunit les professeurs, les délégués élèves, les délégués parents et parfois l'équipe éducative.\nIl fait le bilan du trimestre et donne des conseils à chaque élève.\n\nAPPRENDRE LA DÉMOCRATIE\nLe vote, le respect des opinions et la prise de parole sont des apprentissages de la citoyenneté."
+  },
+  {
+    "title": "6e · Se présenter et parler de soi",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "6e",
+    "content": "GREETINGS\nHello! Hi! Good morning! Good afternoon! Good evening! Good night! Goodbye!\nWhat's your name? My name is... / I'm...\n\nPARLER DE SOI\nHow old are you? I am twelve years old.\nWhere are you from? I'm from France. I'm French.\nI live in Paris.\nVerbe be : I am, you are, he/she/it is, we are, you are, they are.\nAvoir : have got / have. I have got a brother."
+  },
+  {
+    "title": "6e · La famille, les nombres et l'heure",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "6e",
+    "content": "LA FAMILLE\nmother, father, parents, brother, sister, sister, grandmother, grandfather, aunt, uncle, cousin.\nPossessifs : my, your, his, her, its, our, their.\n\nLES NOMBRES\none, two, three... twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, a hundred.\n\nL'HEURE ET LA DATE\nWhat time is it? It's eight o'clock. It's half past seven. It's quarter past six.\nWhat's the date today? It's Monday, the fifth of May."
+  },
+  {
+    "title": "6e · L'école et la routine quotidienne",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "6e",
+    "content": "SCHOOL\nschool, classroom, teacher, pupil, English, maths, French, history, geography, science, PE, art, music.\nSchool objects : book, pen, pencil, ruler, eraser, schoolbag.\n\nA DAY AT SCHOOL\nI get up at seven o'clock. I have breakfast. I go to school. I have lunch. I come home. I do my homework. I go to bed.\n\nPRESENT SIMPLE\nOn ajoute -s à la 3e personne du singulier (he/she/it).\nHe plays football. She goes to school.\nNégation : don't / doesn't + base verbale."
+  },
+  {
+    "title": "6e · Décrire : couleurs, vêtements et physique",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "6e",
+    "content": "COLOURS\nred, blue, green, yellow, black, white, grey, brown, orange, pink, purple.\n\nCLOTHES\na T-shirt, a jumper, trousers, jeans, a skirt, a dress, shoes, trainers, a coat, a hat, socks.\n\nDESCRIBING PEOPLE\ntall, short, slim, fat, young, old, long hair, short hair, straight hair, curly hair, blue eyes.\nHe has got brown hair and blue eyes. She is tall.\n\nADJECTIFS\nEn anglais, l'adjectif se place avant le nom : a red car, a tall boy."
+  },
+  {
+    "title": "6e · Les questions et there is / there are",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "6e",
+    "content": "LES MOTS INTERROGATIFS\nWhat? Where? When? Who? Why? How? How old? How many? Which?\nWhat is your favourite subject? Where do you live? Who is your teacher?\n\nYES / NO QUESTIONS\nAvec be : Is he your brother? Yes, he is. / No, he isn't.\nAvec le présent simple : Do you like English? Yes, I do. / No, I don't.\n\nTHERE IS / THERE ARE\nThere is + singulier : There is a book on the table.\nThere are + pluriel : There are two chairs.\nNégation : There isn't / There aren't.\nPrépositions : on, under, behind, in front of, next to, between."
+  },
+  {
+    "title": "6e · Le vivant et sa classification",
+    "subject": "SVT",
+    "level": "college",
+    "year": "6e",
+    "content": "LES CARACTÉRISTIQUES DU VIVANT\nUn être vivant naît, se nourrit, respire, grandit, se reproduit et meurt. Il est constitué de cellules.\n\nLA CLASSIFICATION\nLes êtres vivants sont classés en groupes emboîtés, selon des caractères qu'ils partagent (attributs).\nPlus les caractères partagés sont nombreux, plus les groupes sont proches.\nChaque espèce est désignée par un nom de genre et un nom d'espèce (ex. Homo sapiens).\n\nLA BIODIVERSITÉ\nC'est la diversité des espèces, des milieux et des individus vivant sur Terre."
+  },
+  {
+    "title": "6e · La cellule et l'organisation du vivant",
+    "subject": "SVT",
+    "level": "college",
+    "year": "6e",
+    "content": "LA CELLULE\nTous les êtres vivants sont formés de cellules. La cellule est la plus petite unité vivante.\nCellule animale : membrane, cytoplasme, noyau, mitochondries.\nCellule végétale : en plus, paroi, chloroplaste et grande vacuole.\n\nDU GÈNE À L'ORGANISME\nLes cellules s'organisent en tissus, les tissus en organes, les organes en systèmes, qui forment l'organisme.\nLe noyau contient l'information génétique (ADN) qui commande le fonctionnement de la cellule."
+  },
+  {
+    "title": "6e · Les milieux de vie et leur peuplement",
+    "subject": "SVT",
+    "level": "college",
+    "year": "6e",
+    "content": "MILIEU DE VIE\nUn milieu de vie est un espace où vivent des êtres vivants. Il est caractérisé par des conditions physiques (température, lumière, eau, sol) et chimiques.\n\nFACTEURS QUI INFLUENCENT LE PEUPLEMENT\nFacteurs abiotiques (non vivants) : température, humidité, lumière, pH du sol.\nFacteurs biotiques (liés aux vivants) : prédation, compétition, symbiose.\n\nADAPTATION\nLes êtres vivants ont des caractères adaptés à leur milieu (racines, feuilles, plumage, comportement).\nLe peuplement d'un milieu varie au cours des saisons et avec les activités humaines."
+  },
+  {
+    "title": "6e · Chaînes et réseaux alimentaires",
+    "subject": "SVT",
+    "level": "college",
+    "year": "6e",
+    "content": "RÉGIMES ALIMENTAIRES\nLes êtres vivants se nourrissent d'autres êtres vivants ou de matière minérale.\nProducteurs primaires : végétaux chlorophylliens qui fabriquent leur matière organique.\nConsommateurs : herbivores, carnivores, omnivores.\nDécomposeurs : bactéries et champignons qui décomposent la matière morte.\n\nCHAÎNE ALIMENTAIRE\nProducteur → consommateur primaire → consommateur secondaire → ...\nEx. : herbe → lapin → renard.\nUn réseau alimentaire regroupe plusieurs chaînes qui s'entrecroisent dans un écosystème."
+  },
+  {
+    "title": "6e · Reproduction et cycles de vie",
+    "subject": "SVT",
+    "level": "college",
+    "year": "6e",
+    "content": "CROISSANCE ET DÉVELOPPEMENT\nLes êtres vivants grandissent par multiplication cellulaire. Leur développement peut être direct ou passer par des larves (métamorphose).\n\nREPRODUCTION SEXUÉE ET ASEXUÉE\nReproduction sexuée : rencontre de cellules reproductrices (mâle et femelle), diversité génétique.\nReproduction asexuée : un seul parent, descendants identiques (bouturage, division).\n\nREPRODUCTION DES PLANTES À FLEURS\nFleur : sépales, pétales, étamines (pollens) et pistil (ovules).\nLa pollinisation (par le vent ou les insectes) permet la fécondation puis la formation du fruit et des graines."
+  },
+  {
+    "title": "6e · L'eau et les mélanges",
+    "subject": "Physique-Chimie",
+    "level": "college",
+    "year": "6e",
+    "content": "CORPS PUR ET MÉLANGE\nUn corps pur ne contient qu'une seule substance. Un mélange contient plusieurs substances.\nMélange homogène : constituants invisibles à l'œil nu (eau salée).\nMélange hétérogène : constituants visibles (eau + sable).\n\nDISSOLUTION\nLe soluté se dissout dans le solvant pour former une solution.\nLa masse se conserve lors de la dissolution : masse totale = masse solvant + masse soluté.\n\nSÉPARER LES CONSTITUANTS\nDécantation : laisser reposer. Filtration : retenir les solides. Évaporation : récupérer le soluté."
+  },
+  {
+    "title": "6e · Les changements d'état de l'eau",
+    "subject": "Physique-Chimie",
+    "level": "college",
+    "year": "6e",
+    "content": "LES TROIS ÉTATS DE L'EAU\nSolide (glace), liquide (eau), gazeux (vapeur d'eau).\nLa masse se conserve lors d'un changement d'état, mais le volume peut varier.\n\nCHANGEMENTS D'ÉTAT\nFusion (solide → liquide) à 0 °C ; solidification (liquide → solide) à 0 °C.\nVaporisation (liquide → gaz) à 100 °C ; condensation (gaz → liquide).\nSublimation : passage direct solide → gaz.\n\nCYCLE DE L'EAU\nÉvaporation, condensation dans les nuages, précipitations, ruissellement et infiltration."
+  },
+  {
+    "title": "6e · Les circuits électriques",
+    "subject": "Physique-Chimie",
+    "level": "college",
+    "year": "6e",
+    "content": "LE CIRCUIT ÉLECTRIQUE\nUn circuit fermé comprend un générateur (pile), des fils de connexion, un récepteur (lampe, moteur) et éventuellement un interrupteur.\nCircuit ouvert : le courant ne circule pas.\n\nCONDUCTEURS ET ISOLANTS\nConducteurs : métaux, graphite, eau salée. Isolants : plastique, bois sec, verre.\nLes matériaux doivent être adaptés et la sécurité respectée (ne jamais brancher une pile en court-circuit).\n\nSÉRIE ET DÉRIVATION\nEn série : un seul chemin, si une lampe grille, tout s'éteint.\nEn dérivation : plusieurs chemins, chaque branche fonctionne indépendamment."
+  },
+  {
+    "title": "6e · Les énergies et leurs transformations",
+    "subject": "Physique-Chimie",
+    "level": "college",
+    "year": "6e",
+    "content": "LES FORMES D'ÉNERGIE\nCinétique (mouvement), potentielle (position), électrique, thermique (chaleur), lumineuse, chimique.\n\nSOURCES D'ÉNERGIE\nRenouvelables : solaire, éolien, hydraulique, biomasse, géothermie.\nNon renouvelables : pétrole, gaz naturel, charbon, uranium.\n\nTRANSFORMATIONS ET ÉCONOMIES\nUne centrale électrique transforme une énergie (hydraulique, thermique, nucléaire...) en électricité.\nIl faut économiser l'énergie : éteindre les appareils, limiter le chauffage, utiliser les transports en commun."
+  },
+  {
+    "title": "6e · La lumière et les ombres",
+    "subject": "Physique-Chimie",
+    "level": "college",
+    "year": "6e",
+    "content": "LES SOURCES DE LUMIÈRE\nSources primaires : Soleil, lampe, bougie. Objets éclairés : Lune, mur.\nLa lumière se propage en ligne droite dans un milieu homogène.\n\nOMBRES\nUne ombre se forme derrière un objet opaque éclairé.\nOmbre propre : sur l'objet lui-même du côté non éclairé.\nOmbre portée : sur l'écran ou le sol derrière l'objet.\nSelon la position de la source, l'ombre est plus ou moins grande.\n\nÉCLIPSE\nUne éclipse de Soleil se produit lorsque la Lune s'interpose entre le Soleil et la Terre."
+  },
+  {
+    "title": "6e · Les objets techniques et leurs fonctions",
+    "subject": "Technologie",
+    "level": "college",
+    "year": "6e",
+    "content": "BESOIN ET OBJET TECHNIQUE\nUn objet technique est créé par l'homme pour répondre à un besoin.\nFonction d'usage : à quoi sert l'objet ? Fonction d'estime : ce qui plaît (esthétique, marque...).\n\nÉVOLUTION\nLes objets techniques évoluent au cours du temps en fonction des besoins, des inventions et des contraintes (environnement, coût, sécurité).\nUn même besoin peut être satisfait par plusieurs solutions techniques."
+  },
+  {
+    "title": "6e · Représenter et concevoir un objet",
+    "subject": "Technologie",
+    "level": "college",
+    "year": "6e",
+    "content": "REPRÉSENTATIONS D'UN OBJET\nCroquis : dessin rapide à main levée.\nSchéma : représentation simplifiée du fonctionnement.\nDessin technique : représentation précise avec cotes et échelle.\nPerspective : représentation en volume (cavalière, isométrique).\n\nDÉMARCHE DE PROJET\n1. Identifier le besoin ; 2. Rechercher des solutions ; 3. Choisir une solution ; 4. Modéliser / fabriquer ; 5. Tester et améliorer.\nLe cahier des charges fixe les contraintes et les fonctions à respecter."
+  },
+  {
+    "title": "6e · Matériaux et énergies",
+    "subject": "Technologie",
+    "level": "college",
+    "year": "6e",
+    "content": "FAMILLES DE MATÉRIAUX\nMétaux (acier, aluminium), plastiques, bois, verre, céramiques, textiles, composites.\nPropriétés : résistance, masse, dureté, conductivité, coût, recyclabilité.\n\nCHOISIR UN MATÉRIAU\nOn choisit un matériau selon ses propriétés, son coût, sa facilité de fabrication et son impact sur l'environnement.\n\nÉNERGIES DANS LES OBJETS TECHNIQUES\nLes objets utilisent différentes énergies : électrique, mécanique, thermique, lumineuse.\nIls peuvent transformer une énergie en une autre (ex. : un vélo transforme l'énergie musculaire en énergie cinétique)."
+  },
+  {
+    "title": "6e · Programmer un objet ou un système",
+    "subject": "Technologie",
+    "level": "college",
+    "year": "6e",
+    "content": "ALGORITHME ET PROGRAMME\nUn algorithme est une suite d'instructions ordonnées pour résoudre un problème.\nUn programme est la traduction de l'algorithme dans un langage (Scratch, Python...).\n\nSTRUCTURES DE BASE\nInstruction : action (avancer, allumer...).\nCondition : si ... alors ... sinon ...\nBoucle : répéter ... fois ou tant que ...\nVariable : case mémoire qui stocke une valeur.\n\nCAPTEURS ET ACTIONNEURS\nCapteur : mesure une grandeur (température, distance, lumière) et fournit une information.\nActionneur : réalise une action (moteur, lampe, buzzer).\nExemple : un robot détecte un obstacle (capteur) puis s'arrête et recule (actionneurs)."
+  },
+  {
+    "title": "6e · La couleur",
+    "subject": "Arts plastiques",
+    "level": "college",
+    "year": "6e",
+    "content": "COULEURS PRIMAIRES ET SECONDAIRES\nCouleurs primaires (pigments) : rouge, jaune, bleu.\nMélanges : rouge + jaune = orange ; jaune + bleu = vert ; bleu + rouge = violet (couleurs secondaires).\nCercle chromatique : organisation des couleurs.\n\nVALEURS ET NUANCES\nOn obtient une nuance en ajoutant du blanc (clair) ou du noir (foncé) à une couleur.\nLes couleurs complémentaires sont opposées sur le cercle chromatique (rouge/vert, bleu/orange, jaune/violet).\nLes couleurs peuvent exprimer des émotions et organiser une composition."
+  },
+  {
+    "title": "6e · Le dessin et l'observation",
+    "subject": "Arts plastiques",
+    "level": "college",
+    "year": "6e",
+    "content": "LE DESSIN D'OBSERVATION\nObserver attentivement un objet ou un modèle, repérer ses formes, ses proportions et ses détails, puis le représenter.\nOutils : crayon, fusain, encre, pastel, feutres.\n\nLIGNE, FORME ET VALEUR\nLe contour délimite une forme. Les hachures et le modelé créent des valeurs (zones claires et sombres).\nLa perspective permet de représenter la profondeur : plus un objet est loin, plus il paraît petit."
+  },
+  {
+    "title": "6e · L'image et le cadrage",
+    "subject": "Arts plastiques",
+    "level": "college",
+    "year": "6e",
+    "content": "L'IMAGE PHOTOGRAPHIQUE\nCadrer, c'est choisir ce qui apparaît dans l'image.\nCadrages : plan d'ensemble, plan moyen, plan américain, plan rapproché, gros plan.\nPoint de vue : de face, de dessus (plongée), de dessous (contre-plongée), à hauteur.\n\nCOMPOSITION\nLignes de force, équilibre, contrastes, premier plan / arrière-plan.\nLe cadrage et le point de vue modifient le sens et l'émotion d'une image."
+  },
+  {
+    "title": "6e · La matière, le volume et l'espace",
+    "subject": "Arts plastiques",
+    "level": "college",
+    "year": "6e",
+    "content": "MATÉRIAUX ET TECHNIQUES\nCollage : assembler des papiers, tissus ou objets.\nModelage : travailler une matière souple (argile, pâte).\nAssemblage : réunir des éléments pour créer une sculpture.\nInstallation : aménager un espace avec des objets.\n\nVOLUME ET ESPACE\nLe volume se travaille en trois dimensions. On peut le représenter par la maquette, la sculpture ou la perspective.\nLes choix de matériaux et de mise en espace expriment une intention artistique."
+  },
+  {
+    "title": "6e · La voix et le chant choral",
+    "subject": "Éducation musicale",
+    "level": "college",
+    "year": "6e",
+    "content": "LA VOIX\nLes voix humaines sont classées selon leur hauteur : soprano, alto, ténor, basse (et mezzo, baryton).\nLa voix fonctionne grâce au souffle, aux cordes vocales et aux résonateurs.\n\nLE CHANT CHORAL\nUn chœur chante plusieurs voix ensemble (unisson, canon, polyphonie).\nPour bien chanter : respiration, posture, écoute des autres, justesse et expression.\nLa voix est l'instrument le plus naturel et le plus personnel."
+  },
+  {
+    "title": "6e · Les instruments de l'orchestre",
+    "subject": "Éducation musicale",
+    "level": "college",
+    "year": "6e",
+    "content": "LES FAMILLES D'INSTRUMENTS\nCordes : violon, alto, violoncelle, contrebasse, harpe.\nVents : bois (flûte, hautbois, clarinette, basson) et cuivres (trompette, cor, trombone, tuba).\nPercussions : timbales, caisse claire, xylophone, cymbales.\nClaviers : piano.\n\nL'ORCHESTRE SYMPHONIQUE\nDirigé par un chef d'orchestre, il réunit des instruments des différentes familles.\nChaque famille a un timbre et un rôle particulier dans l'ensemble."
+  },
+  {
+    "title": "6e · Le rythme et la pulsation",
+    "subject": "Éducation musicale",
+    "level": "college",
+    "year": "6e",
+    "content": "PULSATION, TEMPO ET MESURE\nLa pulsation est le battement régulier de la musique. Le tempo indique la vitesse de la pulsation.\nLa mesure organise les pulsations : binaire (2 ou 4 temps) ou ternaire (3 temps).\n\nDURÉES ET NUANCES\nLes figures de durée : ronde, blanche, noire, croche...\nLes nuances indiquent l'intensité : piano (doux), mezzo-forte, forte (fort), crescendo, decrescendo.\nLe rythme résulte de l'organisation des durées et des accents."
+  },
+  {
+    "title": "6e · Écouter une œuvre",
+    "subject": "Éducation musicale",
+    "level": "college",
+    "year": "6e",
+    "content": "LES PARAMÈTRES DU SON\nHauteur (aigu/grave), durée, intensité (fort/faible), timbre (couleur du son).\n\nÉLÉMENTS MUSICAUX\nMélodie (suite de notes), rythme, harmonie (accords), forme (structure de l'œuvre), texture (monodie, polyphonie).\n\nÉCOUTE ACTIVE\nRepérer le genre, les instruments, le tempo, les nuances, les répétitions et les contrastes.\nSituer l'œuvre dans son époque et son contexte culturel."
+  },
+  {
+    "title": "6e · Sécurité et échauffement",
+    "subject": "EPS",
+    "level": "college",
+    "year": "6e",
+    "content": "POURQUOI S'ÉCHAUFFER ?\nL'échauffement prépare le corps à l'effort, augmente la température corporelle et le rythme cardiaque, et réduit le risque de blessure.\n\nLES ÉTAPES\n1. Échauffement général (course lente, mobilité articulaire).\n2. Échauffement spécifique à l'activité (gestes techniques, accélérations).\n3. Retour au calme après l'effort (étirements doux, respiration).\n\nSÉCURITÉ\nRespecter les règles, boire régulièrement, signaler une douleur, adapter l'effort à ses capacités."
+  },
+  {
+    "title": "6e · L'athlétisme : courir, sauter, lancer",
+    "subject": "EPS",
+    "level": "college",
+    "year": "6e",
+    "content": "LES COURSES\nCourses de vitesse (sprint) : départ réactif, foulée rapide.\nCourses de durée : gérer son effort et sa respiration.\nCourse de relais : transmettre le témoin dans une zone.\n\nLES SAUTS\nSaut en longueur : course d'élan, impulsion, suspension, réception.\nSaut en hauteur : franchir une barre (technique du ciseau ou du fosbury-flop).\n\nLES LANCERS\nLancer de poids, de disque, de javelot, de marteau. Respecter la zone et les règles de sécurité.\nEn athlétisme, la performance se mesure en temps, en distance ou en hauteur."
+  },
+  {
+    "title": "6e · Sports collectifs et esprit d'équipe",
+    "subject": "EPS",
+    "level": "college",
+    "year": "6e",
+    "content": "LES SPORTS COLLECTIFS\nFootball, basketball, handball, rugby, volley-ball...\nIls opposent deux équipes autour d'un ballon et d'un but ou d'une cible.\n\nRÈGLES ET ARBITRAGE\nRespecter les règles, accepter les décisions de l'arbitre, jouer fair-play.\nLes fautes et le hors-jeu sont sanctionnés selon les règles du sport.\n\nJOUER ENSEMBLE\nCoopérer, se placer, passer le ballon, occuper l'espace, défendre et attaquer ensemble.\nL'esprit d'équipe, la solidarité et le respect de l'adversaire sont essentiels."
   }
 ]

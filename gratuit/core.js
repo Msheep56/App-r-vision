@@ -67,14 +67,28 @@ const store = {
 
 // Traduction de l'interface (français par défaut, anglais au choix).
 const LANG = store.get('lang', 'fr') === 'en' ? 'en' : 'fr'
+const LEVEL_YEARS = { college: ['6e', '5e', '4e', '3e'], lycee: ['2nde', '1re', 'Terminale'] }
 const LEVEL = store.get('level', 'college') === 'lycee' ? 'lycee' : 'college'
+const YEAR = (() => {
+  const saved = store.get('year', '')
+  return LEVEL_YEARS[LEVEL].includes(saved) ? saved : LEVEL_YEARS[LEVEL][0]
+})()
 
 function setLevel (level) {
-  store.set('level', level === 'lycee' ? 'lycee' : 'college')
+  const next = level === 'lycee' ? 'lycee' : 'college'
+  store.set('level', next)
+  store.set('year', LEVEL_YEARS[next][0])
+  location.reload()
+}
+
+function setYear (year) {
+  if (LEVEL_YEARS[LEVEL].includes(year)) store.set('year', year)
   location.reload()
 }
 window.LEVEL = LEVEL
+window.YEAR = YEAR
 window.setLevel = setLevel
+window.setYear = setYear
 
 const EN = {
   // Accueil
@@ -165,6 +179,7 @@ const EN = {
   // FlashCards
   'Nouveau deck': 'New deck',
   'Mes decks': 'My decks',
+  'Année': 'Year',
   'Collège': 'Middle school',
   'Lycée': 'High school',
   'Mes fiches': 'My sheets',
@@ -332,11 +347,35 @@ function renderLevelSwitches () {
   })
 }
 
+function renderYearSwitches () {
+  document.querySelectorAll('[data-year-switch]').forEach((container) => {
+    container.innerHTML = ''
+    const label = document.createElement('label')
+    label.className = 'year-switch'
+    const span = document.createElement('span')
+    span.className = 'dim text-sm'
+    span.textContent = 'Année'
+    const select = document.createElement('select')
+    select.setAttribute('aria-label', 'Année')
+    LEVEL_YEARS[LEVEL].forEach((year) => {
+      const option = document.createElement('option')
+      option.value = year
+      option.textContent = year
+      if (year === YEAR) option.selected = true
+      select.appendChild(option)
+    })
+    select.onchange = () => setYear(select.value)
+    label.append(span, select)
+    container.appendChild(label)
+  })
+}
+
 // Traduit les textes statiques de la page (le contenu créé par l'utilisateur est ignoré).
 function applyI18n () {
   document.documentElement.lang = LANG
   document.title = t(document.title)
   renderLevelSwitches()
+  renderYearSwitches()
   if (!document.querySelector('.lang-switch')) {
     const btn = document.createElement('button')
     btn.type = 'button'
