@@ -12,6 +12,14 @@ Application de révision.
 npm start
 ```
 
+Puis ouvrir http://localhost:3000 dans Firefox.
+
+Sans Node.js, ouvrir directement `index.html` dans Firefox :
+
+```sh
+firefox index.html
+```
+
 ## Tester
 
 ```sh
