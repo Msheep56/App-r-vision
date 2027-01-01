@@ -50,7 +50,12 @@ function fiches () {
           s.title.toLowerCase().includes(q) ||
           (s.subject || '').toLowerCase().includes(q) ||
           s.content.toLowerCase().includes(q))
-        .sort((a, b) => (b.updated || 0) - (a.updated || 0))
+        .sort((a, b) => {
+          const sa = a.subject || ''
+          const sb = b.subject || ''
+          if (!sa !== !sb) return sa ? -1 : 1
+          return sa.localeCompare(sb, 'fr') || (b.updated || 0) - (a.updated || 0)
+        })
     },
 
     get current () { return this.data.sheets.find(s => s.id === this.currentId) },
