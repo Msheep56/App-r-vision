@@ -51,7 +51,12 @@
           <input type="text" required maxlength="100" enterkeyhint="next" x-model="form.title" x-ref="title">
         </label>
         <label class="block mt-3"><span class="dim">Matière (optionnel)</span>
-          <input type="text" maxlength="40" enterkeyhint="next" x-model="form.subject">
+          <select x-model="form.subject">
+            <option value="">—</option>
+            <template x-for="s in subjectChoices" :key="s">
+              <option :value="s" x-text="s"></option>
+            </template>
+          </select>
         </label>
         <label class="block mt-3"><span class="dim">Contenu</span>
           <textarea required rows="12" enterkeyhint="done" x-model="form.content"></textarea>

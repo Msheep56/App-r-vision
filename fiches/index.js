@@ -1,5 +1,32 @@
 // Fiches de révision : titres, matières et contenus libres, stockés sur l'appareil.
 // Sheets: { id, title, subject, content, updated }.
+const SUBJECTS = [
+  'Français',
+  'Mathématiques',
+  'Histoire-Géographie',
+  'EMC',
+  'Philosophie',
+  'Anglais',
+  'Espagnol',
+  'Allemand',
+  'Italien',
+  'Latin',
+  'Grec ancien',
+  'SVT',
+  'Physique-Chimie',
+  'Sciences de l\'ingénieur',
+  'Enseignement scientifique',
+  'SNT',
+  'NSI / Informatique',
+  'Technologie',
+  'SES',
+  'Économie',
+  'Droit',
+  'Arts plastiques',
+  'Éducation musicale',
+  'EPS'
+]
+
 function fiches () {
   return {
     data: store.get('fiches', { sheets: [] }),
@@ -26,6 +53,12 @@ function fiches () {
     },
 
     get current () { return this.data.sheets.find(s => s.id === this.currentId) },
+
+    get subjectChoices () {
+      const list = [...SUBJECTS]
+      if (this.form.subject && !list.includes(this.form.subject)) list.unshift(this.form.subject)
+      return list
+    },
 
     date (ts) { return new Date(ts).toLocaleDateString('fr-FR') },
 
