@@ -23,13 +23,22 @@
     <p class="mt-6"><a href="../" class="no-underline text-xl">← StudyMaster</a></p>
     <h1 class="center">Timer</h1>
 
-    <div class="text-6xl text-center tabular-nums my-10" x-text="display"></div>
+    <label class="block mt-6 text-center"><span class="dim">Durée (minutes)</span>
+      <input type="number" min="1" max="180" inputmode="numeric" class="text-center disabled:opacity-40" x-model.number="duration" x-on:change="setDuration()" :disabled="running">
+    </label>
 
-    <div class="flex gap-3">
-      <button class="flex-1" x-on:click="running ? stop() : start()" x-text="running ? 'Pause' : 'Démarrer'"></button>
-      <button x-on:click="reset()" :disabled="!elapsed && !running" class="disabled:opacity-40">Réinitialiser</button>
+    <div class="text-6xl text-center tabular-nums my-8" x-text="display"></div>
+
+    <div class="h-4 w-full border border-[var(--dim)]" role="progressbar" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="Math.round(progress)">
+      <div class="h-full bg-[var(--fg)] transition-[width] duration-200" :style="'width: ' + progress + '%'"></div>
     </div>
-    <p class="dim text-sm text-center mt-4">Le timer s'arrête automatiquement si tu quittes l'application.</p>
+    <p class="dim text-sm text-center mt-4" x-show="!running && remaining === 0">Temps écoulé ✓</p>
+
+    <div class="flex gap-3 mt-6">
+      <button class="flex-1" x-on:click="running ? stop() : start()" x-text="running ? 'Pause' : (remaining === 0 ? 'Recommencer' : 'Démarrer')"></button>
+      <button x-on:click="reset()" :disabled="!running && remaining === total" class="disabled:opacity-40">Réinitialiser</button>
+    </div>
+    <p class="dim text-sm text-center mt-4">Le compte à rebours s'arrête automatiquement si tu quittes l'application.</p>
   </main>
 </body>
 </html>
