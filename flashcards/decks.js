@@ -2,17 +2,38 @@
 const PRELOADED_DECKS = [
   {
     name: 'Mathématiques',
-    cards: [
-      ['Théorème de Pythagore', 'Dans un triangle rectangle : hypoténuse² = somme des carrés des deux autres côtés.'],
-      ['Aire d\'un triangle', 'Base × hauteur ÷ 2'],
-      ['Périmètre d\'un cercle', '2 × π × rayon'],
-      ['Aire d\'un disque', 'π × rayon²'],
-      ['Volume d\'un cube', 'côté³'],
-      ['Volume d\'un pavé droit', 'longueur × largeur × hauteur'],
-      ['Nombre premier', 'Entier positif qui a exactement deux diviseurs : 1 et lui-même.'],
-      ['PGCD', 'Plus grand commun diviseur de deux nombres.'],
-      ['Fraction irréductible', 'Fraction qu\'on ne peut plus simplifier.'],
-      ['Médiatrice d\'un segment', 'Droite perpendiculaire au segment en son milieu.']
+    subdecks: [
+      {
+        name: 'Théorèmes',
+        cards: [
+          ['Théorème de Pythagore', 'Dans un triangle rectangle : hypoténuse² = somme des carrés des deux autres côtés.'],
+          ['Théorème de Thalès', 'Si deux droites parallèles coupent deux droites sécantes, alors les triangles formés ont des côtés proportionnels.'],
+          ['Somme des angles d\'un triangle', 'La somme des angles d\'un triangle vaut 180°.'],
+          ['Théorème de l\'angle inscrit', 'Un angle inscrit vaut la moitié de l\'angle au centre qui intercepte le même arc.']
+        ]
+      },
+      {
+        name: 'Formules',
+        cards: [
+          ['Aire d\'un triangle', 'Base × hauteur ÷ 2'],
+          ['Périmètre d\'un cercle', '2 × π × rayon'],
+          ['Aire d\'un disque', 'π × rayon²'],
+          ['Volume d\'un cube', 'côté³'],
+          ['Volume d\'un pavé droit', 'longueur × largeur × hauteur'],
+          ['Aire d\'un rectangle', 'longueur × largeur'],
+          ['Périmètre d\'un rectangle', '2 × (longueur + largeur)']
+        ]
+      },
+      {
+        name: 'Définitions',
+        cards: [
+          ['Nombre premier', 'Entier positif qui a exactement deux diviseurs : 1 et lui-même.'],
+          ['PGCD', 'Plus grand commun diviseur de deux nombres.'],
+          ['Fraction irréductible', 'Fraction qu\'on ne peut plus simplifier.'],
+          ['Médiatrice d\'un segment', 'Droite perpendiculaire au segment en son milieu.'],
+          ['Bissectrice d\'un angle', 'Demi-droite qui partage un angle en deux angles égaux.']
+        ]
+      }
     ]
   },
   {

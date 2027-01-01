@@ -7,6 +7,7 @@ function flashcards () {
     data: store.get('flashcards', { decks: [], cards: [] }),
     mode: 'decks', // decks | deck | review
     deckName: '',
+    subdeckName: '',
     currentDeckId: null,
     form: { id: null, front: '', back: '' },
     imageTarget: null, // front | back | null
@@ -28,11 +29,17 @@ function flashcards () {
       if (!this.data.presets && typeof PRELOADED_DECKS !== 'undefined') {
         const base = Date.now()
         let n = 0
+        const addCards = (deckId, cards) => cards.forEach(([front, back]) => {
+          this.data.cards.push({ id: base + n++, deckId, front, back, due: 0, interval: 0, ease: 2.5, reps: 0 })
+        })
         PRELOADED_DECKS.forEach(preset => {
           const deck = { id: base + n++, name: preset.name }
           this.data.decks.push(deck)
-          preset.cards.forEach(([front, back]) => {
-            this.data.cards.push({ id: base + n++, deckId: deck.id, front, back, due: 0, interval: 0, ease: 2.5, reps: 0 })
+          if (preset.cards) addCards(deck.id, preset.cards)
+          ;(preset.subdecks || []).forEach(sub => {
+            const subdeck = { id: base + n++, name: sub.name, parentId: deck.id }
+            this.data.decks.push(subdeck)
+            addCards(subdeck.id, sub.cards)
           })
         })
         this.data.presets = 1
@@ -41,13 +48,22 @@ function flashcards () {
     },
 
     get currentDeck () { return this.data.decks.find(d => d.id === this.currentDeckId) },
-    get deckCards () { return this.currentDeck ? this.cardsOf(this.currentDeck) : [] },
-    get dueCount () { return this.deckCards.filter(c => c.due <= Date.now()).length },
+    get parentDeck () { return this.currentDeck && this.currentDeck.parentId ? this.data.decks.find(d => d.id === this.currentDeck.parentId) : null },
+    get topDecks () { return this.data.decks.filter(d => !d.parentId) },
+    get subdecks () { return this.currentDeck ? this.subdecksOf(this.currentDeck) : [] },
+    get deckCards () { return this.currentDeck ? this.directCards(this.currentDeck) : [] },
+    get dueCount () { return this.currentDeck ? this.cardsOf(this.currentDeck).filter(c => c.due <= Date.now()).length : 0 },
     get current () { return this.data.cards.find(c => c.id === this.queue[0]) },
     get question () { return !this.current ? '' : this.reverse ? this.current.back : this.current.front },
     get answer () { return !this.current ? '' : this.reverse ? this.current.front : this.current.back },
 
-    cardsOf (deck) { return this.data.cards.filter(c => c.deckId === deck.id) },
+    directCards (deck) { return this.data.cards.filter(c => c.deckId === deck.id) },
+    subdecksOf (deck) { return this.data.decks.filter(d => d.parentId === deck.id) },
+    cardsOf (deck) {
+      return this.directCards(deck).concat(
+        ...this.subdecksOf(deck).map(sub => this.cardsOf(sub))
+      )
+    },
 
     deckSummary (deck) {
       const cards = this.cardsOf(deck)
@@ -68,19 +84,37 @@ function flashcards () {
       this.open(deck)
     },
 
+    addSubdeck () {
+      const name = this.subdeckName.trim()
+      if (!name || !this.currentDeck || this.currentDeck.parentId) return
+      this.data.decks.push({ id: Date.now(), name, parentId: this.currentDeck.id })
+      this.subdeckName = ''
+      document.activeElement.blur() // closes the phone keyboard
+    },
+
     open (deck) {
       this.currentDeckId = deck.id
+      this.subdeckName = ''
       this.reset()
       this.mode = 'deck'
     },
 
+    back () {
+      if (this.parentDeck) this.open(this.parentDeck)
+      else this.mode = 'decks'
+    },
+
     removeDeck (deck) {
-      const n = this.cardsOf(deck).length
+      const ids = [deck.id]
+      for (let i = 0; i < ids.length; i++) {
+        this.data.decks.filter(d => d.parentId === ids[i]).forEach(d => ids.push(d.id))
+      }
+      const n = this.data.cards.filter(c => ids.includes(c.deckId)).length
       const cards = n ? ' et ses ' + n + ' carte' + (n > 1 ? 's' : '') : ''
       if (!confirm('Supprimer le deck « ' + deck.name + ' »' + cards + ' ?')) return
-      this.data.decks = this.data.decks.filter(d => d.id !== deck.id)
-      this.data.cards = this.data.cards.filter(c => c.deckId !== deck.id)
-      if (this.currentDeckId === deck.id) this.currentDeckId = null
+      this.data.decks = this.data.decks.filter(d => !ids.includes(d.id))
+      this.data.cards = this.data.cards.filter(c => !ids.includes(c.deckId))
+      if (ids.includes(this.currentDeckId)) this.currentDeckId = null
     },
 
     // --- Images (markdown syntax ![description](https://...)) ---
@@ -166,7 +200,7 @@ function flashcards () {
 
     start () {
       const now = Date.now()
-      this.queue = this.deckCards.filter(c => c.due <= now).sort((a, b) => a.due - b.due).map(c => c.id)
+      this.queue = this.cardsOf(this.currentDeck).filter(c => c.due <= now).sort((a, b) => a.due - b.due).map(c => c.id)
       this.revealed = false
       this.mode = 'review'
     },
