@@ -34,7 +34,7 @@ window.installerApp = async () => {
 // Data of all pages: JSON in localStorage, keys prefixed with "mbx:".
 const store = {
   // Version payante publiée sous /payant/ : stockage séparé de la version gratuite.
-  prefix: location.pathname.startsWith('/payant/') ? 'mbx-payant:' : 'mbx:',
+  prefix: location.pathname.includes('/payant/') ? 'mbx-payant:' : 'mbx:',
 
   get (key, fallback) {
     const value = localStorage.getItem(this.prefix + key)
