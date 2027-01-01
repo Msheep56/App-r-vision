@@ -665,6 +665,108 @@ const PRELOADED_DECKS = [
             "3e"
           ]
         ]
+      },
+      {
+        "name": "2nde · Ensembles de nombres et intervalles",
+        "cards": [
+          [
+            "Que signifie l'intervalle [2 ; 5[ ?",
+            "L'ensemble des réels x tels que 2 ≤ x < 5.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Quelle est la distance entre 3 et 7 ?",
+            "|7 − 3| = 4.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Calcul littéral, équations et inéquations",
+        "cards": [
+          [
+            "Développer (2x − 3)².",
+            "4x² − 12x + 9.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Résoudre x² − 16 = 0.",
+            "(x − 4)(x + 4) = 0 donc x = 4 ou x = −4.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Fonctions : généralités et variations",
+        "cards": [
+          [
+            "Qu'est-ce que l'image de x par f ?",
+            "C'est f(x).",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Comment lit-on graphiquement un antécédent de y ?",
+            "On cherche les abscisses des points de la courbe d'ordonnée y.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Fonctions affines et équations de droites",
+        "cards": [
+          [
+            "Que représente le coefficient directeur a dans f(x) = ax + b ?",
+            "Il indique la pente de la droite et le sens de variation de la fonction.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Calculer le coefficient directeur de la droite passant par (1 ; 2) et (3 ; 8).",
+            "a = (8 − 2)/(3 − 1) = 6/2 = 3.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Statistiques et probabilités",
+        "cards": [
+          [
+            "Que mesure l'écart interquartile ?",
+            "La dispersion des données : Q3 − Q1.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Que vaut P(A ∪ B) si A et B sont incompatibles ?",
+            "P(A) + P(B).",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Vecteurs et géométrie repérée",
+        "cards": [
+          [
+            "Que signifie que deux vecteurs sont colinéaires ?",
+            "Qu'ils ont la même direction (l'un est un multiple de l'autre).",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Calculer les coordonnées du milieu de A(2 ; 4) et B(6 ; 8).",
+            "(4 ; 6).",
+            "lycee",
+            "2nde"
+          ]
+        ]
       }
     ]
   },
@@ -1287,6 +1389,108 @@ const PRELOADED_DECKS = [
             "Que je fasse.",
             "college",
             "3e"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Le roman et la nouvelle au XIXe siècle",
+        "cards": [
+          [
+            "Qu'est-ce que le naturalisme ?",
+            "Un courant littéraire qui montre l'influence du milieu et de l'hérédité sur les personnages.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Cite deux auteurs réalistes du XIXe siècle.",
+            "Balzac et Flaubert (ou Maupassant, Zola).",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · La poésie moderne du XIXe au XXIe siècle",
+        "cards": [
+          [
+            "Qui a écrit Les Fleurs du mal ?",
+            "Charles Baudelaire.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Qu'est-ce qu'un calligramme ?",
+            "Un poème dont la disposition des mots forme un dessin.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Le théâtre du XVIIe au XXIe siècle",
+        "cards": [
+          [
+            "Quelles sont les règles du théâtre classique ?",
+            "Unité de temps, de lieu et d'action, vraisemblance et bienséance.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Qu'est-ce que le théâtre de l'absurde ?",
+            "Un courant du XXe siècle qui met en scène l'absurdité de la condition humaine (Beckett, Ionesco).",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · La littérature d'idées",
+        "cards": [
+          [
+            "Qu'est-ce qu'un conte philosophique ?",
+            "Un récit fictif qui sert à critiquer la société et à faire réfléchir le lecteur.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Cite deux auteurs de la littérature d'idées.",
+            "Voltaire et La Fontaine (ou Montaigne, Rousseau).",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Autobiographie et écriture de soi",
+        "cards": [
+          [
+            "Qu'est-ce qu'un pacte autobiographique ?",
+            "L'engagement de l'auteur à raconter sa propre vie avec identité entre auteur, narrateur et personnage.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Quelle est la différence entre autobiographie et mémoires ?",
+            "L'autobiographie raconte la vie personnelle, les mémoires racontent surtout les événements historiques vécus.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · La phrase complexe et les subordonnées",
+        "cards": [
+          [
+            "Quelle est la différence entre phrase simple et phrase complexe ?",
+            "La phrase simple a un seul verbe conjugué, la phrase complexe plusieurs.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Qu'est-ce qu'une proposition subordonnée relative ?",
+            "Une proposition introduite par un pronom relatif qui complète un nom.",
+            "lycee",
+            "2nde"
           ]
         ]
       }
@@ -1984,6 +2188,125 @@ const PRELOADED_DECKS = [
             "La zone économique exclusive : espace maritime sur lequel un État exerce des droits économiques (jusqu'à 200 milles nautiques).",
             "college",
             "3e"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Le monde méditerranéen antique",
+        "cards": [
+          [
+            "Quel est l'héritage politique d'Athènes ?",
+            "La démocratie directe et la citoyenneté.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Comment Rome a-t-elle diffusé sa culture dans l'Empire ?",
+            "Par la romanisation : langue latine, droit, monuments, urbanisation.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Méditerranée médiévale : échanges et conflits",
+        "cards": [
+          [
+            "Quelles sont les trois grandes civilisations qui se partagent la Méditerranée médiévale ?",
+            "L'Occident chrétien, l'Empire byzantin et le monde musulman.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Cite un exemple de conflit médiéval en Méditerranée.",
+            "Les croisades ou la Reconquista.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Humanisme, Renaissance et réformes",
+        "cards": [
+          [
+            "Qui a inventé l'imprimerie en Europe ?",
+            "Gutenberg (vers 1450).",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Qu'est-ce que l'humanisme ?",
+            "Un mouvement qui place l'homme et la raison au centre de la réflexion et renoue avec l'Antiquité.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · L'État moderne et la monarchie absolue",
+        "cards": [
+          [
+            "Quel roi symbolise la monarchie absolue en France ?",
+            "Louis XIV.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Cite deux moyens utilisés par les rois pour renforcer leur pouvoir.",
+            "Une armée permanente et une administration (ou les impôts, la justice).",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Les sociétés face aux risques",
+        "cards": [
+          [
+            "Qu'est-ce que la vulnérabilité face à un risque ?",
+            "La capacité plus ou moins grande d'une société à faire face aux conséquences d'un aléa.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Cite deux moyens de prévention des risques.",
+            "L'information de la population et l'aménagement du territoire (ou les plans d'urgence).",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Ressources et développement durable",
+        "cards": [
+          [
+            "Quels sont les trois piliers du développement durable ?",
+            "Économique, social et environnemental.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Qu'est-ce que l'économie circulaire ?",
+            "Un modèle économique qui limite le gaspillage en réutilisant, réparant et recyclant les ressources.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Mondialisation et flux",
+        "cards": [
+          [
+            "Cite trois types de flux de la mondialisation.",
+            "Flux de marchandises, de capitaux et d'informations (ou de personnes).",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Qu'est-ce qu'un hub ?",
+            "Un point de connexion majeur qui centralise et redistribue des flux (port, aéroport, plateforme numérique).",
+            "lycee",
+            "2nde"
           ]
         ]
       }
@@ -3158,6 +3481,108 @@ const PRELOADED_DECKS = [
             "3e"
           ]
         ]
+      },
+      {
+        "name": "2nde · Temps et aspects : present perfect et past perfect",
+        "cards": [
+          [
+            "Quelle est la différence entre present perfect simple et continuous ?",
+            "Le simple insiste sur le résultat ou l'expérience achevée ; le continuous sur la durée ou l'action en cours.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Traduire « J'apprends l'anglais depuis cinq ans ».",
+            "I have been learning English for five years.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Futur et modaux",
+        "cards": [
+          [
+            "Quelle est la nuance entre will et be going to ?",
+            "Will exprime une décision spontanée ou une prédiction ; be going to exprime une intention ou une prédiction basée sur un indice.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Que signifie « You needn't come » ?",
+            "Tu n'as pas besoin de venir.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Voix passive et discours indirect",
+        "cards": [
+          [
+            "Comment forme-t-on le passif au past simple ?",
+            "was/were + participe passé.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Transformer : She said: « I will call you ».",
+            "She said that she would call me (ou you selon le contexte).",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Propositions relatives et modalisation",
+        "cards": [
+          [
+            "Quel pronom relatif utilise-t-on pour une personne ?",
+            "Who (ou that).",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Quelle est la différence entre defining et non-defining relative clause ?",
+            "Defining : information essentielle sans virgules ; non-defining : information supplémentaire entre virgules.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Argumenter et connecteurs avancés",
+        "cards": [
+          [
+            "Traduire « however » et « therefore ».",
+            "Cependant / toutefois et donc / par conséquent.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Quel connecteur introduit une cause suivie d'un nom ?",
+            "Because of / due to / owing to.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Société, médias et environnement",
+        "cards": [
+          [
+            "Que signifie « sustainable development » ?",
+            "Développement durable.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Comment dit-on « lutter contre le changement climatique » ?",
+            "To fight (against) climate change.",
+            "lycee",
+            "2nde"
+          ]
+        ]
       }
     ]
   },
@@ -3707,6 +4132,91 @@ const PRELOADED_DECKS = [
             "Économiser l'énergie, trier/recycler et utiliser les transports en commun ou doux.",
             "college",
             "3e"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Biodiversité et organisation du vivant",
+        "cards": [
+          [
+            "Quelles sont les trois échelles de la biodiversité ?",
+            "La diversité des espèces, des gènes et des écosystèmes.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Qu'est-ce qu'un arbre de parenté ?",
+            "Un schéma qui représente les relations de parenté entre êtres vivants.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Écosystèmes : flux de matière et d'énergie",
+        "cards": [
+          [
+            "Qu'est-ce qu'un service écosystémique ?",
+            "Un bénéfice que les humains retirent du fonctionnement des écosystèmes.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Quelle est la source principale d'énergie d'un écosystème ?",
+            "L'énergie solaire.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Corps humain : nutrition et reproduction",
+        "cards": [
+          [
+            "Quels sont les principaux nutriments nécessaires à l'organisme ?",
+            "Glucides, lipides, protéines, vitamines et minéraux.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Où se produit la fécondation chez la femme ?",
+            "Dans les trompes (utérines).",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Information génétique et mutations",
+        "cards": [
+          [
+            "Qu'est-ce qu'une mutation ?",
+            "Une modification de la séquence de l'ADN.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Pourquoi les mutations sont-elles importantes pour l'évolution ?",
+            "Elles créent de la diversité génétique sur laquelle peut agir la sélection naturelle.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · La Terre et les risques naturels",
+        "cards": [
+          [
+            "Où se localisent principalement les séismes et les volcans ?",
+            "Aux frontières des plaques tectoniques.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Que signifie « prévention des risques » ?",
+            "L'ensemble des mesures pour réduire les conséquences des aléas naturels.",
+            "lycee",
+            "2nde"
           ]
         ]
       }
@@ -4868,6 +5378,91 @@ const PRELOADED_DECKS = [
             "Éteindre les appareils en veille et utiliser des lampes basse consommation.",
             "college",
             "3e"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Description du mouvement",
+        "cards": [
+          [
+            "Qu'est-ce qu'un référentiel ?",
+            "L'objet par rapport auquel on étudie le mouvement.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Convertir 72 km/h en m/s.",
+            "72 ÷ 3,6 = 20 m/s.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Forces et principe d'inertie",
+        "cards": [
+          [
+            "Énoncer le principe d'inertie.",
+            "Si les forces exercées sur un objet se compensent, il est immobile ou en mouvement rectiligne uniforme.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Quel est le poids d'un objet de 2 kg sur Terre (g ≈ 9,8 N/kg) ?",
+            "P = 2 × 9,8 = 19,6 N.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Lumière et lentilles minces",
+        "cards": [
+          [
+            "Qu'est-ce que la réfraction ?",
+            "Le changement de direction d'un rayon lumineux lorsqu'il passe d'un milieu à un autre.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Quelle lentille est utilisée pour corriger la myopie ?",
+            "Une lentille divergente.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Solutions et concentration",
+        "cards": [
+          [
+            "Quelle est la formule de la concentration massique ?",
+            "C = m / V.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Que vaut C₂ si on dilue 10 mL de solution à 2 g/L dans 90 mL d'eau (V₂ = 100 mL) ?",
+            "C₁V₁ = C₂V₂ → 2 × 10 = C₂ × 100 → C₂ = 0,2 g/L.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Transformations chimiques et réactif limitant",
+        "cards": [
+          [
+            "Que fait-on pour équilibrer une équation chimique ?",
+            "On ajuste les coefficients stœchiométriques pour avoir le même nombre d'atomes de chaque élément de part et d'autre.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Qu'est-ce que le réactif limitant ?",
+            "Le réactif entièrement consommé en premier, qui limite la quantité de produit formé.",
+            "lycee",
+            "2nde"
           ]
         ]
       }
@@ -6149,6 +6744,74 @@ const PRELOADED_DECKS = [
             "3e"
           ]
         ]
+      },
+      {
+        "name": "2nde · Liberté et droit",
+        "cards": [
+          [
+            "Pourquoi la liberté a-t-elle besoin de la loi ?",
+            "Parce que la loi fixe les limites pour que la liberté de chacun soit respectée.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Que signifie la présomption d'innocence ?",
+            "Toute personne est considérée innocente tant que sa culpabilité n'a pas été prouvée.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · L'État de droit et la justice",
+        "cards": [
+          [
+            "Qu'est-ce que l'État de droit ?",
+            "Un État dans lequel la puissance publique est soumise au droit et respecte les libertés.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Quelle est la différence entre justice civile et justice pénale ?",
+            "La justice civile règle les litiges entre particuliers, la justice pénale sanctionne les infractions.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Libertés individuelles et données personnelles",
+        "cards": [
+          [
+            "Qu'est-ce que le RGPD ?",
+            "Le règlement européen qui protège les données personnelles des citoyens.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Cite deux droits garantis par le RGPD.",
+            "Droit d'accès à ses données et droit de les faire effacer (ou rectifier).",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Pluralisme et démocratie",
+        "cards": [
+          [
+            "Qu'est-ce que le pluralisme politique ?",
+            "La coexistence de plusieurs partis et courants d'opinion dans une démocratie.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Pourquoi le pluralisme des médias est-il important ?",
+            "Il permet de croiser les points de vue et garantit une information diversifiée.",
+            "lycee",
+            "2nde"
+          ]
+        ]
       }
     ]
   },
@@ -7191,6 +7854,296 @@ const PRELOADED_DECKS = [
             "Elle améliore la condition physique, la santé et le bien-être.",
             "college",
             "3e"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Endurance et planification de l'entraînement",
+        "cards": [
+          [
+            "Pourquoi faut-il progresser progressivement à l'entraînement ?",
+            "Pour permettre au corps de s'adapter et éviter les blessures et le surentraînement.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Quelle est la fréquence cardiaque maximale approximative d'un élève de 15 ans ?",
+            "220 − 15 = 205 battements par minute environ.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Sports collectifs : projet de jeu et arbitrage",
+        "cards": [
+          [
+            "Qu'est-ce qu'un projet de jeu dans un sport collectif ?",
+            "Une organisation collective des actions en attaque et en défense, définie par l'équipe.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Cite trois qualités d'un bon arbitre.",
+            "Impartialité, connaissance des règles et sang-froid (prise de décision).",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Expression corporelle et activités artistiques",
+        "cards": [
+          [
+            "Qu'est-ce que l'expression corporelle ?",
+            "L'utilisation du corps et du mouvement pour exprimer une idée ou une émotion.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Cite deux qualités de mouvement en expression corporelle.",
+            "Lent/rapide, ample/sec, fluide/saccadé...",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "SES",
+    "subject": "SES",
+    "subdecks": [
+      {
+        "name": "2nde · La science économique et ses méthodes",
+        "cards": [
+          [
+            "Quel est le problème économique fondamental ?",
+            "La rareté : des ressources limitées face à des besoins illimités.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Cite trois acteurs économiques.",
+            "Les ménages, les entreprises et l'État (ou les banques, le reste du monde).",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · La production et les facteurs de production",
+        "cards": [
+          [
+            "Quelle est la formule de la valeur ajoutée ?",
+            "Valeur ajoutée = chiffre d'affaires − consommations intermédiaires.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Cite les deux principaux facteurs de production.",
+            "Le travail et le capital.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Les marchés et les prix",
+        "cards": [
+          [
+            "Que se passe-t-il si l'offre est supérieure à la demande ?",
+            "Les prix baissent (excès d'offre).",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Qu'est-ce qu'une externalité ?",
+            "Un effet positif ou négatif d'une activité économique sur un tiers, sans compensation monétaire.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Monnaie et échanges",
+        "cards": [
+          [
+            "Cite les trois fonctions de la monnaie.",
+            "Unité de compte, intermédiaire des échanges et réserve de valeur.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Qu'est-ce que l'inflation ?",
+            "La hausse générale et durable des prix.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Sociologie, groupes et socialisation",
+        "cards": [
+          [
+            "Quelle est la différence entre normes et valeurs ?",
+            "Les valeurs sont des principes généraux ; les normes sont des règles de comportement concrètes.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Cite deux instances de socialisation.",
+            "La famille et l'école (ou les amis, les médias).",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "SNT",
+    "subject": "SNT",
+    "subdecks": [
+      {
+        "name": "2nde · Internet : réseaux et protocoles",
+        "cards": [
+          [
+            "Quel est le rôle du protocole IP ?",
+            "Adresser les machines et acheminer les paquets de données sur le réseau.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "À quoi sert le DNS ?",
+            "À traduire un nom de domaine en adresse IP.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Le Web : HTML, CSS et JavaScript",
+        "cards": [
+          [
+            "Quel est le rôle du HTML, du CSS et du JavaScript dans une page web ?",
+            "HTML : structure et contenu ; CSS : mise en forme ; JavaScript : interactivité.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Quels sont les éléments d'une URL ?",
+            "Le protocole, le nom de domaine, le chemin et éventuellement des paramètres.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Données : collecte, stockage et traitement",
+        "cards": [
+          [
+            "Qu'est-ce qu'une base de données ?",
+            "Un ensemble organisé de données permettant de les stocker, les rechercher et les modifier.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Pourquoi faut-il vérifier les données ?",
+            "Parce que des données erronées ou incomplètes faussent les résultats et les décisions.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Vie privée et cybersécurité",
+        "cards": [
+          [
+            "Qu'est-ce qu'un rançongiciel (ransomware) ?",
+            "Un logiciel malveillant qui bloque les données et demande une rançon pour les libérer.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Cite trois bonnes pratiques de cybersécurité.",
+            "Mot de passe fort, double authentification et mises à jour régulières.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Espagnol",
+    "subject": "Espagnol",
+    "subdecks": [
+      {
+        "name": "2nde · Conjugaison : présent, futurs et conditionnel",
+        "cards": [
+          [
+            "Conjuguer « tener » au futur simple (yo, tú, él).",
+            "Tendré, tendrás, tendrá.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Quelles sont les terminaisons du futur simple ?",
+            "-é, -ás, -á, -emos, -éis, -án.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Subjonctif présent",
+        "cards": [
+          [
+            "Comment forme-t-on le subjonctif présent ?",
+            "À partir de la 1re personne du présent + terminaisons inversées (-e pour -ar, -a pour -er/-ir).",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Traduire « Je veux que tu viennes ».",
+            "Quiero que vengas.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Passé simple et imparfait",
+        "cards": [
+          [
+            "Quels sont les deux emplois principaux du passé simple et de l'imparfait en espagnol ?",
+            "Passé simple : actions ponctuelles achevées ; imparfait : descriptions et habitudes.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Conjuguer « ir » au passé simple (yo, tú, él).",
+            "Fui, fuiste, fue.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Vocabulaire : société, voyages et médias",
+        "cards": [
+          [
+            "Que signifie « sin embargo » ?",
+            "Cependant / toutefois.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Comment dire « Je pense que c'est important » ?",
+            "Creo que es importante.",
+            "lycee",
+            "2nde"
           ]
         ]
       }
