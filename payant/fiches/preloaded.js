@@ -978,5 +978,383 @@ const PRELOADED_SHEETS = [
     "level": "college",
     "year": "5e",
     "content": "SE DÉPLACER DANS L'EAU\nApprendre à flotter, respirer et se déplacer.\nNages : brasse, crawl, dos crawlé.\nCoordonner respiration et mouvements.\n\nSÉCURITÉ AQUATIQUE\nNe jamais nager seul dans un lieu non surveillé.\nRespecter les consignes, entrer dans l'eau progressivement, connaître ses limites.\nEn cas de danger : appeler à l'aide, se mettre sur le dos pour flotter.\n\nLES BÉNÉFICES\nAméliore l'endurance, la souplesse et la coordination ; lessive les articulations."
+  },
+  {
+    "title": "4e · Le récit fantastique",
+    "subject": "Français",
+    "level": "college",
+    "year": "4e",
+    "content": "LE FANTASTIQUE\nUn récit fantastique commence dans un cadre réaliste, puis un élément surnaturel apparaît.\nLe personnage et le lecteur hésitent entre une explication rationnelle et une explication surnaturelle : c'est l'hésitation fantastique.\n\nPROCÉDÉS\nChamp lexical de la peur et du doute, descriptions réalistes, narrateur témoin, modalisations (« peut-être », « semblait »).\nL'ambiguïté entretient le suspense et l'angoisse."
+  },
+  {
+    "title": "4e · Écrits autobiographiques et lettres",
+    "subject": "Français",
+    "level": "college",
+    "year": "4e",
+    "content": "L'AUTOBIOGRAPHIE\nRécit où l'auteur raconte sa propre vie. Le pacte autobiographique repose sur l'identité entre auteur, narrateur et personnage.\nÉcrit à la première personne, avec un regard rétrospectif.\n\nLA LETTRE\nTexte adressé à un destinataire. Une lettre comporte un lieu, une date, une formule d'appel, un corps et une formule de politesse.\nLettre intime, lettre officielle, lettre fictive (dans un roman) : registre et ton varient selon le destinataire."
+  },
+  {
+    "title": "4e · Le théâtre classique : tragédie et comédie",
+    "subject": "Français",
+    "level": "college",
+    "year": "4e",
+    "content": "LES RÈGLES CLASSIQUES (XVIIe siècle)\nUnité de temps (24 heures), unité de lieu (un seul lieu), unité d'action (une seule intrigue).\nVraisemblance et bienséance : on ne montre pas la violence sur scène.\n\nLA TRAGÉDIE\nPersonnages nobles, destin inéluctable, registre soutenu, dénouement malheureux.\nLes héros sont confrontés à la fatalité, à la passion et au devoir.\n\nLA COMÉDIE\nPersonnages ordinaires, situations amusantes, dénouement souvent heureux.\nElle critique les vices et les ridicules de la société. Molière, Corneille, Racine."
+  },
+  {
+    "title": "4e · La presse et l'information",
+    "subject": "Français",
+    "level": "college",
+    "year": "4e",
+    "content": "LES MÉDIAS D'INFORMATION\nPresse écrite, radio, télévision, sites et réseaux sociaux.\nChaque média doit vérifier ses sources et distinguer les faits des opinions.\n\nLA UNE ET L'ARTICLE\nLa une présente les titres principaux, les photos et les chapeaux.\nUn article répond aux questions : qui ? quoi ? où ? quand ? pourquoi ? comment ?\nLe titre et le chapeau résument l'essentiel ; le corps développe l'information.\n\nLIBERTÉ DE LA PRESSE\nGarantie par la loi ; elle permet l'information et le débat démocratique."
+  },
+  {
+    "title": "4e · Discours direct, indirect et connecteurs",
+    "subject": "Français",
+    "level": "college",
+    "year": "4e",
+    "content": "LE DISCOURS DIRECT\nLes paroles sont rapportées telles quelles, entre guillemets ou après deux-points.\nEx. : Il dit : « Je viendrai demain. »\n\nLE DISCOURS INDIRECT\nLes paroles sont intégrées dans une phrase subordonnée après un verbe de parole.\nEx. : Il dit qu'il viendrait le lendemain.\nLes pronoms et temps changent (concordance des temps).\n\nCONNECTEURS LOGIQUES\nAddition, opposition, cause, conséquence, but, temps.\nIls organisent le texte et rendent le raisonnement clair."
+  },
+  {
+    "title": "4e · La poésie lyrique et les formes fixes",
+    "subject": "Français",
+    "level": "college",
+    "year": "4e",
+    "content": "LE LYRISME\nLe poète exprime ses sentiments personnels (amour, tristesse, joie) grâce aux images, au rythme et aux sonorités.\nLe « je » lyrique n'est pas forcément l'auteur.\n\nVERS, STROPHES ET RIMES\nVers : ligne du poème. Mètre : nombre de syllabes (alexandrin = 12 syllabes).\nStrophe : groupe de vers (quatrain, tercet...).\nRimes suivies (AABB), croisées (ABAB), embrassées (ABBA).\n\nFORMES FIXES\nLe sonnet : 14 vers en deux quatrains et deux tercets."
+  },
+  {
+    "title": "4e · Puissances et nombres relatifs",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "4e",
+    "content": "PUISSANCES\naⁿ = a × a × ... × a (n facteurs). a⁰ = 1.\naᵐ × aⁿ = aᵐ⁺ⁿ ; aᵐ / aⁿ = aᵐ⁻ⁿ ; (aᵐ)ⁿ = aᵐ×ⁿ.\nPuissances de 10 : 10ⁿ = 1 suivi de n zéros (ou 0,00...1 pour n négatif).\n\nÉCRITURE SCIENTIFIQUE\na × 10ⁿ avec 1 ≤ a < 10 et n entier.\nEx. : 45 000 = 4,5 × 10⁴ ; 0,0032 = 3,2 × 10⁻³.\n\nNOMBRES RELATIFS\nAddition, soustraction, multiplication et division avec règle des signes et priorités."
+  },
+  {
+    "title": "4e · Calcul littéral et équations",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "4e",
+    "content": "DÉVELOPPER ET FACTORISER\nk(a + b) = ka + kb.\n(a + b)(c + d) = ac + ad + bc + bd.\nIdentités remarquables : (a + b)² = a² + 2ab + b² ; (a − b)² = a² − 2ab + b² ; (a + b)(a − b) = a² − b².\n\nRÉSOUDRE UNE ÉQUATION\nOn isole l'inconnue : ax + b = cx + d → (a − c)x = d − b.\nEx. : 5x + 2 = 3x + 10 → 2x = 8 → x = 4.\n\nINÉQUATIONS SIMPLES\nMêmes règles que les équations, mais on change le sens de l'inégalité si l'on multiplie/divise par un nombre négatif."
+  },
+  {
+    "title": "4e · Le théorème de Pythagore",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "4e",
+    "content": "THÉORÈME\nDans un triangle rectangle, le carré de l'hypoténuse (côté opposé à l'angle droit) est égal à la somme des carrés des deux autres côtés.\na² + b² = c².\n\nCALCULER UNE LONGUEUR\nSi c est l'hypoténuse : c = √(a² + b²).\nSi a est un côté de l'angle droit : a = √(c² − b²).\n\nRÉCIPROQUE\nSi dans un triangle le carré du plus grand côté est égal à la somme des carrés des deux autres, alors le triangle est rectangle.\nContraposée : sinon, il n'est pas rectangle."
+  },
+  {
+    "title": "4e · Théorème de Thalès et agrandissement",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "4e",
+    "content": "THÉORÈME DE THALÈS\nSi deux droites parallèles coupent deux droites sécantes, alors les triangles formés sont en configuration de Thalès et les longueurs sont proportionnelles.\nAB'/AB = AC'/AC = B'C'/BC.\n\nRÉCIPROQUE\nSi les points sont alignés et si les rapports de longueurs sont égaux, alors les droites sont parallèles.\n\nAGRANDISSEMENT ET RÉDUCTION\nUn agrandissement de rapport k multiplie les longueurs par k, les aires par k² et les volumes par k³.\nEx. : k = 2 → longueurs ×2, aires ×4, volumes ×8."
+  },
+  {
+    "title": "4e · Cosinus et calculs dans le triangle rectangle",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "4e",
+    "content": "COSINUS\nDans un triangle rectangle, le cosinus d'un angle aigu est égal à :\ncos(angle) = côté adjacent à l'angle / hypoténuse.\nLe cosinus ne dépend pas de la taille du triangle, seulement de l'angle.\n\nUTILISER LE COSINUS\nPour calculer une longueur : côté adjacent = cos(angle) × hypoténuse.\nPour calculer un angle : angle = arccos(côté adjacent / hypoténuse) (à la calculatrice, en degrés).\nEx. : cos 60° = 0,5 ; cos 0° = 1 ; cos 90° = 0.\n\nANGLES COMPLÉMENTAIRES\nDans un triangle rectangle, les deux angles aigus sont complémentaires (somme = 90°)."
+  },
+  {
+    "title": "4e · Géométrie dans l'espace et volumes",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "4e",
+    "content": "SOLIDES USUELS\nPavé droit, cube, prisme droit, cylindre, pyramide, cône, sphère.\n\nVOLUMES\nPavé droit : L × l × h. Cube : c³.\nPrisme ou cylindre : aire de base × hauteur.\nPyramide ou cône : (aire de base × hauteur) / 3.\nSphère : (4/3) × π × r³.\n\nPATRON ET PERSPECTIVE\nUn patron permet de construire un solide en le dépliant.\nLa perspective cavalière représente un solide en 3D sur une surface plane.\nConversions : 1 L = 1 dm³ ; 1 mL = 1 cm³."
+  },
+  {
+    "title": "4e · L'Europe des Lumières et la révolution américaine",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "4e",
+    "content": "LES LUMIÈRES (XVIIIe siècle)\nMouvement de pensée qui place la raison et la liberté au centre.\nPhilosophes : Montesquieu (séparation des pouvoirs), Voltaire (liberté d'expression, tolérance), Rousseau (souveraineté du peuple), Diderot et d'Alembert (Encyclopédie).\nIls critiquent l'absolutisme et les privilèges.\n\nLA RÉVOLUTION AMÉRICAINE\nLes treize colonies britanniques d'Amérique se révoltent contre les taxes et l'absence de représentation.\nDéclaration d'indépendance des États-Unis le 4 juillet 1776.\nGuerre d'indépendance (1775–1783), soutien de la France ; Constitution américaine (1787) avec séparation des pouvoirs."
+  },
+  {
+    "title": "4e · La Révolution française et Napoléon",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "4e",
+    "content": "LES DÉBUTS DE LA RÉVOLUTION (1789)\nÉtats généraux (mai 1789), serment du Jeu de paume (20 juin), prise de la Bastille (14 juillet).\nAbolition des privilèges (4 août), Déclaration des droits de l'homme et du citoyen (26 août).\n\nLA RÉPUBLIQUE ET LA TERREUR\n1792 : proclamation de la République ; exécution de Louis XVI (1793).\nLa Terreur (1793–1794) dirigée par Robespierre ; chute de Robespierre (9 thermidor, 1794).\nLe Directoire (1795–1799) est instable.\n\nNAPOLÉON BONAPARTE\nCoup d'État du 18 brumaire (1799), Consulat, empereur en 1804.\nCode civil (1804), réformes administratives, conquêtes en Europe.\nDéfaite de Waterloo (1815) : fin de l'Empire."
+  },
+  {
+    "title": "4e · L'Europe industrielle au XIXe siècle",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "4e",
+    "content": "LA RÉVOLUTION INDUSTRIELLE\nNée en Grande-Bretagne à la fin du XVIIIe siècle, elle se diffuse en Europe au XIXe siècle.\nMachine à vapeur, charbon, usines, chemins de fer, mécanisation.\n\nTRANSFORMATIONS SOCIALES\nBourgeoisie d'affaires et classe ouvrière (prolétariat) ; exode rural et croissance des villes.\nConditions de travail difficiles (longues journées, travail des enfants), premières lois sociales et syndicats.\nExode rural, urbanisation, développement des banques et du commerce.\n\nIDÉES ET MOUVEMENTS\nLibéralisme économique, socialisme, marxisme ; revendications ouvrières."
+  },
+  {
+    "title": "4e · Colonisation et empires coloniaux",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "4e",
+    "content": "L'EXPANSION COLONIALE\nAu XIXe siècle, les Européens conquièrent de vastes territoires en Afrique et en Asie.\nCauses : besoin de matières premières, de débouchés, prestige national, « mission civilisatrice ».\nConférence de Berlin (1884–1885) : partage de l'Afrique entre puissances européennes.\n\nDOMINATION ET RÉSISTANCES\nAdministration coloniale, exploitation des ressources, travaux forcés, racisme colonial.\nL'esclavage est aboli en France en 1848 (Victor Schœlcher), mais des formes de travail forcé persistent.\nRésistances locales et mouvements nationalistes."
+  },
+  {
+    "title": "4e · Villes et mondialisation",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "4e",
+    "content": "LA MONDIALISATION\nMise en relation croissante des territoires par les échanges de marchandises, de capitaux, d'informations et de personnes.\nLes firmes transnationales et les métropoles en sont les acteurs majeurs.\n\nMÉTROPOLISATION\nLes grandes villes concentrent les fonctions de commandement, les services et les populations.\nElles s'étendent (étalement urbain, périurbanisation) et se connectent entre elles (aéroports, câbles, réseaux).\nInégalités : quartiers d'affaires, quartiers résidentiels, quartiers populaires, bidonvilles.\n\nLITTORALISATION\nLes populations et activités se concentrent sur les littoraux, espaces convoités et fragiles."
+  },
+  {
+    "title": "4e · Les espaces productifs",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "4e",
+    "content": "LES ESPACES PRODUCTIFS\nCe sont les espaces où se déroulent les activités économiques : agriculture, industrie, services.\n\nESPACE AGRICOLE\nAgriculture productiviste (mécanisation, engrais, irrigation) ou agriculture durable/biologique.\nLes paysages agricoles se transforment (remembrement, serres, grandes cultures).\n\nESPACE INDUSTRIEL\nAnciens bassins industriels en reconversion, technopôles, zones industrialo-portuaires.\nDélocalisations et fermetures d'usines, mais aussi pôles de haute technologie.\n\nESPACE DE SERVICES ET TOURISTIQUE\nCentres d'affaires, zones commerciales, pôles touristiques (littoral, montagne, patrimoine).\nLes espaces productifs sont inégalement dynamiques."
+  },
+  {
+    "title": "4e · Mobilités humaines et migrations",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "4e",
+    "content": "LES MOBILITÉS HUMAINES\nDéplacements des personnes pour le travail, les études, le tourisme, les loisirs ou pour fuir un danger.\nLes mobilités sont facilitées par les transports et les technologies de communication.\n\nLES MIGRATIONS\nMigrations économiques, familiales, étudiantes, politiques (réfugiés).\nLes migrants quittent un pays d'origine, traversent des pays de transit et arrivent dans un pays d'accueil.\nIls contribuent à l'économie des pays d'accueil et envoient de l'argent dans leur pays d'origine.\n\nTOURISME\nLe tourisme mondial s'est fortement développé (littoral, montagne, villes, patrimoine).\nIl crée des emplois mais peut avoir des impacts sur l'environnement et les sociétés locales."
+  },
+  {
+    "title": "4e · Liberté, loi et citoyenneté",
+    "subject": "EMC",
+    "level": "college",
+    "year": "4e",
+    "content": "LA LIBERTÉ ET LA LOI\nLa liberté consiste à pouvoir faire ce qui ne nuit pas à autrui.\nLa loi fixe les limites pour que la liberté de chacun soit respectée.\nNul n'est censé ignorer la loi.\n\nLA CITOYENNETÉ\nLe citoyen appartient à une communauté politique, participe à la vie de la cité et respecte les lois.\nIl a des droits (vote, expression, protection) et des devoirs (respecter la loi, payer l'impôt, défendre le pays).\n\nRÉPUBLIQUE\nLa France est une République indivisible, laïque, démocratique et sociale."
+  },
+  {
+    "title": "4e · Démocratie et droit de vote",
+    "subject": "EMC",
+    "level": "college",
+    "year": "4e",
+    "content": "LA DÉMOCRATIE\nRégime politique où le pouvoir appartient au peuple, qui l'exerce par le vote.\nLa souveraineté nationale appartient au peuple.\n\nLE DROIT DE VOTE\nEn France, le suffrage universel direct s'applique aux élections principales.\nConditions : nationalité française, 18 ans, jouissance des droits civils et politiques.\nLe vote est libre, secret et égal. L'abstention et le vote blanc existent.\n\nÉLECTIONS\nPrésidentielle, législatives, municipales, européennes, régionales, départementales.\nLes citoyens peuvent aussi s'engager dans des partis, syndicats ou associations."
+  },
+  {
+    "title": "4e · Médias, information et esprit critique",
+    "subject": "EMC",
+    "level": "college",
+    "year": "4e",
+    "content": "LES MÉDIAS\nPresse, radio, télévision, sites d'information, réseaux sociaux.\nIls informent, divertissent et participent au débat démocratique.\nLe pluralisme des médias est essentiel en démocratie.\n\nLIBERTÉ ET RESPONSABILITÉ\nLa liberté de la presse est garantie, mais elle implique de vérifier les informations et de respecter les personnes (pas de diffamation ni d'incitation à la haine).\n\nESPRIT CRITIQUE\nComparer les sources, vérifier l'auteur et la date, repérer les images détournées et les fausses informations (fake news).\nNe pas partager une information sans l'avoir vérifiée."
+  },
+  {
+    "title": "4e · Engagement citoyen et solidarité",
+    "subject": "EMC",
+    "level": "college",
+    "year": "4e",
+    "content": "S'ENGAGER\nLe citoyen peut s'engager dans des associations, des syndicats, des partis politiques, le bénévolat ou le service civique.\nL'engagement bénévole est un temps donné sans rétribution pour une cause.\n\nFORMES DE SOLIDARITÉ\nEntraide locale, associations caritatives, collectes, secours.\nLa solidarité nationale est organisée par la protection sociale et les services publics.\nL'engagement écologique et la protection de l'environnement sont aussi des formes de citoyenneté."
+  },
+  {
+    "title": "4e · Present perfect",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "4e",
+    "content": "FORMATION\nhave / has + participe passé (3e colonne des verbes irréguliers ; -ed pour les réguliers).\nI have visited London. She has finished her homework.\n\nEMPLOI\nAction passée dont le résultat ou les conséquences importent au présent.\nExpérience de vie : Have you ever been to Italy?\nAction récente : I have just finished.\n\nMARQUEURS\never, never, already, yet, just, since, for.\nsince + point de départ ; for + durée (for three years)."
+  },
+  {
+    "title": "4e · Past simple et present perfect",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "4e",
+    "content": "PAST SIMPLE\nAction passée terminée, sans lien avec le présent.\nMarqueurs : yesterday, last week, two days ago, in 2015, when I was ten.\nI saw this film last night.\n\nPRESENT PERFECT\nLien entre le passé et le présent ; on ne précise pas toujours quand.\nMarqueurs : ever, never, just, already, yet, since, for, recently.\nI have seen this film twice.\n\nCHOISIR\nDate passée précise → past simple. Bilan, expérience ou résultat présent → present perfect.\nDid you go to Paris last year? / Have you ever been to Paris?"
+  },
+  {
+    "title": "4e · Parler du futur",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "4e",
+    "content": "WILL + BASE VERBALE\nDécision spontanée, promesse, prédiction.\nI will help you. It will be sunny tomorrow.\n\nBE GOING TO + BASE VERBALE\nIntention, projet déjà décidé, prédiction fondée sur un indice.\nI am going to visit London next summer. Look! It is going to rain.\n\nPRESENT CONTINUOUS À VALEUR DE FUTUR\nAction planifiée et fixée dans un futur proche.\nI am meeting my friend tomorrow.\n\nMARQUEURS\ntomorrow, next week, in two days, soon."
+  },
+  {
+    "title": "4e · Modaux et probabilité",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "4e",
+    "content": "MODAUX\ncan (capacité, permission), must (obligation), should (conseil), may (permission, possibilité), might/could (possibilité).\nUn modal est suivi de la base verbale sans « to » : He can swim.\n\nPROBABILITÉ\nmight / may / could : quelque chose est possible (peut-être).\nmust : forte probabilité (sûrement) ou obligation.\ncan't : impossibilité.\nHe must be tired. (Il doit être fatigué.) / It might rain. (Il pourrait pleuvoir.)\n\nINTERDICTION\nmustn't = interdiction ; don't have to = pas besoin."
+  },
+  {
+    "title": "4e · Comparatifs et superlatifs",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "4e",
+    "content": "COMPARATIF\nAdjectif court : -er + than (taller than, faster than).\nAdjectif long : more + adjectif + than (more intelligent than).\nIrréguliers : good → better, bad → worse, far → further/farther.\nÉgalité : as + adjectif + as.\n\nSUPERLATIF\nAdjectif court : the + -est (the tallest).\nAdjectif long : the most + adjectif (the most intelligent).\nIrréguliers : good → the best, bad → the worst.\n\nEXEMPLES\nMy brother is taller than me. She is the best player in the team."
+  },
+  {
+    "title": "4e · Conditionnel et hypothèses",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "4e",
+    "content": "WOULD\nWould + base verbale exprime le conditionnel, la politesse ou un souhait.\nI would like a cup of tea. He would travel if he had money.\n\nHYPOTHÈSE (TYPE 1)\nIf + présent simple, will + base verbale : If it rains, I will stay at home.\n\nHYPOTHÈSE (TYPE 2)\nIf + past simple, would + base verbale : If I were rich, I would buy a castle.\nIf I were you... (À ta place...)\n\nCONDITIONNEL PASSÉ\nWould have + participe passé : I would have come if you had called."
+  },
+  {
+    "title": "4e · Reproduction sexuée et maintien des espèces",
+    "subject": "SVT",
+    "level": "college",
+    "year": "4e",
+    "content": "REPRODUCTION SEXUÉE\nElle fait intervenir deux cellules reproductrices (gamètes) : mâle et femelle.\nLa fécondation aboutit à une cellule-œuf qui se développe en nouvel individu.\nElle produit une grande diversité génétique.\n\nSTRATÉGIES DE REPRODUCTION\nChez les animaux : fécondation externe (poissons, amphibiens) ou interne (mammifères, oiseaux).\nChez les plantes à fleurs : pollinisation par le vent ou les insectes, puis fécondation.\n\nMAINTIEN DE L'ESPÈCE\nLes individus se reproduisent dans un milieu favorable ; les conditions du milieu influencent la réussite de la reproduction."
+  },
+  {
+    "title": "4e · Diversification et évolution des êtres vivants",
+    "subject": "SVT",
+    "level": "college",
+    "year": "4e",
+    "content": "DIVERSITÉ DU VIVANT\nLes espèces actuelles et passées partagent des caractères communs.\nLes fossiles sont des traces d'êtres vivants disparus ; ils permettent de reconstituer l'histoire de la vie.\n\nPARENTÉ ET CLASSIFICATION\nLes liens de parenté se représentent par un arbre de parenté (ou phylogénétique).\nUn caractère partagé par plusieurs espèces descend d'un ancêtre commun.\n\nÉVOLUTION\nL'évolution est la modification des populations au cours du temps, liée à la biodiversité et à la sélection naturelle.\nUne innovation génétique (mutation) peut être transmise à la descendance."
+  },
+  {
+    "title": "4e · Le système nerveux et les réflexes",
+    "subject": "SVT",
+    "level": "college",
+    "year": "4e",
+    "content": "LE SYSTÈME NERVEUX\nEncéphale (cerveau, cervelet, tronc cérébral), moelle épinière et nerfs.\nLe neurone est la cellule du système nerveux : il reçoit, transmet et analyse des messages nerveux sous forme de signaux électriques.\n\nLE RÉFLEXE\nRéaction rapide et involontaire à un stimulus.\nTrajet : récepteur → nerf sensitif → moelle épinière → nerf moteur → muscle effecteur.\nLe cerveau peut ensuite être informé.\n\nPROTECTION\nLe système nerveux est protégé par le crâne et la colonne vertébrale ; le liquide cérébro-spinal amortit les chocs."
+  },
+  {
+    "title": "4e · Effort physique et système cardiovasculaire",
+    "subject": "SVT",
+    "level": "college",
+    "year": "4e",
+    "content": "ADAPTATION À L'EFFORT\nLors d'un effort physique, l'organisme a besoin de plus de dioxygène et de nutriments.\nLe rythme cardiaque et la fréquence respiratoire augmentent ; le sang est redistribué vers les muscles.\n\nPOUMONS ET CŒUR\nLes échanges gazeux augmentent dans les alvéoles pulmonaires.\nLe cœur, muscle, propulse plus vite le sang riche en dioxygène vers les muscles.\n\nEFFORT ET SANTÉ\nUn entraînement régulier améliore l'endurance et le fonctionnement cardiovasculaire.\nL'effort doit être adapté à ses capacités ; l'échauffement et la récupération sont essentiels."
+  },
+  {
+    "title": "4e · La Terre et les risques géologiques",
+    "subject": "SVT",
+    "level": "college",
+    "year": "4e",
+    "content": "LA TERRE, UNE PLANÈTE ACTIVE\nLa Terre est composée de couches : croûte, manteau, noyau.\nLa tectonique des plaques explique la mobilité de la lithosphère et l'activité géologique.\n\nSÉISMES ET VOLCANS\nLes séismes et les volcans se concentrent aux frontières des plaques.\nIls sont des risques pour les populations.\n\nPRÉVENTION DES RISQUES\nSurveiller l'activité (sismographes, volcanologues), prévoir des constructions parasismiques, informer et protéger les populations.\nLe risque dépend de l'aléa et de la vulnérabilité des sociétés."
+  },
+  {
+    "title": "4e · L'air, les molécules et les atomes",
+    "subject": "Physique-Chimie",
+    "level": "college",
+    "year": "4e",
+    "content": "L'AIR ET SES MOLÉCULES\nL'air est un mélange de gaz : diazote (environ 78 %), dioxygène (environ 21 %) et autres gaz (argon, dioxyde de carbone, vapeur d'eau).\nLes gaz sont constitués de molécules très espacées et mobiles.\n\nATOMES ET MOLÉCULES\nUn atome est la plus petite particule d'un élément chimique.\nUne molécule est formée d'atomes liés : H₂O (eau), CO₂ (dioxyde de carbone), O₂ (dioxygène).\nFormule chimique : indique la nature et le nombre d'atomes.\n\nMODÈLE PARTICULAIRE\nDans un corps pur, les molécules sont identiques ; dans un mélange, elles sont différentes."
+  },
+  {
+    "title": "4e · Transformations chimiques et conservation",
+    "subject": "Physique-Chimie",
+    "level": "college",
+    "year": "4e",
+    "content": "TRANSFORMATION CHIMIQUE\nDes réactifs sont consommés et des produits sont formés.\nExemple : combustion du carbone : C + O₂ → CO₂.\n\nCONSERVATION DE LA MATIÈRE\nLors d'une réaction chimique, la masse des réactifs consommés est égale à la masse des produits formés.\nLe nombre d'atomes de chaque élément est conservé : il faut équilibrer l'équation.\n\nSIGNAUX D'UNE TRANSFORMATION\nDégagement de gaz, précipité, changement de couleur, dégagement de chaleur ou de lumière.\nTests : test du dioxyde de carbone à l'eau de chaux (elle se trouble)."
+  },
+  {
+    "title": "4e · Électricité : tension et intensité",
+    "subject": "Physique-Chimie",
+    "level": "college",
+    "year": "4e",
+    "content": "TENSION ET INTENSITÉ\nTension électrique U en volts (V), mesurée avec un voltmètre branché en dérivation aux bornes du dipôle.\nIntensité I en ampères (A), mesurée avec un ampèremètre branché en série dans le circuit.\n\nLOIS DES CIRCUITS\nEn série : l'intensité est la même partout ; les tensions s'additionnent.\nEn dérivation : la tension est la même aux bornes de chaque branche ; les intensités s'additionnent.\n\nSÉCURITÉ ÉLECTRIQUE\nNe pas toucher des fils dénudés, ne pas court-circuiter un générateur, utiliser des fusibles et disjoncteurs.\nLe corps humain est conducteur : danger d'électrisation."
+  },
+  {
+    "title": "4e · Mouvement, vitesse et sécurité routière",
+    "subject": "Physique-Chimie",
+    "level": "college",
+    "year": "4e",
+    "content": "DÉCRIRE UN MOUVEMENT\nUn mouvement se décrit par rapport à un référentiel.\nTrajectoire : rectiligne, circulaire, curviligne.\nVitesse : v = d / t (m/s ou km/h) ; 1 m/s = 3,6 km/h.\n\nMOUVEMENT UNIFORME\nLa vitesse est constante et la trajectoire est une droite : mouvement rectiligne uniforme.\n\nSÉCURITÉ ROUTIÈRE\nLa distance d'arrêt = distance de réaction + distance de freinage.\nElle augmente avec la vitesse et dépend de l'état du conducteur (alcool, fatigue, téléphone) et de la chaussée.\nRespecter les limitations et les distances de sécurité."
+  },
+  {
+    "title": "4e · Énergies et transformations",
+    "subject": "Physique-Chimie",
+    "level": "college",
+    "year": "4e",
+    "content": "FORMES D'ÉNERGIE\nÉnergie cinétique (liée au mouvement), énergie potentielle (liée à la position), énergie électrique, thermique, chimique, lumineuse.\n\nCONSERVATION ET TRANSFORMATION\nL'énergie ne se crée pas et ne se perd pas : elle se transforme d'une forme en une autre.\nUne chaîne énergétique représente les conversions successives (ex. : centrale hydraulique : énergie mécanique → électrique).\n\nSOURCES ET ÉCONOMIES\nSources renouvelables (solaire, éolien, hydraulique, biomasse) et non renouvelables (pétrole, gaz, charbon, uranium).\nÉconomiser l'énergie réduit les émissions de gaz à effet de serre et préserve les ressources."
+  },
+  {
+    "title": "4e · Cahier des charges et conception",
+    "subject": "Technologie",
+    "level": "college",
+    "year": "4e",
+    "content": "LE CAHIER DES CHARGES\nDocument qui définit le besoin, les fonctions à assurer, les contraintes (coût, sécurité, environnement, délais) et les critères d'évaluation.\nIl guide la conception d'un objet technique.\n\nDÉMARCHE DE CONCEPTION\nAnalyser le besoin → rechercher des solutions → choisir une solution → modéliser/fabriquer un prototype → tester → améliorer.\nLe prototypage rapide (impression 3D, maquette) permet de vérifier les choix.\n\nCONTRAINTES\nBudget, matériaux disponibles, ergonomie, esthétique, développement durable, normes de sécurité."
+  },
+  {
+    "title": "4e · Matériaux et procédés de fabrication",
+    "subject": "Technologie",
+    "level": "college",
+    "year": "4e",
+    "content": "MATÉRIAUX\nMétaux, plastiques, bois, verre, céramiques, composites, textiles.\nOn les choisit selon leurs propriétés : résistance, masse, dureté, conductivité, recyclabilité, coût.\n\nPROCÉDÉS DE FABRICATION\nDécoupe, perçage, pliage, moulage, assemblage, soudage, impression 3D, usinage.\nLe choix du procédé dépend du matériau, de la forme et de la quantité à produire.\n\nÉCO-CONCEPTION\nRéduire la consommation de matière et d'énergie, faciliter le recyclage, allonger la durée de vie des produits."
+  },
+  {
+    "title": "4e · Automatismes et programmation avancée",
+    "subject": "Technologie",
+    "level": "college",
+    "year": "4e",
+    "content": "PROGRAMME ET VARIABLES\nUn programme est une suite d'instructions exécutées par une machine.\nUne variable stocke une valeur qui peut changer (compteur, position, capteur...).\n\nSTRUCTURES DE CONTRÔLE\nCondition : si ... alors ... sinon ...\nBoucle conditionnelle : tant que ...\nBoucle de répétition : répéter ... fois.\nOpérateurs logiques : ET, OU, NON.\n\nCAPTEURS, ACTIONNEURS ET SIMULATION\nLe programme lit les capteurs, traite l'information et commande les actionneurs.\nOn peut simuler le comportement du système avant de le fabriquer."
+  },
+  {
+    "title": "4e · Réseaux et objets connectés",
+    "subject": "Technologie",
+    "level": "college",
+    "year": "4e",
+    "content": "RÉSEAU LOCAL\nUn réseau permet à des appareils de communiquer : box, routeur, Wi-Fi, câble Ethernet.\nChaque appareil possède une adresse IP pour être identifié.\n\nINTERNET ET OBJETS CONNECTÉS\nInternet relie des réseaux du monde entier.\nUn objet connecté capte des données, les envoie par un réseau et peut recevoir des commandes (application, cloud).\n\nSÉCURITÉ DES DONNÉES\nProtéger ses comptes par des mots de passe forts, mettre à jour ses appareils, ne pas partager ses données personnelles à tort.\nLes objets connectés doivent aussi être sécurisés pour éviter les intrusions."
+  },
+  {
+    "title": "4e · Le corps et l'espace",
+    "subject": "Arts plastiques",
+    "level": "college",
+    "year": "4e",
+    "content": "LE CORPS COMME MATÉRIAU\nLe corps de l'artiste peut devenir sujet et matériau de l'œuvre : geste, posture, mouvement, présence.\nLa performance met en scène une action devant un public, souvent unique et éphémère.\n\nLE CORPS DANS L'ESPACE\nLa position du corps dans un espace (sol, mur, volume) crée des relations de tension, d'équilibre ou de contraste.\nLa photographie et la vidéo gardent la trace de ces actions."
+  },
+  {
+    "title": "4e · La narration visuelle",
+    "subject": "Arts plastiques",
+    "level": "college",
+    "year": "4e",
+    "content": "RACONTER PAR L'IMAGE\nUne image ou une suite d'images peut raconter une histoire : bande dessinée, photoroman, storyboard, vidéo.\nLa narration visuelle utilise le cadrage, le rythme et la mise en page.\n\nTEMPS ET SÉQUENCE\nLa case, la vignette, le plan et l'enchaînement organisent le temps.\nLes ellipses laissent le spectateur imaginer ce qui se passe entre deux images.\nLe texte (bulles, légendes, cartons) complète l'image."
+  },
+  {
+    "title": "4e · Lumière et ombre dans l'espace",
+    "subject": "Arts plastiques",
+    "level": "college",
+    "year": "4e",
+    "content": "LA LUMIÈRE COMME MATÉRIAU\nLa lumière peut être utilisée pour créer des formes, des ambiances ou des illusions.\nProjections, néons, vitraux, ombres chinoises transforment l'espace.\n\nOMBRE ET VOLUME\nL'ombre donne l'impression de volume et de profondeur.\nL'ombre portée ou projetée peut devenir une œuvre à part entière.\n\nINSTALLATION\nDans une installation, la lumière et l'obscurité organisent le parcours du spectateur et modifient sa perception de l'espace."
+  },
+  {
+    "title": "4e · Déformation, stylisation et abstraction",
+    "subject": "Arts plastiques",
+    "level": "college",
+    "year": "4e",
+    "content": "DÉFORMER ET STYLISER\nDéformer, c'est modifier les proportions ou les formes réelles pour exprimer une idée ou un sentiment.\nStyliser, c'est simplifier les formes pour les rendre plus expressives (art primitif, arts décoratifs, affiche).\n\nABSTRAIRE\nL'abstraction ne représente pas le monde réel : elle utilise formes, couleurs et matières pour elles-mêmes.\nKandinsky, Mondrian, Delaunay...\n\nEFFETS EXPRESSIFS\nLa déformation peut créer l'étrangeté, l'humour, le mouvement ou l'émotion."
+  },
+  {
+    "title": "4e · Le jazz et le blues",
+    "subject": "Éducation musicale",
+    "level": "college",
+    "year": "4e",
+    "content": "ORIGINES\nNés aux États-Unis au début du XXe siècle, dans le sud, à partir des traditions afro-américaines (work songs, spirituals, blues).\nLe blues exprime la douleur et la mélancolie ; il suit souvent une grille de 12 mesures.\n\nCARACTÉRISTIQUES DU JAZZ\nImprovisation, swing (rythme ternaire), syncopes, blue notes, instruments (trompette, saxophone, piano, contrebasse, batterie).\nFormes : ragtime, dixieland, swing, be-bop, cool jazz...\nArtistes : Louis Armstrong, Duke Ellington, Miles Davis."
+  },
+  {
+    "title": "4e · Musique classique et orchestre",
+    "subject": "Éducation musicale",
+    "level": "college",
+    "year": "4e",
+    "content": "L'ORCHESTRE SYMPHONIQUE\nIl réunit les cordes, les bois, les cuivres et les percussions.\nLe chef d'orchestre coordonne les musiciens et interprète l'œuvre.\n\nFORMES INSTRUMENTALES\nLa symphonie (œuvre pour orchestre en plusieurs mouvements), le concerto (soliste et orchestre), la sonate, le quatuor à cordes.\nCompositeurs : Bach, Mozart, Beethoven, Berlioz, Debussy...\n\nPÉRIODES\nBaroque (XVIIe–début XVIIIe), classique (XVIIIe), romantique (XIXe), moderne et contemporaine."
+  },
+  {
+    "title": "4e · Le rock et la chanson engagée",
+    "subject": "Éducation musicale",
+    "level": "college",
+    "year": "4e",
+    "content": "LE ROCK\nNé aux États-Unis dans les années 1950 (rock 'n' roll), puis développé en Grande-Bretagne (Beatles, Rolling Stones).\nCaractéristiques : guitare électrique, basse, batterie, rythme binaire, énergie, amplification.\nSous-genres : hard rock, punk, metal, grunge...\n\nLA CHANSON ENGAGÉE\nUne chanson dont le texte défend une cause (paix, liberté, écologie, égalité).\nElle utilise des procédés d'argumentation : répétitions, images, apostrophes, appels à l'action.\nExemples : chansons contre la guerre, pour les droits civiques."
+  },
+  {
+    "title": "4e · Paysage sonore et création numérique",
+    "subject": "Éducation musicale",
+    "level": "college",
+    "year": "4e",
+    "content": "LE PAYSAGE SONORE\nEnsemble des sons qui composent un environnement : sons naturels, humains, urbains, industriels.\nOn peut l'écouter, le décrire, le enregistrer et le transformer.\n\nMAO ET CRÉATION NUMÉRIQUE\nLa musique assistée par ordinateur (MAO) permet d'enregistrer, de monter, de mixer et de créer des sons.\nÉchantillonnage (sampling), boucles, effets (réverbération, écho, distorsion).\n\nBRUITAGE ET MONTAGE\nLe montage sonore associe des sons pour créer une ambiance, raconter une histoire ou illustrer une image."
+  },
+  {
+    "title": "4e · Sports collectifs : tactique et placement",
+    "subject": "EPS",
+    "level": "college",
+    "year": "4e",
+    "content": "ATTAQUER ET DÉFENDRE\nEn attaque, il faut progresser vers la cible, se démarquer, passer et créer des espaces.\nEn défense, il faut gêner l'adversaire, marquer, protéger la cible et récupérer le ballon.\n\nSE PLACER ET COMMUNIQUER\nOccuper l'espace, anticiper, appeler le ballon, communiquer avec ses partenaires.\nRespecter les rôles et les règles.\n\nTECHNIQUE ET TACTIQUE\nContrôle, passe, tir, dribble ; choix tactiques selon la situation de jeu.\nL'esprit collectif et le fair-play sont essentiels."
+  },
+  {
+    "title": "4e · Course d'orientation",
+    "subject": "EPS",
+    "level": "college",
+    "year": "4e",
+    "content": "LIRE UNE CARTE\nUne carte d'orientation représente le terrain, les chemins, les reliefs et des points remarquables.\nElle est orientée avec une boussole : le Nord de la carte correspond au Nord magnétique.\n\nTROUVER DES BALISES\nLes balises sont placées sur des points précis de la carte.\nOn choisit un itinéraire, on s'oriente avec la boussole et on pointe sa carte.\n\nSTRATÉGIE\nChoisir un parcours adapté à son niveau, anticiper, gérer son temps et son effort, rester dans la zone autorisée."
+  },
+  {
+    "title": "4e · Acrosport et expression corporelle",
+    "subject": "EPS",
+    "level": "college",
+    "year": "4e",
+    "content": "L'ACROSPORT\nDiscipline qui associe acrobaties, équilibres et figures collectives, souvent portées par des partenaires.\nRôles : porteur, voltigeur, pareur.\n\nSÉCURITÉ\nLes portés doivent être réalisés avec des appuis sûrs, sur un sol adapté, avec un pareur.\nRespecter l'ordre des montages et des démontages.\n\nEXPRESSION ET SYNCHRONISATION\nLes figures sont enchaînées avec musique, en rythme et de façon coordonnée.\nL'esthétique, la tenue et la précision des figures sont évaluées."
   }
 ]
