@@ -25,4 +25,26 @@
   .dim { color: var(--dim); }
   .on { background: var(--fg); color: var(--bg); }
   [x-cloak], [hidden] { display: none !important; }
+
+  /* Bouton « Faire un don » flottant en bas à droite (accueil). */
+  .don-flottant {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .55rem 1rem;
+    border: 1px solid var(--dim);
+    background: var(--bg);
+    color: var(--fg);
+    font-size: .9rem;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .don-flottant:hover { border-color: var(--fg); }
+  .don-flottant:active { background: var(--line); }
+  .don-flottant svg { width: 1rem; height: 1rem; flex: none; }
+  .avec-don { padding-bottom: 5rem; }
 }
