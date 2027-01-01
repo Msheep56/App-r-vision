@@ -1,6 +1,68 @@
 // Mode quiz : QCM ou saisie libre à partir des cartes et des fiches.
 const QUIZ_PLAIN_CARD_MAX = 80
 
+
+// Clé phonétique approximative pour le français (pour rapprocher les réponses qui se prononcent pareil).
+function quizPhonetic (text) {
+  let s = quizNormalize(text).replace(/[^a-z]/g, '')
+  s = s
+    .replace(/ph/g, 'f')
+    .replace(/qu/g, 'k')
+    .replace(/ch|sh/g, 's')
+    .replace(/eau/g, 'o')
+    .replace(/au/g, 'o')
+    .replace(/ou/g, 'u')
+    .replace(/oi/g, 'wa')
+    .replace(/ai|ei/g, 'e')
+    .replace(/ain|ein/g, 'in')
+    .replace(/an|en/g, 'an')
+    .replace(/gn/g, 'n')
+    .replace(/ill/g, 'i')
+    .replace(/c(?=[eiy])/g, 's')
+    .replace(/c/g, 'k')
+    .replace(/g(?=[eiy])/g, 'j')
+    .replace(/(.)\1+/g, '$1')
+    .replace(/[^a-z]/g, '')
+  return s.replace(/[estxz]$/g, '')
+}
+
+function quizBigrams (text) {
+  const set = new Set()
+  for (let i = 0; i < text.length - 1; i++) set.add(text.slice(i, i + 2))
+  if (!set.size && text) set.add(text)
+  return set
+}
+
+function quizLetters (text) {
+  return new Set(text.replace(/[^a-z]/g, '').split(''))
+}
+
+function quizJaccard (a, b) {
+  if (!a.size && !b.size) return 0
+  let common = 0
+  for (const value of a) if (b.has(value)) common++
+  return common / (a.size + b.size - common)
+}
+
+function quizSimilarity (a, b) {
+  const na = quizNormalize(a).replace(/[^a-z0-9]/g, '')
+  const nb = quizNormalize(b).replace(/[^a-z0-9]/g, '')
+  if (!na || !nb) return 0
+  if (na === nb) return 100
+  const pa = quizPhonetic(a)
+  const pb = quizPhonetic(b)
+  let score = 0
+  if (pa && pa === pb) score += 50
+  else score += quizJaccard(quizBigrams(pa), quizBigrams(pb)) * 30
+  score += quizJaccard(quizBigrams(na), quizBigrams(nb)) * 25
+  score += quizJaccard(quizLetters(na), quizLetters(nb)) * 15
+  let prefix = 0
+  while (prefix < na.length && prefix < nb.length && na[prefix] === nb[prefix]) prefix++
+  score += (prefix / Math.max(na.length, nb.length)) * 15
+  score += (1 - Math.abs(na.length - nb.length) / Math.max(na.length, nb.length)) * 5
+  return score
+}
+
 function quizShuffle (array) {
   const result = [...array]
   for (let i = result.length - 1; i > 0; i--) {
@@ -112,11 +174,9 @@ function quiz () {
       }
       return chosen.map(item => {
         const options = [item.answer]
-        const groupAnswers = [...new Set(groups[item.groupKey] || [])]
-        for (const candidate of quizShuffle(groupAnswers)) {
-          if (options.length >= 4) break
-          if (candidate !== item.answer) options.push(candidate)
-        }
+        const groupAnswers = [...new Set(groups[item.groupKey] || [])].filter(answer => answer !== item.answer)
+        const ranked = quizShuffle(groupAnswers).sort((a, b) => quizSimilarity(item.answer, b) - quizSimilarity(item.answer, a))
+        for (const candidate of ranked.slice(0, 3)) options.push(candidate)
         return { ...item, options: quizShuffle(options) }
       })
     },
