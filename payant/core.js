@@ -89,6 +89,7 @@ const EN = {
   'Faire un don à StudyMaster': 'Donate to StudyMaster',
   'Faire un don à StudyMaster Pro': 'Donate to StudyMaster Pro',
   'Laisser un feedback sur StudyMaster': 'Give feedback on StudyMaster',
+  'Laisser un feedback sur StudyMaster Pro': 'Give feedback on StudyMaster Pro',
   'Ouvrir le compte à rebours': 'Open countdown',
 
   // Titres des pages
@@ -99,6 +100,7 @@ const EN = {
   'Faire un don - StudyMaster': 'Donate - StudyMaster',
   'Faire un don - StudyMaster Pro': 'Donate - StudyMaster Pro',
   'Laisser un feedback - StudyMaster': 'Leave feedback - StudyMaster',
+  'Laisser un feedback - StudyMaster Pro': 'Leave feedback - StudyMaster Pro',
 
   // FlashCards
   'Nouveau deck': 'New deck',
@@ -195,6 +197,7 @@ const EN = {
   // Feedback
   'Laisser un feedback': 'Leave feedback',
   "Une idée d'amélioration, un bug à signaler, un avis ? Envoie-nous ton feedback : il sert directement à améliorer StudyMaster.": "An idea for improvement, a bug to report, an opinion? Send us your feedback: it directly helps improve StudyMaster.",
+  "Une idée d'amélioration, un bug à signaler, un avis ? Envoie-nous ton feedback : il sert directement à améliorer StudyMaster Pro.": "An idea for improvement, a bug to report, an opinion? Send us your feedback: it directly helps improve StudyMaster Pro.",
   'Type de feedback': 'Feedback type',
   'Idée': 'Idea',
   'Bug': 'Bug',
@@ -211,7 +214,8 @@ const EN = {
   'Envie de soutenir le projet ?': 'Want to support the project?',
   'Tu peux aussi': 'You can also',
   'faire un don': 'make a donation',
-  'pour aider StudyMaster à rester gratuit et sans publicité.': 'to help keep StudyMaster free and ad-free.'
+  'pour aider StudyMaster à rester gratuit et sans publicité.': 'to help keep StudyMaster free and ad-free.',
+  'pour aider StudyMaster Pro à rester sans publicité.': 'to help keep StudyMaster Pro ad-free.'
 }
 
 function t (fr) {
