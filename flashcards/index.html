@@ -60,11 +60,26 @@
           <h2 x-text="form.id !== null ? 'Modifier la carte' : 'Nouvelle carte'"></h2>
           <form x-on:submit.prevent="save()">
             <label class="block"><span class="dim">Recto</span>
-              <input type="text" required maxlength="200" enterkeyhint="next" x-model="form.front" x-ref="front">
+              <input type="text" required maxlength="500" enterkeyhint="next" x-model="form.front" x-ref="front">
             </label>
+            <div class="text-right mt-1">
+              <button type="button" class="text-sm" x-on:click="openImage('front')">Ajouter une image</button>
+            </div>
             <label class="block mt-3"><span class="dim">Verso</span>
-              <input type="text" required maxlength="200" enterkeyhint="done" x-model="form.back">
+              <input type="text" required maxlength="500" enterkeyhint="done" x-model="form.back">
             </label>
+            <div class="text-right mt-1">
+              <button type="button" class="text-sm" x-on:click="openImage('back')">Ajouter une image</button>
+            </div>
+            <div x-show="imageTarget" x-cloak class="mt-2">
+              <label class="block"><span class="dim">Adresse de l'image (<span x-text="imageTarget === 'front' ? 'recto' : 'verso'"></span>)</span>
+                <input type="url" inputmode="url" placeholder="https://" enterkeyhint="done" x-model="imageUrl" x-on:keydown.enter.prevent="insertImage()">
+              </label>
+              <div class="flex gap-3 mt-2">
+                <button type="button" class="flex-1 text-sm disabled:opacity-40" x-on:click="insertImage()" :disabled="!/^https?:\/\/\S+$/.test(imageUrl.trim())">Insérer</button>
+                <button type="button" class="text-sm" x-on:click="imageTarget = null; imageUrl = ''">Annuler</button>
+              </div>
+            </div>
             <div class="flex gap-3 mt-4">
               <button class="flex-1" x-text="form.id !== null ? 'Enregistrer' : 'Ajouter'"></button>
               <button type="button" x-show="form.id !== null" x-on:click="reset()">Annuler</button>
@@ -76,8 +91,8 @@
             <template x-for="card in deckCards" :key="card.id">
               <div class="flex items-center gap-3 py-2 border-b border-[var(--line)]">
                 <div class="flex-1 min-w-0">
-                  <p class="truncate" x-text="card.front"></p>
-                  <p class="truncate dim text-sm" x-text="card.back"></p>
+                  <p class="truncate" x-text="plain(card.front)"></p>
+                  <p class="truncate dim text-sm" x-text="plain(card.back)"></p>
                   <p class="dim text-xs" x-text="status(card)"></p>
                 </div>
                 <button class="text-sm" x-on:click="edit(card)">Modifier</button>
@@ -105,11 +120,29 @@
       <template x-if="current">
         <div>
           <div class="border border-[var(--dim)] px-4 py-6 mt-3 min-h-40 flex flex-col justify-center text-center">
-            <p class="text-2xl whitespace-pre-line break-words" x-text="question"></p>
+            <template x-for="(block, i) in blocks(question)" :key="i">
+              <div>
+                <template x-if="block.type === 'text'">
+                  <p class="text-2xl whitespace-pre-line break-words" x-text="block.value"></p>
+                </template>
+                <template x-if="block.type === 'image'">
+                  <img :src="block.src" :alt="block.alt" loading="lazy" class="block max-w-full max-h-72 h-auto mx-auto my-2">
+                </template>
+              </div>
+            </template>
             <template x-if="revealed">
               <div>
                 <div class="border-t border-[var(--line)] my-4"></div>
-                <p class="text-xl dim whitespace-pre-line break-words" x-text="answer"></p>
+                <template x-for="(block, i) in blocks(answer)" :key="'a' + i">
+                  <div>
+                    <template x-if="block.type === 'text'">
+                      <p class="text-xl dim whitespace-pre-line break-words" x-text="block.value"></p>
+                    </template>
+                    <template x-if="block.type === 'image'">
+                      <img :src="block.src" :alt="block.alt" loading="lazy" class="block max-w-full max-h-72 h-auto mx-auto my-2">
+                    </template>
+                  </div>
+                </template>
               </div>
             </template>
           </div>

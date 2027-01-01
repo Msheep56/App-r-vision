@@ -9,6 +9,8 @@ function flashcards () {
     deckName: '',
     currentDeckId: null,
     form: { id: null, front: '', back: '' },
+    imageTarget: null, // front | back | null
+    imageUrl: '',
     queue: [], // ids of the cards left to review
     revealed: false,
     reverse: false, // false: recto → verso, true: verso → recto
@@ -68,6 +70,43 @@ function flashcards () {
       if (this.currentDeckId === deck.id) this.currentDeckId = null
     },
 
+    // --- Images (markdown syntax ![description](https://...)) ---
+
+    plain (text) {
+      return (text || '').replace(/!\[[^\]]*\]\((https?:\/\/[^\s)]+)\)/g, '[image]')
+    },
+
+    blocks (content) {
+      const blocks = []
+      const re = /!\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)/g
+      const source = content || ''
+      let last = 0
+      let match
+      while ((match = re.exec(source))) {
+        const text = source.slice(last, match.index).trim()
+        if (text) blocks.push({ type: 'text', value: text })
+        blocks.push({ type: 'image', src: match[2], alt: match[1] || 'image' })
+        last = re.lastIndex
+      }
+      const rest = source.slice(last).trim()
+      if (rest) blocks.push({ type: 'text', value: rest })
+      return blocks
+    },
+
+    openImage (field) {
+      this.imageTarget = field
+      this.imageUrl = ''
+    },
+
+    insertImage () {
+      const url = this.imageUrl.trim()
+      if (!this.imageTarget || !/^https?:\/\/\S+$/.test(url)) return
+      const value = this.form[this.imageTarget].trimEnd()
+      this.form[this.imageTarget] = (value ? value + ' ' : '') + '![image](' + url + ')'
+      this.imageUrl = ''
+      this.imageTarget = null
+    },
+
     // --- Cards ---
 
     status (card) {
@@ -78,12 +117,16 @@ function flashcards () {
 
     edit (card) {
       this.form = { id: card.id, front: card.front, back: card.back }
+      this.imageTarget = null
+      this.imageUrl = ''
       window.scrollTo(0, 0)
       this.$nextTick(() => this.$refs.front.focus())
     },
 
     reset () {
       this.form = { id: null, front: '', back: '' }
+      this.imageTarget = null
+      this.imageUrl = ''
     },
 
     save () {
