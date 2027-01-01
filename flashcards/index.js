@@ -26,13 +26,14 @@ function flashcards () {
         orphans.forEach(c => { c.deckId = deck.id })
       }
       // Version payante : ajoute les decks préremplis une seule fois.
-      if (!this.data.presets && typeof PRELOADED_DECKS !== 'undefined') {
+      const PRESETS_VERSION = 2
+      if (typeof PRELOADED_DECKS !== 'undefined' && (this.data.presets || 0) < PRESETS_VERSION) {
         const base = Date.now()
         let n = 0
         const addCards = (deckId, cards) => cards.forEach(([front, back]) => {
           this.data.cards.push({ id: base + n++, deckId, front, back, due: 0, interval: 0, ease: 2.5, reps: 0 })
         })
-        PRELOADED_DECKS.forEach(preset => {
+        const addPreset = preset => {
           const deck = { id: base + n++, name: preset.name }
           this.data.decks.push(deck)
           if (preset.cards) addCards(deck.id, preset.cards)
@@ -41,8 +42,20 @@ function flashcards () {
             this.data.decks.push(subdeck)
             addCards(subdeck.id, sub.cards)
           })
-        })
-        this.data.presets = 1
+        }
+        if (!this.data.presets) {
+          PRELOADED_DECKS.forEach(addPreset)
+        } else {
+          // Migration : remplace l'ancien deck Mathématiques par la version avec sous-decks.
+          const math = PRELOADED_DECKS.find(p => p.name === 'Mathématiques')
+          const old = math && this.data.decks.find(d => !d.parentId && d.name === math.name)
+          if (old) {
+            this.data.decks = this.data.decks.filter(d => d.id !== old.id && d.parentId !== old.id)
+            this.data.cards = this.data.cards.filter(c => c.deckId !== old.id)
+            addPreset(math)
+          }
+        }
+        this.data.presets = PRESETS_VERSION
       }
       Alpine.effect(() => store.set('flashcards', this.data))
     },
