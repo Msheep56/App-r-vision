@@ -1,6 +1,13 @@
 // Shared core, included by every page.
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register(new URL('sw.js', document.currentScript.src))
+if ('serviceWorker' in navigator) {
+  const avaitControleur = !!navigator.serviceWorker.controller
+  // Quand une nouvelle version de l'app prend le contrôle, on recharge pour l'afficher tout de suite.
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (avaitControleur) location.reload()
+  })
+  navigator.serviceWorker.register(new URL('sw.js', document.currentScript.src))
+}
 
 // Installation de l'application sur mobile (PWA).
 let installPrompt = null
