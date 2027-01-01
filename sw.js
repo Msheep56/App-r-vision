@@ -3,7 +3,7 @@
 // refreshes the cache, so the app updates implicitly whenever the network is
 // available and keeps working with the last known version when it is not.
 
-const CACHE = 'studymaster-payant-v7'
+const CACHE = 'studymaster-payant-v8'
 
 // Files fetched at install time so the app works offline right after the first visit.
 const PRECACHE = [
@@ -38,7 +38,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE && key.startsWith('studymaster-payant-')).map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   )
 })
