@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const port = process.env.PORT ?? 3000;
 const donationsFile = join(root, ".data", "dons.jsonl");
+const feedbackFile = join(root, ".data", "feedbacks.jsonl");
+const feedbackCategories = new Set(["idee", "bug", "autre"]);
 
 const types = {
   ".html": "text/html; charset=utf-8",
@@ -17,13 +19,13 @@ const types = {
   ".svg": "image/svg+xml",
 };
 
-// Enregistre un don (montant, nom, message) dans .data/dons.jsonl, une ligne JSON par don.
-async function saveDonation(req, res) {
-  const send = (status, data) => {
-    res.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });
-    res.end(JSON.stringify(data));
-  };
+function sendJson(res, status, data) {
+  res.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });
+  res.end(JSON.stringify(data));
+}
 
+// Lit le corps JSON d'une requête (limité à 10 Ko) ; répond et renvoie null en cas d'erreur.
+async function readJsonBody(req, res) {
   let raw = "";
   let tooLarge = false;
   for await (const chunk of req) {
@@ -34,19 +36,32 @@ async function saveDonation(req, res) {
       tooLarge = true;
     }
   }
-  if (tooLarge) return send(413, { ok: false, error: "Message trop long." });
-
-  let body;
-  try {
-    body = JSON.parse(raw);
-  } catch {
-    body = null;
+  if (tooLarge) {
+    sendJson(res, 413, { ok: false, error: "Message trop long." });
+    return null;
   }
-  const valid = body !== null && typeof body === "object" && !Array.isArray(body)
+  try {
+    return JSON.parse(raw);
+  } catch {
+    sendJson(res, 400, { ok: false, error: "Données invalides." });
+    return null;
+  }
+}
+
+async function appendEntry(file, entry) {
+  await mkdir(join(root, ".data"), { recursive: true });
+  await appendFile(file, JSON.stringify(entry) + "\n");
+}
+
+// Enregistre un don (montant, nom, message) dans .data/dons.jsonl, une ligne JSON par don.
+async function saveDonation(req, res) {
+  const body = await readJsonBody(req, res);
+  if (body === null) return;
+  const valid = typeof body === "object" && !Array.isArray(body)
     && Number.isFinite(Number(body.amount)) && Number(body.amount) >= 1 && Number(body.amount) <= 100000
     && (body.name === undefined || typeof body.name === "string")
     && (body.message === undefined || typeof body.message === "string");
-  if (!valid) return send(400, { ok: false, error: "Données invalides." });
+  if (!valid) return sendJson(res, 400, { ok: false, error: "Données invalides." });
 
   const amount = Number(body.amount);
   const donation = {
@@ -55,18 +70,38 @@ async function saveDonation(req, res) {
     name: typeof body.name === "string" ? body.name.trim().slice(0, 60) : "",
     message: typeof body.message === "string" ? body.message.trim().slice(0, 500) : "",
   };
-  await mkdir(join(root, ".data"), { recursive: true });
-  await appendFile(donationsFile, JSON.stringify(donation) + "\n");
-  send(201, { ok: true });
+  await appendEntry(donationsFile, donation);
+  sendJson(res, 201, { ok: true });
+}
+
+// Enregistre un feedback (catégorie, nom, message) dans .data/feedbacks.jsonl.
+async function saveFeedback(req, res) {
+  const body = await readJsonBody(req, res);
+  if (body === null) return;
+  const valid = typeof body === "object" && !Array.isArray(body)
+    && (body.category === undefined || feedbackCategories.has(body.category))
+    && (body.name === undefined || typeof body.name === "string")
+    && typeof body.message === "string" && body.message.trim() !== "";
+  if (!valid) return sendJson(res, 400, { ok: false, error: "Données invalides." });
+
+  const entry = {
+    date: new Date().toISOString(),
+    category: feedbackCategories.has(body.category) ? body.category : "autre",
+    name: typeof body.name === "string" ? body.name.trim().slice(0, 60) : "",
+    message: body.message.trim().slice(0, 1000),
+  };
+  await appendEntry(feedbackFile, entry);
+  sendJson(res, 201, { ok: true });
 }
 
 createServer(async (req, res) => {
   try {
     const { pathname } = new URL(req.url, "http://localhost");
 
-    if (req.method === "POST" && pathname === "/api/dons") {
+    if (req.method === "POST" && (pathname === "/api/dons" || pathname === "/api/feedbacks")) {
       try {
-        await saveDonation(req, res);
+        if (pathname === "/api/dons") await saveDonation(req, res);
+        else await saveFeedback(req, res);
       } catch {
         if (!res.headersSent) res.writeHead(500, { "Content-Type": "application/json; charset=utf-8" });
         res.end(JSON.stringify({ ok: false, error: "Erreur serveur." }));
