@@ -44,6 +44,7 @@ function quiz () {
       const data = store.get('flashcards', { decks: [], cards: [] })
       return (data.cards || []).map(card => ({
         kind: 'card',
+        groupKey: 'deck-' + card.deckId,
         question: quizPlain(card.front),
         answer: quizPlain(card.back)
       })).filter(item => item.question && item.answer && item.answer !== '[image]')
@@ -55,6 +56,7 @@ function quiz () {
         const content = quizPlain(sheet.content)
         return {
           kind: 'sheet',
+          groupKey: 'subject-' + (sheet.subject || ''),
           question: content.length > 160 ? content.slice(0, 160) + '…' : content,
           answer: String(sheet.title || '').trim()
         }
@@ -101,10 +103,17 @@ function quiz () {
       const limit = this.count === 'all' ? items.length : Math.min(Number(this.count), items.length)
       const chosen = quizShuffle(items).slice(0, limit)
       if (this.mode !== 'qcm') return chosen.map(item => ({ ...item, options: [] }))
-      const answers = [...new Set(allItems.map(item => item.answer))]
+      // Les mauvaises réponses viennent du même sous-deck (ou de la même matière pour les fiches).
+      const groups = {}
+      for (const item of allItems) {
+        const key = item.groupKey || ''
+        if (!groups[key]) groups[key] = []
+        groups[key].push(item.answer)
+      }
       return chosen.map(item => {
         const options = [item.answer]
-        for (const candidate of quizShuffle(answers)) {
+        const groupAnswers = [...new Set(groups[item.groupKey] || [])]
+        for (const candidate of quizShuffle(groupAnswers)) {
           if (options.length >= 4) break
           if (candidate !== item.answer) options.push(candidate)
         }
