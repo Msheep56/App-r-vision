@@ -869,6 +869,91 @@ const PRELOADED_DECKS = [
             "1re"
           ]
         ]
+      },
+      {
+        "name": "Terminale · Limites et continuité",
+        "cards": [
+          [
+            "Énoncer le théorème des valeurs intermédiaires.",
+            "Si f est continue sur [a;b] et k entre f(a) et f(b), alors il existe au moins un c tel que f(c) = k.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Qu'est-ce qu'une asymptote verticale en a ?",
+            "Une droite x = a telle que la limite de f(x) tend vers ±∞ quand x tend vers a.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Dérivation, convexité et optimisation",
+        "cards": [
+          [
+            "Comment la dérivée seconde f'' renseigne-t-elle sur la convexité ?",
+            "Si f'' ≥ 0, f est convexe ; si f'' ≤ 0, f est concave.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Qu'est-ce qu'un point d'inflexion ?",
+            "Un point où la convexité de la courbe change (f'' s'annule en changeant de signe).",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Logarithme et exponentielle",
+        "cards": [
+          [
+            "Simplifier ln(ab).",
+            "ln(ab) = ln a + ln b.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Quelle est la limite de ln(x)/x quand x tend vers +∞ ?",
+            "0.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Primitives et intégrales",
+        "cards": [
+          [
+            "Comment calcule-t-on ∫ab f(x) dx à partir d'une primitive F ?",
+            "F(b) − F(a).",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Que représente l'intégrale d'une fonction positive sur [a;b] ?",
+            "L'aire sous la courbe entre a et b.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Probabilités, échantillonnage et statistiques",
+        "cards": [
+          [
+            "Quelles sont l'espérance et la variance d'une loi binomiale B(n ; p) ?",
+            "E(X) = np et V(X) = np(1−p).",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Que représente l'espérance d'une variable aléatoire ?",
+            "La valeur moyenne attendue de X.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
       }
     ]
   },
@@ -2632,6 +2717,91 @@ const PRELOADED_DECKS = [
             "1re"
           ]
         ]
+      },
+      {
+        "name": "Terminale · Démocraties et totalitarismes (1919-1939)",
+        "cards": [
+          [
+            "Cite trois caractéristiques d'un régime totalitaire.",
+            "Parti unique, idéologie officielle, propagande et terreur.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Quel événement de 1929 aggrave la crise en Europe ?",
+            "Le krach boursier de Wall Street.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · La Seconde Guerre mondiale et la reconstruction",
+        "cards": [
+          [
+            "Quel est le bilan humain approximatif de la Shoah ?",
+            "Environ 6 millions de Juifs assassinés.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Quelles institutions internationales naissent en 1945 ?",
+            "L'ONU (Organisation des Nations unies) et les tribunaux de Nuremberg.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Le monde depuis 1945",
+        "cards": [
+          [
+            "Quelles sont les deux dates symboliques de la fin de la guerre froide ?",
+            "1989 (chute du mur de Berlin) et 1991 (fin de l'URSS).",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Cite deux pays émergents majeurs depuis les années 1990.",
+            "La Chine et l'Inde (ou le Brésil).",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Espaces mondialisés : métropoles, littoraux et flux",
+        "cards": [
+          [
+            "Qu'est-ce qu'une ville globale ?",
+            "Une métropole qui concentre des fonctions de commandement à l'échelle mondiale.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Pourquoi les littoraux sont-ils très attractifs ?",
+            "Ils offrent des échanges commerciaux, du tourisme, des ressources et des activités économiques.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Environnement, ressources et climat",
+        "cards": [
+          [
+            "Quel accord international fixe l'objectif de limiter le réchauffement climatique ?",
+            "L'Accord de Paris (2015).",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Cite deux conséquences du changement climatique.",
+            "La montée des eaux et la multiplication des événements climatiques extrêmes.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
       }
     ]
   },
@@ -4008,6 +4178,91 @@ const PRELOADED_DECKS = [
             "1re"
           ]
         ]
+      },
+      {
+        "name": "Terminale · Maîtriser les temps et la modalisation",
+        "cards": [
+          [
+            "Quelle est la forme du future perfect ?",
+            "will have + participe passé.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Que signifie « be likely to » ?",
+            "Être probable / susceptible de.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Argumenter et nuancer à l'écrit",
+        "cards": [
+          [
+            "Quelles expressions introduisent un argument supplémentaire ?",
+            "Moreover, furthermore, in addition, what is more.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Comment dit-on « dans une certaine mesure » ?",
+            "To some extent.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Compétences de compréhension et synthèse",
+        "cards": [
+          [
+            "Que doit-on faire pour synthétiser plusieurs documents ?",
+            "Dégager une problématique commune, confronter les points de vue et organiser la réponse.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Pourquoi prendre des notes pendant une écoute ?",
+            "Pour retenir les idées principales et les détails utiles.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Thèmes de société : mondialisation, environnement, droits",
+        "cards": [
+          [
+            "Que signifie « to tackle climate change » ?",
+            "Lutter contre le changement climatique.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Traduire « la liberté d'expression est un droit fondamental ».",
+            "Freedom of speech is a fundamental right.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Culture anglophone : littérature, histoire et arts",
+        "cards": [
+          [
+            "Qui a écrit le roman dystopique « 1984 » ?",
+            "George Orwell.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Quel texte de 1215 limite le pouvoir du roi d'Angleterre ?",
+            "La Magna Carta (Grande Charte).",
+            "lycee",
+            "Terminale"
+          ]
+        ]
       }
     ]
   },
@@ -4727,6 +4982,91 @@ const PRELOADED_DECKS = [
             "La destruction des habitats et le changement climatique (ou la pollution, la surexploitation).",
             "lycee",
             "1re"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Génétique et évolution",
+        "cards": [
+          [
+            "Qu'est-ce que la sélection naturelle ?",
+            "Le processus par lequel les individus les mieux adaptés à leur milieu se reproduisent davantage, modifiant les fréquences alléliques.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Comment se forme une nouvelle espèce ?",
+            "Par isolement reproducteur et accumulation de différences génétiques entre populations (spéciation).",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · La plante domestiquée et l'agroécologie",
+        "cards": [
+          [
+            "Qu'est-ce que la sélection artificielle ?",
+            "Le choix par l'homme des individus/plantes présentant des caractères jugés utiles pour la reproduction.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Cite deux principes de l'agroécologie.",
+            "Réduire les pesticides et diversifier les cultures (ou préserver les sols, la biodiversité).",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Climat et variations climatiques",
+        "cards": [
+          [
+            "Quels sont les principaux facteurs naturels des variations climatiques ?",
+            "Les paramètres astronomiques, l'effet de serre, les courants océaniques et l'activité volcanique.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Quelle est la différence entre atténuation et adaptation ?",
+            "Atténuer : réduire les causes du changement climatique ; s'adapter : limiter ses conséquences.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Système nerveux et cerveau",
+        "cards": [
+          [
+            "Qu'est-ce qu'une synapse ?",
+            "La zone de communication entre deux neurones où le signal est transmis par des neurotransmetteurs.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Quelle est la particularité du cortex cérébral ?",
+            "C'est le siège des fonctions supérieures : perception, mémoire, langage, décision.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Écosystèmes et changements globaux",
+        "cards": [
+          [
+            "Qu'est-ce que la résilience d'un écosystème ?",
+            "Sa capacité à résister aux perturbations et à retrouver son fonctionnement après un choc.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Cite deux actions de conservation de la biodiversité.",
+            "Créer des aires protégées et restaurer les habitats (ou réduire les pollutions).",
+            "lycee",
+            "Terminale"
           ]
         ]
       }
@@ -6058,6 +6398,91 @@ const PRELOADED_DECKS = [
             "Rendement = quantité obtenue / quantité maximale théorique (souvent en %).",
             "lycee",
             "1re"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Thermodynamique et énergie chimique",
+        "cards": [
+          [
+            "Comment reconnaît-on une réaction exothermique ?",
+            "Elle libère de l'énergie : ΔH < 0 (la température du milieu augmente).",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Quelle est la formule de la chaleur échangée Q ?",
+            "Q = m × c × ΔT.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Cinétique et équilibre chimique",
+        "cards": [
+          [
+            "Quels facteurs augmentent la vitesse d'une réaction chimique ?",
+            "La température, la concentration des réactifs, un catalyseur, la surface de contact.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Que dit le principe de Le Chatelier ?",
+            "Lorsqu'on perturbe un équilibre chimique, le système se déplace dans le sens qui s'oppose à la perturbation.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Ondes et signaux",
+        "cards": [
+          [
+            "Quelle relation lie célérité, longueur d'onde et fréquence ?",
+            "v = λ × f.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Qu'est-ce que la diffraction ?",
+            "Le changement de direction d'une onde lorsqu'elle rencontre un obstacle ou une ouverture de taille comparable à sa longueur d'onde.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Mécanique : mouvements et Newton",
+        "cards": [
+          [
+            "Énoncer la deuxième loi de Newton.",
+            "ΣF = m × a : la somme des forces est égale à la masse multipliée par l'accélération.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Quelle est l'accélération d'un projectile en chute libre sans frottements ?",
+            "g ≈ 9,8 m/s² vers le bas.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Chimie organique et synthèses",
+        "cards": [
+          [
+            "Quel groupe caractéristique définit un acide carboxylique ?",
+            "Le groupe carboxyle −COOH.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Quels réactifs permettent de synthétiser un ester ?",
+            "Un acide carboxylique et un alcool (estérification).",
+            "lycee",
+            "Terminale"
           ]
         ]
       }
@@ -7475,6 +7900,74 @@ const PRELOADED_DECKS = [
             "1re"
           ]
         ]
+      },
+      {
+        "name": "Terminale · Démocratie et défiance citoyenne",
+        "cards": [
+          [
+            "Qu'est-ce que l'abstention ?",
+            "Le fait de ne pas voter lors d'une élection.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Cite deux remèdes possibles à la défiance démocratique.",
+            "La participation citoyenne et la transparence de l'action publique.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Bioéthique et progrès scientifiques",
+        "cards": [
+          [
+            "Quel est l'objectif de la bioéthique ?",
+            "Encadrer les progrès scientifiques et médicaux pour respecter la dignité et les droits des personnes.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Quel est le rôle du CCNE ?",
+            "Donner des avis sur les questions éthiques liées aux sciences de la vie et de la santé.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Laïcité et libertés",
+        "cards": [
+          [
+            "Quelle loi sépare les Églises et l'État en France ?",
+            "La loi de 1905.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Que garantit la laïcité ?",
+            "La liberté de conscience et l'égalité de tous devant la loi, sans religion officielle.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Solidarité et droits humains dans le monde",
+        "cards": [
+          [
+            "Quelle déclaration proclame les droits humains universels ?",
+            "La Déclaration universelle des droits de l'homme (1948).",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Quel organisme protège les réfugiés dans le monde ?",
+            "Le HCR (Haut-Commissariat des Nations unies pour les réfugiés).",
+            "lycee",
+            "Terminale"
+          ]
+        ]
       }
     ]
   },
@@ -8621,6 +9114,57 @@ const PRELOADED_DECKS = [
             "1re"
           ]
         ]
+      },
+      {
+        "name": "Terminale · Concevoir et conduire un projet d'entraînement",
+        "cards": [
+          [
+            "Que signifie un objectif SMARTER ?",
+            "Un objectif spécifique, mesurable, atteignable, réaliste et temporisé.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Pourquoi alterner intensité et récupération ?",
+            "Pour permettre au corps de progresser sans se blesser ni se surentraîner.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Évaluation, arbitrage et fair-play",
+        "cards": [
+          [
+            "Cite trois valeurs du fair-play.",
+            "Le respect, la loyauté et la maîtrise de soi.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Pourquoi l'arbitrage est-il une compétence citoyenne ?",
+            "Il demande de connaître les règles, d'être impartial et de gérer les conflits.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Santé, bien-être et activité physique durable",
+        "cards": [
+          [
+            "Quelles sont les recommandations minimales d'activité physique quotidienne ?",
+            "Environ 30 minutes d'activité physique modérée par jour.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Cite deux bienfaits de l'activité physique sur la santé mentale.",
+            "Réduction du stress et amélioration de l'humeur (ou du sommeil, de la confiance en soi).",
+            "lycee",
+            "Terminale"
+          ]
+        ]
       }
     ]
   },
@@ -8795,6 +9339,91 @@ const PRELOADED_DECKS = [
             "L'impôt progressif sur le revenu.",
             "lycee",
             "1re"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Croissance et développement",
+        "cards": [
+          [
+            "Quelles sont les sources de la croissance économique ?",
+            "L'accumulation du capital, le travail et le progrès technique.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Que mesure l'IDH ?",
+            "L'indice de développement humain : espérance de vie, éducation et revenu.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Commerce international et protectionnisme",
+        "cards": [
+          [
+            "Qu'est-ce qu'un avantage comparatif ?",
+            "La capacité d'un pays à produire un bien à un coût relatif plus faible que ses partenaires.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Cite deux instruments du protectionnisme.",
+            "Les droits de douane et les quotas (ou les normes, les subventions).",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Emploi et chômage",
+        "cards": [
+          [
+            "Quelle est la différence entre chômage conjoncturel et structurel ?",
+            "Conjoncturel : lié à une mauvaise situation économique ; structurel : dû à des inadéquations durables entre offres et demandes d'emploi.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Cite deux politiques de l'emploi.",
+            "La formation professionnelle et les aides à l'embauche (ou l'indemnisation du chômage).",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Politiques économiques et sociales",
+        "cards": [
+          [
+            "Quels sont les deux leviers de la politique budgétaire ?",
+            "Les dépenses publiques et les recettes (impôts, prélèvements).",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Quel est l'objectif principal de la politique monétaire ?",
+            "La stabilité des prix (maîtrise de l'inflation) et le soutien à l'activité.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Changements sociaux et inégalités",
+        "cards": [
+          [
+            "Qu'est-ce que la mobilité sociale ?",
+            "Le changement de position sociale d'un individu par rapport à celle de ses parents (ou au cours de sa vie).",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Cite deux formes d'inégalités sociales.",
+            "Les inégalités de revenus et les inégalités d'éducation (ou de santé, de genre).",
+            "lycee",
+            "Terminale"
           ]
         ]
       }
@@ -9013,6 +9642,91 @@ const PRELOADED_DECKS = [
             "1re"
           ]
         ]
+      },
+      {
+        "name": "Terminale · Maîtriser le subjonctif et les temps du passé",
+        "cards": [
+          [
+            "Conjuguer « tener » au subjonctif imparfait (yo, tú).",
+            "Tuviera, tuvieras.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Quelle est la différence entre « querer que vengas » et « querer que vinieras » ?",
+            "Le premier exprime un souhait présent, le second un souhait passé/hypothétique.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Exprimer l'opinion et le débat",
+        "cards": [
+          [
+            "Que signifie « por un lado... por otro lado... » ?",
+            "D'une part... d'autre part....",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Comment dire « À mon avis » ?",
+            "En mi opinión / a mi juicio / desde mi punto de vista.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Littérature et arts hispaniques",
+        "cards": [
+          [
+            "Qui a écrit Don Quichotte ?",
+            "Miguel de Cervantès.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Cite deux peintres espagnols célèbres.",
+            "Picasso et Dalí (ou Goya, Vélasquez).",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Société et actualité hispaniques",
+        "cards": [
+          [
+            "Que signifie « debido a » ?",
+            "En raison de / à cause de.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Quel événement de 1975 marque le début de la transition démocratique en Espagne ?",
+            "La mort de Franco.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Traduction et reformulation",
+        "cards": [
+          [
+            "Comment traduire « Je viens de finir » ?",
+            "Acabo de terminar.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Que signifie « estar + gérondif » ?",
+            "Être en train de faire quelque chose.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
       }
     ]
   },
@@ -9085,6 +9799,182 @@ const PRELOADED_DECKS = [
             "La liste doit être triée.",
             "lycee",
             "1re"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Structures de données : arbres et graphes",
+        "cards": [
+          [
+            "Qu'est-ce qu'un arbre binaire ?",
+            "Un arbre où chaque nœud a au plus deux enfants.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Quelle structure représente les relations entre sommets d'un graphe ?",
+            "Une matrice d'adjacence ou des listes d'adjacence.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Programmation orientée objet",
+        "cards": [
+          [
+            "Quelle est la différence entre une classe et un objet ?",
+            "La classe est le modèle ; l'objet est une instance créée à partir de ce modèle.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Qu'est-ce que l'héritage en POO ?",
+            "Le mécanisme par lequel une classe fille réutilise et étend les attributs et méthodes d'une classe mère.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Bases de données et SQL",
+        "cards": [
+          [
+            "Qu'est-ce qu'une clé primaire dans une table ?",
+            "Un attribut (ou ensemble d'attributs) qui identifie de manière unique chaque enregistrement.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Quel mot-clé SQL permet de relier deux tables ?",
+            "JOIN.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Algorithmes et complexité",
+        "cards": [
+          [
+            "Que signifie une complexité O(n) ?",
+            "Le temps d'exécution augmente proportionnellement à la taille des données.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Qu'est-ce que la récursivité ?",
+            "Une fonction qui s'appelle elle-même et s'arrête grâce à un cas de base.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Réseaux, architecture et sécurité",
+        "cards": [
+          [
+            "Quel est le rôle d'un routeur dans un réseau ?",
+            "Acheminer les paquets de données entre différents réseaux.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Cite deux moyens de protéger un système informatique.",
+            "Le chiffrement et l'authentification forte (ou les sauvegardes, le pare-feu).",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Philosophie",
+    "subject": "Philosophie",
+    "subdecks": [
+      {
+        "name": "Terminale · La conscience et l'inconscient",
+        "cards": [
+          [
+            "Que signifie le cogito de Descartes ?",
+            "« Je pense donc je suis » : la pensée est la première certitude indubitable.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Quelle est la thèse freudienne sur l'inconscient ?",
+            "Une partie de notre vie psychique échappe à la conscience (désirs refoulés, rêves, lapsus).",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · La liberté et le déterminisme",
+        "cards": [
+          [
+            "Quelle est la formule de Sartre sur la liberté ?",
+            "« L'homme est condamné à être libre ».",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Comment Spinoza conçoit-il la liberté ?",
+            "Comme la connaissance des causes qui nous déterminent, plutôt que comme l'absence de détermination.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · La vérité et la science",
+        "cards": [
+          [
+            "Qu'est-ce qu'une théorie falsifiable selon Popper ?",
+            "Une théorie qui peut être contredite par l'expérience.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Quelle est la différence entre opinion et vérité ?",
+            "L'opinion est une croyance non vérifiée, la vérité est établie par la raison et/ou l'expérience.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Morale, devoir et justice",
+        "cards": [
+          [
+            "Qu'est-ce que l'impératif catégorique de Kant ?",
+            "Agir selon une maxime que l'on pourrait vouloir voir devenir une loi universelle.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Quel est le critère de l'utilitarisme ?",
+            "Une action est bonne si elle maximise le bonheur ou le bien-être du plus grand nombre.",
+            "lycee",
+            "Terminale"
+          ]
+        ]
+      },
+      {
+        "name": "Terminale · Art, bonheur et sens de l'existence",
+        "cards": [
+          [
+            "Qu'est-ce que l'ataraxie selon Épicure ?",
+            "L'absence de trouble de l'âme, la tranquillité obtenue par la modération des désirs.",
+            "lycee",
+            "Terminale"
+          ],
+          [
+            "Pourquoi le jugement de goût est-il désintéressé selon Kant ?",
+            "Parce qu'il ne dépend pas de l'intérêt ou de l'utilité de l'objet, mais d'un plaisir esthétique.",
+            "lycee",
+            "Terminale"
           ]
         ]
       }

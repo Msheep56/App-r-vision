@@ -2504,5 +2504,369 @@ const PRELOADED_SHEETS = [
     "level": "lycee",
     "year": "1re",
     "content": "BÉNÉFICES DE L'ACTIVITÉ PHYSIQUE\nAméliore la condition physique, le système cardiovasculaire, la santé mentale et le bien-être.\nPrévient certaines maladies et réduit le stress.\n\nHYGIÈNE DE VIE\nAlimentation équilibrée, hydratation, sommeil, absence de tabac/alcool.\nAdapter l'activité à son état de santé.\n\nSÉCURITÉ\nÉchauffement, respect des règles, matériel adapté, connaissance de ses limites.\nEn cas de douleur ou de malaise, arrêter et alerter."
+  },
+  {
+    "title": "Terminale · La conscience et l'inconscient",
+    "subject": "Philosophie",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "LE SUJET ET LA CONSCIENCE\nLa conscience est la capacité de se représenter soi-même et le monde.\nDescartes : le cogito (« je pense donc je suis ») fonde la certitude du sujet.\nLa conscience morale distingue le bien et le mal ; la conscience psychologique permet de se connaître.\n\nL'INCONSCIENT\nFreud montre que l'activité psychique comporte une part inconsciente (rêves, lapsus, refoulement).\nL'inconscient ne signifie pas l'absence de pensée mais une instance qui échappe à la conscience claire.\nNietzsche critique la prétendue transparence du sujet.\n\nPROBLÉMATIQUES\nLe sujet est-il maître de lui-même ? Puis-je être responsable de ce que je ne connais pas de moi ?"
+  },
+  {
+    "title": "Terminale · La liberté et le déterminisme",
+    "subject": "Philosophie",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "LIBRE ARBITRE ET DÉTERMINISME\nLe libre arbitre est la capacité de choisir sans être entièrement déterminé.\nLe déterminisme affirme que tout événement a une cause (nature, société, inconscient).\nSpinoza : la liberté consiste à connaître les causes qui nous déterminent.\n\nEXISTENTIALISME\nSartre : « l'homme est condamné à être libre » ; l'existence précède l'essence, nous sommes responsables de nos choix.\n\nLIBERTÉ ET LOI\nRousseau : obéir à la loi que l'on s'est prescrite, c'est être libre.\nLa liberté politique s'exerce dans le cadre des lois."
+  },
+  {
+    "title": "Terminale · La vérité et la science",
+    "subject": "Philosophie",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "VÉRITÉ ET OPINION\nL'opinion est une croyance non vérifiée ; la vérité suppose la raison et la démonstration.\nPlaton : le monde sensible n'est qu'apparence, la vérité réside dans les Idées.\n\nVÉRITÉ ET SCIENCE\nLa science cherche des lois universelles vérifiables par l'expérience et la raison.\nPopper : une théorie scientifique doit être falsifiable (pouvoir être réfutée).\nLe relativisme soutient que la vérité dépend de chaque culture ou individu ; critique.\n\nVÉRITÉ ET LIBERTÉ\nKant : oser penser par soi-même (les Lumières).\nLa vérité est une valeur qui engage la responsabilité du sujet."
+  },
+  {
+    "title": "Terminale · Morale, devoir et justice",
+    "subject": "Philosophie",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "LA MORALE ET LE DEVOIR\nKant : agir moralement, c'est agir par devoir, selon une règle universalisable (l'impératif catégorique).\nL'utilitarisme (Bentham, Mill) : une action est juste si elle maximise le bien-être du plus grand nombre.\nAristote : la vertu est un juste milieu entre deux excès.\n\nJUSTICE ET DROIT\nLa justice commutative (égalité des échanges) et distributive (répartition équitable).\nRawls : la justice comme équité, derrière un « voile d'ignorance ».\nDroit naturel et droit positif ; la loi peut être injuste."
+  },
+  {
+    "title": "Terminale · Art, bonheur et sens de l'existence",
+    "subject": "Philosophie",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "L'ART\nL'art est création, expression et représentation.\nKant : le beau procure un plaisir désintéressé ; le jugement de goût est universel.\nL'art peut dévoiler une vérité (Heidegger) ou critiquer la société.\n\nLE BONHEUR\nAristote : le bonheur est la fin de l'homme, atteint par la vertu et la contemplation.\nÉpicure : le plaisir est absence de douleur (ataraxie), plaisirs simples et amitié.\nLe désir peut être source de souffrance (Bouddha, Schopenhauer).\n\nSENS DE L'EXISTENCE\nL'homme est un être de désir et de projets ; la question du sens traverse la philosophie."
+  },
+  {
+    "title": "Terminale · Limites et continuité",
+    "subject": "Mathématiques",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "LIMITES DE FONCTIONS\nLimite en un point ou à l'infini. Limites usuelles à connaître.\nLimites des fonctions rationnelles, exponentielles, logarithmes.\nAsymptotes : horizontale, verticale, oblique.\n\nCONTINUITÉ\nUne fonction f est continue en a si lim (x→a) f(x) = f(a).\nThéorème des valeurs intermédiaires : si f est continue sur [a ; b] et si k est entre f(a) et f(b), alors l'équation f(x) = k a au moins une solution.\nCorollaire : si f est continue et strictement monotone, la solution est unique."
+  },
+  {
+    "title": "Terminale · Dérivation, convexité et optimisation",
+    "subject": "Mathématiques",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "DÉRIVÉE ET VARIATIONS\nLe signe de f' donne les variations de f ; f'(x) = 0 avec changement de signe donne un extremum.\nFonctions composées : (f(ax + b))' = a f'(ax + b).\n\nCONVEXITÉ\nFonction convexe : la courbe est au-dessus de ses tangentes.\nFonction concave : la courbe est en dessous de ses tangentes.\nLe signe de f'' (dérivée seconde) renseigne sur la convexité.\nPoint d'inflexion : la convexité change.\n\nOPTIMISATION\nRechercher un maximum ou minimum sur un intervalle : dérivée, tableau de signes, valeurs aux bornes."
+  },
+  {
+    "title": "Terminale · Logarithme et exponentielle",
+    "subject": "Mathématiques",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "LOGARITHME NÉPÉRIEN\nln est la primitive de 1/x qui s'annule en 1.\nln(ab) = ln a + ln b ; ln(a/b) = ln a − ln b ; ln(aⁿ) = n ln a.\nln 1 = 0 ; ln e = 1.\nLimites : lim (x→0+) ln x = −∞ ; lim (x→+∞) ln x = +∞.\n(ln u)' = u'/u.\n\nEXPONENTIELLE\nexp est la fonction réciproque de ln : e^(ln x) = x pour x > 0.\ne^(a+b) = eᵃ eᵇ ; (e^u)' = u' e^u.\nCroissances comparées : eˣ/x → +∞ et ln x / x → 0 quand x → +∞."
+  },
+  {
+    "title": "Terminale · Primitives et intégrales",
+    "subject": "Mathématiques",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "PRIMITIVES\nF est une primitive de f sur I si F' = f.\nPrimitives usuelles : xⁿ → xⁿ⁺¹/(n+1), 1/x → ln x, eˣ → eˣ.\nUne primitive est définie à une constante près.\n\nINTÉGRALE\n∫ab f(x) dx = F(b) − F(a) (théorème fondamental).\nPropriétés : linéarité, additivité, positivité.\nL'intégrale représente l'aire sous la courbe (en unités d'aire).\nValeur moyenne de f sur [a;b] : (1/(b−a)) ∫ab f(x) dx.\n\nINTÉGRATION PAR PARTIES\n∫ u'v = [uv] − ∫ uv'."
+  },
+  {
+    "title": "Terminale · Probabilités, échantillonnage et statistiques",
+    "subject": "Mathématiques",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "VARIABLES ALÉATOIRES\nUne variable aléatoire X prend des valeurs avec certaines probabilités.\nEspérance E(X) : valeur moyenne attendue.\nVariance V(X) et écart-type σ(X) mesurent la dispersion.\n\nLOI BINOMIALE\nÉpreuve de Bernoulli (succès/échec, probabilité p) répétée n fois de façon indépendante.\nX ~ B(n ; p) : P(X = k) = C(n,k) pᵏ (1−p)^(n−k).\nE(X) = np ; V(X) = np(1−p).\n\nÉCHANTILLONNAGE ET ESTIMATION\nIntervalle de fluctuation, intervalle de confiance.\nPlus la taille de l'échantillon est grande, plus l'estimation est précise."
+  },
+  {
+    "title": "Terminale · Démocraties et totalitarismes (1919-1939)",
+    "subject": "Histoire-Géographie",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "L'APRÈS-GUERRE\nTraité de Versailles (1919), SDN, fragilité des démocraties libérales.\nCrise de 1929 et montée des extrêmes.\n\nTOTALITARISMES\nURSS stalinienne : collectivisation, planification, terreur, goulags, culte du chef.\nAllemagne nazie : IIIe Reich (1933), racisme, antisémitisme, propagande, réarmement.\nItalie fasciste : Mussolini, nationalisme, corporatisme.\n\nDÉMOCRATIES FRAGILISÉES\nFrance : instabilité, ligues, Front populaire (1936).\nRoyaume-Uni et États-Unis : crises mais maintien des institutions démocratiques."
+  },
+  {
+    "title": "Terminale · La Seconde Guerre mondiale et la reconstruction",
+    "subject": "Histoire-Géographie",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "LE CONFLIT MONDIAL\n1939–1945 : invasion de la Pologne, guerre éclair, opération Barbarossa (1941), Pearl Harbor.\n1942–1943 : tournant (Stalingrad, Midway, El Alamein).\n1944 : débarquement de Normandie, libération de Paris.\n1945 : capitulations allemande (8 mai) et japonaise (2 septembre), bombes atomiques.\n\nVIOLENCES ET GÉNOCIDES\nShoah : génocide des Juifs d'Europe (environ 6 millions de victimes).\nBombardements massifs, violences contre les civils, résistances.\n\nRECONSTRUCTION ET ORDRE MONDIAL\nONU (1945), procès de Nuremberg, plan Marshall, début de la guerre froide."
+  },
+  {
+    "title": "Terminale · Le monde depuis 1945",
+    "subject": "Histoire-Géographie",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "GUERRE FROIDE ET DÉCOLONISATION\n1947–1991 : affrontement Est-Ouest (États-Unis/URSS), blocs, course aux armements.\n1948-1949 : blocus de Berlin ; 1961 : mur ; 1962 : crise de Cuba ; 1989 : chute du mur ; 1991 : fin de l'URSS.\nDécolonisations : Inde (1947), Afrique (1960), Algérie (1962).\n\nMONDIALISATION ET NOUVEL ORDRE MONDIAL\nDepuis 1991 : États-Unis hyperpuissance, émergence de la Chine, multipolarité.\nMondialisation économique, firmes transnationales, migrations, organisations internationales.\nNouvelles tensions : terrorisme, conflits régionaux, crises climatiques."
+  },
+  {
+    "title": "Terminale · Espaces mondialisés : métropoles, littoraux et flux",
+    "subject": "Histoire-Géographie",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "MÉTROPOLES MONDIALES\nVilles globales qui concentrent les fonctions de commandement (finance, recherche, culture).\nElles sont connectées par des réseaux (aéroports, câbles sous-marins, bourses).\nInégalités internes et ségrégation socio-spatiale.\n\nLITTORAUX ET FLUX\nConcentration des populations et activités sur les littoraux.\nGrands ports et routes maritimes ; conteneurisation.\nLes espaces les mieux intégrés captent les flux ; les périphéries restent à l'écart."
+  },
+  {
+    "title": "Terminale · Environnement, ressources et climat",
+    "subject": "Histoire-Géographie",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "CHANGEMENT CLIMATIQUE\nCauses anthropiques : émissions de gaz à effet de serre, déforestation, agriculture, transport.\nConséquences : hausse des températures, fonte des glaces, montée des eaux, événements extrêmes.\n\nRESSOURCES ET TENSIONS\nEau, énergies fossiles, minerais, terres agricoles.\nInégalités d'accès et risques de conflits.\nTransition énergétique et énergies renouvelables.\n\nGOUVERNANCE MONDIALE\nCOP, Accord de Paris (2015), objectifs de développement durable (ODD).\nLes États, entreprises et citoyens doivent agir ensemble."
+  },
+  {
+    "title": "Terminale · Démocratie et défiance citoyenne",
+    "subject": "EMC",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "LA DÉMOCRATIE REPRÉSENTATIVE\nLe peuple élit des représentants qui votent les lois et gouvernent.\nSéparation des pouvoirs, pluralisme, élections libres, État de droit.\n\nCRISE DE LA DÉMOCRATIE ?\nAbstention, défiance envers les institutions, populisme, désinformation.\nCauses : inégalités, sentiment de ne pas être représenté, complexité des décisions.\n\nRÉPONSES\nParticipation citoyenne (conseils citoyens, référendums, budgets participatifs), transparence, éducation aux médias."
+  },
+  {
+    "title": "Terminale · Bioéthique et progrès scientifiques",
+    "subject": "EMC",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "PROGRÈS ET RESPONSABILITÉ\nLes sciences (génétique, neurosciences, IA, santé) posent des questions éthiques.\nIl faut concilier liberté de la recherche et protection des personnes.\n\nBIOÉTHIQUE\nEncadrement des pratiques médicales : don d'organes, AMP, tests génétiques, fin de vie.\nLe CCNE et les lois de bioéthique organisent le débat.\n\nDÉBAT PUBLIC\nLes citoyens doivent être informés et participer aux choix de société."
+  },
+  {
+    "title": "Terminale · Laïcité et libertés",
+    "subject": "EMC",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "LA LAÏCITÉ FRANÇAISE\nSéparation des Églises et de l'État (loi de 1905).\nLiberté de conscience, égalité des citoyens, neutralité de l'État.\nÀ l'école, la laïcité garantit la liberté de croire ou de ne pas croire.\n\nLIBERTÉS ET LIMITES\nLiberté d'expression, de culte, de réunion ; limites : ordre public, droits d'autrui.\nLa laïcité protège les libertés et permet le vivre-ensemble.\n\nDÉFIS\nDiscriminations, replis identitaires, respect du pluralisme."
+  },
+  {
+    "title": "Terminale · Solidarité et droits humains dans le monde",
+    "subject": "EMC",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "DROITS HUMAINS\nDéclaration universelle (1948), Convention européenne des droits de l'homme, droits de l'enfant.\nDroits civils, politiques, sociaux, économiques et culturels.\n\nORGANISATIONS ET ACTIONS\nONU, ONG, Cour européenne des droits de l'homme, Cour pénale internationale.\nAide humanitaire, coopération, protection des réfugiés (HCR).\n\nENGAGEMENT CITOYEN\nSolidarité locale et internationale, bénévolat, éducation au développement durable.\nAgir pour l'égalité et la dignité de tous."
+  },
+  {
+    "title": "Terminale · Maîtriser les temps et la modalisation",
+    "subject": "Anglais",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "TEMPS ET ASPECTS\nPresent perfect simple/continuous ; past perfect ; future perfect (will have + participe passé).\nBy 2030, we will have reduced our emissions.\nLe choix du temps exprime le point de vue du locuteur sur l'action (achevée, en cours, antérieure).\n\nMODALISATION\nModaux : must, might, could, should, would, can't.\nAdverbes : probably, certainly, obviously, perhaps, likely.\nExpressions : be likely to, be bound to, seem to.\n\nNUANCER\nIt seems that..., it appears to..., there is no doubt that...\nLe degré de certitude varie selon le choix des modaux."
+  },
+  {
+    "title": "Terminale · Argumenter et nuancer à l'écrit",
+    "subject": "Anglais",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "STRUCTURE D'UN ESSAI ARGUMENTATIF\nIntroduction : présenter le sujet et annoncer la problématique.\nDéveloppement : deux ou trois paragraphes avec arguments et exemples.\nConclusion : bilan et ouverture.\n\nCONNECTEURS AVANCÉS\nMoreover, furthermore, in addition, what is more.\nHowever, nevertheless, on the other hand, whereas, although.\nTherefore, consequently, as a result.\nAs far as... is concerned... ; not only... but also...\n\nNUANCER\nIt is true that... yet... ; while... ; despite + nom ; in spite of + nom.\nSome people argue that... whereas others believe...\nTo some extent... ; on the whole...."
+  },
+  {
+    "title": "Terminale · Compétences de compréhension et synthèse",
+    "subject": "Anglais",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "COMPRÉHENSION ORALE\nRepérer l'idée principale, le contexte, le ton et les détails.\nIdentifier les connecteurs, les mots de liaison et les mots-clés.\nPrendre des notes pendant l'écoute.\n\nSYNTHÈSE DE DOCUMENTS\nComparer plusieurs documents (textes, images, audio) sur un même thème.\nDégager une problématique commune, les points communs et les différences.\nOrganiser la réponse : introduction, confrontation des documents, conclusion.\n\nEXPRESSION\nReformuler sans recopier, citer brièvement, structurer son propos."
+  },
+  {
+    "title": "Terminale · Thèmes de société : mondialisation, environnement, droits",
+    "subject": "Anglais",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "MONDIALISATION\nglobalisation, trade, multinational companies, inequality, migration, interdependence.\nBenefits and drawbacks : economic growth vs social and environmental costs.\n\nENVIRONNEMENT\nclimate change, global warming, carbon emissions, renewable energy, biodiversity, deforestation.\nTo tackle, to mitigate, to adapt, to raise awareness.\n\nDROITS ET SOCIÉTÉ\nhuman rights, equality, freedom of speech, discrimination, citizen, protest, democracy.\nTo stand up for, to fight for, to defend, to denounce.\nEx. : Young people are increasingly aware of environmental issues."
+  },
+  {
+    "title": "Terminale · Culture anglophone : littérature, histoire et arts",
+    "subject": "Anglais",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "LITTÉRATURE ANGLOPHONE\nShakespeare (théâtre), Dickens (roman victorien), Orwell (dystopie), Virginia Woolf, Toni Morrison.\nGenres : théâtre, roman, poésie, dystopie, nouvelle.\n\nHISTOIRE DES PAYS ANGLOPHONES\nMagna Carta (1215), Révolution anglaise (1688), Empire britannique, indépendance américaine (1776).\nÉtats-Unis : guerre de Sécession, droits civiques (Martin Luther King), société multiculturelle.\n\nARTS ET CULTURE\nMusique (Beatles, jazz, pop), cinéma (Hollywood), peinture, architecture.\nLa langue anglaise est une langue mondiale avec de nombreuses variantes."
+  },
+  {
+    "title": "Terminale · Génétique et évolution",
+    "subject": "SVT",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "MUTATIONS ET DIVERSIFICATION\nLes mutations modifient la séquence de l'ADN et créent de nouveaux allèles.\nElles peuvent être neutres, favorables ou défavorables.\nLa sélection naturelle favorise les allèles avantageux selon le milieu.\n\nÉVOLUTION DES POPULATIONS\nFréquence allélique, dérive génétique, sélection naturelle, migrations.\nL'isolement reproducteur peut conduire à la formation de nouvelles espèces (spéciation).\nArbres de parenté et histoire évolutive du vivant."
+  },
+  {
+    "title": "Terminale · La plante domestiquée et l'agroécologie",
+    "subject": "SVT",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "DOMESTICATION DES PLANTES\nL'homme sélectionne depuis des millénaires des plantes selon leurs caractères utiles (graines, fruits, résistance).\nLa sélection artificielle réduit la diversité génétique des variétés cultivées.\n\nAMÉLIORATION DES PLANTES\nCroisements, sélection, biotechnologies, transgénèse.\nObjectifs : rendement, résistance aux maladies, adaptation au climat.\n\nAGROÉCOLOGIE\nRéduire les intrants (engrais, pesticides), préserver les sols et la biodiversité, diversifier les cultures.\nConcilier production alimentaire et protection de l'environnement."
+  },
+  {
+    "title": "Terminale · Climat et variations climatiques",
+    "subject": "SVT",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "PALÉOCLIMATS\nLes carottes de glace, les sédiments et les fossiles permettent de reconstituer les climats du passé.\nAlternance de périodes glaciaires et interglaciaires.\n\nMÉCANISMES DU CLIMAT\nParamètres astronomiques (cycles de Milankovitch), effet de serre, courants océaniques, activité volcanique.\nLe climat actuel se réchauffe rapidement à cause des émissions humaines de gaz à effet de serre.\n\nCONSÉQUENCES ET ADAPTATION\nFonte des glaciers, montée des eaux, événements extrêmes, déplacements de populations.\nAtténuation (réduire les émissions) et adaptation."
+  },
+  {
+    "title": "Terminale · Système nerveux et cerveau",
+    "subject": "SVT",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "NEURONE ET SYNAPSE\nLe neurone conduit un message nerveux sous forme de potentiel d'action.\nLa synapse transmet le signal entre deux neurones grâce à des messagers chimiques (neurotransmetteurs).\n\nORGANISATION DU SYSTÈME NERVEUX\nEncéphale (cerveau, cervelet, tronc cérébral), moelle épinière, nerfs.\nLe cortex cérébral est le siège des fonctions supérieures (perception, mémoire, langage, décision).\n\nPLASTICITÉ CÉRÉBRALE\nLe cerveau se réorganise tout au long de la vie (apprentissage, mémoire).\nSubstances psychoactives et troubles neurologiques."
+  },
+  {
+    "title": "Terminale · Écosystèmes et changements globaux",
+    "subject": "SVT",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "CHANGEMENTS GLOBAUX\nRéchauffement climatique, pollution, destruction des habitats, espèces envahissantes, surexploitation.\nCes pressions modifient le fonctionnement des écosystèmes et la biodiversité.\n\nSERVICES ÉCOSYSTÉMIQUES\nApprovisionnement, régulation, services culturels.\nLa biodiversité renforce la résilience des écosystèmes.\n\nGESTION ET CONSERVATION\nAires protégées, restauration écologique, gestion durable des ressources.\nÉducation, sensibilisation et participation citoyenne."
+  },
+  {
+    "title": "Terminale · Thermodynamique et énergie chimique",
+    "subject": "Physique-Chimie",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "ÉNERGIE ET ENTHALPIE\nUne transformation chimique peut libérer (exothermique) ou absorber (endothermique) de l'énergie.\nEnthalpie de réaction ΔH : énergie échangée à pression constante.\nΔH < 0 : réaction exothermique ; ΔH > 0 : endothermique.\n\nÉNERGIE DE LIAISON\nRupture de liaisons : consomme de l'énergie ; formation de liaisons : libère de l'énergie.\nL'énergie totale dépend des liaisons formées et rompues.\n\nCALORIMÉTRIE\nQ = m × c × ΔT (chaleur échangée, capacité thermique massique c).\nApplication : mesurer l'énergie libérée par une combustion."
+  },
+  {
+    "title": "Terminale · Cinétique et équilibre chimique",
+    "subject": "Physique-Chimie",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "VITESSE DE RÉACTION\nLa vitesse volumique de réaction dépend des concentrations et de la température.\nFacteurs cinétiques : température, concentration des réactifs, catalyseur, surface de contact.\n\nÉQUILIBRE CHIMIQUE\nRéaction limitée : les réactifs et produits coexistent à l'équilibre.\nConstante d'équilibre K (dépend de la température).\nPrincipe de Le Chatelier : une perturbation de l'équilibre est compensée par un déplacement dans le sens opposé.\n\nCATALYSE\nUn catalyseur accélère la réaction sans être consommé ; il n'intervient pas dans l'équilibre final."
+  },
+  {
+    "title": "Terminale · Ondes et signaux",
+    "subject": "Physique-Chimie",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "ONDES MÉCANIQUES ET LUMINEUSES\nUne onde transporte de l'énergie sans transport de matière.\nOnde progressive, célérité v, longueur d'onde λ, période T, fréquence f : v = λf.\n\nPHÉNOMÈNES ONDULATOIRES\nRéflexion, réfraction, diffraction (lorsque l'onde rencontre un obstacle de taille comparable à λ).\nInterférences : superposition d'ondes ; interférences constructives ou destructives.\n\nEFFET DOPPLER\nModification apparente de la fréquence lorsqu'une source et un récepteur sont en mouvement relatif.\nApplications : radar, astronomie, échographie."
+  },
+  {
+    "title": "Terminale · Mécanique : mouvements et Newton",
+    "subject": "Physique-Chimie",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "LOIS DE NEWTON\n1re loi : si ΣF = 0, l'objet est immobile ou en mouvement rectiligne uniforme.\n2e loi : ΣF = m × a.\n3e loi : actions réciproques opposées.\n\nMOUVEMENT DANS UN CHAMP UNIFORME\nChute libre : accélération g, trajectoire parabolique si vitesse initiale non verticale.\nProjectile : mouvement horizontal uniforme et mouvement vertical uniformément accéléré.\n\nMOUVEMENT CIRCULAIRE\nAccélération centripète a = v²/r dirigée vers le centre.\nSatellites et gravitation : F = G m₁m₂/d²."
+  },
+  {
+    "title": "Terminale · Chimie organique et synthèses",
+    "subject": "Physique-Chimie",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "MOLÉCULES ORGANIQUES\nLe carbone forme quatre liaisons ; les chaînes carbonées peuvent être linéaires, ramifiées ou cycliques.\nGroupes caractéristiques : alcool, aldéhyde, cétone, acide carboxylique, ester, amine, amide.\n\nRÉACTIONS ORGANIQUES\nSubstitution, addition, élimination, oxydoréduction.\nSynthèse d'un ester (estérification) : acide carboxylique + alcool ⇌ ester + eau.\n\nSTRATÉGIE DE SYNTHÈSE\nChoix des réactifs, protection de fonctions, rendement, purification et analyse.\nLa chimie organique permet de fabriquer médicaments, matériaux et parfums."
+  },
+  {
+    "title": "Terminale · Croissance et développement",
+    "subject": "SES",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "CROISSANCE ÉCONOMIQUE\nAugmentation durable de la production (PIB).\nMesures : PIB, PIB par habitant, taux de croissance.\nSources : accumulation du capital, travail, progrès technique (productivité globale des facteurs).\n\nDÉVELOPPEMENT\nAmélioration des conditions de vie : revenu, éducation, santé, environnement.\nIndicateurs : IDH, indice de développement durable.\nLa croissance ne garantit pas automatiquement le développement ni la protection de l'environnement.\n\nLIMITES\nÉpuisement des ressources, inégalités, externalités environnementales ; débats sur la croissance verte et la décroissance."
+  },
+  {
+    "title": "Terminale · Commerce international et protectionnisme",
+    "subject": "SES",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "ÉCHANGES INTERNATIONAUX\nFondés sur les avantages comparatifs : chaque pays se spécialise dans ce qu'il produit le plus efficacement relativement.\nGains : baisse des prix, variété, croissance.\nCoûts : délocalisations, dépendances, pressions sur l'environnement.\n\nPROTECTIONNISME\nBarrières tarifaires (droits de douane) et non tarifaires (normes, quotas).\nJustifications : protection des industries naissantes, sécurité alimentaire, environnement, emploi.\nRisques : guerres commerciales, hausse des prix, représailles.\n\nINSTITUTIONS\nOMC, accords de libre-échange, zones régionales."
+  },
+  {
+    "title": "Terminale · Emploi et chômage",
+    "subject": "SES",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "MARCHÉ DU TRAVAIL\nRencontre entre l'offre de travail (ménages) et la demande de travail (entreprises).\nFacteurs : salaire, qualifications, coût du travail, institutions.\n\nCHÔMAGE\nChômage conjoncturel (lié à la croissance), structurel (inadéquation compétences/emplois), frictionnel.\nMesure : taux de chômage, halo autour du chômage, précarité.\nCauses : coût du travail, rigidités, progrès technique, mondialisation.\n\nPOLITIQUES DE L'EMPLOI\nPolitiques actives (formation, aide à l'embauche) et passives (indemnisation).\nRéduire le chômage tout en luttant contre la précarité et les inégalités."
+  },
+  {
+    "title": "Terminale · Politiques économiques et sociales",
+    "subject": "SES",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "POLITIQUE BUDGÉTAIRE\nActions de l'État sur les dépenses et les recettes publiques.\nRelance (dépenses) ou rigueur (réduction du déficit).\nEffets multiplicateurs et limites (dette publique, délais).\n\nPOLITIQUE MONÉTAIRE\nAction de la banque centrale sur les taux d'intérêt et la masse monétaire.\nObjectif : stabilité des prix, soutien à l'activité.\n\nPOLITIQUES SOCIALES ET REDISTRIBUTION\nProtection sociale, minima sociaux, services collectifs.\nObjectifs : réduire les inégalités, lutter contre la pauvreté et l'exclusion.\nÉvaluation des politiques publiques."
+  },
+  {
+    "title": "Terminale · Changements sociaux et inégalités",
+    "subject": "SES",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "CHANGEMENT SOCIAL\nTransformations des structures sociales (famille, travail, mobilité, valeurs).\nCauses : évolutions économiques, techniques, culturelles et démographiques.\n\nINÉGALITÉS ET MOBILITÉ\nInégalités de revenus, de patrimoine, d'éducation, de santé, de genre.\nMobilité sociale ascendante, descendante ou immobile ; reproduction sociale.\nMesure : tables de mobilité, origine sociale.\n\nJUSTICE SOCIALE\nRedistribution, égalité des chances, discriminations positives.\nDébats sur l'efficacité et l'équité des politiques."
+  },
+  {
+    "title": "Terminale · Structures de données : arbres et graphes",
+    "subject": "NSI / Informatique",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "ARBRES\nStructure hiérarchique formée de nœuds reliés par des arêtes.\nRacine, feuilles, parents, enfants, profondeur, hauteur.\nArbre binaire : chaque nœud a au plus deux enfants (gauche, droite).\nParcours : préfixe, infixe, suffixe.\n\nGRAPHIQUES\nEnsemble de sommets reliés par des arêtes (orientées ou non), pondérées ou non.\nReprésentation par matrice d'adjacence ou listes d'adjacence.\nAlgorithmes : parcours en largeur (BFS), parcours en profondeur (DFS), plus court chemin (Dijkstra)."
+  },
+  {
+    "title": "Terminale · Programmation orientée objet",
+    "subject": "NSI / Informatique",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "CLASSES ET OBJETS\nUne classe définit des attributs (données) et des méthodes (comportements).\nUn objet est une instance de classe.\nConstructeur : méthode appelée à la création de l'objet (__init__ en Python).\n\nENCAPSULATION\nAttributs et méthodes protégés ou privés ; interface publique.\nModéliser un problème par des objets qui interagissent.\nExemple : classe Compte avec attribut solde et méthodes deposer, retirer.\n\nHÉRITAGE ET POLYMORPHISME\nUne classe fille hérite des attributs et méthodes d'une classe mère.\nRedéfinition de méthodes ; polymorphisme."
+  },
+  {
+    "title": "Terminale · Bases de données et SQL",
+    "subject": "NSI / Informatique",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "BASES DE DONNÉES RELATIONNELLES\nEnsemble de tables reliées par des clés.\nClé primaire : identifie de façon unique une ligne.\nClé étrangère : référence la clé primaire d'une autre table.\n\nREQUÊTES SQL\nSELECT, FROM, WHERE, ORDER BY, GROUP BY, HAVING, JOIN.\nEx. : SELECT nom FROM eleves WHERE age > 15 ORDER BY nom.\nUPDATE, INSERT INTO, DELETE pour modifier les données.\n\nMODÉLISATION\nSchéma relationnel : tables, attributs, relations.\nContraintes d'intégrité et normalisation pour éviter les incohérences."
+  },
+  {
+    "title": "Terminale · Algorithmes et complexité",
+    "subject": "NSI / Informatique",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "ALGORITHMIQUE\nDécomposition d'un problème en sous-problèmes.\nAlgorithmes classiques : recherche, tri, parcours, programmation dynamique, diviser pour régner.\nRécursivité : une fonction qui s'appelle elle-même avec un cas de base.\n\nCOMPLEXITÉ\nComplexité temporelle : nombre d'opérations en fonction de n.\nNotations O(1), O(log n), O(n), O(n log n), O(n²).\nComplexité spatiale : mémoire utilisée.\n\nOPTIMISATION\nChoisir le bon algorithme et la bonne structure de données selon la taille du problème et les contraintes."
+  },
+  {
+    "title": "Terminale · Réseaux, architecture et sécurité",
+    "subject": "NSI / Informatique",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "ARCHITECTURE MATÉRIELLE\nProcesseur, mémoire vive, mémoires de masse, périphériques.\nSystème d'exploitation : gère les ressources et les processus.\n\nRÉSEAUX\nModèle client-serveur, adresses IP, routeurs, protocoles TCP/IP, HTTP.\nLe Web : HTML, CSS, JavaScript ; serveurs et navigateurs.\n\nSÉCURITÉ INFORMATIQUE\nMenaces : virus, phishing, injections, déni de service, fuites de données.\nProtection : chiffrement, pare-feu, authentification forte, sauvegardes.\nÉthique et protection des données personnelles (RGPD)."
+  },
+  {
+    "title": "Terminale · Maîtriser le subjonctif et les temps du passé",
+    "subject": "Espagnol",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "SUBJONCTIF PRÉSENT ET IMPARFAIT\nPrésent : volonté, souhait, émotion, doute, obligation, but, concession.\nImparfait : base de la 3e personne du pluriel du passé simple + -ra, -ras, -ra, -ramos, -rais, -ran.\nIrréguliers : ser → sea / fuera ; haber → haya / hubiera ; tener → tenga / tuviera.\n\nTEMPS DU PASSÉ\nPassé simple : actions ponctuelles.\nImparfait : descriptions, habitudes.\nPlus-que-parfait : había + participe passé.\nPassé simple en contexte littéraire.\n\nCONCORDANCE\nQuiero que vengas (présent) / Quería que vinieras (imparfait).\nNo creo que haya terminado."
+  },
+  {
+    "title": "Terminale · Exprimer l'opinion et le débat",
+    "subject": "Espagnol",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "DONNER SON AVIS\nCreo que..., pienso que..., me parece que..., en mi opinión..., según...\nDesde mi punto de vista... / A mi juicio...\n\nRÉAGIR ET NUANCER\nEstoy de acuerdo / no estoy de acuerdo. Tienes razón en parte.\nPor un lado... por otro lado... ; sin embargo... ; aunque... ; es verdad que... pero...\n\nLE DÉBAT\nPara empezar, luego, además, por último, en conclusión.\nEx. : En mi opinión, la educación es la clave del desarrollo."
+  },
+  {
+    "title": "Terminale · Littérature et arts hispaniques",
+    "subject": "Espagnol",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "LITTÉRATURE ESPAGNOLE\nLe Siècle d'or (XVIe-XVIIe) : Cervantès (Don Quichotte), Lope de Vega, Calderón.\nLe romantisme et le réalisme au XIXe siècle.\nXXe siècle : García Lorca, Alberti (Génération de 27), Cela, Vargas Llosa, Gabriel García Márquez (réalisme magique).\n\nARTS\nPeinture : Le Greco, Vélasquez, Goya, Picasso, Dalí.\nArchitecture : Alhambra, Gaudi (Sagrada Familia).\nLe cinéma hispanique (Almodóvar, del Toro).\n\nANALYSE D'UNE ŒUVRE\nContexte historique, thèmes, procédés, point de vue et engagement."
+  },
+  {
+    "title": "Terminale · Société et actualité hispaniques",
+    "subject": "Espagnol",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "THÈMES DE SOCIÉTÉ\nMémoire historique (guerre civile, franquisme), immigration, droits humains, égalité femmes-hommes, environnement.\nAmérique latine : inégalités, métropoles, ressources, mouvements sociaux.\n\nEXPRIMER UNE CAUSE OU UNE CONSÉQUENCE\nporque, ya que, como, puesto que, gracias a, debido a, por eso, por lo tanto, así que.\n\nENGAGEMENT\nLos movimientos sociales, las ONG, los derechos de los pueblos indígenas.\nLos jóvenes y el activismo por el clima.\nEx. : La transición democrática española comienza tras la muerte de Franco (1975)."
+  },
+  {
+    "title": "Terminale · Traduction et reformulation",
+    "subject": "Espagnol",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "TRADUIRE DU FRANÇAIS À L'ESPAGNOL\nRepérer les temps, les modes et les structures idiomatiques.\nAttention aux faux amis et aux différences de construction.\nLire et comprendre le sens global avant de traduire phrase par phrase.\n\nREFORMULER\nReformuler une idée avec d'autres mots pour montrer qu'on a compris.\nUtiliser des synonymes, changer la structure grammaticale.\n\nEXPRESSIONS IDIOMATIQUES\n« Il faut que » → es necesario que / hay que.\n« Je viens de » → acabo de + infinitif.\n« Être en train de » → estar + gérondif."
+  },
+  {
+    "title": "Terminale · Concevoir et conduire un projet d'entraînement",
+    "subject": "EPS",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "FIXER DES OBJECTIFS\nObjectifs à court, moyen et long terme ; objectifs SMARTER (spécifiques, mesurables, atteignables, réalistes, temporisés).\nAdapter l'entraînement à son niveau et à ses contraintes.\n\nCONSTRUIRE UN PROGRAMME\nAlterner intensité et récupération ; progression régulière.\nÉvaluer ses capacités initiales, planifier les séances, suivre ses progrès.\n\nAUTONOMIE\nSavoir s'échauffer, doser son effort, s'auto-évaluer et adapter son entraînement.\nPrévenir blessures et surentraînement."
+  },
+  {
+    "title": "Terminale · Évaluation, arbitrage et fair-play",
+    "subject": "EPS",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "ÉVALUER SA PERFORMANCE\nMesurer, comparer, interpréter ses résultats pour progresser.\nUtiliser des repères objectifs (temps, distance, score, fréquence cardiaque).\n\nARBITRAGE ET RESPONSABILITÉ\nConnaître et appliquer les règles, gérer les conflits, prendre des décisions justes.\nAccepter les décisions et respecter les adversaires.\n\nFAIR-PLAY\nRespect, loyauté, maîtrise de soi, esprit d'équipe.\nLe sport contribue à la citoyenneté et au vivre-ensemble."
+  },
+  {
+    "title": "Terminale · Santé, bien-être et activité physique durable",
+    "subject": "EPS",
+    "level": "lycee",
+    "year": "Terminale",
+    "content": "ACTIVITÉ PHYSIQUE ET SANTÉ\nRéduit les risques de maladies chroniques (cardiovasculaires, diabète...), améliore le sommeil et la santé mentale.\nRecommandations : au moins 30 minutes d'activité modérée par jour.\n\nBIEN-ÊTRE\nÉquilibre entre activité physique, alimentation, sommeil et gestion du stress.\nÉviter la sédentarité et les comportements à risque (tabac, alcool, drogues).\n\nACTIVITÉ DURABLE\nChoisir des activités accessibles et respectueuses de l'environnement.\nMaintenir une pratique régulière tout au long de la vie."
   }
 ]
