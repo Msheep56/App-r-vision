@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="StudyMaster">
+  <title>Faire un don - StudyMaster</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../icon-192x192.png">
+  <link rel="stylesheet" href="../core.css">
+  <script src="../core.js"></script>
+  <script src="./index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://unpkg.com/alpinejs" defer></script>
+</head>
+<body x-data="dons()">
+  <main>
+    <p class="mt-6"><a href="../" class="no-underline text-xl">← StudyMaster</a></p>
+    <h1 class="center">Faire un don</h1>
+
+    <p class="text-center">StudyMaster est gratuit, sans publicité et sans compte à créer. Si tu veux soutenir le projet, tu peux faire un don du montant de ton choix et nous laisser un message.</p>
+
+    <p class="text-sm dim border border-[var(--dim)] px-3 py-2 mt-6" role="note">
+      <strong class="text-[var(--fg)]">Paiement via PayPal :</strong> ton message est enregistré, puis tu finalises ton don directement sur PayPal.
+    </p>
+
+    <div x-show="step === 'form'">
+      <form x-on:submit.prevent="submit()">
+        <h2>Montant du don</h2>
+        <div class="grid grid-cols-4 gap-2 text-sm">
+          <template x-for="p in presets" :key="p">
+            <button type="button" class="w-full" :class="{ on: custom === '' && amount === p }" x-on:click="choose(p)" x-text="p + ' €'"></button>
+          </template>
+        </div>
+        <label class="block mt-3">
+          <span class="dim">Autre montant (€)</span>
+          <input type="number" min="1" step="0.01" inputmode="decimal" placeholder="Ex. : 15" x-model="custom">
+        </label>
+        <p x-show="custom !== '' && !valid" x-cloak class="text-sm dim mt-1">Le montant minimum est de 1 €.</p>
+
+        <h2>Ton message</h2>
+        <label class="block">
+          <span class="dim">Prénom ou pseudo (optionnel)</span>
+          <input type="text" maxlength="60" autocomplete="nickname" enterkeyhint="next" placeholder="Ex. : Alex" x-model="name">
+        </label>
+        <label class="block mt-3">
+          <span class="dim">Message (optionnel)</span>
+          <textarea rows="3" maxlength="500" enterkeyhint="done" placeholder="Un mot d'encouragement, une idée, un bug…" x-model="message"></textarea>
+        </label>
+        <p class="dim text-xs text-right mt-1" x-text="message.length + ' / 5000'"></p>
+
+        <button type="submit" class="w-full mt-6 disabled:opacity-40 disabled:cursor-default" :disabled="!valid || sending"
+          x-text="sending ? 'Enregistrement…' : (valid ? 'Continuer vers PayPal · ' + formatted : 'Choisis un montant')"></button>
+        <p class="dim text-sm text-center mt-4">Tu vas être redirigé vers PayPal pour finaliser ton don en toute sécurité.</p>
+      </form>
+    </div>
+
+    <div x-show="step === 'confirm'" x-cloak class="text-center mt-10">
+      <p class="text-4xl">♥</p>
+      <p class="text-2xl mt-3">Merci pour ton soutien<span x-show="last?.name" x-text="', ' + (last?.name || '')"></span> !</p>
+      <p>Don ponctuel de <strong x-text="last?.label"></strong>.</p>
+      <template x-if="last?.message">
+        <div class="text-left border-l-2 border-[var(--dim)] pl-3 mt-4">
+          <p class="dim text-sm mb-1">Ton message :</p>
+          <p class="whitespace-pre-line break-words" x-text="last.message"></p>
+          <p class="dim text-sm mt-1" x-show="last?.name" x-text="'— ' + (last?.name || '')"></p>
+        </div>
+      </template>
+      <p class="text-sm mt-4" x-show="sent" x-text="last?.message ? 'Message enregistré ✓' : 'Don enregistré ✓'"></p>
+      <p class="text-sm mt-4" x-show="!sent" x-text="last?.message ? 'Ton message n\'a pas pu être enregistré (serveur indisponible), mais tu peux quand même faire ton don sur PayPal.' : 'Le serveur est indisponible, mais tu peux quand même faire ton don sur PayPal.'"></p>
+      <a :href="paypalUrl" rel="noopener" class="button block w-full mt-6 text-center no-underline on">Payer <span x-text="last?.label"></span> avec PayPal</a>
+      <p class="dim text-sm mt-3">Tu vas ouvrir PayPal dans cet onglet pour finaliser le paiement en toute sécurité.</p>
+      <button type="button" class="mt-4" x-on:click="edit()">Modifier mon don</button>
+    </div>
+
+    <h2>À quoi sert ton don ?</h2>
+    <ul class="list-disc pl-5 space-y-1 dim">
+      <li>Garder l'application gratuite et sans publicité</li>
+      <li>Financer l'hébergement du site</li>
+      <li>Développer de nouvelles fonctionnalités</li>
+    </ul>
+  </main>
+</body>
+</html>
