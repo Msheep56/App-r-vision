@@ -461,6 +461,108 @@ const PRELOADED_DECKS = [
             "5e"
           ]
         ]
+      },
+      {
+        "name": "4e · Puissances et nombres relatifs",
+        "cards": [
+          [
+            "Que vaut 10⁻³ ?",
+            "0,001.",
+            "college",
+            "4e"
+          ],
+          [
+            "Écrire 0,00045 en notation scientifique.",
+            "4,5 × 10⁻⁴.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Calcul littéral et équations",
+        "cards": [
+          [
+            "Développer (x + 3)².",
+            "x² + 6x + 9.",
+            "college",
+            "4e"
+          ],
+          [
+            "Résoudre 2x − 4 = 5x + 8.",
+            "−3x = 12 donc x = −4.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Le théorème de Pythagore",
+        "cards": [
+          [
+            "Énoncer le théorème de Pythagore.",
+            "Dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés.",
+            "college",
+            "4e"
+          ],
+          [
+            "Dans un triangle rectangle avec les côtés de l'angle droit 3 cm et 4 cm, quelle est l'hypoténuse ?",
+            "√(3² + 4²) = √25 = 5 cm.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Théorème de Thalès et agrandissement",
+        "cards": [
+          [
+            "Quel rapport lie les longueurs de deux triangles de Thalès ?",
+            "Les longueurs sont proportionnelles : AB'/AB = AC'/AC = B'C'/BC.",
+            "college",
+            "4e"
+          ],
+          [
+            "Si un cube est agrandi de rapport 3, par combien son volume est-il multiplié ?",
+            "Par 3³ = 27.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Cosinus et calculs dans le triangle rectangle",
+        "cards": [
+          [
+            "Quelle est la formule du cosinus dans un triangle rectangle ?",
+            "cos(angle) = côté adjacent / hypoténuse.",
+            "college",
+            "4e"
+          ],
+          [
+            "Que vaut cos 60° ?",
+            "0,5.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Géométrie dans l'espace et volumes",
+        "cards": [
+          [
+            "Quelle est la formule du volume d'un cône ?",
+            "V = (aire de base × hauteur) / 3, soit (πr²h)/3.",
+            "college",
+            "4e"
+          ],
+          [
+            "Combien de cm³ dans 2 L ?",
+            "2 000 cm³ (1 L = 1 000 cm³).",
+            "college",
+            "4e"
+          ]
+        ]
       }
     ]
   },
@@ -879,6 +981,108 @@ const PRELOADED_DECKS = [
             "Des mots qui se prononcent de la même façon mais s'écrivent différemment.",
             "college",
             "5e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Le récit fantastique",
+        "cards": [
+          [
+            "Quel est le principe du récit fantastique ?",
+            "L'hésitation entre une explication rationnelle et une explication surnaturelle dans un cadre réaliste.",
+            "college",
+            "4e"
+          ],
+          [
+            "Cite deux procédés qui créent le doute fantastique.",
+            "Les modalisations (« semblait », « peut-être ») et le champ lexical de la peur.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Écrits autobiographiques et lettres",
+        "cards": [
+          [
+            "Qu'est-ce que le pacte autobiographique ?",
+            "L'engagement de l'auteur à raconter sa propre vie avec une identité entre auteur, narrateur et personnage.",
+            "college",
+            "4e"
+          ],
+          [
+            "Quels éléments composent une lettre ?",
+            "Lieu et date, formule d'appel, corps du texte, formule de politesse et signature.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Le théâtre classique : tragédie et comédie",
+        "cards": [
+          [
+            "Quelles sont les trois règles du théâtre classique ?",
+            "Unité de temps, unité de lieu et unité d'action.",
+            "college",
+            "4e"
+          ],
+          [
+            "Qu'est-ce que la bienséance au théâtre classique ?",
+            "L'interdiction de montrer sur scène ce qui choquerait le public (violence, mort...).",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · La presse et l'information",
+        "cards": [
+          [
+            "Quelles questions doit traiter un article d'information ?",
+            "Qui ? quoi ? où ? quand ? pourquoi ? comment ?",
+            "college",
+            "4e"
+          ],
+          [
+            "Quelle est la différence entre un fait et une opinion ?",
+            "Le fait est vérifiable ; l'opinion exprime un jugement personnel.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Discours direct, indirect et connecteurs",
+        "cards": [
+          [
+            "Comment transforme-t-on « Il dit : “J'ai faim” » en discours indirect ?",
+            "Il dit qu'il a faim.",
+            "college",
+            "4e"
+          ],
+          [
+            "Quel connecteur exprime la conséquence ?",
+            "Donc, ainsi, par conséquent, c'est pourquoi.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · La poésie lyrique et les formes fixes",
+        "cards": [
+          [
+            "Combien de syllabes compte un alexandrin ?",
+            "12 syllabes.",
+            "college",
+            "4e"
+          ],
+          [
+            "Quelle est la structure d'un sonnet ?",
+            "14 vers : deux quatrains et deux tercets.",
+            "college",
+            "4e"
           ]
         ]
       }
@@ -1338,6 +1542,125 @@ const PRELOADED_DECKS = [
             "L'indice de développement humain : espérance de vie, éducation et revenu par habitant.",
             "college",
             "5e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · L'Europe des Lumières et la révolution américaine",
+        "cards": [
+          [
+            "Cite trois philosophes des Lumières et une idée défendue.",
+            "Voltaire (tolérance), Montesquieu (séparation des pouvoirs), Rousseau (souveraineté du peuple).",
+            "college",
+            "4e"
+          ],
+          [
+            "Quand les États-Unis déclarent-ils leur indépendance ?",
+            "Le 4 juillet 1776.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · La Révolution française et Napoléon",
+        "cards": [
+          [
+            "Quel événement du 14 juillet 1789 marque le début de la Révolution ?",
+            "La prise de la Bastille.",
+            "college",
+            "4e"
+          ],
+          [
+            "En quelle année Napoléon devient-il empereur ?",
+            "En 1804.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · L'Europe industrielle au XIXe siècle",
+        "cards": [
+          [
+            "Quelle invention symbolise la révolution industrielle ?",
+            "La machine à vapeur.",
+            "college",
+            "4e"
+          ],
+          [
+            "Cite deux conséquences sociales de l'industrialisation.",
+            "La formation de la classe ouvrière et l'exode rural / l'urbanisation.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Colonisation et empires coloniaux",
+        "cards": [
+          [
+            "Quelles sont les causes de l'expansion coloniale européenne au XIXe siècle ?",
+            "Besoins de matières premières et de débouchés, prestige national et idéologie « civilisatrice ».",
+            "college",
+            "4e"
+          ],
+          [
+            "En quelle année l'esclavage est-il aboli en France ?",
+            "En 1848.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Villes et mondialisation",
+        "cards": [
+          [
+            "Qu'est-ce qu'une métropole ?",
+            "Une grande ville qui concentre des activités et des fonctions de commandement.",
+            "college",
+            "4e"
+          ],
+          [
+            "Quels sont les effets de la mondialisation sur les villes ?",
+            "La métropolisation, l'étalement urbain et le renforcement des inégalités.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Les espaces productifs",
+        "cards": [
+          [
+            "Qu'est-ce qu'un technopôle ?",
+            "Un parc ou une zone regroupant des activités de haute technologie et de recherche.",
+            "college",
+            "4e"
+          ],
+          [
+            "Cite deux caractéristiques de l'agriculture productiviste.",
+            "Mécanisation et utilisation d'engrais/pesticides, grandes surfaces cultivées...",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Mobilités humaines et migrations",
+        "cards": [
+          [
+            "Quelle est la différence entre un migrant et un réfugié ?",
+            "Un réfugié fuit un danger (guerre, persécutions) et est protégé par le droit international ; un migrant peut partir pour des raisons économiques ou familiales.",
+            "college",
+            "4e"
+          ],
+          [
+            "Cite deux conséquences du tourisme sur un territoire.",
+            "Création d'emplois et de revenus, mais aussi pression sur l'environnement et les ressources.",
+            "college",
+            "4e"
           ]
         ]
       }
@@ -2308,6 +2631,108 @@ const PRELOADED_DECKS = [
             "5e"
           ]
         ]
+      },
+      {
+        "name": "4e · Present perfect",
+        "cards": [
+          [
+            "Comment forme-t-on le present perfect ?",
+            "have/has + participe passé.",
+            "college",
+            "4e"
+          ],
+          [
+            "Choisir entre since et for : I have lived here ___ 2018.",
+            "since 2018.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Past simple et present perfect",
+        "cards": [
+          [
+            "Quel temps utiliser avec « yesterday » ?",
+            "Le past simple.",
+            "college",
+            "4e"
+          ],
+          [
+            "Traduire « Je n'ai jamais mangé de sushi ».",
+            "I have never eaten sushi.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Parler du futur",
+        "cards": [
+          [
+            "Quelle forme utilise-t-on pour une décision prise au moment où l'on parle ?",
+            "Will + base verbale.",
+            "college",
+            "4e"
+          ],
+          [
+            "Traduire « Regarde les nuages ! Il va pleuvoir ».",
+            "Look at the clouds! It is going to rain.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Modaux et probabilité",
+        "cards": [
+          [
+            "Que signifie « You mustn't park here » ?",
+            "Tu ne dois pas stationner ici (interdiction).",
+            "college",
+            "4e"
+          ],
+          [
+            "Quel modal exprime une possibilité incertaine ?",
+            "Might, may ou could.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Comparatifs et superlatifs",
+        "cards": [
+          [
+            "Quel est le comparatif et le superlatif de « good » ?",
+            "Better ; the best.",
+            "college",
+            "4e"
+          ],
+          [
+            "Comment dit-on « aussi grand que » ?",
+            "As tall as.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Conditionnel et hypothèses",
+        "cards": [
+          [
+            "Comment exprimer « Si j'avais de l'argent, je voyagerais » ?",
+            "If I had money, I would travel.",
+            "college",
+            "4e"
+          ],
+          [
+            "Que signifie « If I were you » ?",
+            "À ta place.",
+            "college",
+            "4e"
+          ]
+        ]
       }
     ]
   },
@@ -2687,6 +3112,91 @@ const PRELOADED_DECKS = [
             "Créer des aires protégées et réduire les pollutions (ou lutter contre le changement climatique).",
             "college",
             "5e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Reproduction sexuée et maintien des espèces",
+        "cards": [
+          [
+            "Qu'est-ce que la fécondation ?",
+            "La rencontre et l'union d'une cellule reproductrice mâle et d'une cellule reproductrice femelle formant une cellule-œuf.",
+            "college",
+            "4e"
+          ],
+          [
+            "Quelle est la différence entre fécondation externe et interne ?",
+            "Externe : hors du corps des parents (dans l'eau) ; interne : à l'intérieur du corps de la femelle.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Diversification et évolution des êtres vivants",
+        "cards": [
+          [
+            "Qu'est-ce qu'un fossile ?",
+            "Une trace d'un être vivant du passé conservée dans les roches.",
+            "college",
+            "4e"
+          ],
+          [
+            "Comment représente-t-on les liens de parenté entre espèces ?",
+            "Par un arbre de parenté.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Le système nerveux et les réflexes",
+        "cards": [
+          [
+            "Quelle est la cellule du système nerveux ?",
+            "Le neurone.",
+            "college",
+            "4e"
+          ],
+          [
+            "Décris le trajet d'un réflexe.",
+            "Stimulus → récepteur → nerf sensitif → moelle épinière → nerf moteur → muscle effecteur.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Effort physique et système cardiovasculaire",
+        "cards": [
+          [
+            "Que deviennent le rythme cardiaque et la respiration pendant un effort ?",
+            "Ils augmentent pour apporter plus de dioxygène et de nutriments aux muscles.",
+            "college",
+            "4e"
+          ],
+          [
+            "Quel organe propulse le sang dans le corps ?",
+            "Le cœur.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · La Terre et les risques géologiques",
+        "cards": [
+          [
+            "Pourquoi les séismes et volcans sont-ils concentrés à certains endroits ?",
+            "Parce qu'ils se situent aux frontières des plaques tectoniques.",
+            "college",
+            "4e"
+          ],
+          [
+            "Qu'est-ce qu'une construction parasismique ?",
+            "Un bâtiment conçu pour résister aux secousses sismiques.",
+            "college",
+            "4e"
           ]
         ]
       }
@@ -3678,6 +4188,91 @@ const PRELOADED_DECKS = [
             "Énergie électrique → énergie lumineuse (et un peu de chaleur).",
             "college",
             "5e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · L'air, les molécules et les atomes",
+        "cards": [
+          [
+            "Quels sont les deux gaz principaux de l'air ?",
+            "Le diazote (78 %) et le dioxygène (21 %).",
+            "college",
+            "4e"
+          ],
+          [
+            "Que représente la formule H₂O ?",
+            "Une molécule d'eau formée de 2 atomes d'hydrogène et 1 atome d'oxygène.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Transformations chimiques et conservation",
+        "cards": [
+          [
+            "Quelle loi vérifie-t-on lors d'une transformation chimique ?",
+            "La conservation de la masse (et des atomes).",
+            "college",
+            "4e"
+          ],
+          [
+            "Quels sont les réactifs dans C + O₂ → CO₂ ?",
+            "Le carbone (C) et le dioxygène (O₂).",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Électricité : tension et intensité",
+        "cards": [
+          [
+            "Comment branche-t-on un ampèremètre ?",
+            "En série dans le circuit.",
+            "college",
+            "4e"
+          ],
+          [
+            "Dans un circuit en série, que vaut l'intensité dans les différentes branches ?",
+            "Elle est la même partout (circuit à une seule branche).",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Mouvement, vitesse et sécurité routière",
+        "cards": [
+          [
+            "Quelle est la formule de la vitesse ?",
+            "v = d / t (distance divisée par durée).",
+            "college",
+            "4e"
+          ],
+          [
+            "De quoi dépend la distance d'arrêt d'un véhicule ?",
+            "De la vitesse, du temps de réaction et de l'efficacité du freinage (état de la route, des pneus...).",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Énergies et transformations",
+        "cards": [
+          [
+            "Que signifie « l'énergie se conserve » ?",
+            "L'énergie ne peut être ni créée ni détruite : elle se transforme ou se transfère.",
+            "college",
+            "4e"
+          ],
+          [
+            "Cite deux sources d'énergie renouvelables.",
+            "Le solaire et l'éolien (ou l'hydraulique, la biomasse).",
+            "college",
+            "4e"
           ]
         ]
       }
@@ -4823,6 +5418,74 @@ const PRELOADED_DECKS = [
             "5e"
           ]
         ]
+      },
+      {
+        "name": "4e · Liberté, loi et citoyenneté",
+        "cards": [
+          [
+            "Quelle est la limite de la liberté individuelle ?",
+            "La liberté des autres et l'ordre public ; on ne peut pas nuire à autrui.",
+            "college",
+            "4e"
+          ],
+          [
+            "Cite deux devoirs du citoyen.",
+            "Respecter la loi et payer ses impôts (ou participer à la défense, respecter les droits d'autrui).",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Démocratie et droit de vote",
+        "cards": [
+          [
+            "Quelles sont les conditions pour voter en France ?",
+            "Avoir la nationalité française, 18 ans et jouir de ses droits civils et politiques.",
+            "college",
+            "4e"
+          ],
+          [
+            "Que signifie le suffrage universel ?",
+            "Le droit de vote accordé à tous les citoyens majeurs sans condition de revenu ou de sexe.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Médias, information et esprit critique",
+        "cards": [
+          [
+            "Qu'est-ce qu'une fausse information (fake news) ?",
+            "Une information fausse ou trompeuse diffusée volontairement ou non.",
+            "college",
+            "4e"
+          ],
+          [
+            "Cite deux réflexes pour vérifier une information.",
+            "Croiser plusieurs sources fiables et vérifier l'auteur et la date.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Engagement citoyen et solidarité",
+        "cards": [
+          [
+            "Qu'est-ce que le bénévolat ?",
+            "Un engagement volontaire et non rémunéré au service d'une association ou d'une cause.",
+            "college",
+            "4e"
+          ],
+          [
+            "Cite deux formes d'engagement citoyen.",
+            "Le bénévolat associatif et le service civique (ou les syndicats, partis, actions écologiques).",
+            "college",
+            "4e"
+          ]
+        ]
       }
     ]
   },
@@ -4963,6 +5626,74 @@ const PRELOADED_DECKS = [
             "Le coût et l'impact environnemental (ou la performance, la durabilité).",
             "college",
             "5e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Cahier des charges et conception",
+        "cards": [
+          [
+            "Quel est le rôle d'un cahier des charges ?",
+            "Définir les fonctions, contraintes et critères que doit respecter un objet technique.",
+            "college",
+            "4e"
+          ],
+          [
+            "Cite trois contraintes courantes d'un projet technique.",
+            "Le coût, la sécurité et l'impact environnemental (ou les délais, l'ergonomie).",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Matériaux et procédés de fabrication",
+        "cards": [
+          [
+            "Quels critères guident le choix d'un matériau ?",
+            "Ses propriétés, son coût, sa mise en forme, sa recyclabilité et son impact environnemental.",
+            "college",
+            "4e"
+          ],
+          [
+            "Qu'est-ce que l'éco-conception ?",
+            "Concevoir un produit en limitant son impact environnemental pendant tout son cycle de vie.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Automatismes et programmation avancée",
+        "cards": [
+          [
+            "Qu'est-ce qu'une variable en programmation ?",
+            "Un espace mémoire qui stocke une valeur pouvant changer pendant l'exécution.",
+            "college",
+            "4e"
+          ],
+          [
+            "Quelle est la différence entre « si » et « tant que » ?",
+            "« Si » exécute une action conditionnelle une fois ; « tant que » répète l'action tant que la condition est vraie.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Réseaux et objets connectés",
+        "cards": [
+          [
+            "Qu'est-ce qu'un objet connecté ?",
+            "Un objet capable de communiquer via un réseau pour échanger des données.",
+            "college",
+            "4e"
+          ],
+          [
+            "Cite deux bonnes pratiques pour sécuriser ses données en ligne.",
+            "Utiliser des mots de passe forts et mettre à jour ses appareils/logiciels.",
+            "college",
+            "4e"
           ]
         ]
       }
@@ -5107,6 +5838,74 @@ const PRELOADED_DECKS = [
             "5e"
           ]
         ]
+      },
+      {
+        "name": "4e · Le corps et l'espace",
+        "cards": [
+          [
+            "Qu'est-ce qu'une performance artistique ?",
+            "Une œuvre réalisée par une action du corps de l'artiste devant un public, souvent éphémère.",
+            "college",
+            "4e"
+          ],
+          [
+            "Comment peut-on conserver la trace d'une performance ?",
+            "Par la photographie, la vidéo ou des objets laissés par l'artiste.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · La narration visuelle",
+        "cards": [
+          [
+            "Qu'est-ce qu'une ellipse narrative ?",
+            "Un saut dans le temps ou dans l'espace que le spectateur doit deviner entre deux images.",
+            "college",
+            "4e"
+          ],
+          [
+            "Cite deux moyens de raconter une histoire en images.",
+            "La bande dessinée et le storyboard (ou le photoroman, la vidéo).",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Lumière et ombre dans l'espace",
+        "cards": [
+          [
+            "Comment la lumière peut-elle devenir un matériau de l'œuvre ?",
+            "En créant des formes, des ombres, des ambiances ou des projections dans l'espace.",
+            "college",
+            "4e"
+          ],
+          [
+            "Qu'est-ce qu'une installation lumineuse ?",
+            "Une œuvre en trois dimensions qui utilise la lumière comme élément principal.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Déformation, stylisation et abstraction",
+        "cards": [
+          [
+            "Qu'est-ce que styliser une forme ?",
+            "La simplifier pour la rendre plus expressive ou décorative.",
+            "college",
+            "4e"
+          ],
+          [
+            "Qu'est-ce que l'art abstrait ?",
+            "Un art qui ne représente pas la réalité visible mais utilise formes, couleurs et matières.",
+            "college",
+            "4e"
+          ]
+        ]
       }
     ]
   },
@@ -5249,6 +6048,74 @@ const PRELOADED_DECKS = [
             "5e"
           ]
         ]
+      },
+      {
+        "name": "4e · Le jazz et le blues",
+        "cards": [
+          [
+            "Quelle est la caractéristique principale du jazz ?",
+            "L'improvisation, avec le swing et les syncopes.",
+            "college",
+            "4e"
+          ],
+          [
+            "D'où viennent le blues et le jazz ?",
+            "Des traditions afro-américaines du sud des États-Unis.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Musique classique et orchestre",
+        "cards": [
+          [
+            "Qu'est-ce qu'un concerto ?",
+            "Une œuvre pour un instrument soliste accompagné par un orchestre.",
+            "college",
+            "4e"
+          ],
+          [
+            "Cite trois compositeurs classiques.",
+            "Bach, Mozart et Beethoven.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Le rock et la chanson engagée",
+        "cards": [
+          [
+            "Quels instruments caractérisent le rock ?",
+            "La guitare électrique, la basse et la batterie.",
+            "college",
+            "4e"
+          ],
+          [
+            "Qu'est-ce qu'une chanson engagée ?",
+            "Une chanson qui défend une cause politique, sociale ou écologique.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Paysage sonore et création numérique",
+        "cards": [
+          [
+            "Qu'est-ce qu'un paysage sonore ?",
+            "L'ensemble des sons présents dans un environnement donné.",
+            "college",
+            "4e"
+          ],
+          [
+            "Que permet la MAO ?",
+            "La musique assistée par ordinateur : enregistrer, monter, mixer et créer des sons.",
+            "college",
+            "4e"
+          ]
+        ]
       }
     ]
   },
@@ -5355,6 +6222,57 @@ const PRELOADED_DECKS = [
             "La brasse, le crawl et le dos crawlé.",
             "college",
             "5e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Sports collectifs : tactique et placement",
+        "cards": [
+          [
+            "Quel est le but d'une équipe qui attaque ?",
+            "Progresser vers la cible et marquer un point (but, panier...).",
+            "college",
+            "4e"
+          ],
+          [
+            "Cite deux principes de défense collective.",
+            "Gêner l'adversaire et protéger la zone/cible (ou récupérer le ballon).",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Course d'orientation",
+        "cards": [
+          [
+            "Comment oriente-t-on une carte avec une boussole ?",
+            "En tournant la carte pour que le Nord de la carte coïncide avec l'aiguille de la boussole.",
+            "college",
+            "4e"
+          ],
+          [
+            "Quel est l'objectif d'une course d'orientation ?",
+            "Trouver les balises indiquées sur la carte dans le bon ordre et le plus rapidement possible.",
+            "college",
+            "4e"
+          ]
+        ]
+      },
+      {
+        "name": "4e · Acrosport et expression corporelle",
+        "cards": [
+          [
+            "Quels sont les trois rôles principaux en acrosport ?",
+            "Porteur, voltigeur et pareur.",
+            "college",
+            "4e"
+          ],
+          [
+            "Pourquoi le rôle de pareur est-il essentiel ?",
+            "Il assure la sécurité en aidant et en rattrapant le voltigeur en cas de déséquilibre.",
+            "college",
+            "4e"
           ]
         ]
       }
