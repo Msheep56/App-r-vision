@@ -1356,5 +1356,383 @@ const PRELOADED_SHEETS = [
     "level": "college",
     "year": "4e",
     "content": "L'ACROSPORT\nDiscipline qui associe acrobaties, équilibres et figures collectives, souvent portées par des partenaires.\nRôles : porteur, voltigeur, pareur.\n\nSÉCURITÉ\nLes portés doivent être réalisés avec des appuis sûrs, sur un sol adapté, avec un pareur.\nRespecter l'ordre des montages et des démontages.\n\nEXPRESSION ET SYNCHRONISATION\nLes figures sont enchaînées avec musique, en rythme et de façon coordonnée.\nL'esthétique, la tenue et la précision des figures sont évaluées."
+  },
+  {
+    "title": "3e · Le récit autobiographique",
+    "subject": "Français",
+    "level": "college",
+    "year": "3e",
+    "content": "L'AUTOBIOGRAPHIE\nRécit rétrospectif où l'auteur raconte sa propre vie.\nPacte autobiographique : identité entre l'auteur, le narrateur et le personnage principal.\n\nCARACTÉRISTIQUES\nÉcrit à la première personne, avec un narrateur adulte qui se souvient de l'enfant ou de l'adolescent qu'il était.\nDouble énonciation : le « je » passé et le « je » présent qui commente.\nEnjeu : se connaître, se justifier, laisser une trace, expliquer son parcours.\nAuteurs : Rousseau (Les Confessions), Annie Ernaux, Nathalie Sarraute, Romain Gary."
+  },
+  {
+    "title": "3e · La poésie engagée",
+    "subject": "Français",
+    "level": "college",
+    "year": "3e",
+    "content": "LA POÉSIE ENGAGÉE\nLe poète met son art au service d'une cause : liberté, justice, paix, résistance, dénonciation de l'oppression.\nLe « je » lyrique rejoint souvent un « nous » collectif.\n\nPROCÉDÉS\nImages fortes, métaphores, personnifications, antithèses, anaphores, rythmes, jeux sur les sonorités.\nLa poésie peut aussi utiliser l'ironie ou la dérision.\n\nEXEMPLES\nLes poètes de la Résistance (Aragon, Éluard, Desnos), la négritude (Césaire, Senghor), la poésie contre la guerre."
+  },
+  {
+    "title": "3e · Théâtre : comédie sociale et tragédie moderne",
+    "subject": "Français",
+    "level": "college",
+    "year": "3e",
+    "content": "LA COMÉDIE SOCIALE\nElle met en scène les ridicules, les défauts et les tensions d'une société.\nProcédés : quiproquo, jeu sur les mots, contrastes entre les personnages, ironie.\n\nLA TRAGÉDIE MODERNE\nElle conserve la fatalité et l'angoisse tragique mais s'éloigne des règles classiques.\nPersonnages ordinaires, sujets contemporains, liberté de mise en scène.\n\nLE TEXTE ET LA SCÈNE\nDidascalies, répliques, monologue, aparté, stichomythie.\nLa mise en scène (décor, costumes, jeu) donne sens au texte."
+  },
+  {
+    "title": "3e · Nouvelle réaliste et récit policier",
+    "subject": "Français",
+    "level": "college",
+    "year": "3e",
+    "content": "LA NOUVELLE\nRécit bref, souvent centré sur une chute ou un retournement final.\nLe réalisme vise à donner l'illusion du vrai (lieux, dates, descriptions précises).\n\nLE RÉCIT POLICIER\nEnquête autour d'un crime, indices, suspects, détective.\nSuspense et fausses pistes maintiennent l'intérêt.\nNarrateur témoin ou enquêteur ; point de vue limité.\n\nLA CHUTE\nLe dénouement surprend le lecteur et donne un nouveau sens à tout le récit."
+  },
+  {
+    "title": "3e · Argumenter : thèse, arguments et exemples",
+    "subject": "Français",
+    "level": "college",
+    "year": "3e",
+    "content": "STRUCTURE DE L'ARGUMENTATION\nThèse (idée défendue) → arguments (raisons) → exemples → conclusion.\n\nTYPES D'ARGUMENTS\nArgument logique, argument de valeur, argument d'autorité, argument par l'exemple, par les conséquences.\n\nPROCÉDÉS DE PERSUASION\nConvaincre : s'adresser à la raison (logique, faits, chiffres).\nPersuader : s'adresser aux émotions (pathétique, appel à la solidarité, questions rhétoriques).\n\nFORME\nLa lettre ouverte, le discours, l'essai, l'article de presse, le pamphlet."
+  },
+  {
+    "title": "3e · Temps du récit et subjonctif",
+    "subject": "Français",
+    "level": "college",
+    "year": "3e",
+    "content": "VALEURS DES TEMPS DU RÉCIT\nImparfait : arrière-plan, descriptions, habitudes.\nPassé simple : actions ponctuelles et achevées (premier plan).\nPlus-que-parfait : action antérieure à une autre action passée.\n\nSUBJONCTIF PRÉSENT\nAprès « que » exprimant le souhait, le doute, l'obligation, l'émotion, le but.\nFormation : radical de « ils » au présent + -e, -es, -e, -ions, -iez, -ent.\nEx. : il faut que je fasse, que nous allions, que tu sois.\n\nDISCOURS RAPPORTÉ\nLe passage du discours direct au discours indirect modifie pronoms et temps."
+  },
+  {
+    "title": "3e · Racines carrées et puissances",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "3e",
+    "content": "RACINE CARRÉE\nLa racine carrée d'un nombre positif a est le nombre positif dont le carré vaut a : (√a)² = a.\n√(a × b) = √a × √b ; √(a / b) = √a / √b (b > 0).\nEx. : √36 = 6 ; √12 = 2√3.\n\nPUISSANCES\naᵐ × aⁿ = aᵐ⁺ⁿ ; aᵐ / aⁿ = aᵐ⁻ⁿ ; (aᵐ)ⁿ = aᵐⁿ.\nPuissances de 10 et notation scientifique : a × 10ⁿ avec 1 ≤ a < 10.\n\nCALCULER AVEC DES RACINES\nOn simplifie la racine puis on additionne les termes semblables : 2√3 + 5√3 = 7√3."
+  },
+  {
+    "title": "3e · Équations, inéquations et calcul littéral",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "3e",
+    "content": "DÉVELOPPER, FACTORISER\n(a + b)² = a² + 2ab + b² ; (a − b)² = a² − 2ab + b² ; (a + b)(a − b) = a² − b².\nFactoriser : ka + kb = k(a + b).\n\nÉQUATIONS\nRésoudre une équation produit : A × B = 0 → A = 0 ou B = 0.\nÉquation du type ax + b = 0 → x = −b/a.\n\nINÉQUATIONS\nOn isole l'inconnue ; on change le sens de l'inégalité quand on multiplie ou divise par un négatif.\nReprésentation des solutions sur une droite graduée."
+  },
+  {
+    "title": "3e · Pythagore et trigonométrie",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "3e",
+    "content": "PYTHAGORE\nDans un triangle rectangle : hypoténuse² = somme des carrés des deux autres côtés.\nRéciproque : si l'égalité est vérifiée, le triangle est rectangle.\n\nTRIGONOMÉTRIE\ncos(angle) = adjacent / hypoténuse\nsin(angle) = opposé / hypoténuse\ntan(angle) = opposé / adjacent\nMoyen mnémotechnique : SOH CAH TOA.\nRelations : cos² + sin² = 1 ; tan = sin / cos.\n\nCALCULER\nPour trouver un côté : utiliser la relation adaptée. Pour un angle : utiliser arccos, arcsin ou arctan (calculatrice en degrés)."
+  },
+  {
+    "title": "3e · Thalès et homothétie",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "3e",
+    "content": "THÉORÈME DE THALÈS\nSi deux droites parallèles coupent deux droites sécantes, les triangles formés sont en configuration de Thalès :\nAB'/AB = AC'/AC = B'C'/BC.\n\nRÉCIPROQUE\nSi les points sont alignés dans le même ordre et si les rapports sont égaux, alors les droites sont parallèles.\n\nHOMOTHÉTIE\nTransformation qui agrandit ou réduit une figure à partir d'un centre et d'un rapport k.\nSi k > 1 : agrandissement ; si 0 < k < 1 : réduction ; si k < 0 : symétrie par rapport au centre.\nLes longueurs sont multipliées par |k|, les aires par k²."
+  },
+  {
+    "title": "3e · Fonctions linéaires et affines",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "3e",
+    "content": "NOTION DE FONCTION\nUne fonction associe à un nombre x un unique nombre f(x).\nOn peut la représenter par un tableau, une formule ou un graphique.\n\nFONCTION LINÉAIRE\nf(x) = ax : droite passant par l'origine.\na est le coefficient directeur ; si a > 0, f est croissante ; si a < 0, décroissante.\n\nFONCTION AFFINE\nf(x) = ax + b : droite d'ordonnée à l'origine b.\nEx. : f(x) = 2x + 3.\nPour calculer a à partir de deux points : a = (yB − yA)/(xB − xA)."
+  },
+  {
+    "title": "3e · Statistiques et probabilités",
+    "subject": "Mathématiques",
+    "level": "college",
+    "year": "3e",
+    "content": "STATISTIQUES\nMoyenne = somme des valeurs ÷ effectif total.\nMoyenne pondérée : (somme valeur × effectif) ÷ effectif total.\nMédiane : valeur qui partage la série en deux effectifs égaux.\nÉtendue = valeur maximale − valeur minimale.\nQuartiles : Q1 et Q3 ; écart interquartile = Q3 − Q1.\n\nPROBABILITÉS\nP(A) = nombre de cas favorables ÷ nombre de cas possibles (équiprobabilité).\n0 ≤ P(A) ≤ 1 ; P(contraire de A) = 1 − P(A).\nArbre de probabilités : on multiplie le long des branches, on additionne les chemins."
+  },
+  {
+    "title": "3e · La Première Guerre mondiale",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "3e",
+    "content": "1914–1918 : UNE GUERRE TOTALE\nCauses : nationalismes, alliances (Triple-Entente / Triple-Alliance), course aux armements.\n28 juin 1914 : attentat de Sarajevo ; guerre déclenchée en août 1914.\n\nGRANDES PHASES\nGuerre de mouvement (1914), guerre de tranchées (1915–1917), 1917 : États-Unis entrent en guerre, révolutions russes.\n11 novembre 1918 : armistice. Traité de Versailles (1919) : l'Allemagne jugée responsable.\n\nVIOLENCES ET CONSÉQUENCES\nBombardements, gaz, tranchées, morts massifs (environ 10 millions), gueules cassées.\nMobilisation des civils et des économies (usines, emprunts, propagande).\nFemmes au travail ; bouleversement de l'ordre mondial."
+  },
+  {
+    "title": "3e · L'entre-deux-guerres et les totalitarismes",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "3e",
+    "content": "LA CRISE DES ANNÉES 1930\nKrach boursier de Wall Street (1929) → crise économique mondiale, chômage et misère.\nMontée des extrêmes en Europe.\n\nLES TOTALITARISMES\nNazisme en Allemagne (Hitler arrive au pouvoir en 1933) : racisme, antisémitisme, propagande, terreur.\nStalinisme en URSS : dictature de Staline, collectivisation, purges, goulags.\nFascisme en Italie (Mussolini, 1922).\n\nEN FRANCE\nCrise et tensions politiques ; Front populaire (1936) avec Léon Blum : congés payés, réformes sociales.\nMontée des tensions internationales → Seconde Guerre mondiale."
+  },
+  {
+    "title": "3e · La Seconde Guerre mondiale et la Shoah",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "3e",
+    "content": "1939–1945 : LE CONFLIT\n1er septembre 1939 : invasion de la Pologne. 1940 : défaite française, appel du 18 juin de De Gaulle, régime de Vichy.\n1941 : opération Barbarossa, Pearl Harbor. 1942–1943 : Stalingrad, Midway, El Alamein.\n6 juin 1944 : débarquement de Normandie. 8 mai 1945 : capitulation allemande ; septembre 1945 : capitulation japonaise (Hiroshima, Nagasaki).\n\nLA SHOAH\nGénocide organisé par l'Allemagne nazie contre les Juifs d'Europe : environ 6 millions de victimes.\nCamps de concentration et d'extermination (Auschwitz, Sobibor...), ghettos, fusillades.\nRésistances et Justes qui ont protégé des Juifs."
+  },
+  {
+    "title": "3e · Guerre froide et décolonisation",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "3e",
+    "content": "LA GUERRE FROIDE (1947–1991)\nAffrontement indirect entre les États-Unis et l'URSS sans conflit direct.\n1947 : doctrine Truman et plan Marshall. 1948–1949 : blocus de Berlin. 1961 : mur de Berlin. 1962 : crise des missiles de Cuba.\n1989 : chute du mur ; 1991 : fin de l'URSS.\n\nLA DÉCOLONISATION\nAprès 1945, les empires coloniaux s'effondrent.\n1947 : indépendance de l'Inde ; 1954 : accords de Genève (Indochine) ; 1956 : Maroc et Tunisie ; 1960 : année de l'Afrique.\nGuerre d'Algérie (1954–1962), accords d'Évian.\nConférence de Bandung (1955) : affirmation des pays non alignés."
+  },
+  {
+    "title": "3e · La Ve République et l'Europe",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "3e",
+    "content": "LA Ve RÉPUBLIQUE\nFondée en 1958 par Charles de Gaulle (Constitution de la Ve République).\nLe président de la République a un rôle central (chef de l'État, chef des armées, peut dissoudre l'Assemblée).\nLe Premier ministre dirige le gouvernement ; le Parlement vote les lois.\nRévisions : élection du président au suffrage universel direct (1962), décentralisation (1982), quinquennat (2000).\n\nLA CONSTRUCTION EUROPÉENNE\n1951 : CECA ; 1957 : traité de Rome (CEE) ; 1992 : traité de Maastricht (UE) ; 2002 : euro.\nÉlargissements successifs et valeurs démocratiques."
+  },
+  {
+    "title": "3e · La France et l'Union européenne : territoires",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "3e",
+    "content": "LA FRANCE DANS L'UE\nLa France est un territoire métropolitain et ultramarin (DROM).\nElle appartient à l'Union européenne et à la zone euro ; elle est membre de l'espace Schengen.\n\nAMÉNAGEMENTS\nLes métropoles (Paris, Lyon, Marseille...) concentrent les activités et les transports.\nLignes à grande vitesse, grands ports, aéroports, zones d'activités.\nLes littoraux et les frontières sont des espaces dynamiques mais fragiles.\n\nINÉGALITÉS\nInégalités entre métropoles et espaces ruraux ou périphériques.\nDisparités entre régions et territoires ultramarins."
+  },
+  {
+    "title": "3e · La France dans le monde et la mondialisation",
+    "subject": "Histoire-Géographie",
+    "level": "college",
+    "year": "3e",
+    "content": "LA FRANCE, PUISSANCE MONDIALE\nMembre permanent du Conseil de sécurité de l'ONU, de l'OTAN et de l'UE.\nArme nucléaire, diplomatie active, réseau culturel (Alliances françaises, Institut français), langue française dans le monde.\n\nRAYONNEMENT INTERNATIONAL\nFirmes transnationales, tourisme (1re destination mondiale), DROM et espaces maritimes (ZEE).\nTourisme et patrimoine, exportations agricoles et industrielles.\n\nDÉFIS\nConcurrence internationale, dépendance énergétique, inégalités, changement climatique, influence culturelle à préserver."
+  },
+  {
+    "title": "3e · Droits et devoirs du citoyen",
+    "subject": "EMC",
+    "level": "college",
+    "year": "3e",
+    "content": "LA NATIONALITÉ\nElle s'acquiert par la filiation (droit du sang), la naissance en France (droit du sol sous conditions) ou la naturalisation.\nLe citoyen français possède des droits civils et politiques.\n\nDROITS DU CITOYEN\nVoter, être élu, s'exprimer, se réunir, circuler, être protégé par la loi.\nDroits sociaux : éducation, santé, protection sociale.\n\nDEVOIRS DU CITOYEN\nRespecter la loi et les droits d'autrui, payer ses impôts, participer à la défense, protéger l'environnement.\nLe civisme consiste à agir pour le bien commun."
+  },
+  {
+    "title": "3e · Institutions de la Ve République",
+    "subject": "EMC",
+    "level": "college",
+    "year": "3e",
+    "content": "SÉPARATION DES POUVOIRS\nPouvoir exécutif : président de la République et Premier ministre.\nPouvoir législatif : Parlement (Assemblée nationale et Sénat) qui vote les lois.\nPouvoir judiciaire : indépendant, rend la justice.\n\nLE PRÉSIDENT DE LA RÉPUBLIQUE\nÉlu pour 5 ans au suffrage universel direct. Il nomme le Premier ministre, peut dissoudre l'Assemblée nationale, commande les armées.\n\nCONSEIL CONSTITUTIONNEL\nVérifie la conformité des lois à la Constitution. Il protège les droits et libertés constitutionnels."
+  },
+  {
+    "title": "3e · Défense nationale et sécurité collective",
+    "subject": "EMC",
+    "level": "college",
+    "year": "3e",
+    "content": "LA DÉFENSE NATIONALE\nElle a pour mission de protéger le territoire, les citoyens et les intérêts de la France.\nArmée professionnelle depuis 1996 ; réserve militaire ; Journée défense et citoyenneté (JDC).\n\nFORMES DE DÉFENSE\nDéfense militaire, économique, civile (protection des populations), culturelle.\nLe renseignement et la cybersécurité sont devenus essentiels.\n\nSÉCURITÉ COLLECTIVE\nONU (maintien de la paix), OTAN, Union européenne.\nMenaces actuelles : terrorisme, cyberattaques, prolifération, crises sanitaires et environnementales."
+  },
+  {
+    "title": "3e · Lutte contre les discriminations et le racisme",
+    "subject": "EMC",
+    "level": "college",
+    "year": "3e",
+    "content": "DISCRIMINATIONS\nTraiter différemment une personne en raison de son origine, de son sexe, de sa religion, de son handicap, de son orientation sexuelle...\nElles sont interdites par la loi (Code pénal).\n\nPRÉJUGÉS ET STÉRÉOTYPES\nUn préjugé est une opinion toute faite ; un stéréotype est une image simplifiée d'un groupe.\nIls peuvent conduire à la discrimination, au racisme ou au harcèlement.\n\nLUTTER\nConnaître la loi, dénoncer les faits, soutenir les victimes, éduquer et débattre.\nLes associations et les institutions (Défenseur des droits) jouent un rôle."
+  },
+  {
+    "title": "3e · Present perfect et for/since",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "3e",
+    "content": "PRESENT PERFECT\nhave/has + participe passé.\nAction passée avec un lien dans le présent, expérience de vie, action récente.\nI have visited London. She has just finished.\n\nFOR ET SINCE\nsince + point de départ (since 2020, since Monday).\nfor + durée (for two years, for three days).\nI have lived here for five years / since 2019.\n\nEVER, NEVER, ALREADY, YET, JUST\nHave you ever been to Spain? I have never seen this film.\nI have already done my homework. I haven't finished yet."
+  },
+  {
+    "title": "3e · Past simple, past perfect et récit",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "3e",
+    "content": "PAST SIMPLE\nAction passée terminée. Marqueurs : yesterday, last week, ago, in 2010.\n\nPAST PERFECT\nhad + participe passé : action antérieure à une autre action passée.\nWhen I arrived, she had already left.\nUtilisé dans les récits au passé, avec when, while, because.\n\nCONCORDANCE\nDans un récit, on utilise le past simple pour le premier plan et le past perfect pour l'arrière-plan antérieur.\nWhile indique une action en cours (past continuous)."
+  },
+  {
+    "title": "3e · La voix passive",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "3e",
+    "content": "FORMATION\nbe (conjugué au temps voulu) + participe passé.\nLe complément d'agent est introduit par « by ».\n\nEXEMPLES\nThe cake is made by my mother. (présent)\nThe book was written by J.K. Rowling. (past simple)\nThe house has been built. (present perfect)\n\nEMPLOI\nOn utilise le passif quand ce qui compte est l'action ou l'objet, plus que l'agent.\nThe thief was arrested (by the police)."
+  },
+  {
+    "title": "3e · Le discours indirect",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "3e",
+    "content": "REPORTED SPEECH\nOn rapporte les paroles de quelqu'un après un verbe comme say, tell, ask.\nLes temps reculent d'un cran (backshift) : present → past, will → would, can → could, past simple → past perfect.\n\nCHANGEMENTS\nPronoms et marqueurs de temps changent : I → he/she, today → that day, tomorrow → the next day.\nHe said: « I am tired. » → He said he was tired.\nShe asked: « Where do you live? » → She asked where I lived.\n\nQUESTIONS ET ORDRES\nQuestions indirectes : ordre de phrase affirmative (sujet + verbe).\nOrdres : tell someone to do something."
+  },
+  {
+    "title": "3e · Modaux et hypothèses",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "3e",
+    "content": "MODAUX\ncan (capacité, permission), must (obligation), mustn't (interdiction), should (conseil), may/might/could (possibilité).\n\nHYPOTHÈSE TYPE 1\nIf + présent simple, will + base verbale : If it rains, I will stay home.\n\nHYPOTHÈSE TYPE 2\nIf + past simple, would + base verbale : If I had more time, I would learn guitar.\nIf I were you, I would apologize.\n\nEXPRIMER UN CONSEIL OU UNE PROBABILITÉ\nYou should revise. He might be at home (peut-être). He must be tired (sûrement)."
+  },
+  {
+    "title": "3e · Orientation et métiers",
+    "subject": "Anglais",
+    "level": "college",
+    "year": "3e",
+    "content": "PARLER DE SON AVENIR\nI want to become a... ; I would like to work in... ; I am interested in...\nI am good at... / I am not good at...\n\nMÉTIERS ET QUALITÉS\nJobs : engineer, doctor, teacher, lawyer, scientist, developer, nurse, journalist...\nQualities : hard-working, patient, creative, organized, helpful, confident.\n\nÉCOLE ET ORIENTATION\nGo to university, take an exam, pass / fail an exam, apply for a job, an interview.\nEn français : « J'aimerais travailler dans la santé » → I would like to work in healthcare."
+  },
+  {
+    "title": "3e · Diversité et stabilité génétique",
+    "subject": "SVT",
+    "level": "college",
+    "year": "3e",
+    "content": "INFORMATION GÉNÉTIQUE\nL'ADN, contenu dans les chromosomes du noyau, porte l'information génétique.\nUn gène est une portion d'ADN qui détermine un caractère.\nLes allèles sont les différentes versions possibles d'un gène.\n\nDIVERSITÉ GÉNÉTIQUE\nChaque individu possède une combinaison unique d'allèles (sauf jumeaux monozygotes).\nOrigine : brassage génétique lors de la reproduction sexuée et mutations.\nLes mutations sont des modifications de la séquence de l'ADN ; elles peuvent être à l'origine de nouvelles versions de gènes.\n\nSTABILITÉ\nMalgré la diversité, l'information génétique est transmise de façon stable au cours des générations."
+  },
+  {
+    "title": "3e · Reproduction sexuée et hérédité",
+    "subject": "SVT",
+    "level": "college",
+    "year": "3e",
+    "content": "GAMÈTES ET FÉCONDATION\nCellules reproductrices : spermatozoïde (mâle) et ovule (femelle), portant chacun 23 chromosomes chez l'humain.\nLa fécondation rétablit le nombre de chromosomes de l'espèce : 46 chromosomes (23 paires).\n\nGÉNOTYPE ET PHÉNOTYPE\nGénotype : l'ensemble des allèles d'un individu.\nPhénotype : l'ensemble de ses caractères observables.\nUn allèle dominant s'exprime même à l'état hétérozygote ; un allèle récessif ne s'exprime qu'à l'état homozygote.\n\nÉCHIQUIER DE CROISEMENT\nIl permet de prévoir les proportions de génotypes et de phénotypes de la descendance."
+  },
+  {
+    "title": "3e · Le système immunitaire et les vaccins",
+    "subject": "SVT",
+    "level": "college",
+    "year": "3e",
+    "content": "LES DÉFENSES DE L'ORGANISME\nBarrières naturelles : peau, muqueuses, cils.\nRéponse immunitaire innée : phagocytose par les phagocytes (rapide, non spécifique).\nRéponse immunitaire adaptative : lymphocytes B et T, production d'anticorps spécifiques (plus lente, mémoire immunitaire).\n\nVACCINATION\nUn vaccin contient un antigène inoffensif (microbe atténué ou fragment) qui déclenche la production d'anticorps et de cellules mémoire.\nLors d'une rencontre ultérieure avec le microbe, la réponse est plus rapide et efficace.\n\nVIH ET SIDA\nLe VIH détruit les lymphocytes T4 et affaiblit le système immunitaire ; le SIDA est le stade avancé de l'infection."
+  },
+  {
+    "title": "3e · Nutrition des végétaux et photosynthèse",
+    "subject": "SVT",
+    "level": "college",
+    "year": "3e",
+    "content": "LA PLANTE AUTOTROPHE\nLes végétaux chlorophylliens fabriquent leur matière organique à partir de matière minérale.\nBesoins : eau, sels minéraux (racines), dioxyde de carbone (feuilles), lumière.\n\nPHOTOSYNTHÈSE\nDans les chloroplastes, grâce à la chlorophylle et à l'énergie lumineuse :\n6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂.\nElle produit de la matière organique (glucose, amidon) et libère du dioxygène.\n\nÉCHANGES AVEC LE MILIEU\nLes racines absorbent l'eau et les sels minéraux ; les feuilles échangent les gaz avec l'air.\nLes stomates permettent les échanges gazeux."
+  },
+  {
+    "title": "3e · Planète Terre et activités humaines",
+    "subject": "SVT",
+    "level": "college",
+    "year": "3e",
+    "content": "RESSOURCES NATURELLES\nRessources renouvelables (eau, biomasse, énergie solaire) et non renouvelables (pétrole, charbon, minerais).\nL'exploitation des ressources modifie les milieux.\n\nIMPACTS DES ACTIVITÉS HUMAINES\nChangement climatique, pollution, destruction des habitats, perte de biodiversité, épuisement des ressources.\nLes sociétés humaines sont vulnérables aux risques naturels et environnementaux.\n\nDÉVELOPPEMENT DURABLE\nRépondre aux besoins du présent sans compromettre ceux des générations futures.\nActions : économies d'énergie, énergies renouvelables, recyclage, protection des écosystèmes, éducation."
+  },
+  {
+    "title": "3e · Atomes, ions et molécules",
+    "subject": "Physique-Chimie",
+    "level": "college",
+    "year": "3e",
+    "content": "L'ATOME\nUn atome est constitué d'un noyau (protons + neutrons) et d'électrons en mouvement autour.\nUn atome est électriquement neutre : nombre de protons = nombre d'électrons.\nNuméro atomique Z = nombre de protons.\n\nIONS\nUn ion monoatomique est un atome qui a perdu ou gagné des électrons.\nCation (positif) : perte d'électrons (Na⁺, Ca²⁺). Anion (négatif) : gain d'électrons (Cl⁻, O²⁻).\n\nMOLÉCULES ET FORMULES\nUne molécule est formée d'atomes liés.\nFormule brute : H₂O, CO₂, CH₄, C₆H₁₂O₆."
+  },
+  {
+    "title": "3e · Transformations chimiques et pH",
+    "subject": "Physique-Chimie",
+    "level": "college",
+    "year": "3e",
+    "content": "TRANSFORMATION CHIMIQUE\nRéactifs → produits. Conservation de la masse et des atomes : il faut équilibrer l'équation.\nEx. : CH₄ + 2 O₂ → CO₂ + 2 H₂O.\n\nACIDES ET BASES\nAcide : libère des ions H⁺ dans l'eau. Base : capte des ions H⁺.\npH < 7 : solution acide ; pH = 7 : neutre ; pH > 7 : basique.\nLe pH mesure l'acidité d'une solution (papier pH ou pH-mètre).\n\nRÉACTION ACIDE + BASE\nAcide + base → sel + eau (réaction de neutralisation)."
+  },
+  {
+    "title": "3e · Tension, intensité, résistance et loi d'Ohm",
+    "subject": "Physique-Chimie",
+    "level": "college",
+    "year": "3e",
+    "content": "TENSION ET INTENSITÉ\nTension U en volts (V), mesurée en dérivation avec un voltmètre.\nIntensité I en ampères (A), mesurée en série avec un ampèremètre.\n\nLOI D'OHM\nU = R × I (U en V, R en Ω, I en A).\nLa résistance R = U / I.\n\nPUISSANCE ÉLECTRIQUE\nP = U × I (P en watts, W).\nÉnergie E = P × t (en joules si t en secondes ; 1 kWh = 3,6 × 10⁶ J).\n\nSÉCURITÉ\nCourt-circuit, surintensité, fusibles, disjoncteurs, mise à la terre."
+  },
+  {
+    "title": "3e · Mouvement, vitesse et énergie",
+    "subject": "Physique-Chimie",
+    "level": "college",
+    "year": "3e",
+    "content": "VITESSE\nv = d / t ; unités m/s ou km/h ; 1 m/s = 3,6 km/h.\nMouvement rectiligne uniforme : vitesse constante sur une trajectoire droite.\n\nÉNERGIE CINÉTIQUE ET POTENTIELLE\nEc = ½ × m × v² (J, kg, m/s).\nEp = m × g × h (J, kg, N/kg, m) avec g ≈ 9,8 N/kg.\nÉnergie mécanique Em = Ec + Ep ; sans frottements, elle se conserve.\n\nSÉCURITÉ ROUTIÈRE\nDistance d'arrêt = distance de réaction + distance de freinage.\nElle augmente avec la vitesse et l'état du conducteur."
+  },
+  {
+    "title": "3e · Énergie électrique et économies",
+    "subject": "Physique-Chimie",
+    "level": "college",
+    "year": "3e",
+    "content": "PRODUIRE DE L'ÉLECTRICITÉ\nCentrales thermiques (charbon, gaz), nucléaires, hydrauliques, éoliennes, solaires.\nChaque centrale transforme une forme d'énergie en énergie électrique.\n\nTRANSPORT ET CONSOMMATION\nLe réseau électrique transporte l'énergie ; les pertes sont limitées par des lignes à haute tension.\nLa consommation dépend des appareils et des usages (chauffage, éclairage, industrie).\n\nÉCONOMIES ET ENVIRONNEMENT\nÉteindre les appareils en veille, utiliser des ampoules basse consommation, choisir des énergies renouvelables.\nRéduire la consommation diminue les émissions de gaz à effet de serre."
+  },
+  {
+    "title": "3e · Cycle de vie d'un produit et éco-conception",
+    "subject": "Technologie",
+    "level": "college",
+    "year": "3e",
+    "content": "CYCLE DE VIE\nExtraction des matières premières → fabrication → distribution → utilisation → fin de vie (recyclage, réemploi, déchets).\nChaque étape a un impact sur l'environnement et la société.\n\nÉCO-CONCEPTION\nIntégrer l'environnement dès la conception : réduire la matière et l'énergie, choisir des matériaux recyclables, faciliter le démontage et la réparation, allonger la durée de vie.\n\nANALYSE DU CYCLE DE VIE (ACV)\nÉvaluer les impacts environnementaux d'un produit sur tout son cycle de vie."
+  },
+  {
+    "title": "3e · Systèmes automatisés et programmation",
+    "subject": "Technologie",
+    "level": "college",
+    "year": "3e",
+    "content": "SYSTÈME AUTOMATISÉ\nCapteurs (acquérir l'information), partie commande (traiter), actionneurs (agir), interface (communiquer).\nExemple : une barrière automatique détecte une voiture et actionne un moteur.\n\nPROGRAMMER\nAlgorithmes : séquence, condition (si... alors... sinon...), boucle (répéter... tant que...).\nVariables : stocker une valeur, un compteur, une mesure.\n\nSIMULATION ET VALIDATION\nSimuler le programme et tester le système avant la réalisation.\nCorriger les erreurs et améliorer le fonctionnement."
+  },
+  {
+    "title": "3e · Réseaux, Internet et cybersécurité",
+    "subject": "Technologie",
+    "level": "college",
+    "year": "3e",
+    "content": "RÉSEAUX ET INTERNET\nUn réseau relie des appareils ; chaque appareil a une adresse IP.\nInternet est un réseau mondial qui utilise des protocoles (TCP/IP, HTTP/HTTPS).\nLe Web est un service d'Internet (pages, liens, navigateur).\n\nCYBERSÉCURITÉ\nMenaces : virus, phishing (hameçonnage), vol de données, piratage.\nProtection : mots de passe forts, double authentification, mises à jour, sauvegardes, prudence avec les liens et pièces jointes.\n\nDONNÉES PERSONNELLES\nElles sont protégées par le RGPD : droit d'accès, de rectification et de suppression."
+  },
+  {
+    "title": "3e · Projet technique et innovation",
+    "subject": "Technologie",
+    "level": "college",
+    "year": "3e",
+    "content": "DÉMARCHE DE PROJET\n1. Identifier le besoin ; 2. Analyser les contraintes ; 3. Rechercher des solutions ; 4. Choisir et concevoir ; 5. Réaliser et tester ; 6. Améliorer et présenter.\n\nOUTILS\nCahier des charges, croquis, maquette, modeleur 3D, impression 3D, simulation.\nLe travail en équipe répartit les rôles et les compétences.\n\nINNOVATION ET SOCIÉTÉ\nUne innovation répond à un besoin ou crée de nouveaux usages.\nElle a des impacts économiques, sociaux et environnementaux ; elle peut être protégée (brevet)."
+  },
+  {
+    "title": "3e · Image, réel et fiction",
+    "subject": "Arts plastiques",
+    "level": "college",
+    "year": "3e",
+    "content": "L'ILLUSION\nL'image peut imiter le réel (trompe-l'œil, photographie réaliste) ou créer une illusion.\nLe cadrage, la lumière et le montage peuvent transformer la perception du réel.\n\nRÉEL ET FICTION\nLe photomontage, le trucage et la mise en scène créent une fiction à partir d'éléments réels.\nLe spectateur est invité à douter de ce qu'il voit.\n\nEXEMPLES\nSurréalisme (Magritte, Dalí), photojournalisme, cinéma, publicité."
+  },
+  {
+    "title": "3e · Art urbain et œuvre engagée",
+    "subject": "Arts plastiques",
+    "level": "college",
+    "year": "3e",
+    "content": "L'ART URBAIN\nLe street art s'exprime dans l'espace public : graffitis, pochoirs, fresques, mosaïques, installations.\nL'œuvre est éphémère, visible de tous, souvent réalisée sans autorisation.\n\nENGAGEMENT\nL'art urbain peut dénoncer des injustices, interpeller les passants, défendre des causes (écologie, paix, égalité).\nIl dialogue avec le lieu, l'architecture et les habitants.\n\nRÉCEPTION\nLe public n'est pas seulement dans un musée : l'art devient un événement quotidien dans la ville."
+  },
+  {
+    "title": "3e · Couleur et émotion",
+    "subject": "Arts plastiques",
+    "level": "college",
+    "year": "3e",
+    "content": "EXPRESSION DES COULEURS\nLes couleurs évoquent des émotions et des idées : rouge (passion, colère), bleu (calme, mélancolie), jaune (joie, lumière)...\nCes associations varient selon les cultures et les contextes.\n\nCONTRASTES ET HARMONIES\nContraste clair/foncé, chaud/froid, complémentaire.\nHarmonie : accords de couleurs qui créent une impression d'unité.\nLa lumière et la matière modifient la perception des couleurs."
+  },
+  {
+    "title": "3e · Portrait et figure humaine",
+    "subject": "Arts plastiques",
+    "level": "college",
+    "year": "3e",
+    "content": "REPRÉSENTER LA FIGURE HUMAINE\nLe portrait peut chercher la ressemblance (réalisme) ou l'expression (stylisation, déformation, abstraction).\nLes artistes utilisent le visage, le corps, la posture, le regard.\n\nAUTOPORTRAIT ET IDENTITÉ\nL'artiste se représente pour interroger son identité, ses émotions, son image publique.\nLa photographie, la peinture, la sculpture et la vidéo permettent des approches variées.\n\nCADRAGE ET COMPOSITION\nLe choix du cadrage (gros plan, plan large) et de la lumière donne un sens au portrait."
+  },
+  {
+    "title": "3e · Musiques savantes et populaires",
+    "subject": "Éducation musicale",
+    "level": "college",
+    "year": "3e",
+    "content": "MUSIQUE SAVANTE ET POPULAIRE\nMusique savante : écrite, transmise par partition (classique, contemporaine).\nMusique populaire : transmise oralement ou par enregistrement (traditionnelle, variété, rock, rap).\n\nRENCONTRES ET MÉTISSAGES\nLes styles se nourrissent : jazz, blues, world music, chanson française, musiques électroniques.\nLes instruments et les rythmes voyagent et se mélangent.\n\nÉCOUTE\nComparer les timbres, les formes, les rythmes et les contextes sociaux."
+  },
+  {
+    "title": "3e · La chanson engagée",
+    "subject": "Éducation musicale",
+    "level": "college",
+    "year": "3e",
+    "content": "UNE CHANSON ENGAGÉE\nLe texte défend une cause : paix, liberté, égalité, écologie, droits sociaux.\nElle s'adresse à un public large et utilise la musique pour renforcer le message.\n\nMOYENS D'EXPRESSION\nRefrain mémorisable, répétitions, apostrophes, images fortes, rythme entraînant ou solennel.\nLe contexte historique et l'interprétation influencent le sens.\n\nEXEMPLES\nChansons de la Résistance, chansons pacifistes, chansons pour les droits civiques, chansons écologistes."
+  },
+  {
+    "title": "3e · Musique, médias et publicité",
+    "subject": "Éducation musicale",
+    "level": "college",
+    "year": "3e",
+    "content": "LA MUSIQUE DANS LES MÉDIAS\nGénérique, jingle, bande-son de film, publicité, jeu vidéo.\nLa musique attire l'attention, crée une ambiance et transmet une émotion.\n\nPUBLICITÉ\nLa musique rend un message mémorable et associe un produit à une émotion ou à un univers.\nElle peut influencer le comportement d'achat.\n\nANALYSE\nRepérer le style, le tempo, l'instrumentation et le rapport entre le son et l'image."
+  },
+  {
+    "title": "3e · Création, improvisation et interprétation",
+    "subject": "Éducation musicale",
+    "level": "college",
+    "year": "3e",
+    "content": "INTERPRÉTER\nJouer ou chanter une œuvre en respectant le texte musical et en apportant sa propre expression.\nRespecter le tempo, le rythme, les nuances et le caractère de l'œuvre.\n\nIMPROVISER\nCréer de la musique sur le moment à partir de règles ou d'un thème.\nUtiliser des gammes, des riffs, des réponses musicales entre musiciens.\n\nCRÉER\nComposer, arranger, enregistrer, mixer. Les outils numériques élargissent les possibilités de création."
+  },
+  {
+    "title": "3e · Demi-fond et gestion de l'effort",
+    "subject": "EPS",
+    "level": "college",
+    "year": "3e",
+    "content": "COURIR EN DEMI-FOND\nCourir une distance donnée au temps ou une durée donnée à allure régulière.\nObjectif : gérer son effort, adapter sa vitesse et respirer correctement.\n\nREPÈRES D'ENTRAÎNEMENT\nAllure (temps par 100 m ou par km), fréquence cardiaque, sensations.\nAlterner courses rapides et récupération active.\nL'échauffement et le retour au calme sont indispensables.\n\nPROGRESSION\nAugmenter progressivement la durée et l'intensité ; noter ses performances pour progresser."
+  },
+  {
+    "title": "3e · Sports collectifs et arbitrage",
+    "subject": "EPS",
+    "level": "college",
+    "year": "3e",
+    "content": "RÈGLES ET ARBITRAGE\nChaque sport a ses règles (fautes, sorties, contacts interdits).\nL'arbitre fait respecter les règles et prend des décisions ; les joueurs doivent les accepter.\n\nJOUER COLLECTIVEMENT\nSe répartir les rôles, occuper le terrain, passer, créer des décalages, défendre ensemble.\nLa communication et la prise d'information sont essentielles.\n\nFAIR-PLAY ET GESTION DES ÉMOTIONS\nMaîtriser ses émotions, respecter l'adversaire et l'arbitre, accepter la victoire comme la défaite."
+  },
+  {
+    "title": "3e · Santé, effort et épreuves du brevet",
+    "subject": "EPS",
+    "level": "college",
+    "year": "3e",
+    "content": "SE PRÉPARER À L'EFFORT\nÉchauffement progressif, hydratation, alimentation équilibrée, sommeil suffisant.\nAdapter l'effort à ses capacités et respecter la récupération.\n\nÉPREUVES DU BREVET\nÉpreuves d'EPS évaluées en contrôle continu et/ou épreuve ponctuelle selon l'établissement (endurance, activités sportives...).\nDes épreuves adaptées existent pour les élèves à besoins particuliers.\n\nSANTÉ ET BIEN-ÊTRE\nL'activité physique régulière améliore la condition physique, la concentration et le bien-être.\nÉviter le surmenage et respecter les signaux d'alerte du corps."
   }
 ]
