@@ -1734,5 +1734,390 @@ const PRELOADED_SHEETS = [
     "level": "college",
     "year": "3e",
     "content": "SE PRÉPARER À L'EFFORT\nÉchauffement progressif, hydratation, alimentation équilibrée, sommeil suffisant.\nAdapter l'effort à ses capacités et respecter la récupération.\n\nÉPREUVES DU BREVET\nÉpreuves d'EPS évaluées en contrôle continu et/ou épreuve ponctuelle selon l'établissement (endurance, activités sportives...).\nDes épreuves adaptées existent pour les élèves à besoins particuliers.\n\nSANTÉ ET BIEN-ÊTRE\nL'activité physique régulière améliore la condition physique, la concentration et le bien-être.\nÉviter le surmenage et respecter les signaux d'alerte du corps."
+  },
+  {
+    "title": "2nde · Le roman et la nouvelle au XIXe siècle",
+    "subject": "Français",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "RÉALISME ET NATURALISME\nLe réalisme (milieu XIXe) cherche à représenter le réel avec précision : milieux sociaux, descriptions, personnages ordinaires.\nLe naturalisme (Zola) accentue le réalisme en montrant l'influence du milieu et de l'hérédité.\n\nPROCÉDÉS\nNarrateur omniscient ou interne, focalisation, descriptions détaillées, portraits, discours indirect libre.\nLe roman construit un monde vraisemblable et critique parfois la société.\n\nAUTEURS\nBalzac (La Comédie humaine), Flaubert (Madame Bovary), Maupassant (nouvelles réalistes), Zola (Germinal, L'Assommoir)."
+  },
+  {
+    "title": "2nde · La poésie moderne du XIXe au XXIe siècle",
+    "subject": "Français",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "LA MODERNITÉ POÉTIQUE\nBaudelaire (Les Fleurs du mal) invente une poésie du quotidien et de la ville.\nRimbaud et Verlaine renouvellent la langue par les images et la musicalité.\nApollinaire libère le vers (calligrammes, vers libre) ; les surréalistes explorent l'inconscient et l'image.\n\nFORMES ET PROCÉDÉS\nVers libre, poème en prose, calligramme, associations d'images, jeux sonores, rythme.\nLa poésie peut être lyrique, engagée, descriptive ou expérimentale."
+  },
+  {
+    "title": "2nde · Le théâtre du XVIIe au XXIe siècle",
+    "subject": "Français",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "TRAGÉDIE ET COMÉDIE\nTragédie classique : fatalité, personnages nobles, registre soutenu, règles (unité, vraisemblance, bienséance).\nComédie : ridicules, satire sociale, dénouement heureux ou moral.\n\nRENOUVELLEMENT\nAu XIXe et XXe siècle, les règles éclatent : drame romantique (Hugo), théâtre de l'absurde (Beckett, Ionesco), mise en scène moderne.\nLe texte théâtral devient un objet de lecture autant qu'une représentation.\n\nLEXIQUE\nDidascalies, réplique, tirade, monologue, aparté, stichomythie, quiproquo."
+  },
+  {
+    "title": "2nde · La littérature d'idées",
+    "subject": "Français",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "FORMES DE L'ARGUMENTATION\nFable, conte philosophique, essai, lettre, pamphlet, dialogue philosophique.\nElles visent à convaincre, persuader ou dénoncer.\n\nPROCÉDÉS\nArguments, exemples, connecteurs logiques, ironie, apologue, satyre.\nLe conte philosophique (Voltaire, Candide) utilise la fiction pour critiquer la société.\n\nAUTEURS\nMontaigne (Essais), La Fontaine (Fables), Voltaire (Candide), Rousseau, Diderot."
+  },
+  {
+    "title": "2nde · Autobiographie et écriture de soi",
+    "subject": "Français",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "L'ÉCRITURE DE SOI\nAutobiographie, mémoires, journal intime, autoportrait.\nLe pacte autobiographique repose sur l'identité entre auteur, narrateur et personnage.\n\nENJEUX\nSe connaître, se justifier, transmettre une expérience, laisser une trace.\nLe récit mêle souvenirs, commentaires et réflexion.\n\nAUTEURS\nRousseau (Les Confessions), Chateaubriand (Mémoires d'outre-tombe), Annie Ernaux, Romain Gary."
+  },
+  {
+    "title": "2nde · La phrase complexe et les subordonnées",
+    "subject": "Français",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "PHRASE SIMPLE ET COMPLEXE\nPhrase simple : un seul verbe conjugué.\nPhrase complexe : plusieurs propositions, juxtaposées, coordonnées ou subordonnées.\n\nSUBORDONNÉES\nRelative : introduite par un pronom relatif (qui, que, dont, où...), complète un nom.\nComplétive : introduite par « que », complète un verbe.\nCirconstancielle : exprime le temps, la cause, la conséquence, le but, l'hypothèse, la concession.\n\nCONCORDANCE DES TEMPS\nDans une subordonnée au subjonctif, le choix du temps dépend du verbe principal et du rapport temporel."
+  },
+  {
+    "title": "2nde · Ensembles de nombres et intervalles",
+    "subject": "Mathématiques",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "ENSEMBLES DE NOMBRES\nℕ : entiers naturels ; ℤ : entiers relatifs ; ℚ : rationnels ; ℝ : réels.\nChaque ensemble est inclus dans le suivant.\n\nINTERVALLES\n[ a ; b ] : bornes incluses ; ] a ; b [ : bornes exclues.\n[ a ; +∞[ etc. Représentation sur une droite graduée.\nIntersection et réunion d'intervalles.\n\nVALEUR ABSOLUE ET DISTANCE\nLa distance entre deux réels a et b est |a − b|.\n|x − a| ≤ r signifie que x est dans l'intervalle [a − r ; a + r]."
+  },
+  {
+    "title": "2nde · Calcul littéral, équations et inéquations",
+    "subject": "Mathématiques",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "IDENTITÉS REMARQUABLES\n(a + b)² = a² + 2ab + b² ; (a − b)² = a² − 2ab + b² ; (a + b)(a − b) = a² − b².\n\nÉQUATIONS\nRésoudre une équation produit : A × B = 0 ⇔ A = 0 ou B = 0.\nÉquation du premier degré : ax + b = 0.\n\nINÉQUATIONS ET TABLEAUX DE SIGNES\nÉtudier le signe d'un produit ou d'un quotient avec un tableau de signes.\nLe sens de l'inégalité change si l'on multiplie ou divise par un nombre négatif."
+  },
+  {
+    "title": "2nde · Fonctions : généralités et variations",
+    "subject": "Mathématiques",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "DÉFINITIONS\nUne fonction f associe à chaque réel x de son domaine un unique réel f(x).\nImage de x par f : f(x). Antécédent de y : x tel que f(x) = y.\n\nREPRÉSENTATION\nCourbe dans un repère : points de coordonnées (x ; f(x)).\nTableau de valeurs.\n\nVARIATIONS ET EXTREMUMS\nFonction croissante : f(x) augmente quand x augmente.\nFonction décroissante : f(x) diminue quand x augmente.\nUn maximum/minimum est la plus grande/plus petite valeur sur un intervalle."
+  },
+  {
+    "title": "2nde · Fonctions affines et équations de droites",
+    "subject": "Mathématiques",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "FONCTION AFFINE\nf(x) = ax + b ; a est le coefficient directeur, b l'ordonnée à l'origine.\nSi a > 0, f est croissante ; si a < 0, décroissante ; si a = 0, constante.\n\nÉQUATION D'UNE DROITE\nToute droite non verticale a une équation y = ax + b.\nPour deux points A(xA ; yA) et B(xB ; yB), a = (yB − yA)/(xB − xA).\nPoints alignés : les coefficients directeurs sont égaux."
+  },
+  {
+    "title": "2nde · Statistiques et probabilités",
+    "subject": "Mathématiques",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "STATISTIQUES\nMoyenne, médiane, étendue, quartiles Q1 et Q3, écart interquartile.\nPlus l'écart interquartile est grand, plus la série est dispersée.\n\nPROBABILITÉS\nProbabilité d'un événement, événement contraire, réunion d'événements.\nP(A ∪ B) = P(A) + P(B) − P(A ∩ B).\nArbre pondéré : on multiplie les probabilités le long d'un chemin et on additionne les chemins."
+  },
+  {
+    "title": "2nde · Vecteurs et géométrie repérée",
+    "subject": "Mathématiques",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "REPÈRE DU PLAN\nUn point est repéré par ses coordonnées (x ; y).\nDistance AB = √((xB − xA)² + (yB − yA)²).\nMilieu I de [AB] : ((xA + xB)/2 ; (yA + yB)/2).\n\nVECTEURS\nVecteur AB = (xB − xA ; yB − yA).\nNorme ||AB|| = distance AB.\nVecteurs égaux : même direction, même sens, même norme.\nColinéarité : vecteurs u(x ; y) et v(x' ; y') colinéaires si xy' − yx' = 0."
+  },
+  {
+    "title": "2nde · Le monde méditerranéen antique",
+    "subject": "Histoire-Géographie",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "GRÈCE ET ROME\nLa Méditerranée antique est un carrefour d'échanges commerciaux, culturels et religieux.\nAthènes au Ve siècle av. J.-C. : démocratie directe, philosophie, arts, rayonnement culturel.\nRome : République puis Empire, conquêtes, droit romain, romanisation des territoires conquis.\n\nHÉRITAGES\nLa démocratie, le droit, l'urbanisme, la langue latine, le christianisme.\nLe monde méditerranéen antique est un creuset de cultures (grecque, romaine, orientale)."
+  },
+  {
+    "title": "2nde · Méditerranée médiévale : échanges et conflits",
+    "subject": "Histoire-Géographie",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "UN ESPACE DE CONTACTS\nEntre le VIIIe et le XVe siècle, la Méditerranée est divisée entre l'Occident chrétien, l'Empire byzantin et le monde musulman.\nÉchanges commerciaux (soie, épices, or), culturels et scientifiques.\n\nCONFLITS ET COEXISTENCE\nCroisades (XIe-XIIIe siècles), Reconquista en Espagne, piraterie.\nCités marchandes (Venise, Gênes, Marseille), foires, marchands.\nLes traductions et les échanges savants entre savants arabes, byzantins et latins enrichissent les connaissances."
+  },
+  {
+    "title": "2nde · Humanisme, Renaissance et réformes",
+    "subject": "Histoire-Géographie",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "LA RENAISSANCE\nMouvement culturel et artistique des XVe-XVIe siècles (Italie puis Europe).\nRetour aux sources antiques, perspective en peinture, diffusion par l'imprimerie (Gutenberg).\nArtistes : Léonard de Vinci, Michel-Ange, Raphaël.\n\nL'HUMANISME\nPlace l'homme au centre des préoccupations ; éducation, raison, esprit critique.\nÉrasme, Rabelais, Montaigne.\n\nLES RÉFORMES RELIGIEUSES\nLuther (1517) critique l'Église catholique et fonde le protestantisme ; Calvin diffuse le calvinisme.\nLa Contre-Réforme catholique (concile de Trente) réagit."
+  },
+  {
+    "title": "2nde · L'État moderne et la monarchie absolue",
+    "subject": "Histoire-Géographie",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "L'AFFIRMATION DE L'ÉTAT\nAux XVIe-XVIIe siècles, les rois renforcent leur pouvoir : armée permanente, administration, impôts, justice.\nLa monarchie absolue atteint son apogée en France sous Louis XIV (règne personnel 1661-1715).\nVersailles devient le symbole du pouvoir royal.\n\nLIMITES ET CONTESTATIONS\nLes parlements et les nobles résistent ; les guerres de religion puis les contestations des Lumières fragilisent l'absolutisme.\nEn Angleterre, la monarchie parlementaire limite le pouvoir du roi (Bill of Rights, 1689)."
+  },
+  {
+    "title": "2nde · Les sociétés face aux risques",
+    "subject": "Histoire-Géographie",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "LES RISQUES NATURELS ET TECHNOLOGIQUES\nRisques naturels : séismes, volcans, inondations, cyclones, sécheresses.\nRisques technologiques : accidents industriels, marées noires, nucléaires.\nUn risque dépend de l'aléa et de la vulnérabilité des populations.\n\nPRÉVENTION ET GESTION\nPrévoir, informer, aménager, secourir.\nPlans de prévention, constructions adaptées, exercices d'évacuation, assurances.\nLes pays riches sont souvent mieux protégés que les pays en développement."
+  },
+  {
+    "title": "2nde · Ressources et développement durable",
+    "subject": "Histoire-Géographie",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "LES RESSOURCES\nRessources naturelles : eau, énergies fossiles, minerais, terres agricoles, forêts, poissons.\nLeur exploitation est inégale et peut épuiser les stocks.\n\nENJEUX DU DÉVELOPPEMENT DURABLE\nConcilier croissance économique, équité sociale et protection de l'environnement.\nTransition énergétique, économie circulaire, gestion de l'eau, préservation de la biodiversité.\nLes inégalités d'accès aux ressources créent des tensions."
+  },
+  {
+    "title": "2nde · Mondialisation et flux",
+    "subject": "Histoire-Géographie",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "LA MONDIALISATION\nIntensification des échanges de marchandises, de capitaux, d'informations et de personnes à l'échelle mondiale.\nActeurs : firmes transnationales, États, organisations internationales, individus.\n\nFLUX ET RÉSEAUX\nFlux maritimes (porte-conteneurs), aériens, numériques.\nLes métropoles et les hubs (ports, aéroports) concentrent les flux.\nCertains territoires restent à l'écart (périphéries, pays enclavés).\n\nTENSIONS\nInégalités, dépendances, crises sanitaires et environnementales."
+  },
+  {
+    "title": "2nde · Liberté et droit",
+    "subject": "EMC",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "LA LIBERTÉ\nLiberté individuelle et liberté collective.\nLa liberté s'exerce dans le cadre de la loi, qui protège les droits de chacun.\nLa Déclaration des droits de l'homme et du citoyen (1789) proclame les libertés fondamentales.\n\nDROIT ET JUSTICE\nLe droit organise les rapports entre les personnes et avec l'État.\nLa justice garantit le respect des droits et sanctionne les infractions.\nPrésomption d'innocence, droit à un procès équitable."
+  },
+  {
+    "title": "2nde · L'État de droit et la justice",
+    "subject": "EMC",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "L'ÉTAT DE DROIT\nLa puissance publique est soumise au droit et respecte les libertés fondamentales.\nLa loi s'applique à tous de la même manière.\n\nL'ORGANISATION DE LA JUSTICE\nJustice civile (litiges entre particuliers), justice pénale (infractions), justice administrative (conflits avec l'administration).\nTribunaux, cours d'appel, Cour de cassation, Conseil d'État.\n\nINDÉPENDANCE DE LA JUSTICE\nLes juges sont indépendants et impartiaux ; ils appliquent la loi au nom du peuple français."
+  },
+  {
+    "title": "2nde · Libertés individuelles et données personnelles",
+    "subject": "EMC",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "LIBERTÉS FONDAMENTALES\nLiberté d'expression, de conscience, de circulation, respect de la vie privée.\nLes libertés sont garanties par la Constitution et les textes internationaux.\n\nDONNÉES PERSONNELLES\nToute information permettant d'identifier une personne.\nLe RGPD protège les données des citoyens européens : droit d'accès, de rectification, d'effacement.\nEn ligne, les traces et les algorithmes peuvent influencer les comportements.\n\nPROTÉGER SA VIE NUMÉRIQUE\nParamétrer ses comptes, limiter les données partagées, vérifier les applications et leurs autorisations."
+  },
+  {
+    "title": "2nde · Pluralisme et démocratie",
+    "subject": "EMC",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "LE PLURALISME\nPluralisme politique : plusieurs partis et opinions s'expriment.\nPluralisme des médias : plusieurs sources d'information indépendantes.\nIl permet le débat démocratique et évite la pensée unique.\n\nDÉMOCRATIE\nLe peuple est la source du pouvoir ; élections libres et régulières, séparation des pouvoirs, respect des minorités.\nLa société civile (associations, syndicats) participe au débat public.\n\nENGAGEMENT\nVoter, s'informer, débattre, manifester pacifiquement, s'engager dans une association."
+  },
+  {
+    "title": "2nde · Temps et aspects : present perfect et past perfect",
+    "subject": "Anglais",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "PRESENT PERFECT SIMPLE ET CONTINUOUS\nPresent perfect simple : have/has + participe passé (bilan, expérience, résultat présent).\nPresent perfect continuous : have/has been + verbe-ing (action commencée dans le passé et qui continue, ou qui vient de s'arrêter).\nI have been learning English for five years.\n\nPAST PERFECT\nhad + participe passé : action antérieure à une autre action passée.\nWhen I arrived, the film had already started.\n\nFOR / SINCE / AGO\nfor + durée ; since + point de départ ; ago + durée dans le passé (two days ago)."
+  },
+  {
+    "title": "2nde · Futur et modaux",
+    "subject": "Anglais",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "LES FUTURS\nwill + base verbale : prédiction, décision spontanée, promesse.\nbe going to + base verbale : intention, prédiction basée sur un indice.\nPresent continuous : arrangement futur planifié.\n\nMODAUX\ncan/could (capacité, permission, possibilité), may/might (possibilité), must (obligation, forte probabilité), should (conseil), needn't (pas nécessaire).\nModaux + base verbale sans « to » ; pas de -s à la 3e personne.\n\nEXPRIMER LA CERTITUDE\nHe must be at home (sûrement). He can't be at home (impossible). He might be at home (peut-être)."
+  },
+  {
+    "title": "2nde · Voix passive et discours indirect",
+    "subject": "Anglais",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "VOIX PASSIVE\nbe (au temps voulu) + participe passé (+ by + agent).\nThe book was written by a famous author. The results will be published tomorrow.\nEmploi : mettre en valeur l'action ou l'objet subi.\n\nDISCOURS INDIRECT (REPORTED SPEECH)\nBackshift : present simple → past simple ; present perfect/past simple → past perfect ; will → would ; can → could.\nHe said: « I am tired » → He said that he was tired.\nQuestions rapportées : ordre affirmatif (He asked where I lived)."
+  },
+  {
+    "title": "2nde · Propositions relatives et modalisation",
+    "subject": "Anglais",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "RELATIVE CLAUSES\nPronoms relatifs : who (personne), which (chose), that (personne ou chose), whose (possession), where (lieu), when (temps).\nDefining relative clause : indispensable au sens (pas de virgules).\nNon-defining relative clause : information supplémentaire (entre virgules).\nThe man who lives next door is a doctor.\n\nMODALISATION\nExprimer le degré de certitude : may, might, could, must, probably, perhaps, maybe, definitely.\nAdverbes de modalisation : perhaps, probably, certainly, obviously.\nLe choix des mots montre le point de vue du locuteur."
+  },
+  {
+    "title": "2nde · Argumenter et connecteurs avancés",
+    "subject": "Anglais",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "CONNECTEURS\nAddition : moreover, furthermore, in addition, what is more.\nOpposition : however, nevertheless, on the other hand, whereas, although, even though.\nCause : because of, due to, owing to, since, as.\nConséquence : therefore, thus, consequently, as a result.\nIllustration : for instance, such as, namely.\nConclusion : to sum up, all in all, in conclusion.\n\nEXPRESSIONS UTILES\nIt is widely believed that... / It can be argued that...\nOn the one hand... on the other hand...\nThere is no doubt that... / It is worth noting that..."
+  },
+  {
+    "title": "2nde · Société, médias et environnement",
+    "subject": "Anglais",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "VOCABULAIRE DE LA SOCIÉTÉ\nsociety, citizen, equality, inequality, poverty, wealth, discrimination, rights, duty, vote, democracy.\n\nMÉDIAS ET INFORMATION\nmedia, news, newspaper, journalist, headline, fake news, source, social media, advertising.\nTo be aware of, to check sources, to spread information.\n\nENVIRONNEMENT\nclimate change, global warming, pollution, renewable energy, waste, recycling, sustainable development, biodiversity.\nTo reduce, to recycle, to protect, to preserve.\nEx. : We must reduce our carbon footprint."
+  },
+  {
+    "title": "2nde · Biodiversité et organisation du vivant",
+    "subject": "SVT",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "LA BIODIVERSITÉ\nDiversité des espèces, des gènes et des écosystèmes.\nElle résulte de l'évolution et des interactions avec les milieux.\n\nCLASSER LE VIVANT\nClassification en groupes emboîtés selon les caractères partagés.\nArbre de parenté : relations de parenté entre espèces.\nÉchelles du vivant : cellule, organisme, population, écosystème, biosphère."
+  },
+  {
+    "title": "2nde · Écosystèmes : flux de matière et d'énergie",
+    "subject": "SVT",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "L'ÉCOSYSTÈME\nEnsemble formé par un milieu (biotope) et les êtres vivants (biocénose).\nFlux d'énergie : le soleil est la principale source d'énergie ; l'énergie traverse l'écosystème et se dissipe.\nCycles de matière : le carbone, l'azote, l'eau circulent entre les êtres vivants et le milieu.\n\nSERVICES ÉCOSYSTÉMIQUES\nApprovisionnement (nourriture, eau), régulation (climat, pollinisateurs), culturels (paysages, loisirs).\nLes activités humaines perturbent ces équilibres."
+  },
+  {
+    "title": "2nde · Corps humain : nutrition et reproduction",
+    "subject": "SVT",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "NUTRITION ET SANTÉ\nL'organisme a besoin de nutriments (glucides, lipides, protéines, vitamines, minéraux) et d'énergie.\nLe système digestif transforme les aliments en nutriments absorbés dans le sang.\nUne alimentation déséquilibrée peut entraîner des maladies (obésité, diabète, carences).\n\nREPRODUCTION HUMAINE\nPuberté, gamètes, fécondation, grossesse, accouchement.\nContraception et prévention des infections sexuellement transmissibles (IST).\nLe développement de l'embryon et du fœtus dépend de la mère (alimentation, santé, évolution)."
+  },
+  {
+    "title": "2nde · Information génétique et mutations",
+    "subject": "SVT",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "L'ADN\nMolécule en double hélice support de l'information génétique.\nUn gène est une portion d'ADN qui code pour un caractère.\nLes allèles sont les versions d'un gène.\n\nMUTATIONS\nModification de la séquence de l'ADN.\nElles peuvent être neutres, bénéfiques ou délétères ; elles sont une source de diversité génétique.\nElles peuvent être transmises à la descendance si elles touchent les cellules reproductrices.\n\nEXPRESSION DU PATRIMOINE GÉNÉTIQUE\nL'information de l'ADN est transcrite puis traduite pour produire des protéines (simplifié)."
+  },
+  {
+    "title": "2nde · La Terre et les risques naturels",
+    "subject": "SVT",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "DYNAMIQUE TERRESTRE\nLa tectonique des plaques explique séismes, volcans et formation des montagnes.\nLes aléas naturels sont localisés aux frontières de plaques et dans certaines zones climatiques.\n\nRISQUES NATURELS\nSéismes, éruptions volcaniques, tsunamis, cyclones, inondations.\nLe risque dépend de l'aléa et de la vulnérabilité des sociétés.\n\nPRÉVENTION\nSurveillance, prévision, construction parasismique, éducation, plans d'évacuation.\nLes sociétés doivent s'adapter pour limiter les catastrophes."
+  },
+  {
+    "title": "2nde · Description du mouvement",
+    "subject": "Physique-Chimie",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "RÉFÉRENTIEL\nUn mouvement est toujours décrit par rapport à un référentiel (objet de référence).\nUn même objet peut être immobile dans un référentiel et en mouvement dans un autre.\n\nVITESSE\nv = d / t. Vitesse moyenne en m/s ou km/h (1 m/s = 3,6 km/h).\nVecteur vitesse : direction, sens, valeur.\n\nMOUVEMENTS\nRectiligne uniforme : trajectoire droite et vitesse constante.\nCirculaire uniforme : trajectoire circulaire et vitesse constante.\nMouvement varié : la vitesse change."
+  },
+  {
+    "title": "2nde · Forces et principe d'inertie",
+    "subject": "Physique-Chimie",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "FORCES\nUne force est modélisée par un vecteur : point d'application, direction, sens, valeur (en newtons).\nPoids : P = m × g (g ≈ 9,8 N/kg) ; vertical vers le bas.\n\nPRINCIPE D'INERTIE (1re loi de Newton)\nSi la somme des forces est nulle, l'objet est immobile ou en mouvement rectiligne uniforme.\nRéciproquement, si l'objet est immobile ou en mouvement rectiligne uniforme, la somme des forces est nulle.\n\nACTIONS RÉCIPROQUES\nSi A exerce une force sur B, B exerce sur A une force opposée de même valeur."
+  },
+  {
+    "title": "2nde · Lumière et lentilles minces",
+    "subject": "Physique-Chimie",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "RÉFRACTION ET RÉFLEXION\nLa lumière se propage en ligne droite dans un milieu homogène.\nRéflexion sur un miroir ; réfraction lors du passage d'un milieu à un autre (changement de vitesse).\nLoi de Snell-Descartes : n₁ × sin(i₁) = n₂ × sin(i₂).\n\nLENTILLES MINCES\nLentille convergente : concentre les rayons parallèles en un foyer.\nDistance focale f' ; vergence = 1/f'.\nConstruction d'images : un objet placé avant la lentille donne une image réelle ou virtuelle.\n\nŒIL ET VISION\nL'œil fonctionne comme une lentille convergente ; défauts (myopie, hypermétropie) corrigés par des lentilles."
+  },
+  {
+    "title": "2nde · Solutions et concentration",
+    "subject": "Physique-Chimie",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "SOLUTIONS\nUne solution est un mélange homogène : soluté dissous dans un solvant.\nConcentration massique : C = m / V (g/L ou g·L⁻¹).\nEx. : 10 g de sel dans 0,5 L d'eau → C = 20 g/L.\n\nDILUTION\nLors d'une dilution, la quantité de soluté est conservée : C₁ × V₁ = C₂ × V₂.\nOn ajoute du solvant pour diminuer la concentration.\n\nCONCENTRATION ET MASSE VOLUMIQUE\nNe pas confondre concentration massique (masse de soluté / volume de solution) et masse volumique (masse / volume de la solution)."
+  },
+  {
+    "title": "2nde · Transformations chimiques et réactif limitant",
+    "subject": "Physique-Chimie",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "ÉQUATION DE RÉACTION\nRéactifs → produits ; l'équation doit être équilibrée.\nEx. : 2 H₂ + O₂ → 2 H₂O.\n\nRÉACTIF LIMITANT\nLors d'une transformation, le réactif entièrement consommé est le réactif limitant ; il détermine la quantité de produit formée.\n\nCONSERVATION\nLa masse et le nombre d'atomes de chaque élément se conservent.\nLes ions spectateurs ne participent pas à la réaction (ex. : Na⁺, Cl⁻ dans certaines réactions)."
+  },
+  {
+    "title": "2nde · La science économique et ses méthodes",
+    "subject": "SES",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "L'ÉCONOMIE\nScience qui étudie la production, la répartition et la consommation des richesses.\nLes besoins humains sont illimités alors que les ressources sont limitées : c'est la rareté.\n\nOUTILS\nModélisation, hypothèses, données statistiques, indicateurs (PIB, taux de chômage, inflation).\nLes économistes construisent des théories pour comprendre et prévoir les phénomènes économiques.\n\nACTEURS\nMénages, entreprises, État, banques, reste du monde.\nL'économie est une science sociale qui étudie les choix des individus et des sociétés."
+  },
+  {
+    "title": "2nde · La production et les facteurs de production",
+    "subject": "SES",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "LA PRODUCTION\nActivité qui consiste à créer des biens et des services pour satisfaire des besoins.\nValeur ajoutée = chiffre d'affaires − consommations intermédiaires.\n\nFACTEURS DE PRODUCTION\nTravail (main-d'œuvre) et capital (machines, bâtiments, technologies).\nProductivité = production / facteur utilisé.\nL'investissement et le progrès technique augmentent la productivité.\n\nENTREPRISE\nOrganisation qui produit pour vendre et réaliser un profit.\nElle prend des risques et combine les facteurs de production."
+  },
+  {
+    "title": "2nde · Les marchés et les prix",
+    "subject": "SES",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "LE MARCHÉ\nLieu (réel ou virtuel) de rencontre entre l'offre et la demande.\nMarché des biens, du travail, des capitaux.\n\nOFFRE ET DEMANDE\nL'offre est croissante avec le prix ; la demande est décroissante avec le prix.\nLe prix d'équilibre est le prix pour lequel l'offre égale la demande.\nUn excès d'offre fait baisser les prix ; un excès de demande les fait monter.\n\nCONCURRENCE ET DÉFAILLANCES\nConcurrence pure et parfaite : atomicité, homogénéité, libre entrée, transparence, mobilité.\nDéfaillances : monopoles, externalités, biens communs, asymétries d'information."
+  },
+  {
+    "title": "2nde · Monnaie et échanges",
+    "subject": "SES",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "LES FONCTIONS DE LA MONNAIE\nUnité de compte (mesure la valeur), intermédiaire des échanges (évite le troc), réserve de valeur (épargne).\n\nFORMES DE MONNAIE\nMonnaie marchandise, monnaie métallique, monnaie fiduciaire (billets), monnaie scripturale (comptes bancaires), monnaie électronique.\n\nBANQUES ET CRÉDIT\nLes banques créent de la monnaie en accordant des crédits.\nLa banque centrale régule la quantité de monnaie et les taux d'intérêt.\n\nINFLATION\nHausse générale et durable des prix. Elle réduit le pouvoir d'achat de la monnaie."
+  },
+  {
+    "title": "2nde · Sociologie, groupes et socialisation",
+    "subject": "SES",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "LA SOCIOLOGIE\nScience qui étudie les sociétés humaines et les relations sociales.\nElle analyse les groupes, les institutions et les comportements collectifs.\n\nNORMES ET VALEURS\nValeurs : principes partagés (liberté, égalité, réussite...).\nNormes : règles de comportement (règles familiales, scolaires, civiques).\nLa socialisation transmet normes et valeurs par la famille, l'école, les pairs, les médias.\n\nGROUPES SOCIAUX\nGroupe d'appartenance, groupe de référence.\nClasses sociales, catégories socioprofessionnelles, inégalités sociales."
+  },
+  {
+    "title": "2nde · Internet : réseaux et protocoles",
+    "subject": "SNT",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "INTERNET\nRéseau mondial de réseaux interconnectés.\nLes données circulent sous forme de paquets selon des protocoles.\n\nPROTOCOLES\nIP : adresse des machines et acheminement des paquets entre routeurs.\nTCP : assure le transport fiable et le réassemblage des paquets.\nHTTP/HTTPS : protocoles du Web.\nDNS : traduit les noms de domaine en adresses IP.\n\nACTEURS ET INFRASTRUCTURES\nFournisseurs d'accès, câbles sous-marins, centres de données, routeurs.\nInternet n'est pas centralisé : il repose sur une architecture distribuée."
+  },
+  {
+    "title": "2nde · Le Web : HTML, CSS et JavaScript",
+    "subject": "SNT",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "LE WEB\nService d'Internet qui relie des pages par des liens hypertextes.\nUne page web est un document HTML interprété par un navigateur.\n\nHTML, CSS, JAVASCRIPT\nHTML : structure et contenu (balises, titres, paragraphes, liens, images).\nCSS : mise en forme (couleurs, polices, mise en page).\nJavaScript : interactivité et comportements dynamiques.\n\nURL ET NAVIGATION\nUne URL identifie une ressource : protocole, nom de domaine, chemin.\nLe navigateur envoie une requête HTTP au serveur et affiche la réponse."
+  },
+  {
+    "title": "2nde · Données : collecte, stockage et traitement",
+    "subject": "SNT",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "LES DONNÉES NUMÉRIQUES\nUne donnée est une information codée (texte, image, son, nombre).\nLes données sont stockées dans des fichiers ou des bases de données.\n\nCOLLECTE ET TRAITEMENT\nLes données sont collectées par capteurs, formulaires, traceurs, applications.\nElles sont traitées par des programmes et des algorithmes (tri, recherche, statistiques).\nLes données massives (big data) nécessitent des outils puissants.\n\nREPRÉSENTATION\nTableaux, graphiques, cartes, arbres.\nLes données doivent être fiables, vérifiées et comprises pour être utiles."
+  },
+  {
+    "title": "2nde · Vie privée et cybersécurité",
+    "subject": "SNT",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "DONNÉES PERSONNELLES\nToute information permettant d'identifier une personne : nom, adresse, photo, localisation, identifiant.\nLe RGPD protège ces données : consentement, droit d'accès, de rectification, d'effacement.\n\nCYBERSÉCURITÉ\nMenaces : virus, phishing, rançongiciel, vol de comptes, désinformation.\nProtection : mots de passe robustes, double authentification, mises à jour, sauvegardes, antivirus.\n\nBONNES PRATIQUES\nNe pas communiquer ses identifiants, vérifier les liens et les expéditeurs, limiter les autorisations des applications."
+  },
+  {
+    "title": "2nde · Conjugaison : présent, futurs et conditionnel",
+    "subject": "Espagnol",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "PRÉSENT DE L'INDICATIF\nVerbes en -ar : -o, -as, -a, -amos, -áis, -an.\nVerbes en -er : -o, -es, -e, -emos, -éis, -en.\nVerbes en -ir : -o, -es, -e, -imos, -ís, -en.\nIrréguliers fréquents : ser, estar, ir, tener, hacer, poder, querer.\n\nFUTUR SIMPLE\nInfinitif + terminaisons : -é, -ás, -á, -emos, -éis, -án.\nIrréguliers : tener → tendré, hacer → haré, poder → podré, decir → diré.\n\nCONDITIONNEL\nInfinitif + terminaisons de l'imparfait : -ía, -ías, -ía, -íamos, -íais, -ían."
+  },
+  {
+    "title": "2nde · Subjonctif présent",
+    "subject": "Espagnol",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "FORMATION\nRadical de la 1re personne du singulier au présent + terminaisons inversées :\nverbes en -ar : e, es, e, emos, éis, en.\nverbes en -er/-ir : a, as, a, amos, áis, an.\nEx. : hablar → que yo hable ; comer → que yo coma.\n\nEMPLOIS\nVolonté, souhait, émotion, doute, obligation : quiero que vengas (je veux que tu viennes).\nAprès « es necesario que », « ojalá » (pourvu que), « aunque » (bien que).\nIrréguliers : ser → sea, estar → esté, ir → vaya, tener → tenga, hacer → haga."
+  },
+  {
+    "title": "2nde · Passé simple et imparfait",
+    "subject": "Espagnol",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "PASSÉ SIMPLE (PRETÉRITO)\nVerbes en -ar : -é, -aste, -ó, -amos, -asteis, -aron.\nVerbes en -er/-ir : -í, -iste, -ió, -imos, -isteis, -ieron.\nIrréguliers : ser/ir → fui, fuiste, fue... ; tener → tuve ; hacer → hice ; decir → dije.\n\nIMPARFAIT\nVerbes en -ar : -aba, -abas, -aba, -ábamos, -abais, -aban.\nVerbes en -er/-ir : -ía, -ías, -ía, -íamos, -íais, -ían.\nIrréguliers : ser → era, ver → veía, ir → iba.\n\nEMPLOI\nPassé simple : actions ponctuelles et achevées.\nImparfait : descriptions, habitudes, arrière-plan du récit."
+  },
+  {
+    "title": "2nde · Vocabulaire : société, voyages et médias",
+    "subject": "Espagnol",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "VOYAGES\nel viaje, el avión, el tren, el billete, el hotel, la playa, la montaña, el paisaje, el equipaje.\n¿Dónde está...? / ¿Cómo se va a...?\n\nSOCIÉTÉ\nla sociedad, el ciudadano, los derechos, la igualdad, la pobreza, la educación, el trabajo, la familia.\nLa contaminación, el medio ambiente, el desarrollo sostenible.\n\nMÉDIAS\nlas noticias, el periódico, la televisión, los medios de comunicación, las redes sociales.\nExpresar una opinión : creo que..., en mi opinión..., estoy de acuerdo....\n\nCONNECTEURS\nporque, aunque, sin embargo, además, por lo tanto, primero, luego, finalmente."
+  },
+  {
+    "title": "2nde · Endurance et planification de l'entraînement",
+    "subject": "EPS",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "S'ENTRAÎNER RÉGULIÈREMENT\nAlterner efforts et récupération ; respecter les principes de progression (augmenter progressivement la durée/intensité).\nÉchauffement, corps de séance, retour au calme.\n\nINDICATEURS D'EFFORT\nFréquence cardiaque, allure, ressenti (échelle de Borg simplifiée).\nCalculer sa fréquence cardiaque maximale approximative : 220 − âge.\n\nSANTÉ ET RÉGULARITÉ\nL'activité physique régulière améliore l'endurance et la santé.\nÉviter le surentraînement, s'hydrater, dormir suffisamment."
+  },
+  {
+    "title": "2nde · Sports collectifs : projet de jeu et arbitrage",
+    "subject": "EPS",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "PROJET DE JEU\nDéfinir ensemble une organisation collective : attaque, défense, transitions.\nChaque joueur a un rôle et des responsabilités.\nObserver, s'adapter, coopérer.\n\nARBITRAGE\nConnaître les règles et les appliquer, gérer les conflits, prendre des décisions rapides.\nRespecter l'arbitre et les décisions prises.\n\nESPRIT SPORTIF\nFair-play, maîtrise de soi, respect de l'adversaire et des partenaires.\nLa défaite permet aussi de progresser."
+  },
+  {
+    "title": "2nde · Expression corporelle et activités artistiques",
+    "subject": "EPS",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "EXPRIMER UNE IDÉE AVEC SON CORPS\nUtiliser le corps, le regard, les gestes et le rythme pour créer un message ou une émotion.\nExplorer différentes qualités de mouvement (lent, rapide, ample, sec, fluide).\n\nCRÉATION COLLECTIVE\nImproviser, composer une chorégraphie ou une performance.\nSynchronisation avec le groupe et la musique, occupation de l'espace.\n\nREGARD ET RÉCEPTION\nPrésenter sa création devant un public, donner et recevoir un avis constructif."
   }
 ]
