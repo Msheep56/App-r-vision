@@ -9,6 +9,8 @@ function flashcards () {
     deckName: '',
     deckSubject: '',
     deckSearch: '',
+    cardSearch: '',
+    subdeckSearch: '',
     subjectFilter: 'all',
     subjects: STUDY_SUBJECTS,
     subdeckName: '',
@@ -70,11 +72,27 @@ function flashcards () {
     get presetDecks () { return this.topDecks.filter(d => d.preset) },
     get filteredUserDecks () { return this.filterDecks(this.userDecks) },
     get filteredPresetDecks () { return this.filterDecks(this.presetDecks) },
+    get filteredCards () {
+      const q = this.cardSearch.trim().toLowerCase()
+      if (!q) return this.deckCards
+      return this.deckCards.filter(c => this.matchesQuery(c, q))
+    },
+    get filteredSubdecks () {
+      const q = this.subdeckSearch.trim().toLowerCase()
+      if (!q) return this.subdecks
+      return this.subdecks.filter(sub => sub.name.toLowerCase().includes(q) || this.cardsOf(sub).some(c => this.matchesQuery(c, q)))
+    },
+
+    matchesQuery (card, q) {
+      return (this.plain(card.front) + ' ' + this.plain(card.back)).toLowerCase().includes(q)
+    },
 
     filterDecks (decks) {
       const q = this.deckSearch.trim().toLowerCase()
       return decks.filter(d => {
-        if (q && !d.name.toLowerCase().includes(q)) return false
+        if (q && !d.name.toLowerCase().includes(q) &&
+          !this.subdecksOf(d).some(sub => sub.name.toLowerCase().includes(q)) &&
+          !this.cardsOf(d).some(c => this.matchesQuery(c, q))) return false
         const subject = d.subject || ''
         if (this.subjectFilter === 'all') return true
         if (this.subjectFilter === 'none') return !subject
@@ -136,6 +154,8 @@ function flashcards () {
     open (deck) {
       this.currentDeckId = deck.id
       this.subdeckName = ''
+      this.cardSearch = ''
+      this.subdeckSearch = ''
       this.reset()
       this.mode = 'deck'
     },
