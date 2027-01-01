@@ -1,6 +1,8 @@
 {
   "short_name": "Révision",
   "name": "App révision",
+  "description": "Application de révision : flashcards et fiches.",
+  "lang": "fr",
   "icons": [
     {
       "src": "icon-192x192.png",
@@ -14,6 +16,7 @@
     }
   ],
   "start_url": ".",
+  "scope": "./",
   "display": "standalone",
   "theme_color": "#000000",
   "background_color": "#000000"

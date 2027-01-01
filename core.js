@@ -2,6 +2,35 @@
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register(new URL('sw.js', document.currentScript.src))
 
+// Installation de l'application sur mobile (PWA).
+let installPrompt = null
+
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault()
+  installPrompt = event
+  document.dispatchEvent(new Event('app:installable'))
+})
+
+window.addEventListener('appinstalled', () => {
+  installPrompt = null
+  document.dispatchEvent(new Event('app:installed'))
+})
+
+window.appInstallable = () => !!installPrompt
+
+window.appDejaInstallee = () =>
+  matchMedia('(display-mode: standalone)').matches || navigator.standalone === true
+
+// Ouvre la boîte de dialogue d'installation ; renvoie false si indisponible.
+window.installerApp = async () => {
+  if (!installPrompt) return false
+  installPrompt.prompt()
+  await installPrompt.userChoice
+  installPrompt = null
+  document.dispatchEvent(new Event('app:installed'))
+  return true
+}
+
 // Data of all pages: JSON in localStorage, keys prefixed with "mbx:".
 const store = {
   prefix: 'mbx:',

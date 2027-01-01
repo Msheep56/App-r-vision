@@ -23,5 +23,5 @@
   .center { text-align: center; }
   .dim { color: var(--dim); }
   .on { background: var(--fg); color: var(--bg); }
-  [x-cloak] { display: none; }
+  [x-cloak], [hidden] { display: none !important; }
 }
