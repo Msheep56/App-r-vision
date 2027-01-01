@@ -34,6 +34,7 @@ function fiches () {
     mode: 'list', // list | edit | read
     currentId: null,
     search: '',
+    openGroups: {},
     form: { id: null, title: '', subject: '', content: '' },
     imageOpen: false,
     imageUrl: '',
@@ -105,6 +106,16 @@ function fiches () {
           if (ia !== -1 || ib !== -1) return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib)
           return a.subject.localeCompare(b.subject, 'fr')
         })
+    },
+
+    toggleGroup (section, subject) {
+      const key = section + '|' + (subject || '')
+      this.openGroups = { ...this.openGroups, [key]: !this.openGroups[key] }
+    },
+
+    isGroupOpen (section, subject) {
+      if (this.search.trim()) return true
+      return !!this.openGroups[section + '|' + (subject || '')]
     },
 
     date (ts) { return new Date(ts).toLocaleDateString(LANG === 'en' ? 'en-GB' : 'fr-FR') },

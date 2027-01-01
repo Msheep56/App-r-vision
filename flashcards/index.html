@@ -55,13 +55,27 @@
       <h2>Mes decks</h2>
       <p x-show="!filteredUserDecks.length" class="dim" x-text="userDecks.length ? t('Aucun deck ne correspond à ta recherche.') : t('Aucun deck créé pour l\'instant.')"></p>
       <template x-for="deck in filteredUserDecks" :key="deck.id">
-        <div class="flex items-center gap-3 border-b border-[var(--line)]">
-          <a href="#" class="flex-1 py-2 no-underline" x-on:click.prevent="open(deck)">
-            <span class="text-xl" x-text="deck.name"></span>
-            <span class="block dim text-sm" x-text="deckSummary(deck)"></span>
-            <span class="block dim text-xs" x-show="deck.subject" x-text="subjectLabel(deck.subject)"></span>
-          </a>
-          <button class="text-sm" x-on:click="removeDeck(deck)">Supprimer</button>
+        <div>
+          <div class="flex items-center gap-3 border-b border-[var(--line)]">
+            <button type="button" class="text-sm" x-show="subdecksOf(deck).length" x-on:click="toggleDeck(deck)" :aria-expanded="isDeckOpen(deck)" :aria-label="isDeckOpen(deck) ? t('Masquer les sous-decks') : t('Afficher les sous-decks')" x-text="isDeckOpen(deck) ? '▾' : '▸'"></button>
+            <a href="#" class="flex-1 py-2 no-underline" x-on:click.prevent="open(deck)">
+              <span class="text-xl" x-text="deck.name"></span>
+              <span class="block dim text-sm" x-text="deckSummary(deck)"></span>
+              <span class="block dim text-xs" x-show="deck.subject" x-text="subjectLabel(deck.subject)"></span>
+            </a>
+            <button class="text-sm" x-on:click="removeDeck(deck)">Supprimer</button>
+          </div>
+          <div x-show="subdecksOf(deck).length && isDeckOpen(deck)" class="pl-6">
+            <template x-for="sub in visibleSubdecks(deck)" :key="sub.id">
+              <div class="flex items-center gap-3 border-b border-[var(--line)]">
+                <a href="#" class="flex-1 py-2 no-underline" x-on:click.prevent="open(sub)">
+                  <span class="text-lg" x-text="sub.name"></span>
+                  <span class="block dim text-sm" x-text="deckSummary(sub)"></span>
+                </a>
+                <button class="text-sm" x-on:click="removeDeck(sub)">Supprimer</button>
+              </div>
+            </template>
+          </div>
         </div>
       </template>
 
@@ -69,13 +83,27 @@
         <div>
           <h2>Decks préremplis</h2>
           <template x-for="deck in filteredPresetDecks" :key="deck.id">
-            <div class="flex items-center gap-3 border-b border-[var(--line)]">
-              <a href="#" class="flex-1 py-2 no-underline" x-on:click.prevent="open(deck)">
-                <span class="text-xl" x-text="deck.name"></span>
-                <span class="block dim text-sm" x-text="deckSummary(deck)"></span>
-                <span class="block dim text-xs" x-show="deck.subject" x-text="subjectLabel(deck.subject)"></span>
-              </a>
-              <button class="text-sm" x-on:click="removeDeck(deck)">Supprimer</button>
+            <div>
+              <div class="flex items-center gap-3 border-b border-[var(--line)]">
+                <button type="button" class="text-sm" x-show="subdecksOf(deck).length" x-on:click="toggleDeck(deck)" :aria-expanded="isDeckOpen(deck)" :aria-label="isDeckOpen(deck) ? t('Masquer les sous-decks') : t('Afficher les sous-decks')" x-text="isDeckOpen(deck) ? '▾' : '▸'"></button>
+                <a href="#" class="flex-1 py-2 no-underline" x-on:click.prevent="open(deck)">
+                  <span class="text-xl" x-text="deck.name"></span>
+                  <span class="block dim text-sm" x-text="deckSummary(deck)"></span>
+                  <span class="block dim text-xs" x-show="deck.subject" x-text="subjectLabel(deck.subject)"></span>
+                </a>
+                <button class="text-sm" x-on:click="removeDeck(deck)">Supprimer</button>
+              </div>
+              <div x-show="subdecksOf(deck).length && isDeckOpen(deck)" class="pl-6">
+                <template x-for="sub in visibleSubdecks(deck)" :key="sub.id">
+                  <div class="flex items-center gap-3 border-b border-[var(--line)]">
+                    <a href="#" class="flex-1 py-2 no-underline" x-on:click.prevent="open(sub)">
+                      <span class="text-lg" x-text="sub.name"></span>
+                      <span class="block dim text-sm" x-text="deckSummary(sub)"></span>
+                    </a>
+                    <button class="text-sm" x-on:click="removeDeck(sub)">Supprimer</button>
+                  </div>
+                </template>
+              </div>
             </div>
           </template>
         </div>

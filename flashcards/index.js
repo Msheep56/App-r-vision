@@ -12,6 +12,7 @@ function flashcards () {
     cardSearch: '',
     subdeckSearch: '',
     subjectFilter: 'all',
+    openDecks: {},
     subjects: STUDY_SUBJECTS,
     subdeckName: '',
     currentDeckId: null,
@@ -81,6 +82,23 @@ function flashcards () {
       const q = this.subdeckSearch.trim().toLowerCase()
       if (!q) return this.subdecks
       return this.subdecks.filter(sub => sub.name.toLowerCase().includes(q) || this.cardsOf(sub).some(c => this.matchesQuery(c, q)))
+    },
+
+    toggleDeck (deck) {
+      this.openDecks = { ...this.openDecks, [deck.id]: !this.openDecks[deck.id] }
+    },
+
+    isDeckOpen (deck) {
+      return !!this.openDecks[deck.id]
+    },
+
+    visibleSubdecks (deck) {
+      const subs = this.subdecksOf(deck)
+      if (!subs.length) return []
+      const q = this.deckSearch.trim().toLowerCase()
+      if (!q || deck.name.toLowerCase().includes(q)) return subs
+      const filtered = subs.filter(sub => sub.name.toLowerCase().includes(q) || this.cardsOf(sub).some(c => this.matchesQuery(c, q)))
+      return filtered.length ? filtered : subs
     },
 
     matchesQuery (card, q) {

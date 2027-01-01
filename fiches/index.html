@@ -37,18 +37,23 @@
           <h2>Mes fiches</h2>
           <template x-for="group in userGroups" :key="group.subject || 'none'">
             <div>
-              <h3 class="text-sm uppercase tracking-wider dim mt-4 mb-1" x-text="group.subject ? subjectLabel(group.subject) : t('Sans matière')"></h3>
-              <template x-for="sheet in group.sheets" :key="sheet.id">
-            <div class="flex items-center gap-3 border-b border-[var(--line)]">
-              <a href="#" class="flex-1 py-3 min-w-0 no-underline" x-on:click.prevent="open(sheet)">
-                <span class="text-xl block truncate" x-text="sheet.title"></span>
-                <span class="block dim text-sm" x-text="(sheet.subject ? subjectLabel(sheet.subject) + ' · ' : '') + date(sheet.updated)"></span>
-                <span class="block dim text-sm truncate" x-text="excerpt(sheet)"></span>
-              </a>
-              <button class="text-sm" x-on:click="edit(sheet)">Modifier</button>
-              <button class="text-sm" x-on:click="remove(sheet)">Supprimer</button>
-            </div>
-              </template>
+              <button type="button" class="group-toggle" x-on:click="toggleGroup('user', group.subject)" :aria-expanded="isGroupOpen('user', group.subject)">
+                <span class="group-heading" x-text="group.subject ? subjectLabel(group.subject) : t('Sans matière')"></span>
+                <span class="group-arrow" x-text="isGroupOpen('user', group.subject) ? '▾' : '▸'"></span>
+              </button>
+              <div x-show="isGroupOpen('user', group.subject)">
+                <template x-for="sheet in group.sheets" :key="sheet.id">
+                  <div class="flex items-center gap-3 border-b border-[var(--line)]">
+                    <a href="#" class="flex-1 py-3 min-w-0 no-underline" x-on:click.prevent="open(sheet)">
+                      <span class="text-xl block truncate" x-text="sheet.title"></span>
+                      <span class="block dim text-sm" x-text="(sheet.subject ? subjectLabel(sheet.subject) + ' · ' : '') + date(sheet.updated)"></span>
+                      <span class="block dim text-sm truncate" x-text="excerpt(sheet)"></span>
+                    </a>
+                    <button class="text-sm" x-on:click="edit(sheet)">Modifier</button>
+                    <button class="text-sm" x-on:click="remove(sheet)">Supprimer</button>
+                  </div>
+                </template>
+              </div>
             </div>
           </template>
         </div>
@@ -59,18 +64,23 @@
           <h2>Fiches préremplies</h2>
           <template x-for="group in presetGroups" :key="group.subject || 'none'">
             <div>
-              <h3 class="text-sm uppercase tracking-wider dim mt-4 mb-1" x-text="group.subject ? subjectLabel(group.subject) : t('Sans matière')"></h3>
-              <template x-for="sheet in group.sheets" :key="sheet.id">
-            <div class="flex items-center gap-3 border-b border-[var(--line)]">
-              <a href="#" class="flex-1 py-3 min-w-0 no-underline" x-on:click.prevent="open(sheet)">
-                <span class="text-xl block truncate" x-text="sheet.title"></span>
-                <span class="block dim text-sm" x-text="(sheet.subject ? subjectLabel(sheet.subject) + ' · ' : '') + date(sheet.updated)"></span>
-                <span class="block dim text-sm truncate" x-text="excerpt(sheet)"></span>
-              </a>
-              <button class="text-sm" x-on:click="edit(sheet)">Modifier</button>
-              <button class="text-sm" x-on:click="remove(sheet)">Supprimer</button>
-            </div>
-              </template>
+              <button type="button" class="group-toggle" x-on:click="toggleGroup('preset', group.subject)" :aria-expanded="isGroupOpen('preset', group.subject)">
+                <span class="group-heading" x-text="group.subject ? subjectLabel(group.subject) : t('Sans matière')"></span>
+                <span class="group-arrow" x-text="isGroupOpen('preset', group.subject) ? '▾' : '▸'"></span>
+              </button>
+              <div x-show="isGroupOpen('preset', group.subject)">
+                <template x-for="sheet in group.sheets" :key="sheet.id">
+                  <div class="flex items-center gap-3 border-b border-[var(--line)]">
+                    <a href="#" class="flex-1 py-3 min-w-0 no-underline" x-on:click.prevent="open(sheet)">
+                      <span class="text-xl block truncate" x-text="sheet.title"></span>
+                      <span class="block dim text-sm" x-text="(sheet.subject ? subjectLabel(sheet.subject) + ' · ' : '') + date(sheet.updated)"></span>
+                      <span class="block dim text-sm truncate" x-text="excerpt(sheet)"></span>
+                    </a>
+                    <button class="text-sm" x-on:click="edit(sheet)">Modifier</button>
+                    <button class="text-sm" x-on:click="remove(sheet)">Supprimer</button>
+                  </div>
+                </template>
+              </div>
             </div>
           </template>
         </div>
