@@ -1,5 +1,5 @@
 self.__SW_CONFIG__ = {
-  cache: 'majormind-payant-v52',
+  cache: 'majormind-payant-v53',
   prefix: 'majormind-payant-',
   precache: [
     './',
@@ -13,6 +13,8 @@ self.__SW_CONFIG__ = {
     './icon-pro-512x512.png',
     './logo.png',
     './core.css',
+    '../shared/css/tailwind.css',
+    '../shared/vendor/alpine.min.js',
   '../shared/js/core.js',
     '../shared/js/quiz.js',
     '../shared/js/flashcards.js',
@@ -38,8 +40,6 @@ self.__SW_CONFIG__ = {
     './feedback/',
     './flashcards/decks.js',
     './fiches/preloaded.js',
-    'https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4',
-    'https://unpkg.com/alpinejs'
   ]
 }
 importScripts('../shared/sw-core.js')

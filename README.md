@@ -14,6 +14,16 @@ npm start
 
 Puis ouvrir http://localhost:3000 dans Firefox.
 
+## Générer les styles et les fichiers locaux
+
+Après avoir installé les dépendances avec `npm install`, exécuter :
+
+```sh
+npm run build
+```
+
+Cette commande compile Tailwind dans `shared/css/tailwind.css` et copie Alpine.js dans `shared/vendor/alpine.min.js`. Les fichiers générés sont utilisés directement par les pages et le service worker.
+
 Sans Node.js, ouvrir directement `index.html` dans Firefox :
 
 ```sh

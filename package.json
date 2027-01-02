@@ -6,9 +6,17 @@
   "type": "module",
   "scripts": {
     "start": "node src/server.js",
+    "build:css": "tailwindcss -i shared/css/tailwind.input.css -o shared/css/tailwind.css --minify",
+    "build:vendor": "node scripts/copy-vendor.js",
+    "build": "npm run build:css && npm run build:vendor",
     "test": "node --test"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "alpinejs": "^3.17.6",
+    "tailwindcss": "^4.3.5"
   }
 }
