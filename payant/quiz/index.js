@@ -104,7 +104,7 @@ function quiz () {
 
     get cardItems () {
       const data = store.get('flashcards', { decks: [], cards: [] })
-      return (data.cards || []).filter(card => (!card.level || card.level === LEVEL || card.level === 'both') && (!card.year || card.year === YEAR)).map(card => ({
+      return (data.cards || []).filter(card => matchesFilter(card.level, card.year, null)).map(card => ({
         kind: 'card',
         groupKey: 'deck-' + card.deckId,
         question: quizPlain(card.front),
@@ -114,7 +114,7 @@ function quiz () {
 
     get sheetItems () {
       const data = store.get('fiches', { sheets: [] })
-      return (data.sheets || []).filter(sheet => !sheet.preset || ((sheet.level || 'college') === LEVEL && (!sheet.year || sheet.year === YEAR))).map(sheet => {
+      return (data.sheets || []).filter(sheet => !sheet.preset || matchesFilter(sheet.level, sheet.year)).map(sheet => {
         const content = quizPlain(sheet.content)
         return {
           kind: 'sheet',

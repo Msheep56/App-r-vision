@@ -19,40 +19,47 @@
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://unpkg.com/alpinejs" defer></script>
 </head>
-<body x-data="fiches()">
+<body class="theme-fiches" x-data="fiches()">
   <main>
     <!-- Liste des fiches -->
     <div x-show="mode === 'list'">
-      <h1 class="center">Fiches de révision</h1>
-      <p><a href="../" class="no-underline text-xl">← StudyMaster Pro</a></p>
-      <div class="level-switch" data-level-switch></div>
+      <div class="entete-page">
+        <a href="../" class="lien-retour">← StudyMaster Pro</a>
+        <h1>Fiches de révision</h1>
+        <p class="introduction">Les fiches de révision sont de petites leçons bien rangées. Lis-les pour comprendre, puis cache-les pour réciter !</p>
+      </div>
       <div class="year-switch" data-year-switch></div>
 
-      <input type="search" placeholder="Rechercher" aria-label="Rechercher" enterkeyhint="search" x-model="search">
-      <button class="w-full mt-3" x-on:click="create()">Nouvelle fiche</button>
+      <div class="panneau panneau-doux">
+        <input type="search" placeholder="Rechercher une fiche" aria-label="Rechercher une fiche" enterkeyhint="search" x-model="search">
+        <button class="w-full mt-3 btn-principal" x-on:click="create()">Créer une fiche</button>
+      </div>
 
-      <p x-show="!sheets.length && !search" class="dim mt-6">Aucune fiche pour l'instant.</p>
+      <p x-show="!sheets.length && !search" class="dim mt-6">Aucune fiche pour l'instant. Clique sur « Créer une fiche » pour commencer.</p>
       <p x-show="!sheets.length && search" class="dim mt-6">Aucune fiche ne correspond à ta recherche.</p>
 
       <template x-if="userSheets.length">
         <div>
           <h2>Mes fiches</h2>
+          <p class="aide">Les fiches que tu as écrites.</p>
           <template x-for="group in userGroups" :key="group.subject || 'none'">
             <div>
               <button type="button" class="group-toggle" x-on:click="toggleGroup('user', group.subject)" :aria-expanded="isGroupOpen('user', group.subject)">
                 <span class="group-heading" x-text="group.subject ? subjectLabel(group.subject) : t('Sans matière')"></span>
                 <span class="group-arrow" x-text="isGroupOpen('user', group.subject) ? '▾' : '▸'"></span>
               </button>
-              <div x-show="isGroupOpen('user', group.subject)">
+              <div x-show="isGroupOpen('user', group.subject)" class="liste">
                 <template x-for="sheet in group.sheets" :key="sheet.id">
-                  <div class="flex items-center gap-3 border-b border-[var(--line)]">
-                    <a href="#" class="flex-1 py-3 min-w-0 no-underline" x-on:click.prevent="open(sheet)">
-                      <span class="text-xl block truncate" x-text="sheet.title"></span>
-                      <span class="block dim text-sm" x-text="(sheet.subject ? subjectLabel(sheet.subject) + ' · ' : '') + date(sheet.updated)"></span>
-                      <span class="block dim text-sm truncate" x-text="excerpt(sheet)"></span>
+                  <div class="carte-liste">
+                    <a href="#" class="carte-liste-lien" x-on:click.prevent="open(sheet)">
+                      <span class="carte-liste-titre" x-text="sheet.title"></span>
+                      <span class="carte-liste-sous" x-text="(sheet.subject ? subjectLabel(sheet.subject) + ' · ' : '') + date(sheet.updated)"></span>
+                      <span class="carte-liste-sous" x-text="excerpt(sheet)"></span>
                     </a>
-                    <button class="text-sm" x-on:click="edit(sheet)">Modifier</button>
-                    <button class="text-sm" x-on:click="remove(sheet)">Supprimer</button>
+                    <div class="carte-liste-actions">
+                      <button class="btn-secondaire" x-on:click="edit(sheet)">Modifier</button>
+                      <button class="btn-secondaire btn-danger" x-on:click="remove(sheet)">Supprimer</button>
+                    </div>
                   </div>
                 </template>
               </div>
@@ -64,25 +71,28 @@
       <template x-if="presetSheets.length">
         <div>
           <h2>Fiches préremplies</h2>
+          <p class="aide">Des fiches prêtes à lire pour réviser ton programme.</p>
           <template x-for="level in presetLevels" :key="level.key">
             <div>
-              <h3 class="text-lg mt-4 mb-1" x-text="t(level.label)"></h3>
+              <h3 class="mt-4 mb-1" x-text="t(level.label)"></h3>
               <template x-for="group in level.groups" :key="group.subject || 'none'">
                 <div>
                   <button type="button" class="group-toggle" x-on:click="toggleGroup('preset-' + level.key, group.subject)" :aria-expanded="isGroupOpen('preset-' + level.key, group.subject)">
                     <span class="group-heading" x-text="group.subject ? subjectLabel(group.subject) : t('Sans matière')"></span>
                     <span class="group-arrow" x-text="isGroupOpen('preset-' + level.key, group.subject) ? '▾' : '▸'"></span>
                   </button>
-                  <div x-show="isGroupOpen('preset-' + level.key, group.subject)">
+                  <div x-show="isGroupOpen('preset-' + level.key, group.subject)" class="liste">
                     <template x-for="sheet in group.sheets" :key="sheet.id">
-                      <div class="flex items-center gap-3 border-b border-[var(--line)]">
-                        <a href="#" class="flex-1 py-3 min-w-0 no-underline" x-on:click.prevent="open(sheet)">
-                          <span class="text-xl block truncate" x-text="sheet.title"></span>
-                          <span class="block dim text-sm" x-text="(sheet.subject ? subjectLabel(sheet.subject) + ' · ' : '') + date(sheet.updated)"></span>
-                          <span class="block dim text-sm truncate" x-text="excerpt(sheet)"></span>
+                      <div class="carte-liste">
+                        <a href="#" class="carte-liste-lien" x-on:click.prevent="open(sheet)">
+                          <span class="carte-liste-titre" x-text="sheet.title"></span>
+                          <span class="carte-liste-sous" x-text="(sheet.subject ? subjectLabel(sheet.subject) + ' · ' : '') + date(sheet.updated)"></span>
+                          <span class="carte-liste-sous" x-text="excerpt(sheet)"></span>
                         </a>
-                        <button class="text-sm" x-on:click="edit(sheet)">Modifier</button>
-                        <button class="text-sm" x-on:click="remove(sheet)">Supprimer</button>
+                        <div class="carte-liste-actions">
+                          <button class="btn-secondaire" x-on:click="edit(sheet)">Modifier</button>
+                          <button class="btn-secondaire btn-danger" x-on:click="remove(sheet)">Supprimer</button>
+                        </div>
                       </div>
                     </template>
                   </div>
@@ -96,10 +106,12 @@
 
     <!-- Création / modification -->
     <div x-show="mode === 'edit'" x-cloak>
-      <p class="mt-6"><a href="#" x-on:click.prevent="cancel()">← Retour</a></p>
-      <h1 x-text="form.id !== null ? t('Modifier la fiche') : t('Nouvelle fiche')"></h1>
-      <form x-on:submit.prevent="save()">
-        <label class="block"><span class="dim">Titre</span>
+      <p><a href="#" class="lien-retour" x-on:click.prevent="cancel()">← Retour</a></p>
+      <div class="entete-page">
+        <h1 x-text="form.id !== null ? t('Modifier la fiche') : t('Nouvelle fiche')"></h1>
+      </div>
+      <form class="panneau" x-on:submit.prevent="save()">
+        <label class="block"><span class="dim">Titre de la fiche</span>
           <input type="text" required maxlength="100" enterkeyhint="next" x-model="form.title" x-ref="title">
         </label>
         <label class="block mt-3"><span class="dim">Matière (optionnel)</span>
@@ -110,34 +122,34 @@
             </template>
           </select>
         </label>
-        <label class="block mt-3"><span class="dim">Contenu</span>
-          <textarea required rows="12" enterkeyhint="done" x-model="form.content"></textarea>
+        <label class="block mt-3"><span class="dim">Contenu de la fiche</span>
+          <textarea required rows="12" enterkeyhint="done" placeholder="Écris ici ton résumé, tes définitions, tes exemples..." x-model="form.content"></textarea>
         </label>
         <div x-show="!imageOpen" class="mt-2">
-          <button type="button" class="text-sm" x-on:click="imageOpen = true">Ajouter une image</button>
+          <button type="button" class="btn-secondaire" x-on:click="imageOpen = true">Ajouter une image</button>
         </div>
         <div x-show="imageOpen" x-cloak class="mt-2">
           <label class="block"><span class="dim">Adresse de l'image (https://...)</span>
             <input type="url" inputmode="url" placeholder="https://" enterkeyhint="done" x-model="imageUrl" x-on:keydown.enter.prevent="insertImage()">
           </label>
           <div class="flex gap-3 mt-2">
-            <button type="button" class="flex-1 text-sm disabled:opacity-40" x-on:click="insertImage()" :disabled="!/^https?:\/\/\S+$/.test(imageUrl.trim())">Insérer</button>
-            <button type="button" class="text-sm" x-on:click="imageOpen = false; imageUrl = ''">Annuler</button>
+            <button type="button" class="flex-1 btn-secondaire disabled:opacity-40" x-on:click="insertImage()" :disabled="!/^https?:\/\/\S+$/.test(imageUrl.trim())">Insérer</button>
+            <button type="button" class="btn-secondaire" x-on:click="imageOpen = false; imageUrl = ''">Annuler</button>
           </div>
         </div>
         <div class="flex gap-3 mt-4">
-          <button class="flex-1">Enregistrer</button>
-          <button type="button" x-on:click="cancel()">Annuler</button>
+          <button class="flex-1 btn-principal">Enregistrer</button>
+          <button type="button" class="btn-secondaire" x-on:click="cancel()">Annuler</button>
         </div>
       </form>
     </div>
 
     <!-- Lecture -->
     <div x-show="mode === 'read'" x-cloak>
-      <p class="mt-6"><a href="#" x-on:click.prevent="back()">← Fiches</a></p>
+      <p><a href="#" class="lien-retour" x-on:click.prevent="back()">← Fiches</a></p>
       <template x-if="current">
-        <article>
-          <p class="dim text-sm mb-0" x-show="current.subject" x-text="subjectLabel(current.subject)"></p>
+        <article class="panneau">
+          <div x-show="current.subject" class="mb-2"><span class="badge badge-accent" x-text="subjectLabel(current.subject)"></span></div>
           <h1 x-text="current.title"></h1>
           <template x-for="(block, i) in contentBlocks(current.content)" :key="i">
             <div>
@@ -145,13 +157,13 @@
                 <p class="whitespace-pre-wrap break-words text-lg" x-text="block.value"></p>
               </template>
               <template x-if="block.type === 'image'">
-                <img :src="block.src" :alt="block.alt" loading="lazy" class="block max-w-full h-auto my-4 border border-[var(--line)]">
+                <img :src="block.src" :alt="block.alt" loading="lazy" class="block max-w-full h-auto my-4 border border-[var(--line)] rounded-xl">
               </template>
             </div>
           </template>
           <div class="flex gap-3 mt-8">
-            <button class="flex-1" x-on:click="edit(current)">Modifier</button>
-            <button x-on:click="remove(current)">Supprimer</button>
+            <button class="flex-1 btn-principal" x-on:click="edit(current)">Modifier</button>
+            <button class="btn-danger" x-on:click="remove(current)">Supprimer</button>
           </div>
         </article>
       </template>

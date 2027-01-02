@@ -124,7 +124,7 @@ function flashcards () {
     get question () { return !this.current ? '' : this.reverse ? this.current.back : this.current.front },
     get answer () { return !this.current ? '' : this.reverse ? this.current.front : this.current.back },
 
-    directCards (deck) { return this.data.cards.filter(c => c.deckId === deck.id && (!c.level || c.level === LEVEL || c.level === 'both') && (!c.year || c.year === YEAR)) },
+    directCards (deck) { return this.data.cards.filter(c => c.deckId === deck.id && matchesFilter(c.level, c.year, null)) },
     subdecksOf (deck) { return this.data.decks.filter(d => d.parentId === deck.id) },
     availableSubdecks (deck) { return this.subdecksOf(deck).filter(sub => !sub.preset || this.cardsOf(sub).length > 0) },
     cardsOf (deck) {
