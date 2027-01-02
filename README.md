@@ -48,3 +48,6 @@ Ou sans `gh` : créer un dépôt vide sur GitHub, puis
 git remote add origin git@github.com:UTILISATEUR/majormind.git
 git push -u origin main
 ```
+
+
+ -Tricksho was here
