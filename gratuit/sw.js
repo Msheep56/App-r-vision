@@ -1,5 +1,5 @@
 self.__SW_CONFIG__ = {
-  cache: 'majormind-v48',
+  cache: 'majormind-v49',
   prefix: 'majormind-v',
   precache: [
     './',
