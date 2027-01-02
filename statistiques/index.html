@@ -61,6 +61,53 @@
       <p class="aide text-center mt-2 mb-0">Minutes de révision par jour</p>
     </div>
 
+    <h2>Par matière</h2>
+    <p class="aide">Temps passé, taux de réussite et cartes maîtrisées par chapitre.</p>
+    <div class="matieres-stats" x-show="statsMatieres.length">
+      <template x-for="matiere in statsMatieres" :key="matiere.id">
+        <details class="panneau matiere-stat">
+          <summary>
+            <span class="matiere-stat-nom" x-text="matiere.label"></span>
+            <span class="matiere-stat-meta" x-text="matiere.tempsTexte + ' · ' + matiere.tauxTexte + ' · ' + matiere.cartesMaitrisees + '/' + matiere.totalCartes"></span>
+          </summary>
+          <div class="stats-grille stats-grille-3">
+            <div class="stat-carte">
+              <p class="stat-valeur" x-text="matiere.tempsTexte"></p>
+              <p class="stat-label">Temps passé</p>
+            </div>
+            <div class="stat-carte">
+              <p class="stat-valeur" x-text="matiere.tauxTexte"></p>
+              <p class="stat-label" x-text="matiere.reponses ? matiere.reponsesTexte : t('Aucune réponse')"></p>
+            </div>
+            <div class="stat-carte">
+              <p class="stat-valeur" x-text="matiere.cartesMaitrisees + ' / ' + matiere.totalCartes"></p>
+              <p class="stat-label">Cartes maîtrisées</p>
+            </div>
+          </div>
+          <template x-if="matiere.chapitres.length">
+            <div>
+              <h3>Chapitres</h3>
+              <div class="matiere-stat-chapitres">
+                <template x-for="chapitre in matiere.chapitres" :key="chapitre.id">
+                  <div class="chapitre-stat">
+                    <div class="chapitre-stat-entete">
+                      <span class="chapitre-stat-nom" x-text="chapitre.nom"></span>
+                      <span class="chapitre-stat-compte" x-text="chapitre.maitrisees + ' / ' + chapitre.total"></span>
+                    </div>
+                    <div class="barre-progression" role="progressbar" :aria-valuemin="0" :aria-valuemax="chapitre.total" :aria-valuenow="chapitre.maitrisees">
+                      <div class="barre-progression-remplie" :style="'width: ' + chapitre.pourcentage + '%'"></div>
+                    </div>
+                  </div>
+                </template>
+              </div>
+            </div>
+          </template>
+          <p class="aide" x-show="!matiere.chapitres.length">Aucune carte pour cette matière.</p>
+        </details>
+      </template>
+    </div>
+    <p class="dim" x-show="!statsMatieres.length" x-text="t('Aucune statistique par matière pour l\'instant. Révise des cartes ou réponds à un quiz pour voir apparaître tes statistiques.')"></p>
+
     <h2>Badges</h2>
     <div class="badges-grille">
       <template x-for="badge in badges" :key="badge.id">
@@ -75,6 +122,8 @@
     <div class="encadre-aide">
       <p class="m-0"><strong>Cartes maîtrisées :</strong> cartes révisées avec un intervalle d'au moins 4 jours.</p>
       <p class="mb-0"><strong>Temps de révision :</strong> temps passé sur les flashcards, les fiches, le quiz, le défi et les sessions Pomodoro.</p>
+      <p class="m-0"><strong>Temps par matière :</strong> temps passé sur les flashcards, le quiz et le défi du jour.</p>
+      <p class="mb-0"><strong>Taux de réussite :</strong> bonnes réponses aux quiz et au défi du jour.</p>
     </div>
   </main>
 </body>

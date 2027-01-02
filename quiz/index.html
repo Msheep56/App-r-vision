@@ -128,6 +128,24 @@
         </div>
       </div>
 
+      <h2>Mode examen</h2>
+      <div class="panneau">
+        <div class="grid grid-cols-2 gap-2 text-sm">
+          <button type="button" :class="{ on: !examMode }" x-on:click="examMode = false; error = ''; save()">Normal</button>
+          <button type="button" :class="{ on: examMode }" x-on:click="examMode = true; error = ''; save()">Examen</button>
+        </div>
+        <p class="aide mt-2 mb-0" x-show="!examMode">Correction immédiate après chaque question.</p>
+        <p class="aide mt-2 mb-0" x-show="examMode">Questions chronométrées, sans correction immédiate, avec un bilan détaillé à la fin.</p>
+        <div x-show="examMode" class="mt-3">
+          <p class="dim text-sm mb-1" x-text="t('Durée de l\'examen')"></p>
+          <div class="grid grid-cols-5 gap-2 text-sm">
+            <template x-for="duree in [5, 10, 15, 20, 30]" :key="duree">
+              <button type="button" :class="{ on: examDuration === duree }" x-on:click="examDuration = duree; save()" x-text="duree + ' min'"></button>
+            </template>
+          </div>
+        </div>
+      </div>
+
       <button class="w-full mt-6 btn-principal" x-on:click="start()">Commencer le quiz</button>
       <p x-show="error" x-text="error" class="text-sm mt-3" role="alert"></p>
     </div>
@@ -137,7 +155,11 @@
         <div>
           <div class="flex items-center justify-between gap-3 dim text-sm mt-4">
             <span x-text="(index + 1) + ' / ' + total"></span>
-            <span x-text="scoreInfo()"></span>
+            <span x-show="!examMode" x-text="scoreInfo()"></span>
+            <span x-show="examMode" class="chrono-examen" :class="{ urgent: examUrgent }">
+              <span x-text="t('Temps restant') + ' : '"></span>
+              <strong x-text="chronoTexteExamen" aria-live="polite"></strong>
+            </span>
           </div>
 
           <p class="dim text-sm text-center mt-6 mb-1" x-show="currentQuestion.kind === 'sheet'" x-text="t('Quel est le titre de cette fiche ?')"></p>
@@ -148,21 +170,27 @@
           <div x-show="mode === 'qcm'" class="grid gap-2 mt-4 text-sm">
             <template x-for="(option, i) in currentQuestion.options" :key="i">
               <button type="button" class="w-full text-left disabled:opacity-100"
-                :class="{ on: answered && option === currentQuestion.answer, 'opacity-40': answered && option !== currentQuestion.answer }"
-                :disabled="answered" x-on:click="answerQcm(option)" x-text="option"></button>
+                :class="{ on: examMode ? examReponses[index] === option : answered && option === currentQuestion.answer, 'opacity-40': !examMode && answered && option !== currentQuestion.answer }"
+                :disabled="!examMode && answered" x-on:click="examMode ? choisirExamen(option) : answerQcm(option)" x-text="option"></button>
             </template>
           </div>
 
-          <form x-show="mode === 'typing'" x-on:submit.prevent="answerTyping()" class="mt-4">
-            <input type="text" :disabled="answered" x-model="typed" placeholder="Ta réponse" aria-label="Ta réponse" autocomplete="off" enterkeyhint="done">
-            <button type="submit" class="w-full mt-3 btn-principal" x-show="!answered">Valider</button>
+          <form x-show="mode === 'typing'" x-on:submit.prevent="examMode ? nextExam() : answerTyping()" class="mt-4">
+            <input type="text" :disabled="!examMode && answered" x-model="typed" placeholder="Ta réponse" aria-label="Ta réponse" autocomplete="off" enterkeyhint="done">
+            <button type="submit" class="w-full mt-3 btn-principal" x-show="!examMode && !answered">Valider</button>
           </form>
 
-          <template x-if="answered">
+          <button type="button" x-show="examMode" class="w-full mt-4 btn-principal" x-on:click="nextExam()" x-text="index + 1 < total ? t('Question suivante') : t('Terminer l\'examen')"></button>
+
+          <template x-if="!examMode && answered">
             <div class="panneau text-center mt-5">
               <p class="text-lg reponse-bonne" x-show="lastCorrect">Bonne réponse ✓</p>
               <p class="text-lg reponse-mauvaise" x-show="!lastCorrect">Mauvaise réponse</p>
               <p class="dim" x-show="!lastCorrect" x-text="t('Réponse attendue :') + ' ' + currentQuestion.answer"></p>
+              <div class="explication-reponse" x-show="explicationCourante()">
+                <p class="explication-titre" x-text="t('Explication')"></p>
+                <p class="explication-texte whitespace-pre-line" x-text="explicationCourante()"></p>
+              </div>
               <button class="w-full mt-4 btn-principal" x-on:click="next()" x-text="index + 1 < total ? t('Question suivante') : t('Voir le score')"></button>
             </div>
           </template>
@@ -170,7 +198,7 @@
       </template>
     </div>
 
-    <div x-show="status === 'result'" x-cloak class="panneau text-center mt-8">
+    <div x-show="status === 'result' && !examMode" x-cloak class="panneau text-center mt-8">
       <p class="text-2xl">Quiz terminé ✓</p>
       <p class="text-5xl my-4 tabular-nums" x-text="score + ' / ' + total"></p>
       <p class="dim" x-text="percentLabel()"></p>
@@ -179,6 +207,38 @@
       <p class="dim" x-show="mistakes.length" x-text="t('Erreurs à revoir :') + ' ' + mistakes.length"></p>
       <button class="w-full mt-6 btn-principal" x-on:click="restart()">Recommencer</button>
       <button class="w-full mt-3" x-show="mistakes.length" x-on:click="replayMistakes()" x-text="t('Refaire seulement les questions ratées') + ' (' + mistakes.length + ')'"></button>
+      <button class="w-full mt-3" x-on:click="backToSetup()">Retour aux réglages</button>
+    </div>
+
+    <div x-show="status === 'result' && examMode" x-cloak class="mt-8">
+      <div class="panneau text-center">
+        <p class="text-2xl">Examen terminé ✓</p>
+        <p class="text-5xl my-4 tabular-nums" x-text="score + ' / ' + total"></p>
+        <p class="dim" x-text="percentLabel()"></p>
+        <p x-text="encouragementQuiz(score, total)"></p>
+      </div>
+      <h2>Bilan détaillé</h2>
+      <div class="bilan-examen">
+        <template x-for="(ligne, i) in examBilan" :key="i">
+          <div class="panneau bilan-question" :class="ligne.correcte ? 'bilan-correcte' : 'bilan-incorrecte'">
+            <div class="bilan-entete">
+              <span class="bilan-numero" x-text="(i + 1) + '.'"></span>
+              <div class="bilan-question-texte">
+                <p class="bilan-question-label" x-text="ligne.question"></p>
+                <p class="dim text-sm m-0" x-text="ligne.matiere"></p>
+              </div>
+              <span class="bilan-marque" :class="ligne.correcte ? 'reponse-bonne' : 'reponse-mauvaise'" x-text="ligne.correcte ? '✓' : '✗'"></span>
+            </div>
+            <p class="text-sm mt-3 mb-1" x-show="!ligne.correcte"><span class="dim" x-text="t('Ta réponse :')"></span> <span x-text="ligne.reponseAffichee"></span></p>
+            <p class="text-sm mt-1 mb-0"><span class="dim" x-text="t('Bonne réponse :')"></span> <span x-text="ligne.bonneReponse"></span></p>
+            <div class="explication-reponse" x-show="ligne.explication">
+              <p class="explication-titre" x-text="t('Explication')"></p>
+              <p class="explication-texte whitespace-pre-line" x-text="ligne.explication"></p>
+            </div>
+          </div>
+        </template>
+      </div>
+      <button class="w-full mt-6 btn-principal" x-on:click="restart()">Recommencer</button>
       <button class="w-full mt-3" x-on:click="backToSetup()">Retour aux réglages</button>
     </div>
   </main>

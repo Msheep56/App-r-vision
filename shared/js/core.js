@@ -180,7 +180,64 @@ function progresJourKey (date = new Date()) {
 function chargerProgres () {
   const progres = store.get('progres', { days: {} })
   if (!progres.days) progres.days = {}
+  if (!progres.matieres) progres.matieres = {}
   return progres
+}
+
+function enregistrerStatMatiere (matiere, { secondes = 0, reponses = 0, bonnes = 0 } = {}) {
+  const cle = matiere || 'Sans matière'
+  const progres = chargerProgres()
+  const stats = { secondes: 0, reponses: 0, bonnes: 0, ...(progres.matieres[cle] || {}) }
+  stats.secondes += Math.max(0, Math.round(secondes || 0))
+  stats.reponses += Math.max(0, reponses || 0)
+  stats.bonnes += Math.max(0, Math.min(reponses || 0, bonnes || 0))
+  progres.matieres[cle] = stats
+  store.set('progres', progres)
+}
+
+// Matière (deck racine) et chapitre (sous-deck) d'une carte.
+function sujetDeDeck (deck, decksParId) {
+  let courant = deck
+  while (courant && courant.parentId && decksParId && decksParId.has(courant.parentId)) {
+    courant = decksParId.get(courant.parentId) || courant
+  }
+  return (courant && (courant.subject || courant.name)) || 'Sans matière'
+}
+
+function chapitreDeDeck (deck, decksParId) {
+  if (!deck) return 'Sans matière'
+  const chaine = []
+  const visites = new Set()
+  let courant = deck
+  while (courant && !visites.has(courant.id)) {
+    visites.add(courant.id)
+    chaine.unshift(courant)
+    courant = courant.parentId && decksParId ? decksParId.get(courant.parentId) : null
+  }
+  const noms = chaine.map(d => d.name).filter(Boolean)
+  if (!noms.length) return 'Sans matière'
+  return noms.length > 1 ? noms.slice(1).join(' / ') : noms[0]
+}
+
+// Texte affiché sous la correction d'une question de quiz ou de défi.
+function explicationReponse (question) {
+  if (!question) return ''
+  if (question.explication) return question.explication
+  if (question.kind === 'sheet') {
+    if (question.contenu) {
+      const texte = question.contenu.length > 600 ? question.contenu.slice(0, 600) + '…' : question.contenu
+      return t('Contenu de la fiche :') + '\n' + texte
+    }
+    return ''
+  }
+  if (question.kind === 'card') {
+    const contexte = question.paquetLabel || (question.subject ? subjectLabel(question.subject) : '')
+    const prefixe = contexte
+      ? (LANG === 'en' ? 'Card from “' + contexte + '”. ' : 'Carte du chapitre « ' + contexte + ' ». ')
+      : ''
+    return prefixe + t('Réponse complète :') + ' ' + (question.answer || '')
+  }
+  return ''
 }
 
 function enregistrerActivite (type, valeur = 1) {
@@ -782,6 +839,36 @@ const EN = {
   'Question suivante': 'Next question',
   'Voir le score': 'See score',
   'Quiz terminé ✓': 'Quiz complete ✓',
+  'Mode examen': 'Exam mode',
+  'Examen': 'Exam',
+  'Correction immédiate après chaque question.': 'Immediate feedback after each question.',
+  'Questions chronométrées, sans correction immédiate, avec un bilan détaillé à la fin.': 'Timed questions, no immediate feedback, with a detailed report at the end.',
+  "Durée de l'examen": 'Exam duration',
+  "Terminer l'examen": 'Finish exam',
+  'Examen terminé ✓': 'Exam complete ✓',
+  'Bilan détaillé': 'Detailed report',
+  'Ta réponse :': 'Your answer:',
+  'Bonne réponse :': 'Correct answer:',
+  'Sans réponse': 'No answer',
+  'Explication': 'Explanation',
+  'Réponse complète :': 'Full answer:',
+  'Contenu de la fiche :': 'Sheet content:',
+  'Explication (optionnelle)': 'Explanation (optional)',
+  'Affichée après la réponse dans les quiz et le défi du jour.': 'Shown after answering in quizzes and the daily challenge.',
+  // Statistiques par matière
+  'Par matière': 'By subject',
+  'Temps passé, taux de réussite et cartes maîtrisées par chapitre.': 'Time spent, success rate and mastered cards by chapter.',
+  'Temps passé': 'Time spent',
+  'Taux de réussite': 'Success rate',
+  'Cartes maîtrisées': 'Mastered cards',
+  'Chapitres': 'Chapters',
+  'Aucune réponse': 'No answer',
+  'Aucune carte pour cette matière.': 'No cards for this subject.',
+  "Aucune statistique par matière pour l'instant. Révise des cartes ou réponds à un quiz pour voir apparaître tes statistiques.": 'No subject statistics yet. Review cards or answer a quiz to see your statistics.',
+  'Temps par matière :': 'Time by subject:',
+  'temps passé sur les flashcards, le quiz et le défi du jour.': 'time spent on flashcards, quiz and the daily challenge.',
+  'Taux de réussite :': 'Success rate:',
+  'bonnes réponses aux quiz et au défi du jour.': 'correct answers in quizzes and the daily challenge.',
   'Retour aux réglages': 'Back to settings',
   'Aucune fiche disponible pour le quiz.': 'No sheets available for the quiz.',
   'Aucune carte disponible pour le quiz.': 'No cards available for the quiz.',
