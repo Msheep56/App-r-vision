@@ -18,35 +18,47 @@
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://unpkg.com/alpinejs" defer></script>
 </head>
-<body x-data="quiz()">
+<body class="theme-quiz" data-temps-revision x-data="quiz()">
   <main>
-    <p class="mt-6"><a href="../" class="no-underline text-xl">← StudyMaster</a></p>
-    <h1 class="center">Quiz</h1>
-    <div class="level-switch" data-level-switch></div>
+    <div class="entete-page">
+      <a href="../" class="lien-retour">← StudyMaster</a>
+      <h1>Quiz</h1>
+      <p class="introduction">Teste ce que tu as retenu ! Réponds aux questions et essaie de battre ton score.</p>
+    </div>
     <div class="year-switch" data-year-switch></div>
 
     <div x-show="status === 'setup'">
-      <h2>Source</h2>
-      <div class="grid grid-cols-2 gap-2 text-sm">
-        <button type="button" :class="{ on: source === 'cards' }" x-on:click="source = 'cards'; error = ''; save()">Cartes</button>
-        <button type="button" :class="{ on: source === 'fiches' }" x-on:click="source = 'fiches'; error = ''; save()">Fiches</button>
+      <h2>Ce que tu veux réviser</h2>
+      <div class="panneau">
+        <div class="grid grid-cols-2 gap-2 text-sm">
+          <button type="button" :class="{ on: source === 'cards' }" x-on:click="source = 'cards'; error = ''; save()">Cartes</button>
+          <button type="button" :class="{ on: source === 'fiches' }" x-on:click="source = 'fiches'; error = ''; save()">Fiches</button>
+        </div>
+        <p class="aide mt-2 mb-0" x-text="sourceInfo()"></p>
+        <p class="aide mt-1 mb-0" x-show="source === 'cards'">Questions posées à partir de tes flashcards.</p>
+        <p class="aide mt-1 mb-0" x-show="source === 'fiches'">Questions posées à partir de tes fiches.</p>
       </div>
-      <p class="dim text-sm mt-2" x-text="sourceInfo()"></p>
 
       <h2>Mode</h2>
-      <div class="grid grid-cols-2 gap-2 text-sm">
-        <button type="button" :class="{ on: mode === 'qcm' }" x-on:click="mode = 'qcm'; error = ''; save()">QCM</button>
-        <button type="button" :class="{ on: mode === 'typing' }" x-on:click="mode = 'typing'; error = ''; save()">Saisie libre</button>
+      <div class="panneau">
+        <div class="grid grid-cols-2 gap-2 text-sm">
+          <button type="button" :class="{ on: mode === 'qcm' }" x-on:click="mode = 'qcm'; error = ''; save()">QCM</button>
+          <button type="button" :class="{ on: mode === 'typing' }" x-on:click="mode = 'typing'; error = ''; save()">Saisie libre</button>
+        </div>
+        <p class="aide mt-2 mb-0" x-show="mode === 'qcm'">Tu choisis la bonne réponse parmi plusieurs propositions.</p>
+        <p class="aide mt-2 mb-0" x-show="mode === 'typing'">Tu écris la réponse toi-même.</p>
       </div>
 
       <h2>Nombre de questions</h2>
-      <div class="grid grid-cols-3 gap-2 text-sm">
-        <button type="button" :class="{ on: count === '10' }" x-on:click="count = '10'; save()">10</button>
-        <button type="button" :class="{ on: count === '20' }" x-on:click="count = '20'; save()">20</button>
-        <button type="button" :class="{ on: count === 'all' }" x-on:click="count = 'all'; save()">Toutes</button>
+      <div class="panneau">
+        <div class="grid grid-cols-3 gap-2 text-sm">
+          <button type="button" :class="{ on: count === '10' }" x-on:click="count = '10'; save()">10</button>
+          <button type="button" :class="{ on: count === '20' }" x-on:click="count = '20'; save()">20</button>
+          <button type="button" :class="{ on: count === 'all' }" x-on:click="count = 'all'; save()">Toutes</button>
+        </div>
       </div>
 
-      <button class="w-full mt-6" x-on:click="start()">Commencer le quiz</button>
+      <button class="w-full mt-6 btn-principal" x-on:click="start()">Commencer le quiz</button>
       <p x-show="error" x-text="error" class="text-sm mt-3" role="alert"></p>
     </div>
 
@@ -58,8 +70,8 @@
             <span x-text="scoreInfo()"></span>
           </div>
 
-          <p class="dim text-sm text-center mt-6" x-show="currentQuestion.kind === 'sheet'" x-text="t('Quel est le titre de cette fiche ?')"></p>
-          <div class="border border-[var(--dim)] px-4 py-6 my-3 min-h-32 flex items-center justify-center text-center">
+          <p class="dim text-sm text-center mt-6 mb-1" x-show="currentQuestion.kind === 'sheet'" x-text="t('Quel est le titre de cette fiche ?')"></p>
+          <div class="carte-question">
             <p class="text-xl whitespace-pre-line break-words" x-text="currentQuestion.question"></p>
           </div>
 
@@ -73,26 +85,29 @@
 
           <form x-show="mode === 'typing'" x-on:submit.prevent="answerTyping()" class="mt-4">
             <input type="text" :disabled="answered" x-model="typed" placeholder="Ta réponse" aria-label="Ta réponse" autocomplete="off" enterkeyhint="done">
-            <button type="submit" class="w-full mt-3" x-show="!answered">Valider</button>
+            <button type="submit" class="w-full mt-3 btn-principal" x-show="!answered">Valider</button>
           </form>
 
           <template x-if="answered">
-            <div class="text-center mt-5">
-              <p class="text-lg" x-show="lastCorrect">Bonne réponse ✓</p>
-              <p class="text-lg" x-show="!lastCorrect">Mauvaise réponse</p>
+            <div class="panneau text-center mt-5">
+              <p class="text-lg reponse-bonne" x-show="lastCorrect">Bonne réponse ✓</p>
+              <p class="text-lg reponse-mauvaise" x-show="!lastCorrect">Mauvaise réponse</p>
               <p class="dim" x-show="!lastCorrect" x-text="t('Réponse attendue :') + ' ' + currentQuestion.answer"></p>
-              <button class="w-full mt-4" x-on:click="next()" x-text="index + 1 < total ? t('Question suivante') : t('Voir le score')"></button>
+              <button class="w-full mt-4 btn-principal" x-on:click="next()" x-text="index + 1 < total ? t('Question suivante') : t('Voir le score')"></button>
             </div>
           </template>
         </div>
       </template>
     </div>
 
-    <div x-show="status === 'result'" x-cloak class="text-center mt-8">
+    <div x-show="status === 'result'" x-cloak class="panneau text-center mt-8">
       <p class="text-2xl">Quiz terminé ✓</p>
       <p class="text-5xl my-4 tabular-nums" x-text="score + ' / ' + total"></p>
       <p class="dim" x-text="percentLabel()"></p>
-      <button class="w-full mt-6" x-on:click="restart()">Recommencer</button>
+      <p class="reponse-bonne" x-show="!mistakes.length">Bravo, aucune erreur !</p>
+      <p class="dim" x-show="mistakes.length" x-text="t('Erreurs à revoir :') + ' ' + mistakes.length"></p>
+      <button class="w-full mt-6 btn-principal" x-on:click="restart()">Recommencer</button>
+      <button class="w-full mt-3" x-show="mistakes.length" x-on:click="replayMistakes()" x-text="t('Refaire seulement les questions ratées') + ' (' + mistakes.length + ')'"></button>
       <button class="w-full mt-3" x-on:click="backToSetup()">Retour aux réglages</button>
     </div>
   </main>

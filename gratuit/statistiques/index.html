@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="StudyMaster">
+  <title>Statistiques - StudyMaster</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../icon-192x192.png">
+  <link rel="stylesheet" href="../core.css">
+  <script src="../core.js"></script>
+  <script src="./index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://unpkg.com/alpinejs" defer></script>
+</head>
+<body class="theme-statistiques" x-data="statistiques()">
+  <main>
+    <div class="entete-page">
+      <a href="../" class="lien-retour">← StudyMaster</a>
+      <h1>Statistiques</h1>
+      <p class="introduction">Regarde tes progrès : les cartes que tu maîtrises, ta série de jours et le temps passé à réviser.</p>
+    </div>
+
+    <div class="stats-grille">
+      <div class="stat-carte">
+        <p class="stat-valeur" x-text="cartesMaitrisees"></p>
+        <p class="stat-label" x-text="(LANG === 'en' ? 'Mastered cards out of ' : 'Cartes maîtrisées sur ') + totalCartes"></p>
+      </div>
+      <div class="stat-carte">
+        <p class="stat-valeur" x-text="serie"></p>
+        <p class="stat-label" x-text="LANG === 'en' ? (serie > 1 ? 'Day streak' : 'Day streak') : (serie > 1 ? 'Jours de série' : 'Jour de série')"></p>
+      </div>
+      <div class="stat-carte">
+        <p class="stat-valeur" x-text="tempsTotalTexte"></p>
+        <p class="stat-label" x-text="LANG === 'en' ? 'Total revision time' : 'Temps de révision total'"></p>
+      </div>
+      <div class="stat-carte">
+        <p class="stat-valeur" x-text="tempsAujourdhuiTexte"></p>
+        <p class="stat-label" x-text="LANG === 'en' ? 'Today · ' + revisesAujourdhui + ' card(s) reviewed' : 'Aujourd\'hui · ' + revisesAujourdhui + ' carte(s) révisée(s)'"></p>
+      </div>
+    </div>
+
+    <h2>7 derniers jours</h2>
+    <div class="panneau">
+      <div class="graphique" role="img" :aria-label="LANG === 'en' ? 'Revision time over the last 7 days' : 'Temps de révision sur les 7 derniers jours'">
+        <template x-for="jour in septJours" :key="jour.key">
+          <div class="graphique-colonne" :title="jour.titre + ' : ' + jour.minutes + ' min'">
+            <span class="graphique-valeur" x-text="jour.minutes ? jour.minutes : ''"></span>
+            <div class="graphique-barre-zone">
+              <div class="graphique-barre" :class="{ vide: !jour.secondes }" :style="'height: ' + jour.hauteur + '%'"></div>
+            </div>
+            <span class="graphique-jour" x-text="jour.label"></span>
+          </div>
+        </template>
+      </div>
+      <p class="aide text-center mt-2 mb-0">Minutes de révision par jour</p>
+    </div>
+
+    <div class="encadre-aide">
+      <p class="m-0"><strong>Cartes maîtrisées :</strong> cartes révisées avec un intervalle d'au moins 4 jours.</p>
+      <p class="mb-0"><strong>Temps de révision :</strong> temps passé sur les flashcards, les fiches, le quiz, le défi et les sessions Pomodoro.</p>
+    </div>
+  </main>
+</body>
+</html>

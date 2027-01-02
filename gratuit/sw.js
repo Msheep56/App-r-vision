@@ -3,7 +3,7 @@
 // refreshes the cache, so the app updates implicitly whenever the network is
 // available and keeps working with the last known version when it is not.
 
-const CACHE = 'studymaster-v37'
+const CACHE = 'studymaster-v40'
 
 // Files fetched at install time so the app works offline right after the first visit.
 const PRECACHE = [
@@ -26,6 +26,10 @@ const PRECACHE = [
   './planificateur/index.js',
   './quiz/',
   './quiz/index.js',
+  './defi/',
+  './defi/index.js',
+  './statistiques/',
+  './statistiques/index.js',
   './dons/',
   './dons/index.js',
   './feedback/',

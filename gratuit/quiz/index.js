@@ -100,11 +100,12 @@ function quiz () {
     selected: '',
     typed: '',
     lastCorrect: false,
+    mistakes: [],
     error: '',
 
     get cardItems () {
       const data = store.get('flashcards', { decks: [], cards: [] })
-      return (data.cards || []).filter(card => (!card.level || card.level === LEVEL || card.level === 'both') && (!card.year || card.year === YEAR)).map(card => ({
+      return (data.cards || []).filter(card => matchesFilter(card.level, card.year, null)).map(card => ({
         kind: 'card',
         groupKey: 'deck-' + card.deckId,
         question: quizPlain(card.front),
@@ -114,7 +115,7 @@ function quiz () {
 
     get sheetItems () {
       const data = store.get('fiches', { sheets: [] })
-      return (data.sheets || []).filter(sheet => !sheet.preset || ((sheet.level || 'college') === LEVEL && (!sheet.year || sheet.year === YEAR))).map(sheet => {
+      return (data.sheets || []).filter(sheet => !sheet.preset || matchesFilter(sheet.level, sheet.year)).map(sheet => {
         const content = quizPlain(sheet.content)
         return {
           kind: 'sheet',
@@ -197,6 +198,7 @@ function quiz () {
       this.selected = ''
       this.typed = ''
       this.lastCorrect = false
+      this.mistakes = []
       this.status = 'play'
     },
 
@@ -205,14 +207,18 @@ function quiz () {
       this.selected = option
       this.lastCorrect = option === this.currentQuestion.answer
       if (this.lastCorrect) this.score++
+      else this.mistakes.push(this.currentQuestion)
       this.answered = true
+      enregistrerActivite('quiz', 1)
     },
 
     answerTyping () {
       if (this.answered || !this.typed.trim()) return
       this.lastCorrect = quizNormalize(this.typed) === quizNormalize(this.currentQuestion.answer)
       if (this.lastCorrect) this.score++
+      else this.mistakes.push(this.currentQuestion)
       this.answered = true
+      enregistrerActivite('quiz', 1)
     },
 
     next () {
@@ -231,10 +237,25 @@ function quiz () {
       this.start()
     },
 
+    replayMistakes () {
+      if (!this.mistakes.length) return
+      this.questions = this.mistakes.map(question => ({ ...question }))
+      this.mistakes = []
+      this.index = 0
+      this.score = 0
+      this.answered = false
+      this.selected = ''
+      this.typed = ''
+      this.lastCorrect = false
+      this.error = ''
+      this.status = 'play'
+    },
+
     backToSetup () {
       this.status = 'setup'
       this.error = ''
       this.questions = []
+      this.mistakes = []
       this.index = 0
       this.score = 0
       this.answered = false
