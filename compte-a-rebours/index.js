@@ -1,21 +1,27 @@
 // Compte à rebours et Pomodoro : s'arrêtent quand l'application passe en arrière-plan.
 const DEFAULT_MINUTES = 25
-const WORK_MS = 25 * 60000
-const BREAK_MS = 5 * 60000
+const DEFAULT_TRAVAIL = 25
+const DEFAULT_PAUSE = 5
 
 function compteARebours () {
   const saved = store.get('compte-a-rebours', {})
   const duration = saved.duration || DEFAULT_MINUTES
+  const travailMinutes = Number(saved.travailMinutes) >= 1 ? Math.min(180, Math.round(saved.travailMinutes)) : DEFAULT_TRAVAIL
+  const pauseMinutes = Number(saved.pauseMinutes) >= 1 ? Math.min(60, Math.round(saved.pauseMinutes)) : DEFAULT_PAUSE
   const mode = saved.mode === 'pomodoro' ? 'pomodoro' : 'countdown'
   const phase = saved.phase === 'break' ? 'break' : 'work'
+  const travailMs = travailMinutes * 60000
+  const pauseMs = pauseMinutes * 60000
   let initialRemaining
   if (mode === 'pomodoro') {
-    initialRemaining = typeof saved.pomodoroRemaining === 'number' ? saved.pomodoroRemaining : (phase === 'break' ? BREAK_MS : WORK_MS)
+    initialRemaining = typeof saved.pomodoroRemaining === 'number' ? saved.pomodoroRemaining : (phase === 'break' ? pauseMs : travailMs)
   } else {
     initialRemaining = typeof saved.remaining === 'number' ? saved.remaining : duration * 60000
   }
   return {
     duration,
+    travailMinutes,
+    pauseMinutes,
     mode,
     phase,
     remaining: initialRemaining,
@@ -23,6 +29,8 @@ function compteARebours () {
     endsAt: 0,
     intervalId: null,
     notice: '',
+    audioCtx: null,
+    restantAuDepart: initialRemaining,
     stats: store.get('pomodoro-stats', { days: {} }),
 
     init () {
@@ -33,7 +41,7 @@ function compteARebours () {
     },
 
     get total () {
-      if (this.mode === 'pomodoro') return this.phase === 'work' ? WORK_MS : BREAK_MS
+      if (this.mode === 'pomodoro') return this.phase === 'work' ? this.travailMinutes * 60000 : this.pauseMinutes * 60000
       return this.duration * 60000
     },
 
@@ -90,10 +98,64 @@ function compteARebours () {
       return s + ' ' + this.sessionWord(s) + ' · ' + this.formatMinutes(this.totalStats.minutes)
     },
 
+    // --- Sonnerie et vibration ---
+
+    preparerSon () {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext
+      if (!AudioCtx) return
+      try {
+        if (!this.audioCtx) this.audioCtx = new AudioCtx()
+        if (this.audioCtx.state === 'suspended') this.audioCtx.resume().catch(() => {})
+      } catch {
+        this.audioCtx = null
+      }
+    },
+
+    sonner () {
+      this.preparerSon()
+      try {
+        const ctx = this.audioCtx
+        if (ctx) {
+          const now = ctx.currentTime
+          ;[0, 0.22, 0.44].forEach((delai) => {
+            const osc = ctx.createOscillator()
+            const gain = ctx.createGain()
+            osc.type = 'sine'
+            osc.frequency.value = 880
+            gain.gain.setValueAtTime(0.0001, now + delai)
+            gain.gain.exponentialRampToValueAtTime(0.25, now + delai + 0.02)
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + delai + 0.2)
+            osc.connect(gain)
+            gain.connect(ctx.destination)
+            osc.start(now + delai)
+            osc.stop(now + delai + 0.22)
+          })
+        }
+      } catch {
+        // Pas de son disponible : la vibration suffit.
+      }
+      if (navigator.vibrate) {
+        try { navigator.vibrate([200, 100, 200]) } catch {}
+      }
+    },
+
+    // --- Temps de révision (onglet Statistiques) ---
+
+    enregistrerTempsEcoule () {
+      if (this.mode !== 'countdown') return
+      const ecoule = Math.floor((this.restantAuDepart - this.remaining) / 1000)
+      if (ecoule > 0) {
+        enregistrerActivite('secondes', ecoule)
+        this.restantAuDepart = this.remaining
+      }
+    },
+
     start () {
       if (this.running) return
       if (this.remaining <= 0) this.remaining = this.total
       this.notice = ''
+      this.preparerSon()
+      this.restantAuDepart = this.remaining
       this.endsAt = Date.now() + this.remaining
       this.running = true
       this.intervalId = setInterval(() => this.tick(), 100)
@@ -103,26 +165,30 @@ function compteARebours () {
       this.remaining = Math.max(0, this.endsAt - Date.now())
       if (this.remaining > 0) return
       if (this.mode !== 'pomodoro') {
+        this.enregistrerTempsEcoule()
         clearInterval(this.intervalId)
         this.intervalId = null
         this.running = false
+        this.sonner()
         this.save()
         return
       }
       if (this.phase === 'work') {
-        this.recordSession(25)
+        this.recordSession(this.travailMinutes)
         this.phase = 'break'
-        this.remaining = BREAK_MS
+        this.remaining = this.pauseMinutes * 60000
         this.notice = t('Travail terminé, place à la pause !')
         this.endsAt = Date.now() + this.remaining
+        this.sonner()
         this.save()
       } else {
         clearInterval(this.intervalId)
         this.intervalId = null
         this.phase = 'work'
-        this.remaining = WORK_MS
+        this.remaining = this.travailMinutes * 60000
         this.running = false
         this.notice = t('Pause terminée, prêt pour un nouveau cycle.')
+        this.sonner()
         this.save()
       }
     },
@@ -136,6 +202,7 @@ function compteARebours () {
       days[key] = day
       this.stats = { days }
       store.set('pomodoro-stats', this.stats)
+      enregistrerActivite('secondes', minutes * 60)
     },
 
     stop () {
@@ -144,12 +211,14 @@ function compteARebours () {
       this.intervalId = null
       this.remaining = Math.max(0, this.endsAt - Date.now())
       this.running = false
+      this.enregistrerTempsEcoule()
       this.save()
     },
 
     reset () {
       this.stop()
       this.remaining = this.total
+      this.restantAuDepart = this.remaining
       this.notice = ''
       this.save()
     },
@@ -160,8 +229,26 @@ function compteARebours () {
       this.mode = mode
       this.phase = 'work'
       this.notice = ''
-      this.remaining = this.mode === 'pomodoro' ? WORK_MS : this.duration * 60000
+      this.remaining = this.mode === 'pomodoro' ? this.travailMinutes * 60000 : this.duration * 60000
+      this.restantAuDepart = this.remaining
       this.save()
+    },
+
+    setPomodoro (travail, pause) {
+      const t = Math.min(180, Math.max(1, Math.round(Number(travail) || DEFAULT_TRAVAIL)))
+      const p = Math.min(60, Math.max(1, Math.round(Number(pause) || DEFAULT_PAUSE)))
+      this.stop()
+      this.travailMinutes = t
+      this.pauseMinutes = p
+      this.phase = 'work'
+      this.remaining = this.total
+      this.restantAuDepart = this.remaining
+      this.notice = ''
+      this.save()
+    },
+
+    appliquerPomodoro () {
+      this.setPomodoro(this.travailMinutes, this.pauseMinutes)
     },
 
     setDuration () {
@@ -169,19 +256,26 @@ function compteARebours () {
       if (!Number.isFinite(m) || m < 1) m = 1
       if (m > 180) m = 180
       this.duration = m
-      if (!this.running && this.mode === 'countdown') this.remaining = this.total
+      if (!this.running && this.mode === 'countdown') {
+        this.remaining = this.total
+        this.restantAuDepart = this.remaining
+      }
       this.save()
     },
 
     save () {
       const countdownRemaining = this.mode === 'countdown' ? this.remaining : this.duration * 60000
-      const pomodoroRemaining = this.mode === 'pomodoro' ? this.remaining : (this.phase === 'break' ? BREAK_MS : WORK_MS)
+      const pomodoroRemaining = this.mode === 'pomodoro'
+        ? this.remaining
+        : (this.phase === 'break' ? this.pauseMinutes * 60000 : this.travailMinutes * 60000)
       store.set('compte-a-rebours', {
         duration: this.duration,
         remaining: countdownRemaining,
         pomodoroRemaining,
         mode: this.mode,
-        phase: this.phase
+        phase: this.phase,
+        travailMinutes: this.travailMinutes,
+        pauseMinutes: this.pauseMinutes
       })
     }
   }

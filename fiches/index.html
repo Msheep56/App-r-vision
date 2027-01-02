@@ -19,7 +19,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://unpkg.com/alpinejs" defer></script>
 </head>
-<body class="theme-fiches" x-data="fiches()">
+<body class="theme-fiches" data-temps-revision x-data="fiches()">
   <main>
     <!-- Liste des fiches -->
     <div x-show="mode === 'list'">
@@ -34,6 +34,19 @@
         <input type="search" placeholder="Rechercher une fiche" aria-label="Rechercher une fiche" enterkeyhint="search" x-model="search">
         <button class="w-full mt-3 btn-principal" x-on:click="create()">Créer une fiche</button>
       </div>
+
+      <details class="panneau">
+        <summary>Importer / exporter mes fiches</summary>
+        <p class="aide">Exporte tes fiches pour les partager ou les transférer sur un autre appareil. Formats acceptés : JSON et CSV.</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" class="btn-secondaire" x-on:click="exporterFichesJson()">Exporter en JSON</button>
+          <button type="button" class="btn-secondaire" x-on:click="exporterFichesCsv()">Exporter en CSV</button>
+        </div>
+        <label class="block mt-3"><span class="dim">Importer un fichier (JSON ou CSV)</span>
+          <input type="file" accept=".json,.csv,application/json,text/csv" x-on:change="importerFiches($event)">
+        </label>
+        <p class="aide mt-2 mb-0" x-show="importMessage" x-text="importMessage"></p>
+      </details>
 
       <p x-show="!sheets.length && !search" class="dim mt-6">Aucune fiche pour l'instant. Clique sur « Créer une fiche » pour commencer.</p>
       <p x-show="!sheets.length && search" class="dim mt-6">Aucune fiche ne correspond à ta recherche.</p>
@@ -151,16 +164,28 @@
         <article class="panneau">
           <div x-show="current.subject" class="mb-2"><span class="badge badge-accent" x-text="subjectLabel(current.subject)"></span></div>
           <h1 x-text="current.title"></h1>
-          <template x-for="(block, i) in contentBlocks(current.content)" :key="i">
-            <div>
-              <template x-if="block.type === 'text'">
-                <p class="whitespace-pre-wrap break-words text-lg" x-text="block.value"></p>
-              </template>
-              <template x-if="block.type === 'image'">
-                <img :src="block.src" :alt="block.alt" loading="lazy" class="block max-w-full h-auto my-4 border border-[var(--line)] rounded-xl">
-              </template>
-            </div>
-          </template>
+          <div class="flex flex-wrap gap-2 mb-3">
+            <button type="button" class="btn-secondaire" x-show="!selfTest" x-on:click="demarrerTest()">Je me teste</button>
+            <button type="button" class="btn-secondaire" x-show="selfTest" x-on:click="quitterTest()">Quitter le mode test</button>
+          </div>
+          <p class="aide" x-show="selfTest">Essaie de réciter la fiche de mémoire, puis clique pour vérifier.</p>
+          <div class="fiche-masquee" x-show="selfTest && !reveler">
+            <p class="m-0">Le contenu de la fiche est masqué.</p>
+            <button type="button" class="btn-principal mt-3" x-on:click="afficherReponse()">Afficher la fiche</button>
+          </div>
+          <div x-show="!selfTest || reveler">
+            <template x-for="(block, i) in contentBlocks(current.content)" :key="i">
+              <div>
+                <template x-if="block.type === 'text'">
+                  <p class="whitespace-pre-wrap break-words text-lg" x-text="block.value"></p>
+                </template>
+                <template x-if="block.type === 'image'">
+                  <img :src="block.src" :alt="block.alt" loading="lazy" class="block max-w-full h-auto my-4 border border-[var(--line)] rounded-xl">
+                </template>
+              </div>
+            </template>
+            <button type="button" class="btn-secondaire mt-3" x-show="selfTest && reveler" x-on:click="masquerReponse()">Masquer à nouveau</button>
+          </div>
           <div class="flex gap-3 mt-8">
             <button class="flex-1 btn-principal" x-on:click="edit(current)">Modifier</button>
             <button class="btn-danger" x-on:click="remove(current)">Supprimer</button>

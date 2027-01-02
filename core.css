@@ -27,6 +27,8 @@
   .theme-timer { --accent: var(--rouge); }
   .theme-dons { --accent: var(--jaune); }
   .theme-feedback { --accent: var(--cyan); }
+  .theme-defi { --accent: var(--cyan); }
+  .theme-statistiques { --accent: var(--bleu); }
 
   /* Écran de verrouillage par code d'accès (version payante). */
   .acces-verrouille body > *:not(#porte-acces) { display: none !important; }
@@ -270,6 +272,8 @@
   .carte-timer { --accent: var(--rouge); }
   .carte-quiz { --accent: var(--jaune); }
   .carte-planificateur { --accent: var(--violet); }
+  .carte-defi { --accent: var(--cyan); }
+  .carte-statistiques { --accent: var(--bleu); }
   .nav-icone {
     flex: none;
     width: 2.6rem;
@@ -344,6 +348,34 @@
   .note-good { border-color: #2c5a52; background: #15221f; color: #9be3d0; }
   .note-easy { border-color: #3d5a2a; background: #1b2415; color: #b6e58b; }
   .note-again:hover, .note-hard:hover, .note-good:hover, .note-easy:hover { filter: brightness(1.15); }
+
+  /* Fiche en mode « je me teste ». */
+  .fiche-masquee {
+    background: var(--surface-2);
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    padding: 1rem;
+    color: var(--dim);
+    text-align: center;
+  }
+
+  /* Statistiques : cartes de chiffres et graphique sur 7 jours. */
+  .stats-grille { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: 1rem 0; }
+  .stat-carte {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: .9rem 1rem;
+  }
+  .stat-valeur { margin: 0; font-size: 1.65rem; font-weight: 700; line-height: 1.2; color: var(--accent); }
+  .stat-label { margin: .25rem 0 0; font-size: .8rem; line-height: 1.35; color: var(--dim); }
+  .graphique { display: flex; align-items: stretch; gap: .4rem; height: 10rem; padding: .25rem .1rem 0; }
+  .graphique-colonne { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: .25rem; height: 100%; }
+  .graphique-valeur { height: 1rem; font-size: .7rem; color: var(--dim); line-height: 1; }
+  .graphique-barre-zone { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--line); }
+  .graphique-barre { width: 100%; max-width: 2rem; min-height: 3px; border-radius: 6px 6px 0 0; background: var(--accent); transition: height .2s; }
+  .graphique-barre.vide { opacity: .25; }
+  .graphique-jour { font-size: .7rem; color: var(--dim); white-space: nowrap; }
 
   /* Quiz : bonnes et mauvaises réponses. */
   .reponse-bonne { color: var(--vert); font-weight: 700; }

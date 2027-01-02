@@ -100,6 +100,7 @@ function quiz () {
     selected: '',
     typed: '',
     lastCorrect: false,
+    mistakes: [],
     error: '',
 
     get cardItems () {
@@ -197,6 +198,7 @@ function quiz () {
       this.selected = ''
       this.typed = ''
       this.lastCorrect = false
+      this.mistakes = []
       this.status = 'play'
     },
 
@@ -205,14 +207,18 @@ function quiz () {
       this.selected = option
       this.lastCorrect = option === this.currentQuestion.answer
       if (this.lastCorrect) this.score++
+      else this.mistakes.push(this.currentQuestion)
       this.answered = true
+      enregistrerActivite('quiz', 1)
     },
 
     answerTyping () {
       if (this.answered || !this.typed.trim()) return
       this.lastCorrect = quizNormalize(this.typed) === quizNormalize(this.currentQuestion.answer)
       if (this.lastCorrect) this.score++
+      else this.mistakes.push(this.currentQuestion)
       this.answered = true
+      enregistrerActivite('quiz', 1)
     },
 
     next () {
@@ -231,10 +237,25 @@ function quiz () {
       this.start()
     },
 
+    replayMistakes () {
+      if (!this.mistakes.length) return
+      this.questions = this.mistakes.map(question => ({ ...question }))
+      this.mistakes = []
+      this.index = 0
+      this.score = 0
+      this.answered = false
+      this.selected = ''
+      this.typed = ''
+      this.lastCorrect = false
+      this.error = ''
+      this.status = 'play'
+    },
+
     backToSetup () {
       this.status = 'setup'
       this.error = ''
       this.questions = []
+      this.mistakes = []
       this.index = 0
       this.score = 0
       this.answered = false
