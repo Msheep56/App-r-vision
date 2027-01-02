@@ -465,6 +465,20 @@
   .bilan-question-label { margin: 0; font-weight: 650; line-height: 1.45; overflow-wrap: anywhere; }
   .bilan-marque { flex: none; font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
 
+  /* Renommage des decks et sous-decks. */
+  .renommage-deck {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    flex-wrap: wrap;
+  }
+  .renommage-deck input { flex: 1; min-width: 7rem; padding: .45rem .6rem; font-size: .95rem; }
+  .renommage-deck button { flex: none; }
+  .entete-deck-ligne { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+  .entete-deck-ligne h1 { margin: 0; }
+
   /* Statistiques par matière et par chapitre. */
   .matieres-stats { display: grid; gap: .55rem; }
   .matiere-stat { margin: 0; padding: .85rem 1rem; }

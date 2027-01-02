@@ -15,6 +15,8 @@ function flashcards () {
     openDecks: {},
     subjects: STUDY_SUBJECTS,
     subdeckName: '',
+    renommageDeckId: null,
+    renommageDeckNom: '',
     currentDeckId: null,
     form: { id: null, front: '', back: '', explication: '' },
     imageTarget: null, // front | back | null
@@ -185,6 +187,7 @@ function flashcards () {
     },
 
     open (deck) {
+      this.annulerRenommage()
       this.currentDeckId = deck.id
       this.subdeckName = ''
       this.cardSearch = ''
@@ -194,8 +197,36 @@ function flashcards () {
     },
 
     back () {
+      this.annulerRenommage()
       if (this.parentDeck) this.open(this.parentDeck)
       else this.mode = 'decks'
+    },
+
+    commencerRenommage (deck) {
+      if (!deck || deck.preset) return
+      this.renommageDeckId = deck.id
+      this.renommageDeckNom = deck.name
+      this.$nextTick(() => {
+        const inputs = [...document.querySelectorAll('.renommage-deck input')]
+        const input = inputs.find(el => el.offsetParent !== null) || inputs[0]
+        if (input) {
+          input.focus()
+          input.select()
+        }
+      })
+    },
+
+    annulerRenommage () {
+      this.renommageDeckId = null
+      this.renommageDeckNom = ''
+    },
+
+    validerRenommage (deck) {
+      if (!deck || deck.preset) return
+      const nom = this.renommageDeckNom.trim()
+      if (!nom) return
+      deck.name = nom
+      this.annulerRenommage()
     },
 
     removeDeck (deck) {
@@ -210,6 +241,7 @@ function flashcards () {
       this.data.decks = this.data.decks.filter(d => !ids.includes(d.id))
       this.data.cards = this.data.cards.filter(c => !ids.includes(c.deckId))
       if (ids.includes(this.currentDeckId)) this.currentDeckId = null
+      if (ids.includes(this.renommageDeckId)) this.annulerRenommage()
     },
 
     // --- Import / export des decks personnels ---
