@@ -38,6 +38,71 @@ window.installerApp = async () => {
   return true
 }
 
+// Accès protégé de la version payante : code d'accès à déverrouiller une fois sur l'appareil.
+const ACCES_BASE = new URL('.', document.currentScript.src)
+const ACCES_CLE = 'studymaster-pro-acces'
+const ACCES_HASH = '078f1a62a03f06' // hash du code d'accès par défaut : PRO2026
+
+function accesHash (valeur) {
+  const text = valeur.trim().toUpperCase()
+  let h1 = 0xdeadbeef
+  let h2 = 0x41c6ce57
+  for (let i = 0; i < text.length; i++) {
+    const ch = text.charCodeAt(i)
+    h1 = Math.imul(h1 ^ ch, 2654435761)
+    h2 = Math.imul(h2 ^ ch, 1597334677)
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909)
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909)
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(14, '0')
+}
+
+function accesDebloque () {
+  return localStorage.getItem(ACCES_CLE) === 'ok'
+}
+
+function afficherPorteAcces () {
+  if (document.getElementById('porte-acces')) return
+  const porte = document.createElement('main')
+  porte.id = 'porte-acces'
+  porte.className = 'porte-acces'
+  porte.innerHTML = `
+    <img src="${new URL('logo.png', ACCES_BASE).href}" alt="">
+    <h1>StudyMaster Pro</h1>
+    <p>${t("Cette version est réservée aux personnes qui ont un code d'accès.")}</p>
+    <form>
+      <label class="block">
+        <span class="dim">${t("Code d'accès")}</span>
+        <input type="text" name="code" required autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-label="${t("Code d'accès")}">
+      </label>
+      <button class="w-full mt-3 btn-principal" type="submit">${t('Déverrouiller')}</button>
+      <p class="erreur" role="alert" hidden>${t('Code incorrect. Vérifie et réessaie.')}</p>
+    </form>
+  `
+  document.body.appendChild(porte)
+  const form = porte.querySelector('form')
+  const input = porte.querySelector('input')
+  const erreur = porte.querySelector('.erreur')
+  form.addEventListener('submit', (event) => {
+    event.preventDefault()
+    if (accesHash(input.value) === ACCES_HASH) {
+      localStorage.setItem(ACCES_CLE, 'ok')
+      location.reload()
+    } else {
+      erreur.hidden = false
+      input.select()
+    }
+  })
+  input.addEventListener('input', () => { erreur.hidden = true })
+  setTimeout(() => input.focus(), 50)
+}
+
+if (!accesDebloque()) {
+  document.documentElement.classList.add('acces-verrouille')
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', afficherPorteAcces)
+  else afficherPorteAcces()
+}
+
 // Data of all pages: JSON in localStorage, keys prefixed with "mbx:".
 const store = {
   // Version payante publiée sous /payant/ : stockage séparé de la version gratuite.
@@ -115,6 +180,10 @@ const EN = {
   'Réviser': 'Review',
   // Accueil et aides
   'Bienvenue ! Choisis une activité pour commencer à réviser.': 'Welcome! Choose an activity to start revising.',
+  "Cette version est réservée aux personnes qui ont un code d'accès.": 'This version is reserved for people who have an access code.',
+  "Code d'accès": 'Access code',
+  'Déverrouiller': 'Unlock',
+  'Code incorrect. Vérifie et réessaie.': 'Wrong code. Check and try again.',
   'Niveau ou année': 'Level or year',
   'Mémorise tes leçons avec des cartes recto-verso.': 'Memorise your lessons with front-and-back cards.',
   'Relis des résumés clairs, rangés par matière.': 'Read clear summaries, sorted by subject.',
