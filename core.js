@@ -40,8 +40,8 @@ window.installerApp = async () => {
 
 // Accès protégé de la version payante : code d'accès à déverrouiller une fois sur l'appareil.
 const ACCES_BASE = new URL('.', document.currentScript.src)
-const ACCES_CLE = 'studymaster-pro-acces'
-const ACCES_HASH = '078f1a62a03f06' // hash du code d'accès par défaut : PRO2026
+const ACCES_CLE = 'studymaster-pro-acces-v2'
+const ACCES_HASH = '0d4f92a24f93de' // hash du code d'accès
 
 function accesHash (valeur) {
   const text = valeur.trim().toUpperCase()
