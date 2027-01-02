@@ -92,6 +92,8 @@ function quiz () {
     source: saved.source === 'fiches' ? 'fiches' : 'cards',
     mode: saved.mode === 'typing' ? 'typing' : 'qcm',
     count: ['10', '20', 'all'].includes(saved.count) ? saved.count : '10',
+    examMode: saved.examMode === true,
+    examDuration: [5, 10, 15, 20, 30].includes(Number(saved.examDuration)) ? Number(saved.examDuration) : 10,
     subjectsCartes: Array.isArray(saved.subjectsCartes) ? saved.subjectsCartes : null,
     subjectsFiches: Array.isArray(saved.subjectsFiches) ? saved.subjectsFiches : null,
     paquetsCartes: Array.isArray(saved.paquetsCartes) ? saved.paquetsCartes : null,
@@ -106,6 +108,13 @@ function quiz () {
     lastCorrect: false,
     mistakes: [],
     error: '',
+    questionStartedAt: 0,
+    examTempsRestant: 0,
+    examDurees: [],
+    examReponses: [],
+    examBilan: [],
+    examFin: 0,
+    chronoId: null,
 
     get matieresSelectionnees () {
       return this.source === 'fiches' ? this.subjectsFiches : this.subjectsCartes
@@ -346,7 +355,8 @@ function quiz () {
           deckIds: deck ? idsDeckUtilisateur(deck) : [],
           groupKey: 'deck-' + card.deckId,
           question: quizPlain(card.front),
-          answer: quizPlain(card.back)
+          answer: quizPlain(card.back),
+          explication: String(card.explication || '').trim()
         }
       }).filter(item => item.question && item.answer && item.answer !== '[image]')
     },
@@ -367,7 +377,9 @@ function quiz () {
           subject: sheet.subject || 'Sans matière',
           groupKey: 'subject-' + (sheet.subject || ''),
           question: content.length > 160 ? content.slice(0, 160) + '…' : content,
-          answer: titre
+          answer: titre,
+          explication: String(sheet.explication || '').trim(),
+          contenu: content
         }
       }).filter(item => item.question && item.answer)
     },
@@ -388,8 +400,23 @@ function quiz () {
       return this.total ? Math.round(this.score * 100 / this.total) : 0
     },
 
+    get chronoTexteExamen () {
+      const secondes = Math.max(0, this.examTempsRestant || 0)
+      return Math.floor(secondes / 60) + ':' + String(secondes % 60).padStart(2, '0')
+    },
+
+    get examUrgent () {
+      return this.examMode && this.status === 'play' && this.examTempsRestant <= 60
+    },
+
     save () {
-      const donnees = { source: this.source, mode: this.mode, count: this.count }
+      const donnees = {
+        source: this.source,
+        mode: this.mode,
+        count: this.count,
+        examMode: this.examMode,
+        examDuration: this.examDuration
+      }
       if (this.subjectsCartes) donnees.subjectsCartes = this.subjectsCartes
       if (this.subjectsFiches) donnees.subjectsFiches = this.subjectsFiches
       if (this.paquetsCartes) donnees.paquetsCartes = this.paquetsCartes
@@ -435,8 +462,21 @@ function quiz () {
       })
     },
 
+    dureeDepuis (debut) {
+      if (!debut) return 0
+      return Math.max(0, Math.round((Date.now() - debut) / 1000))
+    },
+
+    enregistrerReponseQuestion (correcte) {
+      const question = this.currentQuestion
+      if (!question) return
+      const secondes = Math.max(1, this.dureeDepuis(this.questionStartedAt))
+      enregistrerStatMatiere(question.subject, { secondes, reponses: 1, bonnes: correcte ? 1 : 0 })
+    },
+
     start () {
       this.error = ''
+      this.arreterChrono()
       if (this.matieresSelectionnees && !this.matieresSelectionnees.length) {
         this.error = t('Choisis au moins une matière.')
         return
@@ -464,7 +504,12 @@ function quiz () {
       this.typed = ''
       this.lastCorrect = false
       this.mistakes = []
+      this.examBilan = []
+      this.examReponses = []
+      this.examDurees = []
       this.status = 'play'
+      this.questionStartedAt = Date.now()
+      if (this.examMode) this.demarrerExamen()
     },
 
     answerQcm (option) {
@@ -473,6 +518,7 @@ function quiz () {
       this.lastCorrect = option === this.currentQuestion.answer
       if (this.lastCorrect) this.score++
       else this.mistakes.push(this.currentQuestion)
+      this.enregistrerReponseQuestion(this.lastCorrect)
       this.answered = true
       enregistrerActivite('quiz', 1)
     },
@@ -482,8 +528,13 @@ function quiz () {
       this.lastCorrect = quizNormalize(this.typed) === quizNormalize(this.currentQuestion.answer)
       if (this.lastCorrect) this.score++
       else this.mistakes.push(this.currentQuestion)
+      this.enregistrerReponseQuestion(this.lastCorrect)
       this.answered = true
       enregistrerActivite('quiz', 1)
+    },
+
+    explicationCourante () {
+      return explicationReponse(this.currentQuestion)
     },
 
     next () {
@@ -493,10 +544,115 @@ function quiz () {
         this.selected = ''
         this.typed = ''
         this.lastCorrect = false
+        this.questionStartedAt = Date.now()
       } else {
         if (this.total && this.score === this.total) enregistrerActivite('quizParfaits', 1)
         this.status = 'result'
       }
+    },
+
+    // --- Mode examen ---
+
+    demarrerExamen () {
+      this.examReponses = Array(this.total).fill(null)
+      this.examDurees = Array(this.total).fill(0)
+      this.examBilan = []
+      const maintenant = Date.now()
+      this.examFin = maintenant + this.examDuration * 60000
+      this.examTempsRestant = this.examDuration * 60
+      this.questionStartedAt = maintenant
+      this.chronoId = setInterval(() => this.rafraichirChrono(), 500)
+    },
+
+    rafraichirChrono () {
+      if (!this.examMode || this.status !== 'play') return
+      this.examTempsRestant = Math.max(0, Math.ceil((this.examFin - Date.now()) / 1000))
+      if (this.examTempsRestant <= 0) this.terminerExamen()
+    },
+
+    arreterChrono () {
+      if (this.chronoId) {
+        clearInterval(this.chronoId)
+        this.chronoId = null
+      }
+    },
+
+    choisirExamen (option) {
+      if (!this.examMode || this.status !== 'play') return
+      this.selected = option
+      this.examReponses[this.index] = option
+    },
+
+    synchroniserReponseExamen () {
+      if (this.mode === 'typing') {
+        this.examReponses[this.index] = this.typed.trim() || null
+      }
+    },
+
+    enregistrerDureeQuestionExamen () {
+      if (!this.questionStartedAt) return
+      const secondes = Math.max(1, this.dureeDepuis(this.questionStartedAt))
+      this.examDurees[this.index] = (this.examDurees[this.index] || 0) + secondes
+      this.questionStartedAt = 0
+    },
+
+    nextExam () {
+      if (!this.examMode || this.status !== 'play') return
+      this.synchroniserReponseExamen()
+      this.enregistrerDureeQuestionExamen()
+      if (this.index + 1 < this.total) {
+        this.index++
+        this.selected = ''
+        this.typed = ''
+        this.answered = false
+        this.lastCorrect = false
+        this.questionStartedAt = Date.now()
+      } else {
+        this.terminerExamen()
+      }
+    },
+
+    terminerExamen () {
+      if (!this.examMode || this.status !== 'play') return
+      this.synchroniserReponseExamen()
+      this.enregistrerDureeQuestionExamen()
+      this.arreterChrono()
+      this.examTempsRestant = Math.max(0, Math.ceil((this.examFin - Date.now()) / 1000))
+      const bilan = this.questions.map((question, i) => {
+        const reponseBrute = this.examReponses[i]
+        const reponse = typeof reponseBrute === 'string' ? reponseBrute : ''
+        const correcte = reponse !== '' && (this.mode === 'typing'
+          ? quizNormalize(reponse) === quizNormalize(question.answer)
+          : reponse === question.answer)
+        const matiere = question.subject || 'Sans matière'
+        return {
+          question: question.question,
+          subject: matiere,
+          matiere: matiere === 'Sans matière' ? t('Sans matière') : subjectLabel(matiere),
+          reponse,
+          reponseAffichee: reponse || t('Sans réponse'),
+          bonneReponse: question.answer,
+          correcte,
+          explication: explicationReponse(question)
+        }
+      })
+      this.examBilan = bilan
+      this.score = bilan.filter(ligne => ligne.correcte).length
+      this.mistakes = this.questions.filter((question, i) => !bilan[i].correcte)
+      this.status = 'result'
+
+      const statsParMatiere = new Map()
+      bilan.forEach((ligne, i) => {
+        const entree = statsParMatiere.get(ligne.subject) || { secondes: 0, reponses: 0, bonnes: 0 }
+        entree.secondes += this.examDurees[i] || 0
+        entree.reponses += 1
+        if (ligne.correcte) entree.bonnes += 1
+        statsParMatiere.set(ligne.subject, entree)
+      })
+      for (const [matiere, valeurs] of statsParMatiere) enregistrerStatMatiere(matiere, valeurs)
+      const nbRepondues = bilan.filter(ligne => ligne.reponse).length
+      if (nbRepondues) enregistrerActivite('quiz', nbRepondues)
+      if (this.total && this.score === this.total) enregistrerActivite('quizParfaits', 1)
     },
 
     restart () {
@@ -505,6 +661,7 @@ function quiz () {
 
     replayMistakes () {
       if (!this.mistakes.length) return
+      this.arreterChrono()
       this.questions = this.mistakes.map(question => ({ ...question }))
       this.mistakes = []
       this.index = 0
@@ -515,19 +672,28 @@ function quiz () {
       this.lastCorrect = false
       this.error = ''
       this.status = 'play'
+      this.questionStartedAt = Date.now()
     },
 
     backToSetup () {
+      this.arreterChrono()
       this.status = 'setup'
       this.error = ''
       this.questions = []
       this.mistakes = []
+      this.examBilan = []
+      this.examReponses = []
+      this.examDurees = []
       this.index = 0
       this.score = 0
       this.answered = false
       this.selected = ''
       this.typed = ''
       this.lastCorrect = false
+    },
+
+    destroy () {
+      this.arreterChrono()
     }
   }
 }

@@ -37,7 +37,7 @@ function defiMelanger (liste, rng) {
 function defiItems () {
   const items = []
 
-  const ajouterCarte = (subject, front, back) => {
+  const ajouterCarte = (subject, front, back, explication = '') => {
     const question = defiPlain(front)
     const answer = defiPlain(back)
     if (!question || !answer || answer === '[image]') return
@@ -45,7 +45,8 @@ function defiItems () {
       kind: 'card',
       subject: subject || 'Général',
       question,
-      answer
+      answer,
+      explication: String(explication || '').trim()
     })
   }
 
@@ -57,7 +58,9 @@ function defiItems () {
       kind: 'sheet',
       subject: sheet.subject || 'Fiches',
       question: contenu.length > 160 ? contenu.slice(0, 160) + '…' : contenu,
-      answer: titre
+      answer: titre,
+      explication: String(sheet.explication || '').trim(),
+      contenu
     })
   }
 
@@ -73,15 +76,15 @@ function defiItems () {
   for (const card of flashcards.cards || []) {
     if (typeof matchesFilter === 'function' && !matchesFilter(card.level, card.year, null)) continue
     const deck = parId.get(card.deckId)
-    ajouterCarte(deck ? sujetDuDeck(deck) : 'Général', card.front, card.back)
+    ajouterCarte(deck ? sujetDuDeck(deck) : 'Général', card.front, card.back, card.explication)
   }
 
   if (typeof PRELOADED_DECKS !== 'undefined' && !flashcards.presets) {
     for (const deck of PRELOADED_DECKS) {
       const subject = deck.subject || deck.name
-      const ajouterDeck = (cards) => (cards || []).forEach(([front, back, level, year]) => {
+      const ajouterDeck = (cards) => (cards || []).forEach(([front, back, level, year, explication]) => {
         if (typeof matchesFilter === 'function' && !matchesFilter(level, year, null)) return
-        ajouterCarte(subject, front, back)
+        ajouterCarte(subject, front, back, explication)
       })
       if (deck.cards) ajouterDeck(deck.cards)
       ;(deck.subdecks || []).forEach(sub => ajouterDeck(sub.cards))
@@ -172,12 +175,17 @@ function defi () {
     lastCorrect: false,
     message: '',
     status: 'intro', // intro | play | result
+    questionStartedAt: 0,
 
     get todayRecord () { return this.jours[this.dateKey] || null },
     get total () { return this.questions.length },
     get currentQuestion () { return this.questions[this.index] || null },
     get serie () { return progresSerie({ days: this.jours }) },
     get percent () { return this.total ? Math.round(this.score * 100 / this.total) : 0 },
+
+    explicationCourante () {
+      return explicationReponse(this.currentQuestion)
+    },
 
     start () {
       this.questions = construireDefi(this.dateKey)
@@ -193,6 +201,7 @@ function defi () {
         return
       }
       this.status = 'play'
+      this.questionStartedAt = Date.now()
     },
 
     answer (option) {
@@ -200,6 +209,8 @@ function defi () {
       this.selected = option
       this.lastCorrect = option === this.currentQuestion.answer
       if (this.lastCorrect) this.score++
+      const secondes = this.questionStartedAt ? Math.max(1, Math.round((Date.now() - this.questionStartedAt) / 1000)) : 0
+      enregistrerStatMatiere(this.currentQuestion.subject, { secondes, reponses: 1, bonnes: this.lastCorrect ? 1 : 0 })
       this.answered = true
       enregistrerActivite('quiz', 1)
     },
@@ -210,6 +221,7 @@ function defi () {
         this.answered = false
         this.selected = ''
         this.lastCorrect = false
+        this.questionStartedAt = Date.now()
       } else {
         this.finish()
       }
