@@ -73,7 +73,7 @@ function afficherPorteAcces () {
     <form>
       <label class="block">
         <span class="dim">${t("Code d'accès")}</span>
-        <input type="text" name="code" required autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-label="${t("Code d'accès")}">
+        <input type="password" name="code" required autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="${t("Code d'accès")}">
       </label>
       <button class="w-full mt-3 btn-principal" type="submit">${t('Déverrouiller')}</button>
       <p class="erreur" role="alert" hidden>${t('Code incorrect. Vérifie et réessaie.')}</p>
