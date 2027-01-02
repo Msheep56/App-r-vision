@@ -138,6 +138,137 @@ const store = {
   }
 }
 
+// Suivi des révisions : temps passé, cartes révisées, quiz et défi du jour.
+function progresJourKey (date = new Date()) {
+  return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0')
+}
+
+function chargerProgres () {
+  const progres = store.get('progres', { days: {} })
+  if (!progres.days) progres.days = {}
+  return progres
+}
+
+function enregistrerActivite (type, valeur = 1) {
+  const progres = chargerProgres()
+  const key = progresJourKey()
+  const jour = { secondes: 0, cartes: 0, quiz: 0, defi: 0, ...(progres.days[key] || {}) }
+  jour[type] = (jour[type] || 0) + valeur
+  progres.days[key] = jour
+  store.set('progres', progres)
+}
+
+function progresSerie (progres) {
+  const days = (progres && progres.days) || {}
+  const actif = (key) => {
+    const jour = days[key]
+    return !!jour && (
+      (jour.secondes || 0) > 0 ||
+      (jour.cartes || 0) > 0 ||
+      (jour.quiz || 0) > 0 ||
+      (jour.defi || 0) > 0 ||
+      typeof jour.score === 'number' ||
+      typeof jour.total === 'number'
+    )
+  }
+  const date = new Date()
+  if (!actif(progresJourKey(date))) date.setDate(date.getDate() - 1)
+  let serie = 0
+  while (actif(progresJourKey(date))) {
+    serie++
+    date.setDate(date.getDate() - 1)
+  }
+  return serie
+}
+
+function formaterDuree (secondes) {
+  const totalMinutes = Math.floor((secondes || 0) / 60)
+  if (totalMinutes < 1) return '0 min'
+  const h = Math.floor(totalMinutes / 60)
+  const m = totalMinutes % 60
+  if (!h) return m + ' min'
+  return h + ' h' + (m ? ' ' + m + ' min' : '')
+}
+
+function telechargerFichier (nom, contenu, type) {
+  const url = URL.createObjectURL(new Blob([contenu], { type }))
+  const a = document.createElement('a')
+  a.href = url
+  a.download = nom
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+function csvDepuisLignes (lignes) {
+  const echapper = (valeur) => {
+    const texte = String(valeur ?? '')
+    return /[";\n\r]/.test(texte) ? '"' + texte.replace(/"/g, '""') + '"' : texte
+  }
+  return lignes.map((ligne) => ligne.map(echapper).join(',')).join('\r\n')
+}
+
+function lignesDepuisCsv (texte) {
+  const src = String(texte || '').replace(/^\uFEFF/, '')
+  const premiereLigne = src.split(/\r?\n/)[0] || ''
+  const separateur = premiereLigne.split(';').length > premiereLigne.split(',').length ? ';' : ','
+  const lignes = []
+  let ligne = []
+  let cellule = ''
+  let entreGuillemets = false
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i]
+    if (entreGuillemets) {
+      if (ch === '"') {
+        if (src[i + 1] === '"') { cellule += '"'; i++ } else entreGuillemets = false
+      } else cellule += ch
+    } else if (ch === '"') {
+      entreGuillemets = true
+    } else if (ch === separateur) {
+      ligne.push(cellule)
+      cellule = ''
+    } else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && src[i + 1] === '\n') i++
+      ligne.push(cellule)
+      cellule = ''
+      if (ligne.some((c) => c.trim() !== '')) lignes.push(ligne)
+      ligne = []
+    } else {
+      cellule += ch
+    }
+  }
+  if (cellule !== '' || ligne.length) {
+    ligne.push(cellule)
+    if (ligne.some((c) => c.trim() !== '')) lignes.push(ligne)
+  }
+  return lignes
+}
+
+// Compte le temps passé sur les pages de révision (attribut data-temps-revision).
+function activerSuiviTemps () {
+  if (!accesDebloque()) return
+  const body = document.body
+  if (!body || !body.hasAttribute('data-temps-revision')) return
+  let dernier = Date.now()
+  const enregistrer = () => {
+    const maintenant = Date.now()
+    const secondes = Math.floor((maintenant - dernier) / 1000)
+    if (secondes <= 0) return
+    dernier += secondes * 1000
+    enregistrerActivite('secondes', secondes)
+  }
+  setInterval(() => {
+    if (document.visibilityState === 'visible') enregistrer()
+    else dernier = Date.now()
+  }, 10000)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) enregistrer()
+    else dernier = Date.now()
+  })
+  window.addEventListener('pagehide', enregistrer)
+}
+
 // Traduction de l'interface (français par défaut, anglais au choix).
 const LANG = store.get('lang', 'fr') === 'en' ? 'en' : 'fr'
 const LEVEL_YEARS = { college: ['6e', '5e', '4e', '3e'], lycee: ['2nde', '1re', 'Terminale'] }
@@ -184,6 +315,50 @@ const EN = {
   "Code d'accès": 'Access code',
   'Déverrouiller': 'Unlock',
   'Code incorrect. Vérifie et réessaie.': 'Wrong code. Check and try again.',
+  // Défi du jour et statistiques
+  'Défi du jour': 'Daily challenge',
+  'Défi du jour - StudyMaster Pro': 'Daily challenge - StudyMaster Pro',
+  '8 questions mélangées entre plusieurs matières. Un nouveau défi chaque jour !': '8 mixed questions across several subjects. A new challenge every day!',
+  'Réponds à 8 questions mélangées pour garder ta série de jours et améliorer ton score.': 'Answer 8 mixed questions to keep your day streak and improve your score.',
+  "Ton score et ta série de jours seront enregistrés à la fin du défi.": 'Your score and day streak will be saved at the end of the challenge.',
+  'Défi terminé ✓': 'Challenge complete ✓',
+  'Refaire le défi du jour': "Replay today's challenge",
+  'Commencer le défi du jour': "Start today's challenge",
+  '8 questions mélangées et une série de jours à faire grandir.': '8 mixed questions and a day streak to grow.',
+  'Statistiques': 'Statistics',
+  'Statistiques - StudyMaster Pro': 'Statistics - StudyMaster Pro',
+  'Suis tes cartes maîtrisées, ta série de jours et ton temps de révision.': 'Track your mastered cards, day streak and revision time.',
+  'Regarde tes progrès : les cartes que tu maîtrises, ta série de jours et le temps passé à réviser.': 'Look at your progress: mastered cards, day streak and time spent revising.',
+  '7 derniers jours': 'Last 7 days',
+  'Minutes de révision par jour': 'Revision minutes per day',
+  'Cartes maîtrisées :': 'Mastered cards:',
+  "cartes révisées avec un intervalle d'au moins 4 jours.": 'cards reviewed with an interval of at least 4 days.',
+  'Temps de révision :': 'Revision time:',
+  'temps passé sur les flashcards, les fiches, le quiz, le défi et les sessions Pomodoro.': 'time spent on flashcards, sheets, quiz, challenge and Pomodoro sessions.',
+  // Import / export
+  'Importer / exporter mes fiches': 'Import / export my sheets',
+  'Importer / exporter mes decks': 'Import / export my decks',
+  'Exporte tes fiches pour les partager ou les transférer sur un autre appareil. Formats acceptés : JSON et CSV.': 'Export your sheets to share them or transfer them to another device. Supported formats: JSON and CSV.',
+  'Exporte tes decks pour les partager ou les transférer sur un autre appareil. Formats acceptés : JSON et CSV.': 'Export your decks to share them or transfer them to another device. Supported formats: JSON and CSV.',
+  'Exporter en JSON': 'Export as JSON',
+  'Exporter en CSV': 'Export as CSV',
+  'Importer un fichier (JSON ou CSV)': 'Import a file (JSON or CSV)',
+  // Mode test des fiches
+  'Je me teste': 'Test myself',
+  'Quitter le mode test': 'Exit test mode',
+  'Essaie de réciter la fiche de mémoire, puis clique pour vérifier.': 'Try to recite the sheet from memory, then tap to check.',
+  'Le contenu de la fiche est masqué.': 'The sheet content is hidden.',
+  'Afficher la fiche': 'Show sheet',
+  'Masquer à nouveau': 'Hide again',
+  // Rejouer les erreurs du quiz
+  'Bravo, aucune erreur !': 'Well done, no mistakes!',
+  'Erreurs à revoir :': 'Mistakes to review:',
+  'Refaire seulement les questions ratées': 'Replay only the missed questions',
+  // Réglages Pomodoro
+  'Réglages Pomodoro': 'Pomodoro settings',
+  'Travail (min)': 'Focus (min)',
+  'Pause (min)': 'Break (min)',
+  'Retour': 'Back',
   'Niveau ou année': 'Level or year',
   'Mémorise tes leçons avec des cartes recto-verso.': 'Memorise your lessons with front-and-back cards.',
   'Relis des résumés clairs, rangés par matière.': 'Read clear summaries, sorted by subject.',
@@ -544,6 +719,9 @@ window.setLang = setLang
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyI18n)
 else applyI18n()
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', activerSuiviTemps)
+else activerSuiviTemps()
 
 // Pages using Alpine get $store.profile, saved on every change.
 document.addEventListener('alpine:init', () => {

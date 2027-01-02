@@ -18,7 +18,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://unpkg.com/alpinejs" defer></script>
 </head>
-<body class="theme-quiz" x-data="quiz()">
+<body class="theme-quiz" data-temps-revision x-data="quiz()">
   <main>
     <div class="entete-page">
       <a href="../" class="lien-retour">← StudyMaster Pro</a>
@@ -104,7 +104,10 @@
       <p class="text-2xl">Quiz terminé ✓</p>
       <p class="text-5xl my-4 tabular-nums" x-text="score + ' / ' + total"></p>
       <p class="dim" x-text="percentLabel()"></p>
+      <p class="reponse-bonne" x-show="!mistakes.length">Bravo, aucune erreur !</p>
+      <p class="dim" x-show="mistakes.length" x-text="t('Erreurs à revoir :') + ' ' + mistakes.length"></p>
       <button class="w-full mt-6 btn-principal" x-on:click="restart()">Recommencer</button>
+      <button class="w-full mt-3" x-show="mistakes.length" x-on:click="replayMistakes()" x-text="t('Refaire seulement les questions ratées') + ' (' + mistakes.length + ')'"></button>
       <button class="w-full mt-3" x-on:click="backToSetup()">Retour aux réglages</button>
     </div>
   </main>

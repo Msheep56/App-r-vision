@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="StudyMaster Pro">
+  <title>Défi du jour - StudyMaster Pro</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" href="../favicon-pro.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../icon-pro-192x192.png">
+  <link rel="stylesheet" href="../core.css">
+  <script src="../core.js"></script>
+  <script src="../flashcards/decks.js"></script>
+  <script src="../fiches/preloaded.js"></script>
+  <script src="./index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://unpkg.com/alpinejs" defer></script>
+</head>
+<body class="theme-defi" data-temps-revision x-data="defi()">
+  <main>
+    <div class="entete-page">
+      <a href="../" class="lien-retour">← StudyMaster Pro</a>
+      <h1>Défi du jour</h1>
+      <p class="introduction">8 questions mélangées entre plusieurs matières. Un nouveau défi chaque jour !</p>
+    </div>
+    <div class="year-switch" data-year-switch></div>
+
+    <div x-show="status === 'intro'">
+      <div class="panneau panneau-info">
+        <p class="m-0">Réponds à 8 questions mélangées pour garder ta série de jours et améliorer ton score.</p>
+        <p class="dim" x-show="todayRecord" x-text="todayRecord ? (LANG === 'en' ? 'Today\'s score: ' + todayRecord.score + ' / ' + todayRecord.total : 'Score d\'aujourd\'hui : ' + todayRecord.score + ' / ' + todayRecord.total) : ''"></p>
+        <p class="mb-0" x-text="(LANG === 'en' ? 'Current streak: ' : 'Série actuelle : ') + serie + (LANG === 'en' ? (serie > 1 ? ' days' : ' day') : (serie > 1 ? ' jours' : ' jour'))"></p>
+      </div>
+      <button class="w-full mt-4 btn-principal" x-on:click="start()" x-text="todayRecord ? t('Refaire le défi du jour') : t('Commencer le défi du jour')"></button>
+      <p class="dim text-sm mt-3" x-show="!todayRecord">Ton score et ta série de jours seront enregistrés à la fin du défi.</p>
+    </div>
+
+    <div x-show="status === 'play'" x-cloak>
+      <template x-if="currentQuestion">
+        <div>
+          <div class="flex items-center justify-between gap-3 dim text-sm mt-4">
+            <span x-text="(index + 1) + ' / ' + total"></span>
+            <span x-text="(LANG === 'en' ? 'Score: ' : 'Score : ') + score + ' / ' + total"></span>
+          </div>
+
+          <div class="mt-3"><span class="badge badge-accent" x-text="subjectLabel(currentQuestion.subject)"></span></div>
+          <p class="dim text-sm text-center mt-4 mb-1" x-show="currentQuestion.kind === 'sheet'" x-text="t('Quel est le titre de cette fiche ?')"></p>
+          <div class="carte-question">
+            <p class="text-xl whitespace-pre-line break-words" x-text="currentQuestion.question"></p>
+          </div>
+
+          <div class="grid gap-2 mt-4 text-sm">
+            <template x-for="(option, i) in currentQuestion.options" :key="i">
+              <button type="button" class="w-full text-left disabled:opacity-100"
+                :class="{ on: answered && option === currentQuestion.answer, 'opacity-40': answered && option !== currentQuestion.answer }"
+                :disabled="answered" x-on:click="answer(option)" x-text="option"></button>
+            </template>
+          </div>
+
+          <template x-if="answered">
+            <div class="panneau text-center mt-5">
+              <p class="text-lg reponse-bonne" x-show="lastCorrect">Bonne réponse ✓</p>
+              <p class="text-lg reponse-mauvaise" x-show="!lastCorrect">Mauvaise réponse</p>
+              <p class="dim" x-show="!lastCorrect" x-text="t('Réponse attendue :') + ' ' + currentQuestion.answer"></p>
+              <button class="w-full mt-4 btn-principal" x-on:click="next()" x-text="index + 1 < total ? t('Question suivante') : t('Voir le score')"></button>
+            </div>
+          </template>
+        </div>
+      </template>
+    </div>
+
+    <div x-show="status === 'result'" x-cloak class="panneau text-center mt-8">
+      <p class="text-2xl">Défi terminé ✓</p>
+      <p class="text-5xl my-4 tabular-nums" x-text="score + ' / ' + total"></p>
+      <p class="dim" x-text="percent + (LANG === 'en' ? '% correct' : ' % de bonnes réponses')"></p>
+      <p class="mt-2" x-text="(LANG === 'en' ? 'Streak: ' : 'Série : ') + serie + (LANG === 'en' ? (serie > 1 ? ' days' : ' day') : (serie > 1 ? ' jours' : ' jour'))"></p>
+      <p class="dim text-sm" x-text="(LANG === 'en' ? 'Best score: ' : 'Meilleur score : ') + best + ' / ' + total"></p>
+      <button class="w-full mt-6 btn-principal" x-on:click="start()">Recommencer</button>
+      <button class="w-full mt-3" x-on:click="retour()">Retour</button>
+    </div>
+  </main>
+</body>
+</html>

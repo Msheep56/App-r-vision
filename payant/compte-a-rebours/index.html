@@ -37,9 +37,26 @@
       </label>
 
       <p class="dim text-center mt-5 mb-1" x-show="mode === 'pomodoro'">
-        <span class="text-[var(--fg)]" x-text="phase === 'work' ? t('Travail') : t('Repos')"></span> · <span x-text="phase === 'work' ? 25 : 5"></span> min
+        <span class="text-[var(--fg)]" x-text="phase === 'work' ? t('Travail') : t('Repos')"></span> · <span x-text="phase === 'work' ? travailMinutes : pauseMinutes"></span> min
       </p>
-      <p class="dim text-sm text-center mt-1" x-show="mode === 'pomodoro'">Cycle : 25 min de travail, 5 min de pause.</p>
+      <p class="dim text-sm text-center mt-1" x-show="mode === 'pomodoro'" x-text="LANG === 'en' ? 'Cycle: ' + travailMinutes + ' min focus, ' + pauseMinutes + ' min break.' : 'Cycle : ' + travailMinutes + ' min de travail, ' + pauseMinutes + ' min de pause.'"></p>
+
+      <div x-show="mode === 'pomodoro'" class="panneau panneau-doux mt-4">
+        <h3 class="mt-0">Réglages Pomodoro</h3>
+        <div class="grid grid-cols-3 gap-2 text-sm">
+          <button type="button" :class="{ on: travailMinutes === 25 && pauseMinutes === 5 }" x-on:click="setPomodoro(25, 5)">25 / 5</button>
+          <button type="button" :class="{ on: travailMinutes === 20 && pauseMinutes === 5 }" x-on:click="setPomodoro(20, 5)">20 / 5</button>
+          <button type="button" :class="{ on: travailMinutes === 50 && pauseMinutes === 10 }" x-on:click="setPomodoro(50, 10)">50 / 10</button>
+        </div>
+        <div class="grid grid-cols-2 gap-3 mt-3">
+          <label class="block"><span class="dim">Travail (min)</span>
+            <input type="number" min="1" max="180" inputmode="numeric" class="text-center" x-model.number="travailMinutes" x-on:change="appliquerPomodoro()">
+          </label>
+          <label class="block"><span class="dim">Pause (min)</span>
+            <input type="number" min="1" max="60" inputmode="numeric" class="text-center" x-model.number="pauseMinutes" x-on:change="appliquerPomodoro()">
+          </label>
+        </div>
+      </div>
 
       <div class="text-6xl text-center tabular-nums my-6" x-text="display"></div>
 

@@ -19,7 +19,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://unpkg.com/alpinejs" defer></script>
 </head>
-<body class="theme-flashcards" x-data="flashcards()">
+<body class="theme-flashcards" data-temps-revision x-data="flashcards()">
   <main>
     <div class="entete-page">
       <a href="../" class="lien-retour">← StudyMaster Pro</a>
@@ -47,6 +47,19 @@
           </label>
           <button class="w-full mt-3 btn-principal">Créer le deck</button>
         </form>
+      </details>
+
+      <details class="panneau">
+        <summary>Importer / exporter mes decks</summary>
+        <p class="aide">Exporte tes decks pour les partager ou les transférer sur un autre appareil. Formats acceptés : JSON et CSV.</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" class="btn-secondaire" x-on:click="exporterDecksJson()">Exporter en JSON</button>
+          <button type="button" class="btn-secondaire" x-on:click="exporterDecksCsv()">Exporter en CSV</button>
+        </div>
+        <label class="block mt-3"><span class="dim">Importer un fichier (JSON ou CSV)</span>
+          <input type="file" accept=".json,.csv,application/json,text/csv" x-on:change="importerDecks($event)">
+        </label>
+        <p class="aide mt-2 mb-0" x-show="importMessage" x-text="importMessage"></p>
       </details>
 
       <h2>Mes decks</h2>

@@ -38,6 +38,9 @@ function fiches () {
     form: { id: null, title: '', subject: '', content: '' },
     imageOpen: false,
     imageUrl: '',
+    selfTest: false,
+    reveler: false,
+    importMessage: '',
 
     init () {
       if (!this.data.sheets) this.data.sheets = []
@@ -183,12 +186,115 @@ function fiches () {
     open (sheet) {
       this.currentId = sheet.id
       this.mode = 'read'
+      this.selfTest = false
+      this.reveler = false
       window.scrollTo(0, 0)
+    },
+
+    // --- Mode « je me teste » ---
+
+    demarrerTest () {
+      this.selfTest = true
+      this.reveler = false
+    },
+
+    afficherReponse () {
+      this.reveler = true
+    },
+
+    masquerReponse () {
+      this.reveler = false
+    },
+
+    quitterTest () {
+      this.selfTest = false
+      this.reveler = false
+    },
+
+    // --- Import / export des fiches personnelles ---
+
+    exporterFichesJson () {
+      const sheets = this.userSheets.map(s => ({ title: s.title, subject: s.subject || '', content: s.content }))
+      telechargerFichier('studymaster-fiches.json', JSON.stringify({ type: 'studymaster-fiches', version: 1, sheets }, null, 2), 'application/json')
+      this.importMessage = LANG === 'en' ? 'Sheets exported as JSON.' : 'Fiches exportées en JSON.'
+    },
+
+    exporterFichesCsv () {
+      const lignes = [['titre', 'matiere', 'contenu']]
+      for (const sheet of this.userSheets) lignes.push([sheet.title, sheet.subject || '', sheet.content])
+      telechargerFichier('studymaster-fiches.csv', '\uFEFF' + csvDepuisLignes(lignes), 'text/csv;charset=utf-8')
+      this.importMessage = LANG === 'en' ? 'Sheets exported as CSV.' : 'Fiches exportées en CSV.'
+    },
+
+    importerFichesJson (texte) {
+      const data = JSON.parse(texte)
+      const sheets = Array.isArray(data) ? data : (data && Array.isArray(data.sheets) ? data.sheets : null)
+      if (!sheets) throw new Error('format')
+      const base = Date.now()
+      let ajoutes = 0
+      for (const sheet of sheets) {
+        if (!sheet || typeof sheet.title !== 'string' || typeof sheet.content !== 'string') continue
+        if (!sheet.title.trim() || !sheet.content.trim()) continue
+        this.data.sheets.push({
+          id: base + (ajoutes++),
+          title: sheet.title.trim(),
+          subject: typeof sheet.subject === 'string' ? sheet.subject.trim() : '',
+          content: sheet.content,
+          updated: Date.now() + ajoutes
+        })
+      }
+      if (!ajoutes) throw new Error('format')
+      return ajoutes
+    },
+
+    importerFichesCsv (texte) {
+      const lignes = lignesDepuisCsv(texte)
+      if (!lignes.length) throw new Error('format')
+      const entete = lignes[0].map(v => v.trim().toLowerCase())
+      const trouver = (noms) => entete.findIndex(h => noms.includes(h))
+      let iTitre = trouver(['titre', 'title'])
+      let iMatiere = trouver(['matiere', 'matière', 'subject'])
+      let iContenu = trouver(['contenu', 'content', 'texte'])
+      let debut = 1
+      if (iTitre === -1 || iContenu === -1) {
+        iTitre = 0
+        iMatiere = 1
+        iContenu = 2
+        debut = 0
+      }
+      const base = Date.now()
+      let ajoutes = 0
+      for (let i = debut; i < lignes.length; i++) {
+        const ligne = lignes[i]
+        const titre = (ligne[iTitre] || '').trim()
+        const matiere = iMatiere >= 0 ? (ligne[iMatiere] || '').trim() : ''
+        const contenu = (ligne[iContenu] || '').trim()
+        if (!titre || !contenu) continue
+        this.data.sheets.push({ id: base + (ajoutes++), title: titre, subject: matiere, content: contenu, updated: Date.now() + ajoutes })
+      }
+      if (!ajoutes) throw new Error('format')
+      return ajoutes
+    },
+
+    async importerFiches (event) {
+      const input = event.target
+      const file = input.files && input.files[0]
+      if (!file) return
+      try {
+        const texte = await file.text()
+        const ajoutes = file.name.toLowerCase().endsWith('.json') ? this.importerFichesJson(texte) : this.importerFichesCsv(texte)
+        this.importMessage = LANG === 'en' ? ajoutes + ' sheet(s) imported.' : ajoutes + ' fiche(s) importée(s).'
+      } catch {
+        this.importMessage = LANG === 'en' ? 'Could not read this file. Check its format.' : 'Impossible de lire ce fichier. Vérifie son format.'
+      }
+      input.value = ''
     },
 
     edit (sheet) {
       this.form = { id: sheet.id, title: sheet.title, subject: sheet.subject || '', content: sheet.content }
       this.imageOpen = false
+      this.selfTest = false
+      this.reveler = false
       this.currentId = sheet.id
       this.mode = 'edit'
       window.scrollTo(0, 0)
@@ -206,6 +312,8 @@ function fiches () {
 
     back () {
       this.currentId = null
+      this.selfTest = false
+      this.reveler = false
       this.mode = 'list'
     },
 
