@@ -31,7 +31,7 @@ function flashcards () {
       if (!this.data.decks) this.data.decks = []
       // Version gratuite : retire les decks préremplis laissés par une ancienne version payante.
       if (APP_VARIANTE === 'gratuit' && this.data.presets) {
-        const presetNames = ['Mathématiques', 'Français', 'Histoire', 'Histoire-Géographie', 'Anglais', 'SVT', 'Physique-Chimie', 'Capitales', 'Culture générale']
+        const presetNames = ['Mathématiques', 'Français', 'Histoire', 'Histoire-Géographie', 'Anglais', 'SVT', 'Physique-Chimie', 'Capitales', 'Culture générale', 'Atomes du tableau périodique des éléments', 'Départements de France', 'Préfectures des départements']
         const ids = this.data.decks.filter(d => !d.parentId && presetNames.includes(d.name)).map(d => d.id)
         for (let i = 0; i < ids.length; i++) {
           this.data.decks.filter(d => d.parentId === ids[i]).forEach(d => ids.push(d.id))
@@ -48,7 +48,7 @@ function flashcards () {
         orphans.forEach(c => { c.deckId = deck.id })
       }
       // Version payante : ajoute les decks préremplis et les met à jour.
-      const PRESETS_VERSION = 19
+      const PRESETS_VERSION = 20
       if (typeof PRELOADED_DECKS !== 'undefined' && (this.data.presets || 0) < PRESETS_VERSION) {
         const base = Date.now()
         let n = 0
@@ -56,7 +56,7 @@ function flashcards () {
           this.data.cards.push({ id: base + n++, deckId, front, back, explication: explication || '', level: level || null, year: year || null, due: 0, interval: 0, ease: 2.5, reps: 0 })
         })
         const addPreset = preset => {
-          const deck = { id: base + n++, name: preset.name, subject: preset.subject || '', preset: true }
+          const deck = { id: base + n++, name: preset.name, subject: preset.subject || '', preset: true, category: preset.category || '' }
           this.data.decks.push(deck)
           if (preset.cards) addCards(deck.id, preset.cards)
           ;(preset.subdecks || []).forEach(sub => {
@@ -86,9 +86,13 @@ function flashcards () {
     get topDecks () { return this.data.decks.filter(d => !d.parentId && (!d.preset || this.cardsOf(d).length > 0)) },
     get userDecks () { return this.topDecks.filter(d => !d.preset) },
     get presetDecks () { return this.topDecks.filter(d => d.preset) },
+    get presetSchoolDecks () { return this.presetDecks.filter(d => d.category !== 'culture') },
+    get presetCultureDecks () { return this.presetDecks.filter(d => d.category === 'culture') },
     get filteredDecks () { return this.filterDecks(this.data.decks) },
     get filteredUserDecks () { return this.filterDecks(this.userDecks) },
     get filteredPresetDecks () { return this.filterDecks(this.presetDecks) },
+    get filteredPresetSchoolDecks () { return this.filterDecks(this.presetSchoolDecks) },
+    get filteredPresetCultureDecks () { return this.filterDecks(this.presetCultureDecks) },
     get filteredCards () {
       const q = this.cardSearch.trim().toLowerCase()
       if (!q) return this.deckCards

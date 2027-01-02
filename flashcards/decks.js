@@ -6489,2594 +6489,2596 @@ const PRELOADED_DECKS = [
     ]
   },
   {
-    "name": "Culture générale",
+    "name": "Capitales",
     "subject": "Culture générale",
-    "subdecks": [
-      {
-        "name": "Capitales",
-        "cards": [
-          [
-            "Afrique du Sud",
-            "Pretoria (administrative), Le Cap (législative), Bloemfontein (judiciaire)",
-            "both"
-          ],
-          [
-            "Algérie",
-            "Alger",
-            "both"
-          ],
-          [
-            "Angola",
-            "Luanda",
-            "both"
-          ],
-          [
-            "Bénin",
-            "Porto-Novo",
-            "both"
-          ],
-          [
-            "Botswana",
-            "Gaborone",
-            "both"
-          ],
-          [
-            "Burkina Faso",
-            "Ouagadougou",
-            "both"
-          ],
-          [
-            "Burundi",
-            "Gitega",
-            "both"
-          ],
-          [
-            "Cabo Verde",
-            "Praia",
-            "both"
-          ],
-          [
-            "Cameroun",
-            "Yaoundé",
-            "both"
-          ],
-          [
-            "République centrafricaine",
-            "Bangui",
-            "both"
-          ],
-          [
-            "Comores",
-            "Moroni",
-            "both"
-          ],
-          [
-            "Congo",
-            "Brazzaville",
-            "both"
-          ],
-          [
-            "République démocratique du Congo",
-            "Kinshasa",
-            "both"
-          ],
-          [
-            "Côte d'Ivoire",
-            "Yamoussoukro",
-            "both"
-          ],
-          [
-            "Djibouti",
-            "Djibouti",
-            "both"
-          ],
-          [
-            "Égypte",
-            "Le Caire",
-            "both"
-          ],
-          [
-            "Érythrée",
-            "Asmara",
-            "both"
-          ],
-          [
-            "Eswatini",
-            "Mbabane (administrative), Lobamba (royale et législative)",
-            "both"
-          ],
-          [
-            "Éthiopie",
-            "Addis-Abeba",
-            "both"
-          ],
-          [
-            "Gabon",
-            "Libreville",
-            "both"
-          ],
-          [
-            "Gambie",
-            "Banjul",
-            "both"
-          ],
-          [
-            "Ghana",
-            "Accra",
-            "both"
-          ],
-          [
-            "Guinée",
-            "Conakry",
-            "both"
-          ],
-          [
-            "Guinée-Bissau",
-            "Bissau",
-            "both"
-          ],
-          [
-            "Guinée équatoriale",
-            "Malabo",
-            "both"
-          ],
-          [
-            "Kenya",
-            "Nairobi",
-            "both"
-          ],
-          [
-            "Lesotho",
-            "Maseru",
-            "both"
-          ],
-          [
-            "Libéria",
-            "Monrovia",
-            "both"
-          ],
-          [
-            "Libye",
-            "Tripoli",
-            "both"
-          ],
-          [
-            "Madagascar",
-            "Antananarivo",
-            "both"
-          ],
-          [
-            "Malawi",
-            "Lilongwe",
-            "both"
-          ],
-          [
-            "Mali",
-            "Bamako",
-            "both"
-          ],
-          [
-            "Maroc",
-            "Rabat",
-            "both"
-          ],
-          [
-            "Maurice",
-            "Port-Louis",
-            "both"
-          ],
-          [
-            "Mauritanie",
-            "Nouakchott",
-            "both"
-          ],
-          [
-            "Mozambique",
-            "Maputo",
-            "both"
-          ],
-          [
-            "Namibie",
-            "Windhoek",
-            "both"
-          ],
-          [
-            "Niger",
-            "Niamey",
-            "both"
-          ],
-          [
-            "Nigéria",
-            "Abuja",
-            "both"
-          ],
-          [
-            "Ouganda",
-            "Kampala",
-            "both"
-          ],
-          [
-            "Rwanda",
-            "Kigali",
-            "both"
-          ],
-          [
-            "Sao Tomé-et-Principe",
-            "São Tomé",
-            "both"
-          ],
-          [
-            "Sénégal",
-            "Dakar",
-            "both"
-          ],
-          [
-            "Seychelles",
-            "Victoria",
-            "both"
-          ],
-          [
-            "Sierra Leone",
-            "Freetown",
-            "both"
-          ],
-          [
-            "Somalie",
-            "Mogadiscio",
-            "both"
-          ],
-          [
-            "Soudan",
-            "Khartoum",
-            "both"
-          ],
-          [
-            "Soudan du Sud",
-            "Djouba",
-            "both"
-          ],
-          [
-            "République-Unie de Tanzanie",
-            "Dodoma",
-            "both"
-          ],
-          [
-            "Tchad",
-            "N'Djaména",
-            "both"
-          ],
-          [
-            "Togo",
-            "Lomé",
-            "both"
-          ],
-          [
-            "Tunisie",
-            "Tunis",
-            "both"
-          ],
-          [
-            "Zambie",
-            "Lusaka",
-            "both"
-          ],
-          [
-            "Zimbabwe",
-            "Harare",
-            "both"
-          ],
-          [
-            "Antigua-et-Barbuda",
-            "Saint John's",
-            "both"
-          ],
-          [
-            "Bahamas",
-            "Nassau",
-            "both"
-          ],
-          [
-            "Barbade",
-            "Bridgetown",
-            "both"
-          ],
-          [
-            "Belize",
-            "Belmopan",
-            "both"
-          ],
-          [
-            "Canada",
-            "Ottawa",
-            "both"
-          ],
-          [
-            "Costa Rica",
-            "San José",
-            "both"
-          ],
-          [
-            "Cuba",
-            "La Havane",
-            "both"
-          ],
-          [
-            "Dominique",
-            "Roseau",
-            "both"
-          ],
-          [
-            "El Salvador",
-            "San Salvador",
-            "both"
-          ],
-          [
-            "États-Unis d'Amérique",
-            "Washington",
-            "both"
-          ],
-          [
-            "Grenade",
-            "Saint-Georges",
-            "both"
-          ],
-          [
-            "Guatemala",
-            "Guatemala",
-            "both"
-          ],
-          [
-            "Haïti",
-            "Port-au-Prince",
-            "both"
-          ],
-          [
-            "Honduras",
-            "Tegucigalpa",
-            "both"
-          ],
-          [
-            "Jamaïque",
-            "Kingston",
-            "both"
-          ],
-          [
-            "Mexique",
-            "Mexico",
-            "both"
-          ],
-          [
-            "Nicaragua",
-            "Managua",
-            "both"
-          ],
-          [
-            "Panama",
-            "Panama",
-            "both"
-          ],
-          [
-            "République dominicaine",
-            "Saint-Domingue",
-            "both"
-          ],
-          [
-            "Saint-Kitts-et-Nevis",
-            "Basseterre",
-            "both"
-          ],
-          [
-            "Sainte-Lucie",
-            "Castries",
-            "both"
-          ],
-          [
-            "Saint-Vincent-et-les Grenadines",
-            "Kingstown",
-            "both"
-          ],
-          [
-            "Trinité-et-Tobago",
-            "Port-d'Espagne",
-            "both"
-          ],
-          [
-            "Argentine",
-            "Buenos Aires",
-            "both"
-          ],
-          [
-            "Bolivie",
-            "Sucre (constitutionnelle), La Paz (siège du gouvernement)",
-            "both"
-          ],
-          [
-            "Brésil",
-            "Brasilia",
-            "both"
-          ],
-          [
-            "Chili",
-            "Santiago",
-            "both"
-          ],
-          [
-            "Colombie",
-            "Bogota",
-            "both"
-          ],
-          [
-            "Équateur",
-            "Quito",
-            "both"
-          ],
-          [
-            "Guyana",
-            "Georgetown",
-            "both"
-          ],
-          [
-            "Paraguay",
-            "Asunción",
-            "both"
-          ],
-          [
-            "Pérou",
-            "Lima",
-            "both"
-          ],
-          [
-            "Suriname",
-            "Paramaribo",
-            "both"
-          ],
-          [
-            "Uruguay",
-            "Montevideo",
-            "both"
-          ],
-          [
-            "Venezuela",
-            "Caracas",
-            "both"
-          ],
-          [
-            "Afghanistan",
-            "Kaboul",
-            "both"
-          ],
-          [
-            "Arabie saoudite",
-            "Riyad",
-            "both"
-          ],
-          [
-            "Arménie",
-            "Erevan",
-            "both"
-          ],
-          [
-            "Azerbaïdjan",
-            "Bakou",
-            "both"
-          ],
-          [
-            "Bahreïn",
-            "Manama",
-            "both"
-          ],
-          [
-            "Bangladesh",
-            "Dacca",
-            "both"
-          ],
-          [
-            "Bhoutan",
-            "Thimphou",
-            "both"
-          ],
-          [
-            "Myanmar",
-            "Naypyidaw",
-            "both"
-          ],
-          [
-            "Brunéi Darussalam",
-            "Bandar Seri Begawan",
-            "both"
-          ],
-          [
-            "Cambodge",
-            "Phnom Penh",
-            "both"
-          ],
-          [
-            "Chine",
-            "Pékin",
-            "both"
-          ],
-          [
-            "République de Corée",
-            "Séoul",
-            "both"
-          ],
-          [
-            "République populaire démocratique de Corée",
-            "Pyongyang",
-            "both"
-          ],
-          [
-            "Émirats arabes unis",
-            "Abou Dabi",
-            "both"
-          ],
-          [
-            "Géorgie",
-            "Tbilissi",
-            "both"
-          ],
-          [
-            "Inde",
-            "New Delhi",
-            "both"
-          ],
-          [
-            "Indonésie",
-            "Jakarta",
-            "both"
-          ],
-          [
-            "Iran",
-            "Téhéran",
-            "both"
-          ],
-          [
-            "Iraq",
-            "Bagdad",
-            "both"
-          ],
-          [
-            "Israël",
-            "Jérusalem",
-            "both"
-          ],
-          [
-            "Japon",
-            "Tokyo",
-            "both"
-          ],
-          [
-            "Jordanie",
-            "Amman",
-            "both"
-          ],
-          [
-            "Kazakhstan",
-            "Astana",
-            "both"
-          ],
-          [
-            "Kirghizistan",
-            "Bichkek",
-            "both"
-          ],
-          [
-            "Koweït",
-            "Koweït",
-            "both"
-          ],
-          [
-            "Liban",
-            "Beyrouth",
-            "both"
-          ],
-          [
-            "Malaisie",
-            "Kuala Lumpur",
-            "both"
-          ],
-          [
-            "Maldives",
-            "Malé",
-            "both"
-          ],
-          [
-            "Mongolie",
-            "Oulan-Bator",
-            "both"
-          ],
-          [
-            "Népal",
-            "Katmandou",
-            "both"
-          ],
-          [
-            "Oman",
-            "Mascate",
-            "both"
-          ],
-          [
-            "Ouzbékistan",
-            "Tachkent",
-            "both"
-          ],
-          [
-            "Pakistan",
-            "Islamabad",
-            "both"
-          ],
-          [
-            "Philippines",
-            "Manille",
-            "both"
-          ],
-          [
-            "Qatar",
-            "Doha",
-            "both"
-          ],
-          [
-            "République arabe syrienne",
-            "Damas",
-            "both"
-          ],
-          [
-            "République démocratique populaire lao",
-            "Vientiane",
-            "both"
-          ],
-          [
-            "Singapour",
-            "Singapour",
-            "both"
-          ],
-          [
-            "Sri Lanka",
-            "Sri Jayawardenepura Kotte (officielle), Colombo (économique)",
-            "both"
-          ],
-          [
-            "Tadjikistan",
-            "Douchanbé",
-            "both"
-          ],
-          [
-            "Thaïlande",
-            "Bangkok",
-            "both"
-          ],
-          [
-            "Timor-Leste",
-            "Dili",
-            "both"
-          ],
-          [
-            "Turkménistan",
-            "Achgabat",
-            "both"
-          ],
-          [
-            "Türkiye",
-            "Ankara",
-            "both"
-          ],
-          [
-            "Viet Nam",
-            "Hanoï",
-            "both"
-          ],
-          [
-            "Yémen",
-            "Sanaa",
-            "both"
-          ],
-          [
-            "Albanie",
-            "Tirana",
-            "both"
-          ],
-          [
-            "Allemagne",
-            "Berlin",
-            "both"
-          ],
-          [
-            "Andorre",
-            "Andorre-la-Vieille",
-            "both"
-          ],
-          [
-            "Autriche",
-            "Vienne",
-            "both"
-          ],
-          [
-            "Bélarus",
-            "Minsk",
-            "both"
-          ],
-          [
-            "Belgique",
-            "Bruxelles",
-            "both"
-          ],
-          [
-            "Bosnie-Herzégovine",
-            "Sarajevo",
-            "both"
-          ],
-          [
-            "Bulgarie",
-            "Sofia",
-            "both"
-          ],
-          [
-            "Chypre",
-            "Nicosie",
-            "both"
-          ],
-          [
-            "Croatie",
-            "Zagreb",
-            "both"
-          ],
-          [
-            "Danemark",
-            "Copenhague",
-            "both"
-          ],
-          [
-            "Espagne",
-            "Madrid",
-            "both"
-          ],
-          [
-            "Estonie",
-            "Tallinn",
-            "both"
-          ],
-          [
-            "Finlande",
-            "Helsinki",
-            "both"
-          ],
-          [
-            "France",
-            "Paris",
-            "both"
-          ],
-          [
-            "Grèce",
-            "Athènes",
-            "both"
-          ],
-          [
-            "Hongrie",
-            "Budapest",
-            "both"
-          ],
-          [
-            "Irlande",
-            "Dublin",
-            "both"
-          ],
-          [
-            "Islande",
-            "Reykjavik",
-            "both"
-          ],
-          [
-            "Italie",
-            "Rome",
-            "both"
-          ],
-          [
-            "Lettonie",
-            "Riga",
-            "both"
-          ],
-          [
-            "Liechtenstein",
-            "Vaduz",
-            "both"
-          ],
-          [
-            "Lituanie",
-            "Vilnius",
-            "both"
-          ],
-          [
-            "Luxembourg",
-            "Luxembourg",
-            "both"
-          ],
-          [
-            "Macédoine du Nord",
-            "Skopje",
-            "both"
-          ],
-          [
-            "Malte",
-            "La Valette",
-            "both"
-          ],
-          [
-            "République de Moldova",
-            "Chișinău",
-            "both"
-          ],
-          [
-            "Monaco",
-            "Monaco",
-            "both"
-          ],
-          [
-            "Monténégro",
-            "Podgorica",
-            "both"
-          ],
-          [
-            "Norvège",
-            "Oslo",
-            "both"
-          ],
-          [
-            "Pays-Bas",
-            "Amsterdam (capitale), La Haye (siège du gouvernement)",
-            "both"
-          ],
-          [
-            "Pologne",
-            "Varsovie",
-            "both"
-          ],
-          [
-            "Portugal",
-            "Lisbonne",
-            "both"
-          ],
-          [
-            "Tchéquie",
-            "Prague",
-            "both"
-          ],
-          [
-            "Roumanie",
-            "Bucarest",
-            "both"
-          ],
-          [
-            "Royaume-Uni de Grande-Bretagne et d'Irlande du Nord",
-            "Londres",
-            "both"
-          ],
-          [
-            "Fédération de Russie",
-            "Moscou",
-            "both"
-          ],
-          [
-            "Saint-Marin",
-            "Saint-Marin",
-            "both"
-          ],
-          [
-            "Serbie",
-            "Belgrade",
-            "both"
-          ],
-          [
-            "Slovaquie",
-            "Bratislava",
-            "both"
-          ],
-          [
-            "Slovénie",
-            "Ljubljana",
-            "both"
-          ],
-          [
-            "Suède",
-            "Stockholm",
-            "both"
-          ],
-          [
-            "Suisse",
-            "Berne",
-            "both"
-          ],
-          [
-            "Ukraine",
-            "Kiev",
-            "both"
-          ],
-          [
-            "Australie",
-            "Canberra",
-            "both"
-          ],
-          [
-            "Fidji",
-            "Suva",
-            "both"
-          ],
-          [
-            "Îles Marshall",
-            "Majuro",
-            "both"
-          ],
-          [
-            "Îles Salomon",
-            "Honiara",
-            "both"
-          ],
-          [
-            "Kiribati",
-            "Tarawa",
-            "both"
-          ],
-          [
-            "Micronésie (États fédérés de)",
-            "Palikir",
-            "both"
-          ],
-          [
-            "Naoero",
-            "Yaren (de facto)",
-            "both"
-          ],
-          [
-            "Nouvelle-Zélande",
-            "Wellington",
-            "both"
-          ],
-          [
-            "Palaos",
-            "Ngerulmud",
-            "both"
-          ],
-          [
-            "Papouasie-Nouvelle-Guinée",
-            "Port-Moresby",
-            "both"
-          ],
-          [
-            "Samoa",
-            "Apia",
-            "both"
-          ],
-          [
-            "Tonga",
-            "Nuku'alofa",
-            "both"
-          ],
-          [
-            "Tuvalu",
-            "Funafuti",
-            "both"
-          ],
-          [
-            "Vanuatu",
-            "Port-Vila",
-            "both"
-          ]
-        ]
-      },
-      {
-        "name": "Atomes du tableau périodique des éléments",
-        "cards": [
-          [
-            "H",
-            "Hydrogène (Z = 1)",
-            "both"
-          ],
-          [
-            "He",
-            "Hélium (Z = 2)",
-            "both"
-          ],
-          [
-            "Li",
-            "Lithium (Z = 3)",
-            "both"
-          ],
-          [
-            "Be",
-            "Béryllium (Z = 4)",
-            "both"
-          ],
-          [
-            "B",
-            "Bore (Z = 5)",
-            "both"
-          ],
-          [
-            "C",
-            "Carbone (Z = 6)",
-            "both"
-          ],
-          [
-            "N",
-            "Azote (Z = 7)",
-            "both"
-          ],
-          [
-            "O",
-            "Oxygène (Z = 8)",
-            "both"
-          ],
-          [
-            "F",
-            "Fluor (Z = 9)",
-            "both"
-          ],
-          [
-            "Ne",
-            "Néon (Z = 10)",
-            "both"
-          ],
-          [
-            "Na",
-            "Sodium (Z = 11)",
-            "both"
-          ],
-          [
-            "Mg",
-            "Magnésium (Z = 12)",
-            "both"
-          ],
-          [
-            "Al",
-            "Aluminium (Z = 13)",
-            "both"
-          ],
-          [
-            "Si",
-            "Silicium (Z = 14)",
-            "both"
-          ],
-          [
-            "P",
-            "Phosphore (Z = 15)",
-            "both"
-          ],
-          [
-            "S",
-            "Soufre (Z = 16)",
-            "both"
-          ],
-          [
-            "Cl",
-            "Chlore (Z = 17)",
-            "both"
-          ],
-          [
-            "Ar",
-            "Argon (Z = 18)",
-            "both"
-          ],
-          [
-            "K",
-            "Potassium (Z = 19)",
-            "both"
-          ],
-          [
-            "Ca",
-            "Calcium (Z = 20)",
-            "both"
-          ],
-          [
-            "Sc",
-            "Scandium (Z = 21)",
-            "both"
-          ],
-          [
-            "Ti",
-            "Titane (Z = 22)",
-            "both"
-          ],
-          [
-            "V",
-            "Vanadium (Z = 23)",
-            "both"
-          ],
-          [
-            "Cr",
-            "Chrome (Z = 24)",
-            "both"
-          ],
-          [
-            "Mn",
-            "Manganèse (Z = 25)",
-            "both"
-          ],
-          [
-            "Fe",
-            "Fer (Z = 26)",
-            "both"
-          ],
-          [
-            "Co",
-            "Cobalt (Z = 27)",
-            "both"
-          ],
-          [
-            "Ni",
-            "Nickel (Z = 28)",
-            "both"
-          ],
-          [
-            "Cu",
-            "Cuivre (Z = 29)",
-            "both"
-          ],
-          [
-            "Zn",
-            "Zinc (Z = 30)",
-            "both"
-          ],
-          [
-            "Ga",
-            "Gallium (Z = 31)",
-            "both"
-          ],
-          [
-            "Ge",
-            "Germanium (Z = 32)",
-            "both"
-          ],
-          [
-            "As",
-            "Arsenic (Z = 33)",
-            "both"
-          ],
-          [
-            "Se",
-            "Sélénium (Z = 34)",
-            "both"
-          ],
-          [
-            "Br",
-            "Brome (Z = 35)",
-            "both"
-          ],
-          [
-            "Kr",
-            "Krypton (Z = 36)",
-            "both"
-          ],
-          [
-            "Rb",
-            "Rubidium (Z = 37)",
-            "both"
-          ],
-          [
-            "Sr",
-            "Strontium (Z = 38)",
-            "both"
-          ],
-          [
-            "Y",
-            "Yttrium (Z = 39)",
-            "both"
-          ],
-          [
-            "Zr",
-            "Zirconium (Z = 40)",
-            "both"
-          ],
-          [
-            "Nb",
-            "Niobium (Z = 41)",
-            "both"
-          ],
-          [
-            "Mo",
-            "Molybdène (Z = 42)",
-            "both"
-          ],
-          [
-            "Tc",
-            "Technétium (Z = 43)",
-            "both"
-          ],
-          [
-            "Ru",
-            "Ruthénium (Z = 44)",
-            "both"
-          ],
-          [
-            "Rh",
-            "Rhodium (Z = 45)",
-            "both"
-          ],
-          [
-            "Pd",
-            "Palladium (Z = 46)",
-            "both"
-          ],
-          [
-            "Ag",
-            "Argent (Z = 47)",
-            "both"
-          ],
-          [
-            "Cd",
-            "Cadmium (Z = 48)",
-            "both"
-          ],
-          [
-            "In",
-            "Indium (Z = 49)",
-            "both"
-          ],
-          [
-            "Sn",
-            "Étain (Z = 50)",
-            "both"
-          ],
-          [
-            "Sb",
-            "Antimoine (Z = 51)",
-            "both"
-          ],
-          [
-            "Te",
-            "Tellure (Z = 52)",
-            "both"
-          ],
-          [
-            "I",
-            "Iode (Z = 53)",
-            "both"
-          ],
-          [
-            "Xe",
-            "Xénon (Z = 54)",
-            "both"
-          ],
-          [
-            "Cs",
-            "Césium (Z = 55)",
-            "both"
-          ],
-          [
-            "Ba",
-            "Baryum (Z = 56)",
-            "both"
-          ],
-          [
-            "La",
-            "Lanthane (Z = 57)",
-            "both"
-          ],
-          [
-            "Ce",
-            "Cérium (Z = 58)",
-            "both"
-          ],
-          [
-            "Pr",
-            "Praséodyme (Z = 59)",
-            "both"
-          ],
-          [
-            "Nd",
-            "Néodyme (Z = 60)",
-            "both"
-          ],
-          [
-            "Pm",
-            "Prométhium (Z = 61)",
-            "both"
-          ],
-          [
-            "Sm",
-            "Samarium (Z = 62)",
-            "both"
-          ],
-          [
-            "Eu",
-            "Europium (Z = 63)",
-            "both"
-          ],
-          [
-            "Gd",
-            "Gadolinium (Z = 64)",
-            "both"
-          ],
-          [
-            "Tb",
-            "Terbium (Z = 65)",
-            "both"
-          ],
-          [
-            "Dy",
-            "Dysprosium (Z = 66)",
-            "both"
-          ],
-          [
-            "Ho",
-            "Holmium (Z = 67)",
-            "both"
-          ],
-          [
-            "Er",
-            "Erbium (Z = 68)",
-            "both"
-          ],
-          [
-            "Tm",
-            "Thulium (Z = 69)",
-            "both"
-          ],
-          [
-            "Yb",
-            "Ytterbium (Z = 70)",
-            "both"
-          ],
-          [
-            "Lu",
-            "Lutécium (Z = 71)",
-            "both"
-          ],
-          [
-            "Hf",
-            "Hafnium (Z = 72)",
-            "both"
-          ],
-          [
-            "Ta",
-            "Tantale (Z = 73)",
-            "both"
-          ],
-          [
-            "W",
-            "Tungstène (Z = 74)",
-            "both"
-          ],
-          [
-            "Re",
-            "Rhénium (Z = 75)",
-            "both"
-          ],
-          [
-            "Os",
-            "Osmium (Z = 76)",
-            "both"
-          ],
-          [
-            "Ir",
-            "Iridium (Z = 77)",
-            "both"
-          ],
-          [
-            "Pt",
-            "Platine (Z = 78)",
-            "both"
-          ],
-          [
-            "Au",
-            "Or (Z = 79)",
-            "both"
-          ],
-          [
-            "Hg",
-            "Mercure (Z = 80)",
-            "both"
-          ],
-          [
-            "Tl",
-            "Thallium (Z = 81)",
-            "both"
-          ],
-          [
-            "Pb",
-            "Plomb (Z = 82)",
-            "both"
-          ],
-          [
-            "Bi",
-            "Bismuth (Z = 83)",
-            "both"
-          ],
-          [
-            "Po",
-            "Polonium (Z = 84)",
-            "both"
-          ],
-          [
-            "At",
-            "Astate (Z = 85)",
-            "both"
-          ],
-          [
-            "Rn",
-            "Radon (Z = 86)",
-            "both"
-          ],
-          [
-            "Fr",
-            "Francium (Z = 87)",
-            "both"
-          ],
-          [
-            "Ra",
-            "Radium (Z = 88)",
-            "both"
-          ],
-          [
-            "Ac",
-            "Actinium (Z = 89)",
-            "both"
-          ],
-          [
-            "Th",
-            "Thorium (Z = 90)",
-            "both"
-          ],
-          [
-            "Pa",
-            "Protactinium (Z = 91)",
-            "both"
-          ],
-          [
-            "U",
-            "Uranium (Z = 92)",
-            "both"
-          ],
-          [
-            "Np",
-            "Neptunium (Z = 93)",
-            "both"
-          ],
-          [
-            "Pu",
-            "Plutonium (Z = 94)",
-            "both"
-          ],
-          [
-            "Am",
-            "Américium (Z = 95)",
-            "both"
-          ],
-          [
-            "Cm",
-            "Curium (Z = 96)",
-            "both"
-          ],
-          [
-            "Bk",
-            "Berkélium (Z = 97)",
-            "both"
-          ],
-          [
-            "Cf",
-            "Californium (Z = 98)",
-            "both"
-          ],
-          [
-            "Es",
-            "Einsteinium (Z = 99)",
-            "both"
-          ],
-          [
-            "Fm",
-            "Fermium (Z = 100)",
-            "both"
-          ],
-          [
-            "Md",
-            "Mendélévium (Z = 101)",
-            "both"
-          ],
-          [
-            "No",
-            "Nobélium (Z = 102)",
-            "both"
-          ],
-          [
-            "Lr",
-            "Lawrencium (Z = 103)",
-            "both"
-          ],
-          [
-            "Rf",
-            "Rutherfordium (Z = 104)",
-            "both"
-          ],
-          [
-            "Db",
-            "Dubnium (Z = 105)",
-            "both"
-          ],
-          [
-            "Sg",
-            "Seaborgium (Z = 106)",
-            "both"
-          ],
-          [
-            "Bh",
-            "Bohrium (Z = 107)",
-            "both"
-          ],
-          [
-            "Hs",
-            "Hassium (Z = 108)",
-            "both"
-          ],
-          [
-            "Mt",
-            "Meitnerium (Z = 109)",
-            "both"
-          ],
-          [
-            "Ds",
-            "Darmstadtium (Z = 110)",
-            "both"
-          ],
-          [
-            "Rg",
-            "Roentgenium (Z = 111)",
-            "both"
-          ],
-          [
-            "Cn",
-            "Copernicium (Z = 112)",
-            "both"
-          ],
-          [
-            "Nh",
-            "Nihonium (Z = 113)",
-            "both"
-          ],
-          [
-            "Fl",
-            "Flérovium (Z = 114)",
-            "both"
-          ],
-          [
-            "Mc",
-            "Moscovium (Z = 115)",
-            "both"
-          ],
-          [
-            "Lv",
-            "Livermorium (Z = 116)",
-            "both"
-          ],
-          [
-            "Ts",
-            "Tennesse (Z = 117)",
-            "both"
-          ],
-          [
-            "Og",
-            "Oganesson (Z = 118)",
-            "both"
-          ]
-        ]
-      },
-      {
-        "name": "Départements de France",
-        "cards": [
-          [
-            "1",
-            "ain",
-            "both"
-          ],
-          [
-            "2",
-            "aisne",
-            "both"
-          ],
-          [
-            "3",
-            "allier",
-            "both"
-          ],
-          [
-            "4",
-            "alpes-de-haute-provence",
-            "both"
-          ],
-          [
-            "5",
-            "hautes-alpes",
-            "both"
-          ],
-          [
-            "6",
-            "alpes-maritimes",
-            "both"
-          ],
-          [
-            "7",
-            "ardèche",
-            "both"
-          ],
-          [
-            "8",
-            "ardennes",
-            "both"
-          ],
-          [
-            "9",
-            "ariège",
-            "both"
-          ],
-          [
-            "10",
-            "aube",
-            "both"
-          ],
-          [
-            "11",
-            "aude",
-            "both"
-          ],
-          [
-            "12",
-            "aveyron",
-            "both"
-          ],
-          [
-            "13",
-            "bouches-du-rhône",
-            "both"
-          ],
-          [
-            "14",
-            "calvados",
-            "both"
-          ],
-          [
-            "15",
-            "cantal",
-            "both"
-          ],
-          [
-            "16",
-            "charente",
-            "both"
-          ],
-          [
-            "17",
-            "charente-maritime",
-            "both"
-          ],
-          [
-            "18",
-            "cher",
-            "both"
-          ],
-          [
-            "19",
-            "corrèze",
-            "both"
-          ],
-          [
-            "2A",
-            "corse-du-sud",
-            "both"
-          ],
-          [
-            "2B",
-            "haute-corse",
-            "both"
-          ],
-          [
-            "21",
-            "côte-d'or",
-            "both"
-          ],
-          [
-            "22",
-            "côtes-d'armor",
-            "both"
-          ],
-          [
-            "23",
-            "creuse",
-            "both"
-          ],
-          [
-            "24",
-            "dordogne",
-            "both"
-          ],
-          [
-            "25",
-            "doubs",
-            "both"
-          ],
-          [
-            "26",
-            "drôme",
-            "both"
-          ],
-          [
-            "27",
-            "eure",
-            "both"
-          ],
-          [
-            "28",
-            "eure-et-loir",
-            "both"
-          ],
-          [
-            "29",
-            "finistère",
-            "both"
-          ],
-          [
-            "30",
-            "gard",
-            "both"
-          ],
-          [
-            "31",
-            "haute-garonne",
-            "both"
-          ],
-          [
-            "32",
-            "gers",
-            "both"
-          ],
-          [
-            "33",
-            "gironde",
-            "both"
-          ],
-          [
-            "34",
-            "hérault",
-            "both"
-          ],
-          [
-            "35",
-            "ille-et-vilaine",
-            "both"
-          ],
-          [
-            "36",
-            "indre",
-            "both"
-          ],
-          [
-            "37",
-            "indre-et-loire",
-            "both"
-          ],
-          [
-            "38",
-            "isère",
-            "both"
-          ],
-          [
-            "39",
-            "jura",
-            "both"
-          ],
-          [
-            "40",
-            "landes",
-            "both"
-          ],
-          [
-            "41",
-            "loir-et-cher",
-            "both"
-          ],
-          [
-            "42",
-            "loire",
-            "both"
-          ],
-          [
-            "43",
-            "haute-loire",
-            "both"
-          ],
-          [
-            "44",
-            "loire-atlantique",
-            "both"
-          ],
-          [
-            "45",
-            "loiret",
-            "both"
-          ],
-          [
-            "46",
-            "lot",
-            "both"
-          ],
-          [
-            "47",
-            "lot-et-garonne",
-            "both"
-          ],
-          [
-            "48",
-            "lozère",
-            "both"
-          ],
-          [
-            "49",
-            "maine-et-loire",
-            "both"
-          ],
-          [
-            "50",
-            "manche",
-            "both"
-          ],
-          [
-            "51",
-            "marne",
-            "both"
-          ],
-          [
-            "52",
-            "haute-marne",
-            "both"
-          ],
-          [
-            "53",
-            "mayenne",
-            "both"
-          ],
-          [
-            "54",
-            "meurthe-et-moselle",
-            "both"
-          ],
-          [
-            "55",
-            "meuse",
-            "both"
-          ],
-          [
-            "56",
-            "morbihan",
-            "both"
-          ],
-          [
-            "57",
-            "moselle",
-            "both"
-          ],
-          [
-            "58",
-            "nièvre",
-            "both"
-          ],
-          [
-            "59",
-            "nord",
-            "both"
-          ],
-          [
-            "60",
-            "oise",
-            "both"
-          ],
-          [
-            "61",
-            "orne",
-            "both"
-          ],
-          [
-            "62",
-            "pas-de-calais",
-            "both"
-          ],
-          [
-            "63",
-            "puy-de-dôme",
-            "both"
-          ],
-          [
-            "64",
-            "pyrénées-atlantiques",
-            "both"
-          ],
-          [
-            "65",
-            "hautes-pyrénées",
-            "both"
-          ],
-          [
-            "66",
-            "pyrénées-orientales",
-            "both"
-          ],
-          [
-            "67",
-            "bas-rhin",
-            "both"
-          ],
-          [
-            "68",
-            "haut-rhin",
-            "both"
-          ],
-          [
-            "69",
-            "rhône",
-            "both"
-          ],
-          [
-            "70",
-            "haute-saône",
-            "both"
-          ],
-          [
-            "71",
-            "saône-et-loire",
-            "both"
-          ],
-          [
-            "72",
-            "sarthe",
-            "both"
-          ],
-          [
-            "73",
-            "savoie",
-            "both"
-          ],
-          [
-            "74",
-            "haute-savoie",
-            "both"
-          ],
-          [
-            "75",
-            "paris",
-            "both"
-          ],
-          [
-            "76",
-            "seine-maritime",
-            "both"
-          ],
-          [
-            "77",
-            "seine-et-marne",
-            "both"
-          ],
-          [
-            "78",
-            "yvelines",
-            "both"
-          ],
-          [
-            "79",
-            "deux-sèvres",
-            "both"
-          ],
-          [
-            "80",
-            "somme",
-            "both"
-          ],
-          [
-            "81",
-            "tarn",
-            "both"
-          ],
-          [
-            "82",
-            "tarn-et-garonne",
-            "both"
-          ],
-          [
-            "83",
-            "var",
-            "both"
-          ],
-          [
-            "84",
-            "vaucluse",
-            "both"
-          ],
-          [
-            "85",
-            "vendée",
-            "both"
-          ],
-          [
-            "86",
-            "vienne",
-            "both"
-          ],
-          [
-            "87",
-            "haute-vienne",
-            "both"
-          ],
-          [
-            "88",
-            "vosges",
-            "both"
-          ],
-          [
-            "89",
-            "yonne",
-            "both"
-          ],
-          [
-            "90",
-            "territoire de belfort",
-            "both"
-          ],
-          [
-            "91",
-            "essonne",
-            "both"
-          ],
-          [
-            "92",
-            "hauts-de-seine",
-            "both"
-          ],
-          [
-            "93",
-            "seine-saint-denis",
-            "both"
-          ],
-          [
-            "94",
-            "val-de-marne",
-            "both"
-          ],
-          [
-            "95",
-            "val-d'oise",
-            "both"
-          ],
-          [
-            "971",
-            "guadeloupe",
-            "both"
-          ],
-          [
-            "972",
-            "martinique",
-            "both"
-          ],
-          [
-            "973",
-            "guyane",
-            "both"
-          ],
-          [
-            "974",
-            "la réunion",
-            "both"
-          ],
-          [
-            "976",
-            "mayotte",
-            "both"
-          ]
-        ]
-      },
-      {
-        "name": "Préfectures des départements",
-        "cards": [
-          [
-            "1 ain",
-            "Bourg-en-bresse",
-            "both"
-          ],
-          [
-            "2 aisne",
-            "Laon",
-            "both"
-          ],
-          [
-            "3 allier",
-            "Moulins",
-            "both"
-          ],
-          [
-            "4 alpes-de-haute-provence",
-            "Digne-les-Bains",
-            "both"
-          ],
-          [
-            "5 hautes-alpes",
-            "Gap",
-            "both"
-          ],
-          [
-            "6 alpes-maritimes",
-            "Nice",
-            "both"
-          ],
-          [
-            "7 ardèche",
-            "Privas",
-            "both"
-          ],
-          [
-            "8 ardennes",
-            "Charleville-Mézières",
-            "both"
-          ],
-          [
-            "9 ariège",
-            "Foix",
-            "both"
-          ],
-          [
-            "10 aube",
-            "Troyes",
-            "both"
-          ],
-          [
-            "11 aude",
-            "Carcassonne",
-            "both"
-          ],
-          [
-            "12 aveyron",
-            "Rodez",
-            "both"
-          ],
-          [
-            "13 bouches-du-rhône",
-            "Marseille",
-            "both"
-          ],
-          [
-            "14 calvados",
-            "Caen",
-            "both"
-          ],
-          [
-            "15 cantal",
-            "Aurillac",
-            "both"
-          ],
-          [
-            "16 charente",
-            "Angoulême",
-            "both"
-          ],
-          [
-            "17 charente-maritime",
-            "La Rochelle",
-            "both"
-          ],
-          [
-            "18 cher",
-            "Bourges",
-            "both"
-          ],
-          [
-            "19 corrèze",
-            "Tulle",
-            "both"
-          ],
-          [
-            "2A corse-du-sud",
-            "Ajaccio",
-            "both"
-          ],
-          [
-            "2B haute-corse",
-            "Bastia",
-            "both"
-          ],
-          [
-            "21 côte-d'or",
-            "Dijon",
-            "both"
-          ],
-          [
-            "22 côtes-d'armor",
-            "Saint-Brieuc",
-            "both"
-          ],
-          [
-            "23 creuse",
-            "Guéret",
-            "both"
-          ],
-          [
-            "24 dordogne",
-            "Périgueux",
-            "both"
-          ],
-          [
-            "25 doubs",
-            "Besançon",
-            "both"
-          ],
-          [
-            "26 drôme",
-            "Valence",
-            "both"
-          ],
-          [
-            "27 eure",
-            "Évreux",
-            "both"
-          ],
-          [
-            "28 eure-et-loir",
-            "Chartres",
-            "both"
-          ],
-          [
-            "29 finistère",
-            "Quimper",
-            "both"
-          ],
-          [
-            "30 gard",
-            "Nîmes",
-            "both"
-          ],
-          [
-            "31 haute-garonne",
-            "Toulouse",
-            "both"
-          ],
-          [
-            "32 gers",
-            "Auch",
-            "both"
-          ],
-          [
-            "33 gironde",
-            "Bordeaux",
-            "both"
-          ],
-          [
-            "34 hérault",
-            "Montpellier",
-            "both"
-          ],
-          [
-            "35 ille-et-vilaine",
-            "Rennes",
-            "both"
-          ],
-          [
-            "36 indre",
-            "Châteauroux",
-            "both"
-          ],
-          [
-            "37 indre-et-loire",
-            "Tours",
-            "both"
-          ],
-          [
-            "38 isère",
-            "Grenoble",
-            "both"
-          ],
-          [
-            "39 jura",
-            "Lons-le-Saunier",
-            "both"
-          ],
-          [
-            "40 landes",
-            "Mont-de-Marsan",
-            "both"
-          ],
-          [
-            "41 loir-et-cher",
-            "Blois",
-            "both"
-          ],
-          [
-            "42 loire",
-            "Saint-Étienne",
-            "both"
-          ],
-          [
-            "43 haute-loire",
-            "Le Puy-en-Velay",
-            "both"
-          ],
-          [
-            "44 loire-atlantique",
-            "Nantes",
-            "both"
-          ],
-          [
-            "45 loiret",
-            "Orléans",
-            "both"
-          ],
-          [
-            "46 lot",
-            "Cahors",
-            "both"
-          ],
-          [
-            "47 lot-et-garonne",
-            "Agen",
-            "both"
-          ],
-          [
-            "48 lozère",
-            "Mende",
-            "both"
-          ],
-          [
-            "49 maine-et-loire",
-            "Angers",
-            "both"
-          ],
-          [
-            "50 manche",
-            "Saint-Lô",
-            "both"
-          ],
-          [
-            "51 marne",
-            "Châlons-en-Champagne",
-            "both"
-          ],
-          [
-            "52 haute-marne",
-            "Chaumont",
-            "both"
-          ],
-          [
-            "53 mayenne",
-            "Laval",
-            "both"
-          ],
-          [
-            "54 meurthe-et-moselle",
-            "Nancy",
-            "both"
-          ],
-          [
-            "55 meuse",
-            "Bar-le-Duc",
-            "both"
-          ],
-          [
-            "56 morbihan",
-            "Vannes",
-            "both"
-          ],
-          [
-            "57 moselle",
-            "Metz",
-            "both"
-          ],
-          [
-            "58 nièvre",
-            "Nevers",
-            "both"
-          ],
-          [
-            "59 nord",
-            "Lille",
-            "both"
-          ],
-          [
-            "60 oise",
-            "Beauvais",
-            "both"
-          ],
-          [
-            "61 orne",
-            "Alençon",
-            "both"
-          ],
-          [
-            "62 pas-de-calais",
-            "Arras",
-            "both"
-          ],
-          [
-            "63 puy-de-dôme",
-            "Clermont-Ferrand",
-            "both"
-          ],
-          [
-            "64 pyrénées-atlantiques",
-            "Pau",
-            "both"
-          ],
-          [
-            "65 hautes-pyrénées",
-            "Tarbes",
-            "both"
-          ],
-          [
-            "66 pyrénées-orientales",
-            "Perpignan",
-            "both"
-          ],
-          [
-            "67 bas-rhin",
-            "Strasbourg",
-            "both"
-          ],
-          [
-            "68 haut-rhin",
-            "Colmar",
-            "both"
-          ],
-          [
-            "69 rhône",
-            "Lyon",
-            "both"
-          ],
-          [
-            "70 haute-saône",
-            "Vesoul",
-            "both"
-          ],
-          [
-            "71 saône-et-loire",
-            "Mâcon",
-            "both"
-          ],
-          [
-            "72 sarthe",
-            "Le Mans",
-            "both"
-          ],
-          [
-            "73 savoie",
-            "Chambéry",
-            "both"
-          ],
-          [
-            "74 haute-savoie",
-            "Annecy",
-            "both"
-          ],
-          [
-            "75 paris",
-            "Paris",
-            "both"
-          ],
-          [
-            "76 seine-maritime",
-            "Rouen",
-            "both"
-          ],
-          [
-            "77 seine-et-marne",
-            "Melun",
-            "both"
-          ],
-          [
-            "78 yvelines",
-            "Versailles",
-            "both"
-          ],
-          [
-            "79 deux-sèvres",
-            "Niort",
-            "both"
-          ],
-          [
-            "80 somme",
-            "Amiens",
-            "both"
-          ],
-          [
-            "81 tarn",
-            "Albi",
-            "both"
-          ],
-          [
-            "82 tarn-et-garonne",
-            "Montauban",
-            "both"
-          ],
-          [
-            "83 var",
-            "Toulon",
-            "both"
-          ],
-          [
-            "84 vaucluse",
-            "Avignon",
-            "both"
-          ],
-          [
-            "85 vendée",
-            "La Roche-sur-Yon",
-            "both"
-          ],
-          [
-            "86 vienne",
-            "Poitiers",
-            "both"
-          ],
-          [
-            "87 haute-vienne",
-            "Limoges",
-            "both"
-          ],
-          [
-            "88 vosges",
-            "Épinal",
-            "both"
-          ],
-          [
-            "89 yonne",
-            "Auxerre",
-            "both"
-          ],
-          [
-            "90 territoire de belfort",
-            "Belfort",
-            "both"
-          ],
-          [
-            "91 essonne",
-            "Évry-Courcouronnes",
-            "both"
-          ],
-          [
-            "92 hauts-de-seine",
-            "Nanterre",
-            "both"
-          ],
-          [
-            "93 seine-saint-denis",
-            "Bobigny",
-            "both"
-          ],
-          [
-            "94 val-de-marne",
-            "Créteil",
-            "both"
-          ],
-          [
-            "95 val-d'oise",
-            "Cergy",
-            "both"
-          ],
-          [
-            "971 guadeloupe",
-            "Basse-Terre",
-            "both"
-          ],
-          [
-            "972 martinique",
-            "Fort-de-France",
-            "both"
-          ],
-          [
-            "973 guyane",
-            "Cayenne",
-            "both"
-          ],
-          [
-            "974 la réunion",
-            "Saint-Denis",
-            "both"
-          ],
-          [
-            "976 mayotte",
-            "Mamoudzou",
-            "both"
-          ]
-        ]
-      }
+    "category": "culture",
+    "cards": [
+      [
+        "Afrique du Sud",
+        "Pretoria (administrative), Le Cap (législative), Bloemfontein (judiciaire)",
+        "both"
+      ],
+      [
+        "Algérie",
+        "Alger",
+        "both"
+      ],
+      [
+        "Angola",
+        "Luanda",
+        "both"
+      ],
+      [
+        "Bénin",
+        "Porto-Novo",
+        "both"
+      ],
+      [
+        "Botswana",
+        "Gaborone",
+        "both"
+      ],
+      [
+        "Burkina Faso",
+        "Ouagadougou",
+        "both"
+      ],
+      [
+        "Burundi",
+        "Gitega",
+        "both"
+      ],
+      [
+        "Cabo Verde",
+        "Praia",
+        "both"
+      ],
+      [
+        "Cameroun",
+        "Yaoundé",
+        "both"
+      ],
+      [
+        "République centrafricaine",
+        "Bangui",
+        "both"
+      ],
+      [
+        "Comores",
+        "Moroni",
+        "both"
+      ],
+      [
+        "Congo",
+        "Brazzaville",
+        "both"
+      ],
+      [
+        "République démocratique du Congo",
+        "Kinshasa",
+        "both"
+      ],
+      [
+        "Côte d'Ivoire",
+        "Yamoussoukro",
+        "both"
+      ],
+      [
+        "Djibouti",
+        "Djibouti",
+        "both"
+      ],
+      [
+        "Égypte",
+        "Le Caire",
+        "both"
+      ],
+      [
+        "Érythrée",
+        "Asmara",
+        "both"
+      ],
+      [
+        "Eswatini",
+        "Mbabane (administrative), Lobamba (royale et législative)",
+        "both"
+      ],
+      [
+        "Éthiopie",
+        "Addis-Abeba",
+        "both"
+      ],
+      [
+        "Gabon",
+        "Libreville",
+        "both"
+      ],
+      [
+        "Gambie",
+        "Banjul",
+        "both"
+      ],
+      [
+        "Ghana",
+        "Accra",
+        "both"
+      ],
+      [
+        "Guinée",
+        "Conakry",
+        "both"
+      ],
+      [
+        "Guinée-Bissau",
+        "Bissau",
+        "both"
+      ],
+      [
+        "Guinée équatoriale",
+        "Malabo",
+        "both"
+      ],
+      [
+        "Kenya",
+        "Nairobi",
+        "both"
+      ],
+      [
+        "Lesotho",
+        "Maseru",
+        "both"
+      ],
+      [
+        "Libéria",
+        "Monrovia",
+        "both"
+      ],
+      [
+        "Libye",
+        "Tripoli",
+        "both"
+      ],
+      [
+        "Madagascar",
+        "Antananarivo",
+        "both"
+      ],
+      [
+        "Malawi",
+        "Lilongwe",
+        "both"
+      ],
+      [
+        "Mali",
+        "Bamako",
+        "both"
+      ],
+      [
+        "Maroc",
+        "Rabat",
+        "both"
+      ],
+      [
+        "Maurice",
+        "Port-Louis",
+        "both"
+      ],
+      [
+        "Mauritanie",
+        "Nouakchott",
+        "both"
+      ],
+      [
+        "Mozambique",
+        "Maputo",
+        "both"
+      ],
+      [
+        "Namibie",
+        "Windhoek",
+        "both"
+      ],
+      [
+        "Niger",
+        "Niamey",
+        "both"
+      ],
+      [
+        "Nigéria",
+        "Abuja",
+        "both"
+      ],
+      [
+        "Ouganda",
+        "Kampala",
+        "both"
+      ],
+      [
+        "Rwanda",
+        "Kigali",
+        "both"
+      ],
+      [
+        "Sao Tomé-et-Principe",
+        "São Tomé",
+        "both"
+      ],
+      [
+        "Sénégal",
+        "Dakar",
+        "both"
+      ],
+      [
+        "Seychelles",
+        "Victoria",
+        "both"
+      ],
+      [
+        "Sierra Leone",
+        "Freetown",
+        "both"
+      ],
+      [
+        "Somalie",
+        "Mogadiscio",
+        "both"
+      ],
+      [
+        "Soudan",
+        "Khartoum",
+        "both"
+      ],
+      [
+        "Soudan du Sud",
+        "Djouba",
+        "both"
+      ],
+      [
+        "République-Unie de Tanzanie",
+        "Dodoma",
+        "both"
+      ],
+      [
+        "Tchad",
+        "N'Djaména",
+        "both"
+      ],
+      [
+        "Togo",
+        "Lomé",
+        "both"
+      ],
+      [
+        "Tunisie",
+        "Tunis",
+        "both"
+      ],
+      [
+        "Zambie",
+        "Lusaka",
+        "both"
+      ],
+      [
+        "Zimbabwe",
+        "Harare",
+        "both"
+      ],
+      [
+        "Antigua-et-Barbuda",
+        "Saint John's",
+        "both"
+      ],
+      [
+        "Bahamas",
+        "Nassau",
+        "both"
+      ],
+      [
+        "Barbade",
+        "Bridgetown",
+        "both"
+      ],
+      [
+        "Belize",
+        "Belmopan",
+        "both"
+      ],
+      [
+        "Canada",
+        "Ottawa",
+        "both"
+      ],
+      [
+        "Costa Rica",
+        "San José",
+        "both"
+      ],
+      [
+        "Cuba",
+        "La Havane",
+        "both"
+      ],
+      [
+        "Dominique",
+        "Roseau",
+        "both"
+      ],
+      [
+        "El Salvador",
+        "San Salvador",
+        "both"
+      ],
+      [
+        "États-Unis d'Amérique",
+        "Washington",
+        "both"
+      ],
+      [
+        "Grenade",
+        "Saint-Georges",
+        "both"
+      ],
+      [
+        "Guatemala",
+        "Guatemala",
+        "both"
+      ],
+      [
+        "Haïti",
+        "Port-au-Prince",
+        "both"
+      ],
+      [
+        "Honduras",
+        "Tegucigalpa",
+        "both"
+      ],
+      [
+        "Jamaïque",
+        "Kingston",
+        "both"
+      ],
+      [
+        "Mexique",
+        "Mexico",
+        "both"
+      ],
+      [
+        "Nicaragua",
+        "Managua",
+        "both"
+      ],
+      [
+        "Panama",
+        "Panama",
+        "both"
+      ],
+      [
+        "République dominicaine",
+        "Saint-Domingue",
+        "both"
+      ],
+      [
+        "Saint-Kitts-et-Nevis",
+        "Basseterre",
+        "both"
+      ],
+      [
+        "Sainte-Lucie",
+        "Castries",
+        "both"
+      ],
+      [
+        "Saint-Vincent-et-les Grenadines",
+        "Kingstown",
+        "both"
+      ],
+      [
+        "Trinité-et-Tobago",
+        "Port-d'Espagne",
+        "both"
+      ],
+      [
+        "Argentine",
+        "Buenos Aires",
+        "both"
+      ],
+      [
+        "Bolivie",
+        "Sucre (constitutionnelle), La Paz (siège du gouvernement)",
+        "both"
+      ],
+      [
+        "Brésil",
+        "Brasilia",
+        "both"
+      ],
+      [
+        "Chili",
+        "Santiago",
+        "both"
+      ],
+      [
+        "Colombie",
+        "Bogota",
+        "both"
+      ],
+      [
+        "Équateur",
+        "Quito",
+        "both"
+      ],
+      [
+        "Guyana",
+        "Georgetown",
+        "both"
+      ],
+      [
+        "Paraguay",
+        "Asunción",
+        "both"
+      ],
+      [
+        "Pérou",
+        "Lima",
+        "both"
+      ],
+      [
+        "Suriname",
+        "Paramaribo",
+        "both"
+      ],
+      [
+        "Uruguay",
+        "Montevideo",
+        "both"
+      ],
+      [
+        "Venezuela",
+        "Caracas",
+        "both"
+      ],
+      [
+        "Afghanistan",
+        "Kaboul",
+        "both"
+      ],
+      [
+        "Arabie saoudite",
+        "Riyad",
+        "both"
+      ],
+      [
+        "Arménie",
+        "Erevan",
+        "both"
+      ],
+      [
+        "Azerbaïdjan",
+        "Bakou",
+        "both"
+      ],
+      [
+        "Bahreïn",
+        "Manama",
+        "both"
+      ],
+      [
+        "Bangladesh",
+        "Dacca",
+        "both"
+      ],
+      [
+        "Bhoutan",
+        "Thimphou",
+        "both"
+      ],
+      [
+        "Myanmar",
+        "Naypyidaw",
+        "both"
+      ],
+      [
+        "Brunéi Darussalam",
+        "Bandar Seri Begawan",
+        "both"
+      ],
+      [
+        "Cambodge",
+        "Phnom Penh",
+        "both"
+      ],
+      [
+        "Chine",
+        "Pékin",
+        "both"
+      ],
+      [
+        "République de Corée",
+        "Séoul",
+        "both"
+      ],
+      [
+        "République populaire démocratique de Corée",
+        "Pyongyang",
+        "both"
+      ],
+      [
+        "Émirats arabes unis",
+        "Abou Dabi",
+        "both"
+      ],
+      [
+        "Géorgie",
+        "Tbilissi",
+        "both"
+      ],
+      [
+        "Inde",
+        "New Delhi",
+        "both"
+      ],
+      [
+        "Indonésie",
+        "Jakarta",
+        "both"
+      ],
+      [
+        "Iran",
+        "Téhéran",
+        "both"
+      ],
+      [
+        "Iraq",
+        "Bagdad",
+        "both"
+      ],
+      [
+        "Israël",
+        "Jérusalem",
+        "both"
+      ],
+      [
+        "Japon",
+        "Tokyo",
+        "both"
+      ],
+      [
+        "Jordanie",
+        "Amman",
+        "both"
+      ],
+      [
+        "Kazakhstan",
+        "Astana",
+        "both"
+      ],
+      [
+        "Kirghizistan",
+        "Bichkek",
+        "both"
+      ],
+      [
+        "Koweït",
+        "Koweït",
+        "both"
+      ],
+      [
+        "Liban",
+        "Beyrouth",
+        "both"
+      ],
+      [
+        "Malaisie",
+        "Kuala Lumpur",
+        "both"
+      ],
+      [
+        "Maldives",
+        "Malé",
+        "both"
+      ],
+      [
+        "Mongolie",
+        "Oulan-Bator",
+        "both"
+      ],
+      [
+        "Népal",
+        "Katmandou",
+        "both"
+      ],
+      [
+        "Oman",
+        "Mascate",
+        "both"
+      ],
+      [
+        "Ouzbékistan",
+        "Tachkent",
+        "both"
+      ],
+      [
+        "Pakistan",
+        "Islamabad",
+        "both"
+      ],
+      [
+        "Philippines",
+        "Manille",
+        "both"
+      ],
+      [
+        "Qatar",
+        "Doha",
+        "both"
+      ],
+      [
+        "République arabe syrienne",
+        "Damas",
+        "both"
+      ],
+      [
+        "République démocratique populaire lao",
+        "Vientiane",
+        "both"
+      ],
+      [
+        "Singapour",
+        "Singapour",
+        "both"
+      ],
+      [
+        "Sri Lanka",
+        "Sri Jayawardenepura Kotte (officielle), Colombo (économique)",
+        "both"
+      ],
+      [
+        "Tadjikistan",
+        "Douchanbé",
+        "both"
+      ],
+      [
+        "Thaïlande",
+        "Bangkok",
+        "both"
+      ],
+      [
+        "Timor-Leste",
+        "Dili",
+        "both"
+      ],
+      [
+        "Turkménistan",
+        "Achgabat",
+        "both"
+      ],
+      [
+        "Türkiye",
+        "Ankara",
+        "both"
+      ],
+      [
+        "Viet Nam",
+        "Hanoï",
+        "both"
+      ],
+      [
+        "Yémen",
+        "Sanaa",
+        "both"
+      ],
+      [
+        "Albanie",
+        "Tirana",
+        "both"
+      ],
+      [
+        "Allemagne",
+        "Berlin",
+        "both"
+      ],
+      [
+        "Andorre",
+        "Andorre-la-Vieille",
+        "both"
+      ],
+      [
+        "Autriche",
+        "Vienne",
+        "both"
+      ],
+      [
+        "Bélarus",
+        "Minsk",
+        "both"
+      ],
+      [
+        "Belgique",
+        "Bruxelles",
+        "both"
+      ],
+      [
+        "Bosnie-Herzégovine",
+        "Sarajevo",
+        "both"
+      ],
+      [
+        "Bulgarie",
+        "Sofia",
+        "both"
+      ],
+      [
+        "Chypre",
+        "Nicosie",
+        "both"
+      ],
+      [
+        "Croatie",
+        "Zagreb",
+        "both"
+      ],
+      [
+        "Danemark",
+        "Copenhague",
+        "both"
+      ],
+      [
+        "Espagne",
+        "Madrid",
+        "both"
+      ],
+      [
+        "Estonie",
+        "Tallinn",
+        "both"
+      ],
+      [
+        "Finlande",
+        "Helsinki",
+        "both"
+      ],
+      [
+        "France",
+        "Paris",
+        "both"
+      ],
+      [
+        "Grèce",
+        "Athènes",
+        "both"
+      ],
+      [
+        "Hongrie",
+        "Budapest",
+        "both"
+      ],
+      [
+        "Irlande",
+        "Dublin",
+        "both"
+      ],
+      [
+        "Islande",
+        "Reykjavik",
+        "both"
+      ],
+      [
+        "Italie",
+        "Rome",
+        "both"
+      ],
+      [
+        "Lettonie",
+        "Riga",
+        "both"
+      ],
+      [
+        "Liechtenstein",
+        "Vaduz",
+        "both"
+      ],
+      [
+        "Lituanie",
+        "Vilnius",
+        "both"
+      ],
+      [
+        "Luxembourg",
+        "Luxembourg",
+        "both"
+      ],
+      [
+        "Macédoine du Nord",
+        "Skopje",
+        "both"
+      ],
+      [
+        "Malte",
+        "La Valette",
+        "both"
+      ],
+      [
+        "République de Moldova",
+        "Chișinău",
+        "both"
+      ],
+      [
+        "Monaco",
+        "Monaco",
+        "both"
+      ],
+      [
+        "Monténégro",
+        "Podgorica",
+        "both"
+      ],
+      [
+        "Norvège",
+        "Oslo",
+        "both"
+      ],
+      [
+        "Pays-Bas",
+        "Amsterdam (capitale), La Haye (siège du gouvernement)",
+        "both"
+      ],
+      [
+        "Pologne",
+        "Varsovie",
+        "both"
+      ],
+      [
+        "Portugal",
+        "Lisbonne",
+        "both"
+      ],
+      [
+        "Tchéquie",
+        "Prague",
+        "both"
+      ],
+      [
+        "Roumanie",
+        "Bucarest",
+        "both"
+      ],
+      [
+        "Royaume-Uni de Grande-Bretagne et d'Irlande du Nord",
+        "Londres",
+        "both"
+      ],
+      [
+        "Fédération de Russie",
+        "Moscou",
+        "both"
+      ],
+      [
+        "Saint-Marin",
+        "Saint-Marin",
+        "both"
+      ],
+      [
+        "Serbie",
+        "Belgrade",
+        "both"
+      ],
+      [
+        "Slovaquie",
+        "Bratislava",
+        "both"
+      ],
+      [
+        "Slovénie",
+        "Ljubljana",
+        "both"
+      ],
+      [
+        "Suède",
+        "Stockholm",
+        "both"
+      ],
+      [
+        "Suisse",
+        "Berne",
+        "both"
+      ],
+      [
+        "Ukraine",
+        "Kiev",
+        "both"
+      ],
+      [
+        "Australie",
+        "Canberra",
+        "both"
+      ],
+      [
+        "Fidji",
+        "Suva",
+        "both"
+      ],
+      [
+        "Îles Marshall",
+        "Majuro",
+        "both"
+      ],
+      [
+        "Îles Salomon",
+        "Honiara",
+        "both"
+      ],
+      [
+        "Kiribati",
+        "Tarawa",
+        "both"
+      ],
+      [
+        "Micronésie (États fédérés de)",
+        "Palikir",
+        "both"
+      ],
+      [
+        "Naoero",
+        "Yaren (de facto)",
+        "both"
+      ],
+      [
+        "Nouvelle-Zélande",
+        "Wellington",
+        "both"
+      ],
+      [
+        "Palaos",
+        "Ngerulmud",
+        "both"
+      ],
+      [
+        "Papouasie-Nouvelle-Guinée",
+        "Port-Moresby",
+        "both"
+      ],
+      [
+        "Samoa",
+        "Apia",
+        "both"
+      ],
+      [
+        "Tonga",
+        "Nuku'alofa",
+        "both"
+      ],
+      [
+        "Tuvalu",
+        "Funafuti",
+        "both"
+      ],
+      [
+        "Vanuatu",
+        "Port-Vila",
+        "both"
+      ]
+    ]
+  },
+  {
+    "name": "Atomes du tableau périodique des éléments",
+    "subject": "Culture générale",
+    "category": "culture",
+    "cards": [
+      [
+        "H",
+        "Hydrogène (Z = 1)",
+        "both"
+      ],
+      [
+        "He",
+        "Hélium (Z = 2)",
+        "both"
+      ],
+      [
+        "Li",
+        "Lithium (Z = 3)",
+        "both"
+      ],
+      [
+        "Be",
+        "Béryllium (Z = 4)",
+        "both"
+      ],
+      [
+        "B",
+        "Bore (Z = 5)",
+        "both"
+      ],
+      [
+        "C",
+        "Carbone (Z = 6)",
+        "both"
+      ],
+      [
+        "N",
+        "Azote (Z = 7)",
+        "both"
+      ],
+      [
+        "O",
+        "Oxygène (Z = 8)",
+        "both"
+      ],
+      [
+        "F",
+        "Fluor (Z = 9)",
+        "both"
+      ],
+      [
+        "Ne",
+        "Néon (Z = 10)",
+        "both"
+      ],
+      [
+        "Na",
+        "Sodium (Z = 11)",
+        "both"
+      ],
+      [
+        "Mg",
+        "Magnésium (Z = 12)",
+        "both"
+      ],
+      [
+        "Al",
+        "Aluminium (Z = 13)",
+        "both"
+      ],
+      [
+        "Si",
+        "Silicium (Z = 14)",
+        "both"
+      ],
+      [
+        "P",
+        "Phosphore (Z = 15)",
+        "both"
+      ],
+      [
+        "S",
+        "Soufre (Z = 16)",
+        "both"
+      ],
+      [
+        "Cl",
+        "Chlore (Z = 17)",
+        "both"
+      ],
+      [
+        "Ar",
+        "Argon (Z = 18)",
+        "both"
+      ],
+      [
+        "K",
+        "Potassium (Z = 19)",
+        "both"
+      ],
+      [
+        "Ca",
+        "Calcium (Z = 20)",
+        "both"
+      ],
+      [
+        "Sc",
+        "Scandium (Z = 21)",
+        "both"
+      ],
+      [
+        "Ti",
+        "Titane (Z = 22)",
+        "both"
+      ],
+      [
+        "V",
+        "Vanadium (Z = 23)",
+        "both"
+      ],
+      [
+        "Cr",
+        "Chrome (Z = 24)",
+        "both"
+      ],
+      [
+        "Mn",
+        "Manganèse (Z = 25)",
+        "both"
+      ],
+      [
+        "Fe",
+        "Fer (Z = 26)",
+        "both"
+      ],
+      [
+        "Co",
+        "Cobalt (Z = 27)",
+        "both"
+      ],
+      [
+        "Ni",
+        "Nickel (Z = 28)",
+        "both"
+      ],
+      [
+        "Cu",
+        "Cuivre (Z = 29)",
+        "both"
+      ],
+      [
+        "Zn",
+        "Zinc (Z = 30)",
+        "both"
+      ],
+      [
+        "Ga",
+        "Gallium (Z = 31)",
+        "both"
+      ],
+      [
+        "Ge",
+        "Germanium (Z = 32)",
+        "both"
+      ],
+      [
+        "As",
+        "Arsenic (Z = 33)",
+        "both"
+      ],
+      [
+        "Se",
+        "Sélénium (Z = 34)",
+        "both"
+      ],
+      [
+        "Br",
+        "Brome (Z = 35)",
+        "both"
+      ],
+      [
+        "Kr",
+        "Krypton (Z = 36)",
+        "both"
+      ],
+      [
+        "Rb",
+        "Rubidium (Z = 37)",
+        "both"
+      ],
+      [
+        "Sr",
+        "Strontium (Z = 38)",
+        "both"
+      ],
+      [
+        "Y",
+        "Yttrium (Z = 39)",
+        "both"
+      ],
+      [
+        "Zr",
+        "Zirconium (Z = 40)",
+        "both"
+      ],
+      [
+        "Nb",
+        "Niobium (Z = 41)",
+        "both"
+      ],
+      [
+        "Mo",
+        "Molybdène (Z = 42)",
+        "both"
+      ],
+      [
+        "Tc",
+        "Technétium (Z = 43)",
+        "both"
+      ],
+      [
+        "Ru",
+        "Ruthénium (Z = 44)",
+        "both"
+      ],
+      [
+        "Rh",
+        "Rhodium (Z = 45)",
+        "both"
+      ],
+      [
+        "Pd",
+        "Palladium (Z = 46)",
+        "both"
+      ],
+      [
+        "Ag",
+        "Argent (Z = 47)",
+        "both"
+      ],
+      [
+        "Cd",
+        "Cadmium (Z = 48)",
+        "both"
+      ],
+      [
+        "In",
+        "Indium (Z = 49)",
+        "both"
+      ],
+      [
+        "Sn",
+        "Étain (Z = 50)",
+        "both"
+      ],
+      [
+        "Sb",
+        "Antimoine (Z = 51)",
+        "both"
+      ],
+      [
+        "Te",
+        "Tellure (Z = 52)",
+        "both"
+      ],
+      [
+        "I",
+        "Iode (Z = 53)",
+        "both"
+      ],
+      [
+        "Xe",
+        "Xénon (Z = 54)",
+        "both"
+      ],
+      [
+        "Cs",
+        "Césium (Z = 55)",
+        "both"
+      ],
+      [
+        "Ba",
+        "Baryum (Z = 56)",
+        "both"
+      ],
+      [
+        "La",
+        "Lanthane (Z = 57)",
+        "both"
+      ],
+      [
+        "Ce",
+        "Cérium (Z = 58)",
+        "both"
+      ],
+      [
+        "Pr",
+        "Praséodyme (Z = 59)",
+        "both"
+      ],
+      [
+        "Nd",
+        "Néodyme (Z = 60)",
+        "both"
+      ],
+      [
+        "Pm",
+        "Prométhium (Z = 61)",
+        "both"
+      ],
+      [
+        "Sm",
+        "Samarium (Z = 62)",
+        "both"
+      ],
+      [
+        "Eu",
+        "Europium (Z = 63)",
+        "both"
+      ],
+      [
+        "Gd",
+        "Gadolinium (Z = 64)",
+        "both"
+      ],
+      [
+        "Tb",
+        "Terbium (Z = 65)",
+        "both"
+      ],
+      [
+        "Dy",
+        "Dysprosium (Z = 66)",
+        "both"
+      ],
+      [
+        "Ho",
+        "Holmium (Z = 67)",
+        "both"
+      ],
+      [
+        "Er",
+        "Erbium (Z = 68)",
+        "both"
+      ],
+      [
+        "Tm",
+        "Thulium (Z = 69)",
+        "both"
+      ],
+      [
+        "Yb",
+        "Ytterbium (Z = 70)",
+        "both"
+      ],
+      [
+        "Lu",
+        "Lutécium (Z = 71)",
+        "both"
+      ],
+      [
+        "Hf",
+        "Hafnium (Z = 72)",
+        "both"
+      ],
+      [
+        "Ta",
+        "Tantale (Z = 73)",
+        "both"
+      ],
+      [
+        "W",
+        "Tungstène (Z = 74)",
+        "both"
+      ],
+      [
+        "Re",
+        "Rhénium (Z = 75)",
+        "both"
+      ],
+      [
+        "Os",
+        "Osmium (Z = 76)",
+        "both"
+      ],
+      [
+        "Ir",
+        "Iridium (Z = 77)",
+        "both"
+      ],
+      [
+        "Pt",
+        "Platine (Z = 78)",
+        "both"
+      ],
+      [
+        "Au",
+        "Or (Z = 79)",
+        "both"
+      ],
+      [
+        "Hg",
+        "Mercure (Z = 80)",
+        "both"
+      ],
+      [
+        "Tl",
+        "Thallium (Z = 81)",
+        "both"
+      ],
+      [
+        "Pb",
+        "Plomb (Z = 82)",
+        "both"
+      ],
+      [
+        "Bi",
+        "Bismuth (Z = 83)",
+        "both"
+      ],
+      [
+        "Po",
+        "Polonium (Z = 84)",
+        "both"
+      ],
+      [
+        "At",
+        "Astate (Z = 85)",
+        "both"
+      ],
+      [
+        "Rn",
+        "Radon (Z = 86)",
+        "both"
+      ],
+      [
+        "Fr",
+        "Francium (Z = 87)",
+        "both"
+      ],
+      [
+        "Ra",
+        "Radium (Z = 88)",
+        "both"
+      ],
+      [
+        "Ac",
+        "Actinium (Z = 89)",
+        "both"
+      ],
+      [
+        "Th",
+        "Thorium (Z = 90)",
+        "both"
+      ],
+      [
+        "Pa",
+        "Protactinium (Z = 91)",
+        "both"
+      ],
+      [
+        "U",
+        "Uranium (Z = 92)",
+        "both"
+      ],
+      [
+        "Np",
+        "Neptunium (Z = 93)",
+        "both"
+      ],
+      [
+        "Pu",
+        "Plutonium (Z = 94)",
+        "both"
+      ],
+      [
+        "Am",
+        "Américium (Z = 95)",
+        "both"
+      ],
+      [
+        "Cm",
+        "Curium (Z = 96)",
+        "both"
+      ],
+      [
+        "Bk",
+        "Berkélium (Z = 97)",
+        "both"
+      ],
+      [
+        "Cf",
+        "Californium (Z = 98)",
+        "both"
+      ],
+      [
+        "Es",
+        "Einsteinium (Z = 99)",
+        "both"
+      ],
+      [
+        "Fm",
+        "Fermium (Z = 100)",
+        "both"
+      ],
+      [
+        "Md",
+        "Mendélévium (Z = 101)",
+        "both"
+      ],
+      [
+        "No",
+        "Nobélium (Z = 102)",
+        "both"
+      ],
+      [
+        "Lr",
+        "Lawrencium (Z = 103)",
+        "both"
+      ],
+      [
+        "Rf",
+        "Rutherfordium (Z = 104)",
+        "both"
+      ],
+      [
+        "Db",
+        "Dubnium (Z = 105)",
+        "both"
+      ],
+      [
+        "Sg",
+        "Seaborgium (Z = 106)",
+        "both"
+      ],
+      [
+        "Bh",
+        "Bohrium (Z = 107)",
+        "both"
+      ],
+      [
+        "Hs",
+        "Hassium (Z = 108)",
+        "both"
+      ],
+      [
+        "Mt",
+        "Meitnerium (Z = 109)",
+        "both"
+      ],
+      [
+        "Ds",
+        "Darmstadtium (Z = 110)",
+        "both"
+      ],
+      [
+        "Rg",
+        "Roentgenium (Z = 111)",
+        "both"
+      ],
+      [
+        "Cn",
+        "Copernicium (Z = 112)",
+        "both"
+      ],
+      [
+        "Nh",
+        "Nihonium (Z = 113)",
+        "both"
+      ],
+      [
+        "Fl",
+        "Flérovium (Z = 114)",
+        "both"
+      ],
+      [
+        "Mc",
+        "Moscovium (Z = 115)",
+        "both"
+      ],
+      [
+        "Lv",
+        "Livermorium (Z = 116)",
+        "both"
+      ],
+      [
+        "Ts",
+        "Tennesse (Z = 117)",
+        "both"
+      ],
+      [
+        "Og",
+        "Oganesson (Z = 118)",
+        "both"
+      ]
+    ]
+  },
+  {
+    "name": "Départements de France",
+    "subject": "Culture générale",
+    "category": "culture",
+    "cards": [
+      [
+        "1",
+        "ain",
+        "both"
+      ],
+      [
+        "2",
+        "aisne",
+        "both"
+      ],
+      [
+        "3",
+        "allier",
+        "both"
+      ],
+      [
+        "4",
+        "alpes-de-haute-provence",
+        "both"
+      ],
+      [
+        "5",
+        "hautes-alpes",
+        "both"
+      ],
+      [
+        "6",
+        "alpes-maritimes",
+        "both"
+      ],
+      [
+        "7",
+        "ardèche",
+        "both"
+      ],
+      [
+        "8",
+        "ardennes",
+        "both"
+      ],
+      [
+        "9",
+        "ariège",
+        "both"
+      ],
+      [
+        "10",
+        "aube",
+        "both"
+      ],
+      [
+        "11",
+        "aude",
+        "both"
+      ],
+      [
+        "12",
+        "aveyron",
+        "both"
+      ],
+      [
+        "13",
+        "bouches-du-rhône",
+        "both"
+      ],
+      [
+        "14",
+        "calvados",
+        "both"
+      ],
+      [
+        "15",
+        "cantal",
+        "both"
+      ],
+      [
+        "16",
+        "charente",
+        "both"
+      ],
+      [
+        "17",
+        "charente-maritime",
+        "both"
+      ],
+      [
+        "18",
+        "cher",
+        "both"
+      ],
+      [
+        "19",
+        "corrèze",
+        "both"
+      ],
+      [
+        "2A",
+        "corse-du-sud",
+        "both"
+      ],
+      [
+        "2B",
+        "haute-corse",
+        "both"
+      ],
+      [
+        "21",
+        "côte-d'or",
+        "both"
+      ],
+      [
+        "22",
+        "côtes-d'armor",
+        "both"
+      ],
+      [
+        "23",
+        "creuse",
+        "both"
+      ],
+      [
+        "24",
+        "dordogne",
+        "both"
+      ],
+      [
+        "25",
+        "doubs",
+        "both"
+      ],
+      [
+        "26",
+        "drôme",
+        "both"
+      ],
+      [
+        "27",
+        "eure",
+        "both"
+      ],
+      [
+        "28",
+        "eure-et-loir",
+        "both"
+      ],
+      [
+        "29",
+        "finistère",
+        "both"
+      ],
+      [
+        "30",
+        "gard",
+        "both"
+      ],
+      [
+        "31",
+        "haute-garonne",
+        "both"
+      ],
+      [
+        "32",
+        "gers",
+        "both"
+      ],
+      [
+        "33",
+        "gironde",
+        "both"
+      ],
+      [
+        "34",
+        "hérault",
+        "both"
+      ],
+      [
+        "35",
+        "ille-et-vilaine",
+        "both"
+      ],
+      [
+        "36",
+        "indre",
+        "both"
+      ],
+      [
+        "37",
+        "indre-et-loire",
+        "both"
+      ],
+      [
+        "38",
+        "isère",
+        "both"
+      ],
+      [
+        "39",
+        "jura",
+        "both"
+      ],
+      [
+        "40",
+        "landes",
+        "both"
+      ],
+      [
+        "41",
+        "loir-et-cher",
+        "both"
+      ],
+      [
+        "42",
+        "loire",
+        "both"
+      ],
+      [
+        "43",
+        "haute-loire",
+        "both"
+      ],
+      [
+        "44",
+        "loire-atlantique",
+        "both"
+      ],
+      [
+        "45",
+        "loiret",
+        "both"
+      ],
+      [
+        "46",
+        "lot",
+        "both"
+      ],
+      [
+        "47",
+        "lot-et-garonne",
+        "both"
+      ],
+      [
+        "48",
+        "lozère",
+        "both"
+      ],
+      [
+        "49",
+        "maine-et-loire",
+        "both"
+      ],
+      [
+        "50",
+        "manche",
+        "both"
+      ],
+      [
+        "51",
+        "marne",
+        "both"
+      ],
+      [
+        "52",
+        "haute-marne",
+        "both"
+      ],
+      [
+        "53",
+        "mayenne",
+        "both"
+      ],
+      [
+        "54",
+        "meurthe-et-moselle",
+        "both"
+      ],
+      [
+        "55",
+        "meuse",
+        "both"
+      ],
+      [
+        "56",
+        "morbihan",
+        "both"
+      ],
+      [
+        "57",
+        "moselle",
+        "both"
+      ],
+      [
+        "58",
+        "nièvre",
+        "both"
+      ],
+      [
+        "59",
+        "nord",
+        "both"
+      ],
+      [
+        "60",
+        "oise",
+        "both"
+      ],
+      [
+        "61",
+        "orne",
+        "both"
+      ],
+      [
+        "62",
+        "pas-de-calais",
+        "both"
+      ],
+      [
+        "63",
+        "puy-de-dôme",
+        "both"
+      ],
+      [
+        "64",
+        "pyrénées-atlantiques",
+        "both"
+      ],
+      [
+        "65",
+        "hautes-pyrénées",
+        "both"
+      ],
+      [
+        "66",
+        "pyrénées-orientales",
+        "both"
+      ],
+      [
+        "67",
+        "bas-rhin",
+        "both"
+      ],
+      [
+        "68",
+        "haut-rhin",
+        "both"
+      ],
+      [
+        "69",
+        "rhône",
+        "both"
+      ],
+      [
+        "70",
+        "haute-saône",
+        "both"
+      ],
+      [
+        "71",
+        "saône-et-loire",
+        "both"
+      ],
+      [
+        "72",
+        "sarthe",
+        "both"
+      ],
+      [
+        "73",
+        "savoie",
+        "both"
+      ],
+      [
+        "74",
+        "haute-savoie",
+        "both"
+      ],
+      [
+        "75",
+        "paris",
+        "both"
+      ],
+      [
+        "76",
+        "seine-maritime",
+        "both"
+      ],
+      [
+        "77",
+        "seine-et-marne",
+        "both"
+      ],
+      [
+        "78",
+        "yvelines",
+        "both"
+      ],
+      [
+        "79",
+        "deux-sèvres",
+        "both"
+      ],
+      [
+        "80",
+        "somme",
+        "both"
+      ],
+      [
+        "81",
+        "tarn",
+        "both"
+      ],
+      [
+        "82",
+        "tarn-et-garonne",
+        "both"
+      ],
+      [
+        "83",
+        "var",
+        "both"
+      ],
+      [
+        "84",
+        "vaucluse",
+        "both"
+      ],
+      [
+        "85",
+        "vendée",
+        "both"
+      ],
+      [
+        "86",
+        "vienne",
+        "both"
+      ],
+      [
+        "87",
+        "haute-vienne",
+        "both"
+      ],
+      [
+        "88",
+        "vosges",
+        "both"
+      ],
+      [
+        "89",
+        "yonne",
+        "both"
+      ],
+      [
+        "90",
+        "territoire de belfort",
+        "both"
+      ],
+      [
+        "91",
+        "essonne",
+        "both"
+      ],
+      [
+        "92",
+        "hauts-de-seine",
+        "both"
+      ],
+      [
+        "93",
+        "seine-saint-denis",
+        "both"
+      ],
+      [
+        "94",
+        "val-de-marne",
+        "both"
+      ],
+      [
+        "95",
+        "val-d'oise",
+        "both"
+      ],
+      [
+        "971",
+        "guadeloupe",
+        "both"
+      ],
+      [
+        "972",
+        "martinique",
+        "both"
+      ],
+      [
+        "973",
+        "guyane",
+        "both"
+      ],
+      [
+        "974",
+        "la réunion",
+        "both"
+      ],
+      [
+        "976",
+        "mayotte",
+        "both"
+      ]
+    ]
+  },
+  {
+    "name": "Préfectures des départements",
+    "subject": "Culture générale",
+    "category": "culture",
+    "cards": [
+      [
+        "1 ain",
+        "Bourg-en-bresse",
+        "both"
+      ],
+      [
+        "2 aisne",
+        "Laon",
+        "both"
+      ],
+      [
+        "3 allier",
+        "Moulins",
+        "both"
+      ],
+      [
+        "4 alpes-de-haute-provence",
+        "Digne-les-Bains",
+        "both"
+      ],
+      [
+        "5 hautes-alpes",
+        "Gap",
+        "both"
+      ],
+      [
+        "6 alpes-maritimes",
+        "Nice",
+        "both"
+      ],
+      [
+        "7 ardèche",
+        "Privas",
+        "both"
+      ],
+      [
+        "8 ardennes",
+        "Charleville-Mézières",
+        "both"
+      ],
+      [
+        "9 ariège",
+        "Foix",
+        "both"
+      ],
+      [
+        "10 aube",
+        "Troyes",
+        "both"
+      ],
+      [
+        "11 aude",
+        "Carcassonne",
+        "both"
+      ],
+      [
+        "12 aveyron",
+        "Rodez",
+        "both"
+      ],
+      [
+        "13 bouches-du-rhône",
+        "Marseille",
+        "both"
+      ],
+      [
+        "14 calvados",
+        "Caen",
+        "both"
+      ],
+      [
+        "15 cantal",
+        "Aurillac",
+        "both"
+      ],
+      [
+        "16 charente",
+        "Angoulême",
+        "both"
+      ],
+      [
+        "17 charente-maritime",
+        "La Rochelle",
+        "both"
+      ],
+      [
+        "18 cher",
+        "Bourges",
+        "both"
+      ],
+      [
+        "19 corrèze",
+        "Tulle",
+        "both"
+      ],
+      [
+        "2A corse-du-sud",
+        "Ajaccio",
+        "both"
+      ],
+      [
+        "2B haute-corse",
+        "Bastia",
+        "both"
+      ],
+      [
+        "21 côte-d'or",
+        "Dijon",
+        "both"
+      ],
+      [
+        "22 côtes-d'armor",
+        "Saint-Brieuc",
+        "both"
+      ],
+      [
+        "23 creuse",
+        "Guéret",
+        "both"
+      ],
+      [
+        "24 dordogne",
+        "Périgueux",
+        "both"
+      ],
+      [
+        "25 doubs",
+        "Besançon",
+        "both"
+      ],
+      [
+        "26 drôme",
+        "Valence",
+        "both"
+      ],
+      [
+        "27 eure",
+        "Évreux",
+        "both"
+      ],
+      [
+        "28 eure-et-loir",
+        "Chartres",
+        "both"
+      ],
+      [
+        "29 finistère",
+        "Quimper",
+        "both"
+      ],
+      [
+        "30 gard",
+        "Nîmes",
+        "both"
+      ],
+      [
+        "31 haute-garonne",
+        "Toulouse",
+        "both"
+      ],
+      [
+        "32 gers",
+        "Auch",
+        "both"
+      ],
+      [
+        "33 gironde",
+        "Bordeaux",
+        "both"
+      ],
+      [
+        "34 hérault",
+        "Montpellier",
+        "both"
+      ],
+      [
+        "35 ille-et-vilaine",
+        "Rennes",
+        "both"
+      ],
+      [
+        "36 indre",
+        "Châteauroux",
+        "both"
+      ],
+      [
+        "37 indre-et-loire",
+        "Tours",
+        "both"
+      ],
+      [
+        "38 isère",
+        "Grenoble",
+        "both"
+      ],
+      [
+        "39 jura",
+        "Lons-le-Saunier",
+        "both"
+      ],
+      [
+        "40 landes",
+        "Mont-de-Marsan",
+        "both"
+      ],
+      [
+        "41 loir-et-cher",
+        "Blois",
+        "both"
+      ],
+      [
+        "42 loire",
+        "Saint-Étienne",
+        "both"
+      ],
+      [
+        "43 haute-loire",
+        "Le Puy-en-Velay",
+        "both"
+      ],
+      [
+        "44 loire-atlantique",
+        "Nantes",
+        "both"
+      ],
+      [
+        "45 loiret",
+        "Orléans",
+        "both"
+      ],
+      [
+        "46 lot",
+        "Cahors",
+        "both"
+      ],
+      [
+        "47 lot-et-garonne",
+        "Agen",
+        "both"
+      ],
+      [
+        "48 lozère",
+        "Mende",
+        "both"
+      ],
+      [
+        "49 maine-et-loire",
+        "Angers",
+        "both"
+      ],
+      [
+        "50 manche",
+        "Saint-Lô",
+        "both"
+      ],
+      [
+        "51 marne",
+        "Châlons-en-Champagne",
+        "both"
+      ],
+      [
+        "52 haute-marne",
+        "Chaumont",
+        "both"
+      ],
+      [
+        "53 mayenne",
+        "Laval",
+        "both"
+      ],
+      [
+        "54 meurthe-et-moselle",
+        "Nancy",
+        "both"
+      ],
+      [
+        "55 meuse",
+        "Bar-le-Duc",
+        "both"
+      ],
+      [
+        "56 morbihan",
+        "Vannes",
+        "both"
+      ],
+      [
+        "57 moselle",
+        "Metz",
+        "both"
+      ],
+      [
+        "58 nièvre",
+        "Nevers",
+        "both"
+      ],
+      [
+        "59 nord",
+        "Lille",
+        "both"
+      ],
+      [
+        "60 oise",
+        "Beauvais",
+        "both"
+      ],
+      [
+        "61 orne",
+        "Alençon",
+        "both"
+      ],
+      [
+        "62 pas-de-calais",
+        "Arras",
+        "both"
+      ],
+      [
+        "63 puy-de-dôme",
+        "Clermont-Ferrand",
+        "both"
+      ],
+      [
+        "64 pyrénées-atlantiques",
+        "Pau",
+        "both"
+      ],
+      [
+        "65 hautes-pyrénées",
+        "Tarbes",
+        "both"
+      ],
+      [
+        "66 pyrénées-orientales",
+        "Perpignan",
+        "both"
+      ],
+      [
+        "67 bas-rhin",
+        "Strasbourg",
+        "both"
+      ],
+      [
+        "68 haut-rhin",
+        "Colmar",
+        "both"
+      ],
+      [
+        "69 rhône",
+        "Lyon",
+        "both"
+      ],
+      [
+        "70 haute-saône",
+        "Vesoul",
+        "both"
+      ],
+      [
+        "71 saône-et-loire",
+        "Mâcon",
+        "both"
+      ],
+      [
+        "72 sarthe",
+        "Le Mans",
+        "both"
+      ],
+      [
+        "73 savoie",
+        "Chambéry",
+        "both"
+      ],
+      [
+        "74 haute-savoie",
+        "Annecy",
+        "both"
+      ],
+      [
+        "75 paris",
+        "Paris",
+        "both"
+      ],
+      [
+        "76 seine-maritime",
+        "Rouen",
+        "both"
+      ],
+      [
+        "77 seine-et-marne",
+        "Melun",
+        "both"
+      ],
+      [
+        "78 yvelines",
+        "Versailles",
+        "both"
+      ],
+      [
+        "79 deux-sèvres",
+        "Niort",
+        "both"
+      ],
+      [
+        "80 somme",
+        "Amiens",
+        "both"
+      ],
+      [
+        "81 tarn",
+        "Albi",
+        "both"
+      ],
+      [
+        "82 tarn-et-garonne",
+        "Montauban",
+        "both"
+      ],
+      [
+        "83 var",
+        "Toulon",
+        "both"
+      ],
+      [
+        "84 vaucluse",
+        "Avignon",
+        "both"
+      ],
+      [
+        "85 vendée",
+        "La Roche-sur-Yon",
+        "both"
+      ],
+      [
+        "86 vienne",
+        "Poitiers",
+        "both"
+      ],
+      [
+        "87 haute-vienne",
+        "Limoges",
+        "both"
+      ],
+      [
+        "88 vosges",
+        "Épinal",
+        "both"
+      ],
+      [
+        "89 yonne",
+        "Auxerre",
+        "both"
+      ],
+      [
+        "90 territoire de belfort",
+        "Belfort",
+        "both"
+      ],
+      [
+        "91 essonne",
+        "Évry-Courcouronnes",
+        "both"
+      ],
+      [
+        "92 hauts-de-seine",
+        "Nanterre",
+        "both"
+      ],
+      [
+        "93 seine-saint-denis",
+        "Bobigny",
+        "both"
+      ],
+      [
+        "94 val-de-marne",
+        "Créteil",
+        "both"
+      ],
+      [
+        "95 val-d'oise",
+        "Cergy",
+        "both"
+      ],
+      [
+        "971 guadeloupe",
+        "Basse-Terre",
+        "both"
+      ],
+      [
+        "972 martinique",
+        "Fort-de-France",
+        "both"
+      ],
+      [
+        "973 guyane",
+        "Cayenne",
+        "both"
+      ],
+      [
+        "974 la réunion",
+        "Saint-Denis",
+        "both"
+      ],
+      [
+        "976 mayotte",
+        "Mamoudzou",
+        "both"
+      ]
     ]
   },
   {
