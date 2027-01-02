@@ -1021,6 +1021,7 @@ const EN = {
   'Recto → Verso': 'Front → Back',
   'Verso → Recto': 'Back → Front',
   'Afficher la réponse': 'Show answer',
+  'Mélanger': 'Shuffle',
   'À revoir': 'Again',
   'Difficile': 'Hard',
   'Bien': 'Good',

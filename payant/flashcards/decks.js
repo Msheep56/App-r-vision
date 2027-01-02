@@ -6492,972 +6492,1002 @@ const PRELOADED_DECKS = [
     "name": "Capitales",
     "subject": "Culture générale",
     "category": "culture",
-    "cards": [
-      [
-        "Afrique du Sud",
-        "Pretoria (administrative), Le Cap (législative), Bloemfontein (judiciaire)",
-        "both"
-      ],
-      [
-        "Algérie",
-        "Alger",
-        "both"
-      ],
-      [
-        "Angola",
-        "Luanda",
-        "both"
-      ],
-      [
-        "Bénin",
-        "Porto-Novo",
-        "both"
-      ],
-      [
-        "Botswana",
-        "Gaborone",
-        "both"
-      ],
-      [
-        "Burkina Faso",
-        "Ouagadougou",
-        "both"
-      ],
-      [
-        "Burundi",
-        "Gitega",
-        "both"
-      ],
-      [
-        "Cabo Verde",
-        "Praia",
-        "both"
-      ],
-      [
-        "Cameroun",
-        "Yaoundé",
-        "both"
-      ],
-      [
-        "République centrafricaine",
-        "Bangui",
-        "both"
-      ],
-      [
-        "Comores",
-        "Moroni",
-        "both"
-      ],
-      [
-        "Congo",
-        "Brazzaville",
-        "both"
-      ],
-      [
-        "République démocratique du Congo",
-        "Kinshasa",
-        "both"
-      ],
-      [
-        "Côte d'Ivoire",
-        "Yamoussoukro",
-        "both"
-      ],
-      [
-        "Djibouti",
-        "Djibouti",
-        "both"
-      ],
-      [
-        "Égypte",
-        "Le Caire",
-        "both"
-      ],
-      [
-        "Érythrée",
-        "Asmara",
-        "both"
-      ],
-      [
-        "Eswatini",
-        "Mbabane (administrative), Lobamba (royale et législative)",
-        "both"
-      ],
-      [
-        "Éthiopie",
-        "Addis-Abeba",
-        "both"
-      ],
-      [
-        "Gabon",
-        "Libreville",
-        "both"
-      ],
-      [
-        "Gambie",
-        "Banjul",
-        "both"
-      ],
-      [
-        "Ghana",
-        "Accra",
-        "both"
-      ],
-      [
-        "Guinée",
-        "Conakry",
-        "both"
-      ],
-      [
-        "Guinée-Bissau",
-        "Bissau",
-        "both"
-      ],
-      [
-        "Guinée équatoriale",
-        "Malabo",
-        "both"
-      ],
-      [
-        "Kenya",
-        "Nairobi",
-        "both"
-      ],
-      [
-        "Lesotho",
-        "Maseru",
-        "both"
-      ],
-      [
-        "Libéria",
-        "Monrovia",
-        "both"
-      ],
-      [
-        "Libye",
-        "Tripoli",
-        "both"
-      ],
-      [
-        "Madagascar",
-        "Antananarivo",
-        "both"
-      ],
-      [
-        "Malawi",
-        "Lilongwe",
-        "both"
-      ],
-      [
-        "Mali",
-        "Bamako",
-        "both"
-      ],
-      [
-        "Maroc",
-        "Rabat",
-        "both"
-      ],
-      [
-        "Maurice",
-        "Port-Louis",
-        "both"
-      ],
-      [
-        "Mauritanie",
-        "Nouakchott",
-        "both"
-      ],
-      [
-        "Mozambique",
-        "Maputo",
-        "both"
-      ],
-      [
-        "Namibie",
-        "Windhoek",
-        "both"
-      ],
-      [
-        "Niger",
-        "Niamey",
-        "both"
-      ],
-      [
-        "Nigéria",
-        "Abuja",
-        "both"
-      ],
-      [
-        "Ouganda",
-        "Kampala",
-        "both"
-      ],
-      [
-        "Rwanda",
-        "Kigali",
-        "both"
-      ],
-      [
-        "Sao Tomé-et-Principe",
-        "São Tomé",
-        "both"
-      ],
-      [
-        "Sénégal",
-        "Dakar",
-        "both"
-      ],
-      [
-        "Seychelles",
-        "Victoria",
-        "both"
-      ],
-      [
-        "Sierra Leone",
-        "Freetown",
-        "both"
-      ],
-      [
-        "Somalie",
-        "Mogadiscio",
-        "both"
-      ],
-      [
-        "Soudan",
-        "Khartoum",
-        "both"
-      ],
-      [
-        "Soudan du Sud",
-        "Djouba",
-        "both"
-      ],
-      [
-        "République-Unie de Tanzanie",
-        "Dodoma",
-        "both"
-      ],
-      [
-        "Tchad",
-        "N'Djaména",
-        "both"
-      ],
-      [
-        "Togo",
-        "Lomé",
-        "both"
-      ],
-      [
-        "Tunisie",
-        "Tunis",
-        "both"
-      ],
-      [
-        "Zambie",
-        "Lusaka",
-        "both"
-      ],
-      [
-        "Zimbabwe",
-        "Harare",
-        "both"
-      ],
-      [
-        "Antigua-et-Barbuda",
-        "Saint John's",
-        "both"
-      ],
-      [
-        "Bahamas",
-        "Nassau",
-        "both"
-      ],
-      [
-        "Barbade",
-        "Bridgetown",
-        "both"
-      ],
-      [
-        "Belize",
-        "Belmopan",
-        "both"
-      ],
-      [
-        "Canada",
-        "Ottawa",
-        "both"
-      ],
-      [
-        "Costa Rica",
-        "San José",
-        "both"
-      ],
-      [
-        "Cuba",
-        "La Havane",
-        "both"
-      ],
-      [
-        "Dominique",
-        "Roseau",
-        "both"
-      ],
-      [
-        "El Salvador",
-        "San Salvador",
-        "both"
-      ],
-      [
-        "États-Unis d'Amérique",
-        "Washington",
-        "both"
-      ],
-      [
-        "Grenade",
-        "Saint-Georges",
-        "both"
-      ],
-      [
-        "Guatemala",
-        "Guatemala",
-        "both"
-      ],
-      [
-        "Haïti",
-        "Port-au-Prince",
-        "both"
-      ],
-      [
-        "Honduras",
-        "Tegucigalpa",
-        "both"
-      ],
-      [
-        "Jamaïque",
-        "Kingston",
-        "both"
-      ],
-      [
-        "Mexique",
-        "Mexico",
-        "both"
-      ],
-      [
-        "Nicaragua",
-        "Managua",
-        "both"
-      ],
-      [
-        "Panama",
-        "Panama",
-        "both"
-      ],
-      [
-        "République dominicaine",
-        "Saint-Domingue",
-        "both"
-      ],
-      [
-        "Saint-Kitts-et-Nevis",
-        "Basseterre",
-        "both"
-      ],
-      [
-        "Sainte-Lucie",
-        "Castries",
-        "both"
-      ],
-      [
-        "Saint-Vincent-et-les Grenadines",
-        "Kingstown",
-        "both"
-      ],
-      [
-        "Trinité-et-Tobago",
-        "Port-d'Espagne",
-        "both"
-      ],
-      [
-        "Argentine",
-        "Buenos Aires",
-        "both"
-      ],
-      [
-        "Bolivie",
-        "Sucre (constitutionnelle), La Paz (siège du gouvernement)",
-        "both"
-      ],
-      [
-        "Brésil",
-        "Brasilia",
-        "both"
-      ],
-      [
-        "Chili",
-        "Santiago",
-        "both"
-      ],
-      [
-        "Colombie",
-        "Bogota",
-        "both"
-      ],
-      [
-        "Équateur",
-        "Quito",
-        "both"
-      ],
-      [
-        "Guyana",
-        "Georgetown",
-        "both"
-      ],
-      [
-        "Paraguay",
-        "Asunción",
-        "both"
-      ],
-      [
-        "Pérou",
-        "Lima",
-        "both"
-      ],
-      [
-        "Suriname",
-        "Paramaribo",
-        "both"
-      ],
-      [
-        "Uruguay",
-        "Montevideo",
-        "both"
-      ],
-      [
-        "Venezuela",
-        "Caracas",
-        "both"
-      ],
-      [
-        "Afghanistan",
-        "Kaboul",
-        "both"
-      ],
-      [
-        "Arabie saoudite",
-        "Riyad",
-        "both"
-      ],
-      [
-        "Arménie",
-        "Erevan",
-        "both"
-      ],
-      [
-        "Azerbaïdjan",
-        "Bakou",
-        "both"
-      ],
-      [
-        "Bahreïn",
-        "Manama",
-        "both"
-      ],
-      [
-        "Bangladesh",
-        "Dacca",
-        "both"
-      ],
-      [
-        "Bhoutan",
-        "Thimphou",
-        "both"
-      ],
-      [
-        "Myanmar",
-        "Naypyidaw",
-        "both"
-      ],
-      [
-        "Brunéi Darussalam",
-        "Bandar Seri Begawan",
-        "both"
-      ],
-      [
-        "Cambodge",
-        "Phnom Penh",
-        "both"
-      ],
-      [
-        "Chine",
-        "Pékin",
-        "both"
-      ],
-      [
-        "République de Corée",
-        "Séoul",
-        "both"
-      ],
-      [
-        "République populaire démocratique de Corée",
-        "Pyongyang",
-        "both"
-      ],
-      [
-        "Émirats arabes unis",
-        "Abou Dabi",
-        "both"
-      ],
-      [
-        "Géorgie",
-        "Tbilissi",
-        "both"
-      ],
-      [
-        "Inde",
-        "New Delhi",
-        "both"
-      ],
-      [
-        "Indonésie",
-        "Jakarta",
-        "both"
-      ],
-      [
-        "Iran",
-        "Téhéran",
-        "both"
-      ],
-      [
-        "Iraq",
-        "Bagdad",
-        "both"
-      ],
-      [
-        "Israël",
-        "Jérusalem",
-        "both"
-      ],
-      [
-        "Japon",
-        "Tokyo",
-        "both"
-      ],
-      [
-        "Jordanie",
-        "Amman",
-        "both"
-      ],
-      [
-        "Kazakhstan",
-        "Astana",
-        "both"
-      ],
-      [
-        "Kirghizistan",
-        "Bichkek",
-        "both"
-      ],
-      [
-        "Koweït",
-        "Koweït",
-        "both"
-      ],
-      [
-        "Liban",
-        "Beyrouth",
-        "both"
-      ],
-      [
-        "Malaisie",
-        "Kuala Lumpur",
-        "both"
-      ],
-      [
-        "Maldives",
-        "Malé",
-        "both"
-      ],
-      [
-        "Mongolie",
-        "Oulan-Bator",
-        "both"
-      ],
-      [
-        "Népal",
-        "Katmandou",
-        "both"
-      ],
-      [
-        "Oman",
-        "Mascate",
-        "both"
-      ],
-      [
-        "Ouzbékistan",
-        "Tachkent",
-        "both"
-      ],
-      [
-        "Pakistan",
-        "Islamabad",
-        "both"
-      ],
-      [
-        "Philippines",
-        "Manille",
-        "both"
-      ],
-      [
-        "Qatar",
-        "Doha",
-        "both"
-      ],
-      [
-        "République arabe syrienne",
-        "Damas",
-        "both"
-      ],
-      [
-        "République démocratique populaire lao",
-        "Vientiane",
-        "both"
-      ],
-      [
-        "Singapour",
-        "Singapour",
-        "both"
-      ],
-      [
-        "Sri Lanka",
-        "Sri Jayawardenepura Kotte (officielle), Colombo (économique)",
-        "both"
-      ],
-      [
-        "Tadjikistan",
-        "Douchanbé",
-        "both"
-      ],
-      [
-        "Thaïlande",
-        "Bangkok",
-        "both"
-      ],
-      [
-        "Timor-Leste",
-        "Dili",
-        "both"
-      ],
-      [
-        "Turkménistan",
-        "Achgabat",
-        "both"
-      ],
-      [
-        "Türkiye",
-        "Ankara",
-        "both"
-      ],
-      [
-        "Viet Nam",
-        "Hanoï",
-        "both"
-      ],
-      [
-        "Yémen",
-        "Sanaa",
-        "both"
-      ],
-      [
-        "Albanie",
-        "Tirana",
-        "both"
-      ],
-      [
-        "Allemagne",
-        "Berlin",
-        "both"
-      ],
-      [
-        "Andorre",
-        "Andorre-la-Vieille",
-        "both"
-      ],
-      [
-        "Autriche",
-        "Vienne",
-        "both"
-      ],
-      [
-        "Bélarus",
-        "Minsk",
-        "both"
-      ],
-      [
-        "Belgique",
-        "Bruxelles",
-        "both"
-      ],
-      [
-        "Bosnie-Herzégovine",
-        "Sarajevo",
-        "both"
-      ],
-      [
-        "Bulgarie",
-        "Sofia",
-        "both"
-      ],
-      [
-        "Chypre",
-        "Nicosie",
-        "both"
-      ],
-      [
-        "Croatie",
-        "Zagreb",
-        "both"
-      ],
-      [
-        "Danemark",
-        "Copenhague",
-        "both"
-      ],
-      [
-        "Espagne",
-        "Madrid",
-        "both"
-      ],
-      [
-        "Estonie",
-        "Tallinn",
-        "both"
-      ],
-      [
-        "Finlande",
-        "Helsinki",
-        "both"
-      ],
-      [
-        "France",
-        "Paris",
-        "both"
-      ],
-      [
-        "Grèce",
-        "Athènes",
-        "both"
-      ],
-      [
-        "Hongrie",
-        "Budapest",
-        "both"
-      ],
-      [
-        "Irlande",
-        "Dublin",
-        "both"
-      ],
-      [
-        "Islande",
-        "Reykjavik",
-        "both"
-      ],
-      [
-        "Italie",
-        "Rome",
-        "both"
-      ],
-      [
-        "Lettonie",
-        "Riga",
-        "both"
-      ],
-      [
-        "Liechtenstein",
-        "Vaduz",
-        "both"
-      ],
-      [
-        "Lituanie",
-        "Vilnius",
-        "both"
-      ],
-      [
-        "Luxembourg",
-        "Luxembourg",
-        "both"
-      ],
-      [
-        "Macédoine du Nord",
-        "Skopje",
-        "both"
-      ],
-      [
-        "Malte",
-        "La Valette",
-        "both"
-      ],
-      [
-        "République de Moldova",
-        "Chișinău",
-        "both"
-      ],
-      [
-        "Monaco",
-        "Monaco",
-        "both"
-      ],
-      [
-        "Monténégro",
-        "Podgorica",
-        "both"
-      ],
-      [
-        "Norvège",
-        "Oslo",
-        "both"
-      ],
-      [
-        "Pays-Bas",
-        "Amsterdam (capitale), La Haye (siège du gouvernement)",
-        "both"
-      ],
-      [
-        "Pologne",
-        "Varsovie",
-        "both"
-      ],
-      [
-        "Portugal",
-        "Lisbonne",
-        "both"
-      ],
-      [
-        "Tchéquie",
-        "Prague",
-        "both"
-      ],
-      [
-        "Roumanie",
-        "Bucarest",
-        "both"
-      ],
-      [
-        "Royaume-Uni de Grande-Bretagne et d'Irlande du Nord",
-        "Londres",
-        "both"
-      ],
-      [
-        "Fédération de Russie",
-        "Moscou",
-        "both"
-      ],
-      [
-        "Saint-Marin",
-        "Saint-Marin",
-        "both"
-      ],
-      [
-        "Serbie",
-        "Belgrade",
-        "both"
-      ],
-      [
-        "Slovaquie",
-        "Bratislava",
-        "both"
-      ],
-      [
-        "Slovénie",
-        "Ljubljana",
-        "both"
-      ],
-      [
-        "Suède",
-        "Stockholm",
-        "both"
-      ],
-      [
-        "Suisse",
-        "Berne",
-        "both"
-      ],
-      [
-        "Ukraine",
-        "Kiev",
-        "both"
-      ],
-      [
-        "Australie",
-        "Canberra",
-        "both"
-      ],
-      [
-        "Fidji",
-        "Suva",
-        "both"
-      ],
-      [
-        "Îles Marshall",
-        "Majuro",
-        "both"
-      ],
-      [
-        "Îles Salomon",
-        "Honiara",
-        "both"
-      ],
-      [
-        "Kiribati",
-        "Tarawa",
-        "both"
-      ],
-      [
-        "Micronésie (États fédérés de)",
-        "Palikir",
-        "both"
-      ],
-      [
-        "Naoero",
-        "Yaren (de facto)",
-        "both"
-      ],
-      [
-        "Nouvelle-Zélande",
-        "Wellington",
-        "both"
-      ],
-      [
-        "Palaos",
-        "Ngerulmud",
-        "both"
-      ],
-      [
-        "Papouasie-Nouvelle-Guinée",
-        "Port-Moresby",
-        "both"
-      ],
-      [
-        "Samoa",
-        "Apia",
-        "both"
-      ],
-      [
-        "Tonga",
-        "Nuku'alofa",
-        "both"
-      ],
-      [
-        "Tuvalu",
-        "Funafuti",
-        "both"
-      ],
-      [
-        "Vanuatu",
-        "Port-Vila",
-        "both"
-      ]
+    "subdecks": [
+      {
+        "name": "Afrique",
+        "cards": [
+          [
+            "Afrique du Sud",
+            "Pretoria (administrative), Le Cap (législative), Bloemfontein (judiciaire)",
+            "both"
+          ],
+          [
+            "Algérie",
+            "Alger",
+            "both"
+          ],
+          [
+            "Angola",
+            "Luanda",
+            "both"
+          ],
+          [
+            "Bénin",
+            "Porto-Novo",
+            "both"
+          ],
+          [
+            "Botswana",
+            "Gaborone",
+            "both"
+          ],
+          [
+            "Burkina Faso",
+            "Ouagadougou",
+            "both"
+          ],
+          [
+            "Burundi",
+            "Gitega",
+            "both"
+          ],
+          [
+            "Cabo Verde",
+            "Praia",
+            "both"
+          ],
+          [
+            "Cameroun",
+            "Yaoundé",
+            "both"
+          ],
+          [
+            "République centrafricaine",
+            "Bangui",
+            "both"
+          ],
+          [
+            "Comores",
+            "Moroni",
+            "both"
+          ],
+          [
+            "Congo",
+            "Brazzaville",
+            "both"
+          ],
+          [
+            "République démocratique du Congo",
+            "Kinshasa",
+            "both"
+          ],
+          [
+            "Côte d'Ivoire",
+            "Yamoussoukro",
+            "both"
+          ],
+          [
+            "Djibouti",
+            "Djibouti",
+            "both"
+          ],
+          [
+            "Égypte",
+            "Le Caire",
+            "both"
+          ],
+          [
+            "Érythrée",
+            "Asmara",
+            "both"
+          ],
+          [
+            "Eswatini",
+            "Mbabane (administrative), Lobamba (royale et législative)",
+            "both"
+          ],
+          [
+            "Éthiopie",
+            "Addis-Abeba",
+            "both"
+          ],
+          [
+            "Gabon",
+            "Libreville",
+            "both"
+          ],
+          [
+            "Gambie",
+            "Banjul",
+            "both"
+          ],
+          [
+            "Ghana",
+            "Accra",
+            "both"
+          ],
+          [
+            "Guinée",
+            "Conakry",
+            "both"
+          ],
+          [
+            "Guinée-Bissau",
+            "Bissau",
+            "both"
+          ],
+          [
+            "Guinée équatoriale",
+            "Malabo",
+            "both"
+          ],
+          [
+            "Kenya",
+            "Nairobi",
+            "both"
+          ],
+          [
+            "Lesotho",
+            "Maseru",
+            "both"
+          ],
+          [
+            "Libéria",
+            "Monrovia",
+            "both"
+          ],
+          [
+            "Libye",
+            "Tripoli",
+            "both"
+          ],
+          [
+            "Madagascar",
+            "Antananarivo",
+            "both"
+          ],
+          [
+            "Malawi",
+            "Lilongwe",
+            "both"
+          ],
+          [
+            "Mali",
+            "Bamako",
+            "both"
+          ],
+          [
+            "Maroc",
+            "Rabat",
+            "both"
+          ],
+          [
+            "Maurice",
+            "Port-Louis",
+            "both"
+          ],
+          [
+            "Mauritanie",
+            "Nouakchott",
+            "both"
+          ],
+          [
+            "Mozambique",
+            "Maputo",
+            "both"
+          ],
+          [
+            "Namibie",
+            "Windhoek",
+            "both"
+          ],
+          [
+            "Niger",
+            "Niamey",
+            "both"
+          ],
+          [
+            "Nigéria",
+            "Abuja",
+            "both"
+          ],
+          [
+            "Ouganda",
+            "Kampala",
+            "both"
+          ],
+          [
+            "Rwanda",
+            "Kigali",
+            "both"
+          ],
+          [
+            "Sao Tomé-et-Principe",
+            "São Tomé",
+            "both"
+          ],
+          [
+            "Sénégal",
+            "Dakar",
+            "both"
+          ],
+          [
+            "Seychelles",
+            "Victoria",
+            "both"
+          ],
+          [
+            "Sierra Leone",
+            "Freetown",
+            "both"
+          ],
+          [
+            "Somalie",
+            "Mogadiscio",
+            "both"
+          ],
+          [
+            "Soudan",
+            "Khartoum",
+            "both"
+          ],
+          [
+            "Soudan du Sud",
+            "Djouba",
+            "both"
+          ],
+          [
+            "République-Unie de Tanzanie",
+            "Dodoma",
+            "both"
+          ],
+          [
+            "Tchad",
+            "N'Djaména",
+            "both"
+          ],
+          [
+            "Togo",
+            "Lomé",
+            "both"
+          ],
+          [
+            "Tunisie",
+            "Tunis",
+            "both"
+          ],
+          [
+            "Zambie",
+            "Lusaka",
+            "both"
+          ],
+          [
+            "Zimbabwe",
+            "Harare",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Amérique du Nord",
+        "cards": [
+          [
+            "Antigua-et-Barbuda",
+            "Saint John's",
+            "both"
+          ],
+          [
+            "Bahamas",
+            "Nassau",
+            "both"
+          ],
+          [
+            "Barbade",
+            "Bridgetown",
+            "both"
+          ],
+          [
+            "Belize",
+            "Belmopan",
+            "both"
+          ],
+          [
+            "Canada",
+            "Ottawa",
+            "both"
+          ],
+          [
+            "Costa Rica",
+            "San José",
+            "both"
+          ],
+          [
+            "Cuba",
+            "La Havane",
+            "both"
+          ],
+          [
+            "Dominique",
+            "Roseau",
+            "both"
+          ],
+          [
+            "El Salvador",
+            "San Salvador",
+            "both"
+          ],
+          [
+            "États-Unis d'Amérique",
+            "Washington",
+            "both"
+          ],
+          [
+            "Grenade",
+            "Saint-Georges",
+            "both"
+          ],
+          [
+            "Guatemala",
+            "Guatemala",
+            "both"
+          ],
+          [
+            "Haïti",
+            "Port-au-Prince",
+            "both"
+          ],
+          [
+            "Honduras",
+            "Tegucigalpa",
+            "both"
+          ],
+          [
+            "Jamaïque",
+            "Kingston",
+            "both"
+          ],
+          [
+            "Mexique",
+            "Mexico",
+            "both"
+          ],
+          [
+            "Nicaragua",
+            "Managua",
+            "both"
+          ],
+          [
+            "Panama",
+            "Panama",
+            "both"
+          ],
+          [
+            "République dominicaine",
+            "Saint-Domingue",
+            "both"
+          ],
+          [
+            "Saint-Kitts-et-Nevis",
+            "Basseterre",
+            "both"
+          ],
+          [
+            "Sainte-Lucie",
+            "Castries",
+            "both"
+          ],
+          [
+            "Saint-Vincent-et-les Grenadines",
+            "Kingstown",
+            "both"
+          ],
+          [
+            "Trinité-et-Tobago",
+            "Port-d'Espagne",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Amérique du Sud",
+        "cards": [
+          [
+            "Argentine",
+            "Buenos Aires",
+            "both"
+          ],
+          [
+            "Bolivie",
+            "Sucre (constitutionnelle), La Paz (siège du gouvernement)",
+            "both"
+          ],
+          [
+            "Brésil",
+            "Brasilia",
+            "both"
+          ],
+          [
+            "Chili",
+            "Santiago",
+            "both"
+          ],
+          [
+            "Colombie",
+            "Bogota",
+            "both"
+          ],
+          [
+            "Équateur",
+            "Quito",
+            "both"
+          ],
+          [
+            "Guyana",
+            "Georgetown",
+            "both"
+          ],
+          [
+            "Paraguay",
+            "Asunción",
+            "both"
+          ],
+          [
+            "Pérou",
+            "Lima",
+            "both"
+          ],
+          [
+            "Suriname",
+            "Paramaribo",
+            "both"
+          ],
+          [
+            "Uruguay",
+            "Montevideo",
+            "both"
+          ],
+          [
+            "Venezuela",
+            "Caracas",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Asie",
+        "cards": [
+          [
+            "Afghanistan",
+            "Kaboul",
+            "both"
+          ],
+          [
+            "Arabie saoudite",
+            "Riyad",
+            "both"
+          ],
+          [
+            "Arménie",
+            "Erevan",
+            "both"
+          ],
+          [
+            "Azerbaïdjan",
+            "Bakou",
+            "both"
+          ],
+          [
+            "Bahreïn",
+            "Manama",
+            "both"
+          ],
+          [
+            "Bangladesh",
+            "Dacca",
+            "both"
+          ],
+          [
+            "Bhoutan",
+            "Thimphou",
+            "both"
+          ],
+          [
+            "Myanmar",
+            "Naypyidaw",
+            "both"
+          ],
+          [
+            "Brunéi Darussalam",
+            "Bandar Seri Begawan",
+            "both"
+          ],
+          [
+            "Cambodge",
+            "Phnom Penh",
+            "both"
+          ],
+          [
+            "Chine",
+            "Pékin",
+            "both"
+          ],
+          [
+            "République de Corée",
+            "Séoul",
+            "both"
+          ],
+          [
+            "République populaire démocratique de Corée",
+            "Pyongyang",
+            "both"
+          ],
+          [
+            "Émirats arabes unis",
+            "Abou Dabi",
+            "both"
+          ],
+          [
+            "Géorgie",
+            "Tbilissi",
+            "both"
+          ],
+          [
+            "Inde",
+            "New Delhi",
+            "both"
+          ],
+          [
+            "Indonésie",
+            "Jakarta",
+            "both"
+          ],
+          [
+            "Iran",
+            "Téhéran",
+            "both"
+          ],
+          [
+            "Iraq",
+            "Bagdad",
+            "both"
+          ],
+          [
+            "Israël",
+            "Jérusalem",
+            "both"
+          ],
+          [
+            "Japon",
+            "Tokyo",
+            "both"
+          ],
+          [
+            "Jordanie",
+            "Amman",
+            "both"
+          ],
+          [
+            "Kazakhstan",
+            "Astana",
+            "both"
+          ],
+          [
+            "Kirghizistan",
+            "Bichkek",
+            "both"
+          ],
+          [
+            "Koweït",
+            "Koweït",
+            "both"
+          ],
+          [
+            "Liban",
+            "Beyrouth",
+            "both"
+          ],
+          [
+            "Malaisie",
+            "Kuala Lumpur",
+            "both"
+          ],
+          [
+            "Maldives",
+            "Malé",
+            "both"
+          ],
+          [
+            "Mongolie",
+            "Oulan-Bator",
+            "both"
+          ],
+          [
+            "Népal",
+            "Katmandou",
+            "both"
+          ],
+          [
+            "Oman",
+            "Mascate",
+            "both"
+          ],
+          [
+            "Ouzbékistan",
+            "Tachkent",
+            "both"
+          ],
+          [
+            "Pakistan",
+            "Islamabad",
+            "both"
+          ],
+          [
+            "Philippines",
+            "Manille",
+            "both"
+          ],
+          [
+            "Qatar",
+            "Doha",
+            "both"
+          ],
+          [
+            "République arabe syrienne",
+            "Damas",
+            "both"
+          ],
+          [
+            "République démocratique populaire lao",
+            "Vientiane",
+            "both"
+          ],
+          [
+            "Singapour",
+            "Singapour",
+            "both"
+          ],
+          [
+            "Sri Lanka",
+            "Sri Jayawardenepura Kotte (officielle), Colombo (économique)",
+            "both"
+          ],
+          [
+            "Tadjikistan",
+            "Douchanbé",
+            "both"
+          ],
+          [
+            "Thaïlande",
+            "Bangkok",
+            "both"
+          ],
+          [
+            "Timor-Leste",
+            "Dili",
+            "both"
+          ],
+          [
+            "Turkménistan",
+            "Achgabat",
+            "both"
+          ],
+          [
+            "Türkiye",
+            "Ankara",
+            "both"
+          ],
+          [
+            "Viet Nam",
+            "Hanoï",
+            "both"
+          ],
+          [
+            "Yémen",
+            "Sanaa",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Europe",
+        "cards": [
+          [
+            "Albanie",
+            "Tirana",
+            "both"
+          ],
+          [
+            "Allemagne",
+            "Berlin",
+            "both"
+          ],
+          [
+            "Andorre",
+            "Andorre-la-Vieille",
+            "both"
+          ],
+          [
+            "Autriche",
+            "Vienne",
+            "both"
+          ],
+          [
+            "Bélarus",
+            "Minsk",
+            "both"
+          ],
+          [
+            "Belgique",
+            "Bruxelles",
+            "both"
+          ],
+          [
+            "Bosnie-Herzégovine",
+            "Sarajevo",
+            "both"
+          ],
+          [
+            "Bulgarie",
+            "Sofia",
+            "both"
+          ],
+          [
+            "Chypre",
+            "Nicosie",
+            "both"
+          ],
+          [
+            "Croatie",
+            "Zagreb",
+            "both"
+          ],
+          [
+            "Danemark",
+            "Copenhague",
+            "both"
+          ],
+          [
+            "Espagne",
+            "Madrid",
+            "both"
+          ],
+          [
+            "Estonie",
+            "Tallinn",
+            "both"
+          ],
+          [
+            "Finlande",
+            "Helsinki",
+            "both"
+          ],
+          [
+            "France",
+            "Paris",
+            "both"
+          ],
+          [
+            "Grèce",
+            "Athènes",
+            "both"
+          ],
+          [
+            "Hongrie",
+            "Budapest",
+            "both"
+          ],
+          [
+            "Irlande",
+            "Dublin",
+            "both"
+          ],
+          [
+            "Islande",
+            "Reykjavik",
+            "both"
+          ],
+          [
+            "Italie",
+            "Rome",
+            "both"
+          ],
+          [
+            "Lettonie",
+            "Riga",
+            "both"
+          ],
+          [
+            "Liechtenstein",
+            "Vaduz",
+            "both"
+          ],
+          [
+            "Lituanie",
+            "Vilnius",
+            "both"
+          ],
+          [
+            "Luxembourg",
+            "Luxembourg",
+            "both"
+          ],
+          [
+            "Macédoine du Nord",
+            "Skopje",
+            "both"
+          ],
+          [
+            "Malte",
+            "La Valette",
+            "both"
+          ],
+          [
+            "République de Moldova",
+            "Chișinău",
+            "both"
+          ],
+          [
+            "Monaco",
+            "Monaco",
+            "both"
+          ],
+          [
+            "Monténégro",
+            "Podgorica",
+            "both"
+          ],
+          [
+            "Norvège",
+            "Oslo",
+            "both"
+          ],
+          [
+            "Pays-Bas",
+            "Amsterdam (capitale), La Haye (siège du gouvernement)",
+            "both"
+          ],
+          [
+            "Pologne",
+            "Varsovie",
+            "both"
+          ],
+          [
+            "Portugal",
+            "Lisbonne",
+            "both"
+          ],
+          [
+            "Tchéquie",
+            "Prague",
+            "both"
+          ],
+          [
+            "Roumanie",
+            "Bucarest",
+            "both"
+          ],
+          [
+            "Royaume-Uni de Grande-Bretagne et d'Irlande du Nord",
+            "Londres",
+            "both"
+          ],
+          [
+            "Fédération de Russie",
+            "Moscou",
+            "both"
+          ],
+          [
+            "Saint-Marin",
+            "Saint-Marin",
+            "both"
+          ],
+          [
+            "Serbie",
+            "Belgrade",
+            "both"
+          ],
+          [
+            "Slovaquie",
+            "Bratislava",
+            "both"
+          ],
+          [
+            "Slovénie",
+            "Ljubljana",
+            "both"
+          ],
+          [
+            "Suède",
+            "Stockholm",
+            "both"
+          ],
+          [
+            "Suisse",
+            "Berne",
+            "both"
+          ],
+          [
+            "Ukraine",
+            "Kiev",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Océanie",
+        "cards": [
+          [
+            "Australie",
+            "Canberra",
+            "both"
+          ],
+          [
+            "Fidji",
+            "Suva",
+            "both"
+          ],
+          [
+            "Îles Marshall",
+            "Majuro",
+            "both"
+          ],
+          [
+            "Îles Salomon",
+            "Honiara",
+            "both"
+          ],
+          [
+            "Kiribati",
+            "Tarawa",
+            "both"
+          ],
+          [
+            "Micronésie (États fédérés de)",
+            "Palikir",
+            "both"
+          ],
+          [
+            "Naoero",
+            "Yaren (de facto)",
+            "both"
+          ],
+          [
+            "Nouvelle-Zélande",
+            "Wellington",
+            "both"
+          ],
+          [
+            "Palaos",
+            "Ngerulmud",
+            "both"
+          ],
+          [
+            "Papouasie-Nouvelle-Guinée",
+            "Port-Moresby",
+            "both"
+          ],
+          [
+            "Samoa",
+            "Apia",
+            "both"
+          ],
+          [
+            "Tonga",
+            "Nuku'alofa",
+            "both"
+          ],
+          [
+            "Tuvalu",
+            "Funafuti",
+            "both"
+          ],
+          [
+            "Vanuatu",
+            "Port-Vila",
+            "both"
+          ]
+        ]
+      }
     ]
   },
   {
@@ -8061,1024 +8091,1204 @@ const PRELOADED_DECKS = [
     "name": "Départements de France",
     "subject": "Culture générale",
     "category": "culture",
-    "cards": [
-      [
-        "1",
-        "ain",
-        "both"
-      ],
-      [
-        "2",
-        "aisne",
-        "both"
-      ],
-      [
-        "3",
-        "allier",
-        "both"
-      ],
-      [
-        "4",
-        "alpes-de-haute-provence",
-        "both"
-      ],
-      [
-        "5",
-        "hautes-alpes",
-        "both"
-      ],
-      [
-        "6",
-        "alpes-maritimes",
-        "both"
-      ],
-      [
-        "7",
-        "ardèche",
-        "both"
-      ],
-      [
-        "8",
-        "ardennes",
-        "both"
-      ],
-      [
-        "9",
-        "ariège",
-        "both"
-      ],
-      [
-        "10",
-        "aube",
-        "both"
-      ],
-      [
-        "11",
-        "aude",
-        "both"
-      ],
-      [
-        "12",
-        "aveyron",
-        "both"
-      ],
-      [
-        "13",
-        "bouches-du-rhône",
-        "both"
-      ],
-      [
-        "14",
-        "calvados",
-        "both"
-      ],
-      [
-        "15",
-        "cantal",
-        "both"
-      ],
-      [
-        "16",
-        "charente",
-        "both"
-      ],
-      [
-        "17",
-        "charente-maritime",
-        "both"
-      ],
-      [
-        "18",
-        "cher",
-        "both"
-      ],
-      [
-        "19",
-        "corrèze",
-        "both"
-      ],
-      [
-        "2A",
-        "corse-du-sud",
-        "both"
-      ],
-      [
-        "2B",
-        "haute-corse",
-        "both"
-      ],
-      [
-        "21",
-        "côte-d'or",
-        "both"
-      ],
-      [
-        "22",
-        "côtes-d'armor",
-        "both"
-      ],
-      [
-        "23",
-        "creuse",
-        "both"
-      ],
-      [
-        "24",
-        "dordogne",
-        "both"
-      ],
-      [
-        "25",
-        "doubs",
-        "both"
-      ],
-      [
-        "26",
-        "drôme",
-        "both"
-      ],
-      [
-        "27",
-        "eure",
-        "both"
-      ],
-      [
-        "28",
-        "eure-et-loir",
-        "both"
-      ],
-      [
-        "29",
-        "finistère",
-        "both"
-      ],
-      [
-        "30",
-        "gard",
-        "both"
-      ],
-      [
-        "31",
-        "haute-garonne",
-        "both"
-      ],
-      [
-        "32",
-        "gers",
-        "both"
-      ],
-      [
-        "33",
-        "gironde",
-        "both"
-      ],
-      [
-        "34",
-        "hérault",
-        "both"
-      ],
-      [
-        "35",
-        "ille-et-vilaine",
-        "both"
-      ],
-      [
-        "36",
-        "indre",
-        "both"
-      ],
-      [
-        "37",
-        "indre-et-loire",
-        "both"
-      ],
-      [
-        "38",
-        "isère",
-        "both"
-      ],
-      [
-        "39",
-        "jura",
-        "both"
-      ],
-      [
-        "40",
-        "landes",
-        "both"
-      ],
-      [
-        "41",
-        "loir-et-cher",
-        "both"
-      ],
-      [
-        "42",
-        "loire",
-        "both"
-      ],
-      [
-        "43",
-        "haute-loire",
-        "both"
-      ],
-      [
-        "44",
-        "loire-atlantique",
-        "both"
-      ],
-      [
-        "45",
-        "loiret",
-        "both"
-      ],
-      [
-        "46",
-        "lot",
-        "both"
-      ],
-      [
-        "47",
-        "lot-et-garonne",
-        "both"
-      ],
-      [
-        "48",
-        "lozère",
-        "both"
-      ],
-      [
-        "49",
-        "maine-et-loire",
-        "both"
-      ],
-      [
-        "50",
-        "manche",
-        "both"
-      ],
-      [
-        "51",
-        "marne",
-        "both"
-      ],
-      [
-        "52",
-        "haute-marne",
-        "both"
-      ],
-      [
-        "53",
-        "mayenne",
-        "both"
-      ],
-      [
-        "54",
-        "meurthe-et-moselle",
-        "both"
-      ],
-      [
-        "55",
-        "meuse",
-        "both"
-      ],
-      [
-        "56",
-        "morbihan",
-        "both"
-      ],
-      [
-        "57",
-        "moselle",
-        "both"
-      ],
-      [
-        "58",
-        "nièvre",
-        "both"
-      ],
-      [
-        "59",
-        "nord",
-        "both"
-      ],
-      [
-        "60",
-        "oise",
-        "both"
-      ],
-      [
-        "61",
-        "orne",
-        "both"
-      ],
-      [
-        "62",
-        "pas-de-calais",
-        "both"
-      ],
-      [
-        "63",
-        "puy-de-dôme",
-        "both"
-      ],
-      [
-        "64",
-        "pyrénées-atlantiques",
-        "both"
-      ],
-      [
-        "65",
-        "hautes-pyrénées",
-        "both"
-      ],
-      [
-        "66",
-        "pyrénées-orientales",
-        "both"
-      ],
-      [
-        "67",
-        "bas-rhin",
-        "both"
-      ],
-      [
-        "68",
-        "haut-rhin",
-        "both"
-      ],
-      [
-        "69",
-        "rhône",
-        "both"
-      ],
-      [
-        "70",
-        "haute-saône",
-        "both"
-      ],
-      [
-        "71",
-        "saône-et-loire",
-        "both"
-      ],
-      [
-        "72",
-        "sarthe",
-        "both"
-      ],
-      [
-        "73",
-        "savoie",
-        "both"
-      ],
-      [
-        "74",
-        "haute-savoie",
-        "both"
-      ],
-      [
-        "75",
-        "paris",
-        "both"
-      ],
-      [
-        "76",
-        "seine-maritime",
-        "both"
-      ],
-      [
-        "77",
-        "seine-et-marne",
-        "both"
-      ],
-      [
-        "78",
-        "yvelines",
-        "both"
-      ],
-      [
-        "79",
-        "deux-sèvres",
-        "both"
-      ],
-      [
-        "80",
-        "somme",
-        "both"
-      ],
-      [
-        "81",
-        "tarn",
-        "both"
-      ],
-      [
-        "82",
-        "tarn-et-garonne",
-        "both"
-      ],
-      [
-        "83",
-        "var",
-        "both"
-      ],
-      [
-        "84",
-        "vaucluse",
-        "both"
-      ],
-      [
-        "85",
-        "vendée",
-        "both"
-      ],
-      [
-        "86",
-        "vienne",
-        "both"
-      ],
-      [
-        "87",
-        "haute-vienne",
-        "both"
-      ],
-      [
-        "88",
-        "vosges",
-        "both"
-      ],
-      [
-        "89",
-        "yonne",
-        "both"
-      ],
-      [
-        "90",
-        "territoire de belfort",
-        "both"
-      ],
-      [
-        "91",
-        "essonne",
-        "both"
-      ],
-      [
-        "92",
-        "hauts-de-seine",
-        "both"
-      ],
-      [
-        "93",
-        "seine-saint-denis",
-        "both"
-      ],
-      [
-        "94",
-        "val-de-marne",
-        "both"
-      ],
-      [
-        "95",
-        "val-d'oise",
-        "both"
-      ],
-      [
-        "971",
-        "guadeloupe",
-        "both"
-      ],
-      [
-        "972",
-        "martinique",
-        "both"
-      ],
-      [
-        "973",
-        "guyane",
-        "both"
-      ],
-      [
-        "974",
-        "la réunion",
-        "both"
-      ],
-      [
-        "976",
-        "mayotte",
-        "both"
-      ]
+    "subdecks": [
+      {
+        "name": "Auvergne-Rhône-Alpes",
+        "cards": [
+          [
+            "1",
+            "ain",
+            "both"
+          ],
+          [
+            "3",
+            "allier",
+            "both"
+          ],
+          [
+            "7",
+            "ardèche",
+            "both"
+          ],
+          [
+            "15",
+            "cantal",
+            "both"
+          ],
+          [
+            "26",
+            "drôme",
+            "both"
+          ],
+          [
+            "38",
+            "isère",
+            "both"
+          ],
+          [
+            "42",
+            "loire",
+            "both"
+          ],
+          [
+            "43",
+            "haute-loire",
+            "both"
+          ],
+          [
+            "63",
+            "puy-de-dôme",
+            "both"
+          ],
+          [
+            "69",
+            "rhône",
+            "both"
+          ],
+          [
+            "73",
+            "savoie",
+            "both"
+          ],
+          [
+            "74",
+            "haute-savoie",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Bourgogne-Franche-Comté",
+        "cards": [
+          [
+            "21",
+            "côte-d'or",
+            "both"
+          ],
+          [
+            "25",
+            "doubs",
+            "both"
+          ],
+          [
+            "39",
+            "jura",
+            "both"
+          ],
+          [
+            "58",
+            "nièvre",
+            "both"
+          ],
+          [
+            "70",
+            "haute-saône",
+            "both"
+          ],
+          [
+            "71",
+            "saône-et-loire",
+            "both"
+          ],
+          [
+            "89",
+            "yonne",
+            "both"
+          ],
+          [
+            "90",
+            "territoire de belfort",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Bretagne",
+        "cards": [
+          [
+            "22",
+            "côtes-d'armor",
+            "both"
+          ],
+          [
+            "29",
+            "finistère",
+            "both"
+          ],
+          [
+            "35",
+            "ille-et-vilaine",
+            "both"
+          ],
+          [
+            "56",
+            "morbihan",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Centre-Val de Loire",
+        "cards": [
+          [
+            "18",
+            "cher",
+            "both"
+          ],
+          [
+            "28",
+            "eure-et-loir",
+            "both"
+          ],
+          [
+            "36",
+            "indre",
+            "both"
+          ],
+          [
+            "37",
+            "indre-et-loire",
+            "both"
+          ],
+          [
+            "41",
+            "loir-et-cher",
+            "both"
+          ],
+          [
+            "45",
+            "loiret",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Corse",
+        "cards": [
+          [
+            "2A",
+            "corse-du-sud",
+            "both"
+          ],
+          [
+            "2B",
+            "haute-corse",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Grand Est",
+        "cards": [
+          [
+            "8",
+            "ardennes",
+            "both"
+          ],
+          [
+            "10",
+            "aube",
+            "both"
+          ],
+          [
+            "51",
+            "marne",
+            "both"
+          ],
+          [
+            "52",
+            "haute-marne",
+            "both"
+          ],
+          [
+            "54",
+            "meurthe-et-moselle",
+            "both"
+          ],
+          [
+            "55",
+            "meuse",
+            "both"
+          ],
+          [
+            "57",
+            "moselle",
+            "both"
+          ],
+          [
+            "67",
+            "bas-rhin",
+            "both"
+          ],
+          [
+            "68",
+            "haut-rhin",
+            "both"
+          ],
+          [
+            "88",
+            "vosges",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Hauts-de-France",
+        "cards": [
+          [
+            "2",
+            "aisne",
+            "both"
+          ],
+          [
+            "59",
+            "nord",
+            "both"
+          ],
+          [
+            "60",
+            "oise",
+            "both"
+          ],
+          [
+            "62",
+            "pas-de-calais",
+            "both"
+          ],
+          [
+            "80",
+            "somme",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Île-de-France",
+        "cards": [
+          [
+            "75",
+            "paris",
+            "both"
+          ],
+          [
+            "77",
+            "seine-et-marne",
+            "both"
+          ],
+          [
+            "78",
+            "yvelines",
+            "both"
+          ],
+          [
+            "91",
+            "essonne",
+            "both"
+          ],
+          [
+            "92",
+            "hauts-de-seine",
+            "both"
+          ],
+          [
+            "93",
+            "seine-saint-denis",
+            "both"
+          ],
+          [
+            "94",
+            "val-de-marne",
+            "both"
+          ],
+          [
+            "95",
+            "val-d'oise",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Normandie",
+        "cards": [
+          [
+            "14",
+            "calvados",
+            "both"
+          ],
+          [
+            "27",
+            "eure",
+            "both"
+          ],
+          [
+            "50",
+            "manche",
+            "both"
+          ],
+          [
+            "61",
+            "orne",
+            "both"
+          ],
+          [
+            "76",
+            "seine-maritime",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Nouvelle-Aquitaine",
+        "cards": [
+          [
+            "16",
+            "charente",
+            "both"
+          ],
+          [
+            "17",
+            "charente-maritime",
+            "both"
+          ],
+          [
+            "19",
+            "corrèze",
+            "both"
+          ],
+          [
+            "23",
+            "creuse",
+            "both"
+          ],
+          [
+            "24",
+            "dordogne",
+            "both"
+          ],
+          [
+            "33",
+            "gironde",
+            "both"
+          ],
+          [
+            "40",
+            "landes",
+            "both"
+          ],
+          [
+            "47",
+            "lot-et-garonne",
+            "both"
+          ],
+          [
+            "64",
+            "pyrénées-atlantiques",
+            "both"
+          ],
+          [
+            "79",
+            "deux-sèvres",
+            "both"
+          ],
+          [
+            "86",
+            "vienne",
+            "both"
+          ],
+          [
+            "87",
+            "haute-vienne",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Occitanie",
+        "cards": [
+          [
+            "9",
+            "ariège",
+            "both"
+          ],
+          [
+            "11",
+            "aude",
+            "both"
+          ],
+          [
+            "12",
+            "aveyron",
+            "both"
+          ],
+          [
+            "30",
+            "gard",
+            "both"
+          ],
+          [
+            "31",
+            "haute-garonne",
+            "both"
+          ],
+          [
+            "32",
+            "gers",
+            "both"
+          ],
+          [
+            "34",
+            "hérault",
+            "both"
+          ],
+          [
+            "46",
+            "lot",
+            "both"
+          ],
+          [
+            "48",
+            "lozère",
+            "both"
+          ],
+          [
+            "65",
+            "hautes-pyrénées",
+            "both"
+          ],
+          [
+            "66",
+            "pyrénées-orientales",
+            "both"
+          ],
+          [
+            "81",
+            "tarn",
+            "both"
+          ],
+          [
+            "82",
+            "tarn-et-garonne",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Pays de la Loire",
+        "cards": [
+          [
+            "44",
+            "loire-atlantique",
+            "both"
+          ],
+          [
+            "49",
+            "maine-et-loire",
+            "both"
+          ],
+          [
+            "53",
+            "mayenne",
+            "both"
+          ],
+          [
+            "72",
+            "sarthe",
+            "both"
+          ],
+          [
+            "85",
+            "vendée",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Provence-Alpes-Côte d'Azur",
+        "cards": [
+          [
+            "4",
+            "alpes-de-haute-provence",
+            "both"
+          ],
+          [
+            "5",
+            "hautes-alpes",
+            "both"
+          ],
+          [
+            "6",
+            "alpes-maritimes",
+            "both"
+          ],
+          [
+            "13",
+            "bouches-du-rhône",
+            "both"
+          ],
+          [
+            "83",
+            "var",
+            "both"
+          ],
+          [
+            "84",
+            "vaucluse",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Guadeloupe",
+        "cards": [
+          [
+            "971",
+            "guadeloupe",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Guyane",
+        "cards": [
+          [
+            "973",
+            "guyane",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "La Réunion",
+        "cards": [
+          [
+            "974",
+            "la réunion",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Martinique",
+        "cards": [
+          [
+            "972",
+            "martinique",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Mayotte",
+        "cards": [
+          [
+            "976",
+            "mayotte",
+            "both"
+          ]
+        ]
+      }
     ]
   },
   {
     "name": "Préfectures des départements",
     "subject": "Culture générale",
     "category": "culture",
-    "cards": [
-      [
-        "1 ain",
-        "Bourg-en-bresse",
-        "both"
-      ],
-      [
-        "2 aisne",
-        "Laon",
-        "both"
-      ],
-      [
-        "3 allier",
-        "Moulins",
-        "both"
-      ],
-      [
-        "4 alpes-de-haute-provence",
-        "Digne-les-Bains",
-        "both"
-      ],
-      [
-        "5 hautes-alpes",
-        "Gap",
-        "both"
-      ],
-      [
-        "6 alpes-maritimes",
-        "Nice",
-        "both"
-      ],
-      [
-        "7 ardèche",
-        "Privas",
-        "both"
-      ],
-      [
-        "8 ardennes",
-        "Charleville-Mézières",
-        "both"
-      ],
-      [
-        "9 ariège",
-        "Foix",
-        "both"
-      ],
-      [
-        "10 aube",
-        "Troyes",
-        "both"
-      ],
-      [
-        "11 aude",
-        "Carcassonne",
-        "both"
-      ],
-      [
-        "12 aveyron",
-        "Rodez",
-        "both"
-      ],
-      [
-        "13 bouches-du-rhône",
-        "Marseille",
-        "both"
-      ],
-      [
-        "14 calvados",
-        "Caen",
-        "both"
-      ],
-      [
-        "15 cantal",
-        "Aurillac",
-        "both"
-      ],
-      [
-        "16 charente",
-        "Angoulême",
-        "both"
-      ],
-      [
-        "17 charente-maritime",
-        "La Rochelle",
-        "both"
-      ],
-      [
-        "18 cher",
-        "Bourges",
-        "both"
-      ],
-      [
-        "19 corrèze",
-        "Tulle",
-        "both"
-      ],
-      [
-        "2A corse-du-sud",
-        "Ajaccio",
-        "both"
-      ],
-      [
-        "2B haute-corse",
-        "Bastia",
-        "both"
-      ],
-      [
-        "21 côte-d'or",
-        "Dijon",
-        "both"
-      ],
-      [
-        "22 côtes-d'armor",
-        "Saint-Brieuc",
-        "both"
-      ],
-      [
-        "23 creuse",
-        "Guéret",
-        "both"
-      ],
-      [
-        "24 dordogne",
-        "Périgueux",
-        "both"
-      ],
-      [
-        "25 doubs",
-        "Besançon",
-        "both"
-      ],
-      [
-        "26 drôme",
-        "Valence",
-        "both"
-      ],
-      [
-        "27 eure",
-        "Évreux",
-        "both"
-      ],
-      [
-        "28 eure-et-loir",
-        "Chartres",
-        "both"
-      ],
-      [
-        "29 finistère",
-        "Quimper",
-        "both"
-      ],
-      [
-        "30 gard",
-        "Nîmes",
-        "both"
-      ],
-      [
-        "31 haute-garonne",
-        "Toulouse",
-        "both"
-      ],
-      [
-        "32 gers",
-        "Auch",
-        "both"
-      ],
-      [
-        "33 gironde",
-        "Bordeaux",
-        "both"
-      ],
-      [
-        "34 hérault",
-        "Montpellier",
-        "both"
-      ],
-      [
-        "35 ille-et-vilaine",
-        "Rennes",
-        "both"
-      ],
-      [
-        "36 indre",
-        "Châteauroux",
-        "both"
-      ],
-      [
-        "37 indre-et-loire",
-        "Tours",
-        "both"
-      ],
-      [
-        "38 isère",
-        "Grenoble",
-        "both"
-      ],
-      [
-        "39 jura",
-        "Lons-le-Saunier",
-        "both"
-      ],
-      [
-        "40 landes",
-        "Mont-de-Marsan",
-        "both"
-      ],
-      [
-        "41 loir-et-cher",
-        "Blois",
-        "both"
-      ],
-      [
-        "42 loire",
-        "Saint-Étienne",
-        "both"
-      ],
-      [
-        "43 haute-loire",
-        "Le Puy-en-Velay",
-        "both"
-      ],
-      [
-        "44 loire-atlantique",
-        "Nantes",
-        "both"
-      ],
-      [
-        "45 loiret",
-        "Orléans",
-        "both"
-      ],
-      [
-        "46 lot",
-        "Cahors",
-        "both"
-      ],
-      [
-        "47 lot-et-garonne",
-        "Agen",
-        "both"
-      ],
-      [
-        "48 lozère",
-        "Mende",
-        "both"
-      ],
-      [
-        "49 maine-et-loire",
-        "Angers",
-        "both"
-      ],
-      [
-        "50 manche",
-        "Saint-Lô",
-        "both"
-      ],
-      [
-        "51 marne",
-        "Châlons-en-Champagne",
-        "both"
-      ],
-      [
-        "52 haute-marne",
-        "Chaumont",
-        "both"
-      ],
-      [
-        "53 mayenne",
-        "Laval",
-        "both"
-      ],
-      [
-        "54 meurthe-et-moselle",
-        "Nancy",
-        "both"
-      ],
-      [
-        "55 meuse",
-        "Bar-le-Duc",
-        "both"
-      ],
-      [
-        "56 morbihan",
-        "Vannes",
-        "both"
-      ],
-      [
-        "57 moselle",
-        "Metz",
-        "both"
-      ],
-      [
-        "58 nièvre",
-        "Nevers",
-        "both"
-      ],
-      [
-        "59 nord",
-        "Lille",
-        "both"
-      ],
-      [
-        "60 oise",
-        "Beauvais",
-        "both"
-      ],
-      [
-        "61 orne",
-        "Alençon",
-        "both"
-      ],
-      [
-        "62 pas-de-calais",
-        "Arras",
-        "both"
-      ],
-      [
-        "63 puy-de-dôme",
-        "Clermont-Ferrand",
-        "both"
-      ],
-      [
-        "64 pyrénées-atlantiques",
-        "Pau",
-        "both"
-      ],
-      [
-        "65 hautes-pyrénées",
-        "Tarbes",
-        "both"
-      ],
-      [
-        "66 pyrénées-orientales",
-        "Perpignan",
-        "both"
-      ],
-      [
-        "67 bas-rhin",
-        "Strasbourg",
-        "both"
-      ],
-      [
-        "68 haut-rhin",
-        "Colmar",
-        "both"
-      ],
-      [
-        "69 rhône",
-        "Lyon",
-        "both"
-      ],
-      [
-        "70 haute-saône",
-        "Vesoul",
-        "both"
-      ],
-      [
-        "71 saône-et-loire",
-        "Mâcon",
-        "both"
-      ],
-      [
-        "72 sarthe",
-        "Le Mans",
-        "both"
-      ],
-      [
-        "73 savoie",
-        "Chambéry",
-        "both"
-      ],
-      [
-        "74 haute-savoie",
-        "Annecy",
-        "both"
-      ],
-      [
-        "75 paris",
-        "Paris",
-        "both"
-      ],
-      [
-        "76 seine-maritime",
-        "Rouen",
-        "both"
-      ],
-      [
-        "77 seine-et-marne",
-        "Melun",
-        "both"
-      ],
-      [
-        "78 yvelines",
-        "Versailles",
-        "both"
-      ],
-      [
-        "79 deux-sèvres",
-        "Niort",
-        "both"
-      ],
-      [
-        "80 somme",
-        "Amiens",
-        "both"
-      ],
-      [
-        "81 tarn",
-        "Albi",
-        "both"
-      ],
-      [
-        "82 tarn-et-garonne",
-        "Montauban",
-        "both"
-      ],
-      [
-        "83 var",
-        "Toulon",
-        "both"
-      ],
-      [
-        "84 vaucluse",
-        "Avignon",
-        "both"
-      ],
-      [
-        "85 vendée",
-        "La Roche-sur-Yon",
-        "both"
-      ],
-      [
-        "86 vienne",
-        "Poitiers",
-        "both"
-      ],
-      [
-        "87 haute-vienne",
-        "Limoges",
-        "both"
-      ],
-      [
-        "88 vosges",
-        "Épinal",
-        "both"
-      ],
-      [
-        "89 yonne",
-        "Auxerre",
-        "both"
-      ],
-      [
-        "90 territoire de belfort",
-        "Belfort",
-        "both"
-      ],
-      [
-        "91 essonne",
-        "Évry-Courcouronnes",
-        "both"
-      ],
-      [
-        "92 hauts-de-seine",
-        "Nanterre",
-        "both"
-      ],
-      [
-        "93 seine-saint-denis",
-        "Bobigny",
-        "both"
-      ],
-      [
-        "94 val-de-marne",
-        "Créteil",
-        "both"
-      ],
-      [
-        "95 val-d'oise",
-        "Cergy",
-        "both"
-      ],
-      [
-        "971 guadeloupe",
-        "Basse-Terre",
-        "both"
-      ],
-      [
-        "972 martinique",
-        "Fort-de-France",
-        "both"
-      ],
-      [
-        "973 guyane",
-        "Cayenne",
-        "both"
-      ],
-      [
-        "974 la réunion",
-        "Saint-Denis",
-        "both"
-      ],
-      [
-        "976 mayotte",
-        "Mamoudzou",
-        "both"
-      ]
+    "subdecks": [
+      {
+        "name": "Auvergne-Rhône-Alpes",
+        "cards": [
+          [
+            "1 ain",
+            "Bourg-en-bresse",
+            "both"
+          ],
+          [
+            "3 allier",
+            "Moulins",
+            "both"
+          ],
+          [
+            "7 ardèche",
+            "Privas",
+            "both"
+          ],
+          [
+            "15 cantal",
+            "Aurillac",
+            "both"
+          ],
+          [
+            "26 drôme",
+            "Valence",
+            "both"
+          ],
+          [
+            "38 isère",
+            "Grenoble",
+            "both"
+          ],
+          [
+            "42 loire",
+            "Saint-Étienne",
+            "both"
+          ],
+          [
+            "43 haute-loire",
+            "Le Puy-en-Velay",
+            "both"
+          ],
+          [
+            "63 puy-de-dôme",
+            "Clermont-Ferrand",
+            "both"
+          ],
+          [
+            "69 rhône",
+            "Lyon",
+            "both"
+          ],
+          [
+            "73 savoie",
+            "Chambéry",
+            "both"
+          ],
+          [
+            "74 haute-savoie",
+            "Annecy",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Bourgogne-Franche-Comté",
+        "cards": [
+          [
+            "21 côte-d'or",
+            "Dijon",
+            "both"
+          ],
+          [
+            "25 doubs",
+            "Besançon",
+            "both"
+          ],
+          [
+            "39 jura",
+            "Lons-le-Saunier",
+            "both"
+          ],
+          [
+            "58 nièvre",
+            "Nevers",
+            "both"
+          ],
+          [
+            "70 haute-saône",
+            "Vesoul",
+            "both"
+          ],
+          [
+            "71 saône-et-loire",
+            "Mâcon",
+            "both"
+          ],
+          [
+            "89 yonne",
+            "Auxerre",
+            "both"
+          ],
+          [
+            "90 territoire de belfort",
+            "Belfort",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Bretagne",
+        "cards": [
+          [
+            "22 côtes-d'armor",
+            "Saint-Brieuc",
+            "both"
+          ],
+          [
+            "29 finistère",
+            "Quimper",
+            "both"
+          ],
+          [
+            "35 ille-et-vilaine",
+            "Rennes",
+            "both"
+          ],
+          [
+            "56 morbihan",
+            "Vannes",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Centre-Val de Loire",
+        "cards": [
+          [
+            "18 cher",
+            "Bourges",
+            "both"
+          ],
+          [
+            "28 eure-et-loir",
+            "Chartres",
+            "both"
+          ],
+          [
+            "36 indre",
+            "Châteauroux",
+            "both"
+          ],
+          [
+            "37 indre-et-loire",
+            "Tours",
+            "both"
+          ],
+          [
+            "41 loir-et-cher",
+            "Blois",
+            "both"
+          ],
+          [
+            "45 loiret",
+            "Orléans",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Corse",
+        "cards": [
+          [
+            "2A corse-du-sud",
+            "Ajaccio",
+            "both"
+          ],
+          [
+            "2B haute-corse",
+            "Bastia",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Grand Est",
+        "cards": [
+          [
+            "8 ardennes",
+            "Charleville-Mézières",
+            "both"
+          ],
+          [
+            "10 aube",
+            "Troyes",
+            "both"
+          ],
+          [
+            "51 marne",
+            "Châlons-en-Champagne",
+            "both"
+          ],
+          [
+            "52 haute-marne",
+            "Chaumont",
+            "both"
+          ],
+          [
+            "54 meurthe-et-moselle",
+            "Nancy",
+            "both"
+          ],
+          [
+            "55 meuse",
+            "Bar-le-Duc",
+            "both"
+          ],
+          [
+            "57 moselle",
+            "Metz",
+            "both"
+          ],
+          [
+            "67 bas-rhin",
+            "Strasbourg",
+            "both"
+          ],
+          [
+            "68 haut-rhin",
+            "Colmar",
+            "both"
+          ],
+          [
+            "88 vosges",
+            "Épinal",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Hauts-de-France",
+        "cards": [
+          [
+            "2 aisne",
+            "Laon",
+            "both"
+          ],
+          [
+            "59 nord",
+            "Lille",
+            "both"
+          ],
+          [
+            "60 oise",
+            "Beauvais",
+            "both"
+          ],
+          [
+            "62 pas-de-calais",
+            "Arras",
+            "both"
+          ],
+          [
+            "80 somme",
+            "Amiens",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Île-de-France",
+        "cards": [
+          [
+            "75 paris",
+            "Paris",
+            "both"
+          ],
+          [
+            "77 seine-et-marne",
+            "Melun",
+            "both"
+          ],
+          [
+            "78 yvelines",
+            "Versailles",
+            "both"
+          ],
+          [
+            "91 essonne",
+            "Évry-Courcouronnes",
+            "both"
+          ],
+          [
+            "92 hauts-de-seine",
+            "Nanterre",
+            "both"
+          ],
+          [
+            "93 seine-saint-denis",
+            "Bobigny",
+            "both"
+          ],
+          [
+            "94 val-de-marne",
+            "Créteil",
+            "both"
+          ],
+          [
+            "95 val-d'oise",
+            "Cergy",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Normandie",
+        "cards": [
+          [
+            "14 calvados",
+            "Caen",
+            "both"
+          ],
+          [
+            "27 eure",
+            "Évreux",
+            "both"
+          ],
+          [
+            "50 manche",
+            "Saint-Lô",
+            "both"
+          ],
+          [
+            "61 orne",
+            "Alençon",
+            "both"
+          ],
+          [
+            "76 seine-maritime",
+            "Rouen",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Nouvelle-Aquitaine",
+        "cards": [
+          [
+            "16 charente",
+            "Angoulême",
+            "both"
+          ],
+          [
+            "17 charente-maritime",
+            "La Rochelle",
+            "both"
+          ],
+          [
+            "19 corrèze",
+            "Tulle",
+            "both"
+          ],
+          [
+            "23 creuse",
+            "Guéret",
+            "both"
+          ],
+          [
+            "24 dordogne",
+            "Périgueux",
+            "both"
+          ],
+          [
+            "33 gironde",
+            "Bordeaux",
+            "both"
+          ],
+          [
+            "40 landes",
+            "Mont-de-Marsan",
+            "both"
+          ],
+          [
+            "47 lot-et-garonne",
+            "Agen",
+            "both"
+          ],
+          [
+            "64 pyrénées-atlantiques",
+            "Pau",
+            "both"
+          ],
+          [
+            "79 deux-sèvres",
+            "Niort",
+            "both"
+          ],
+          [
+            "86 vienne",
+            "Poitiers",
+            "both"
+          ],
+          [
+            "87 haute-vienne",
+            "Limoges",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Occitanie",
+        "cards": [
+          [
+            "9 ariège",
+            "Foix",
+            "both"
+          ],
+          [
+            "11 aude",
+            "Carcassonne",
+            "both"
+          ],
+          [
+            "12 aveyron",
+            "Rodez",
+            "both"
+          ],
+          [
+            "30 gard",
+            "Nîmes",
+            "both"
+          ],
+          [
+            "31 haute-garonne",
+            "Toulouse",
+            "both"
+          ],
+          [
+            "32 gers",
+            "Auch",
+            "both"
+          ],
+          [
+            "34 hérault",
+            "Montpellier",
+            "both"
+          ],
+          [
+            "46 lot",
+            "Cahors",
+            "both"
+          ],
+          [
+            "48 lozère",
+            "Mende",
+            "both"
+          ],
+          [
+            "65 hautes-pyrénées",
+            "Tarbes",
+            "both"
+          ],
+          [
+            "66 pyrénées-orientales",
+            "Perpignan",
+            "both"
+          ],
+          [
+            "81 tarn",
+            "Albi",
+            "both"
+          ],
+          [
+            "82 tarn-et-garonne",
+            "Montauban",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Pays de la Loire",
+        "cards": [
+          [
+            "44 loire-atlantique",
+            "Nantes",
+            "both"
+          ],
+          [
+            "49 maine-et-loire",
+            "Angers",
+            "both"
+          ],
+          [
+            "53 mayenne",
+            "Laval",
+            "both"
+          ],
+          [
+            "72 sarthe",
+            "Le Mans",
+            "both"
+          ],
+          [
+            "85 vendée",
+            "La Roche-sur-Yon",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Provence-Alpes-Côte d'Azur",
+        "cards": [
+          [
+            "4 alpes-de-haute-provence",
+            "Digne-les-Bains",
+            "both"
+          ],
+          [
+            "5 hautes-alpes",
+            "Gap",
+            "both"
+          ],
+          [
+            "6 alpes-maritimes",
+            "Nice",
+            "both"
+          ],
+          [
+            "13 bouches-du-rhône",
+            "Marseille",
+            "both"
+          ],
+          [
+            "83 var",
+            "Toulon",
+            "both"
+          ],
+          [
+            "84 vaucluse",
+            "Avignon",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Guadeloupe",
+        "cards": [
+          [
+            "971 guadeloupe",
+            "Basse-Terre",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Guyane",
+        "cards": [
+          [
+            "973 guyane",
+            "Cayenne",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "La Réunion",
+        "cards": [
+          [
+            "974 la réunion",
+            "Saint-Denis",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Martinique",
+        "cards": [
+          [
+            "972 martinique",
+            "Fort-de-France",
+            "both"
+          ]
+        ]
+      },
+      {
+        "name": "Mayotte",
+        "cards": [
+          [
+            "976 mayotte",
+            "Mamoudzou",
+            "both"
+          ]
+        ]
+      }
     ]
   },
   {

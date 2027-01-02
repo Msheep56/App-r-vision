@@ -223,9 +223,12 @@
               </div>
             </template>
           </div>
-          <div class="panneau panneau-info flex items-center gap-4">
-            <p class="flex-1 dim m-0" x-text="deckSummary(currentDeck)"></p>
-            <button class="btn-principal" x-on:click="start()" :disabled="!dueCount">Réviser</button>
+          <div class="panneau panneau-info deck-revision-panel">
+            <p class="dim deck-revision-resume" x-text="deckSummary(currentDeck)"></p>
+            <div class="deck-revision-actions">
+              <button type="button" class="btn-principal" x-on:click="start()" :disabled="!dueCount">Réviser</button>
+              <button type="button" class="btn-secondaire" x-on:click="startShuffled()" :disabled="!dueCount" x-text="t('Mélanger')"></button>
+            </div>
           </div>
 
           <div class="encadre-aide">
