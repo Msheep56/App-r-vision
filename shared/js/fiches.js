@@ -25,6 +25,7 @@ const SUBJECTS = [
   'Arts plastiques',
   'Éducation musicale',
   'EPS',
+  'Culture générale',
   'Autre'
 ]
 
@@ -136,7 +137,7 @@ function fiches () {
     date (ts) { return new Date(ts).toLocaleDateString(LANG === 'en' ? 'en-GB' : 'fr-FR') },
     subjectLabel (subject) {
       if (LANG !== 'en') return subject
-      return {"Français":"French","Mathématiques":"Mathematics","Histoire-Géographie":"History-Geography","EMC":"Civic education","Philosophie":"Philosophy","Anglais":"English","Espagnol":"Spanish","Allemand":"German","Italien":"Italian","Latin":"Latin","Grec ancien":"Ancient Greek","SVT":"Biology-Geology","Physique-Chimie":"Physics-Chemistry","Sciences de l'ingénieur":"Engineering science","Enseignement scientifique":"Scientific education","SNT":"Digital sciences","NSI / Informatique":"Computer science","Technologie":"Technology","SES":"Economics-Sociology","Économie":"Economics","Droit":"Law","Arts plastiques":"Visual arts","Éducation musicale":"Music","EPS":"PE","Autre":"Other"}[subject] || subject
+      return {"Français":"French","Mathématiques":"Mathematics","Histoire-Géographie":"History-Geography","EMC":"Civic education","Philosophie":"Philosophy","Anglais":"English","Espagnol":"Spanish","Allemand":"German","Italien":"Italian","Latin":"Latin","Grec ancien":"Ancient Greek","SVT":"Biology-Geology","Physique-Chimie":"Physics-Chemistry","Sciences de l'ingénieur":"Engineering science","Enseignement scientifique":"Scientific education","SNT":"Digital sciences","NSI / Informatique":"Computer science","Technologie":"Technology","SES":"Economics-Sociology","Économie":"Economics","Droit":"Law","Arts plastiques":"Visual arts","Éducation musicale":"Music","EPS":"PE","Culture générale":"General knowledge","Autre":"Other"}[subject] || subject
     },
 
 

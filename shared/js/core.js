@@ -1115,7 +1115,7 @@ var STUDY_SUBJECTS = [
   'Français', 'Mathématiques', 'Histoire-Géographie', 'EMC', 'Philosophie', 'Anglais',
   'Espagnol', 'Allemand', 'Italien', 'Latin', 'Grec ancien', 'SVT', 'Physique-Chimie',
   "Sciences de l'ingénieur", 'Enseignement scientifique', 'SNT', 'NSI / Informatique',
-  'Technologie', 'SES', 'Économie', 'Droit', 'Arts plastiques', 'Éducation musicale', 'EPS', 'Autre'
+  'Technologie', 'SES', 'Économie', 'Droit', 'Arts plastiques', 'Éducation musicale', 'EPS', 'Culture générale', 'Autre'
 ]
 var SUBJECTS_EN = {
   'Français': 'French', 'Mathématiques': 'Mathematics', 'Histoire-Géographie': 'History-Geography',
@@ -1125,7 +1125,7 @@ var SUBJECTS_EN = {
   "Sciences de l'ingénieur": 'Engineering science', 'Enseignement scientifique': 'Scientific education',
   'SNT': 'Digital sciences', 'NSI / Informatique': 'Computer science', 'Technologie': 'Technology',
   'SES': 'Economics-Sociology', 'Économie': 'Economics', 'Droit': 'Law', 'Arts plastiques': 'Visual arts',
-  'Éducation musicale': 'Music', 'EPS': 'PE', 'Autre': 'Other'
+  'Éducation musicale': 'Music', 'EPS': 'PE', 'Culture générale': 'General knowledge', 'Autre': 'Other'
 }
 function subjectLabel (subject) {
   return LANG === 'en' ? (SUBJECTS_EN[subject] || subject) : subject
