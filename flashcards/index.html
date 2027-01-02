@@ -81,23 +81,43 @@
           <div>
             <div class="carte-liste">
               <button type="button" class="btn-secondaire" x-show="visibleSubdecks(deck).length" x-on:click="toggleDeck(deck)" :aria-expanded="isDeckOpen(deck)" :aria-label="isDeckOpen(deck) ? t('Masquer les sous-decks') : t('Afficher les sous-decks')" x-text="isDeckOpen(deck) ? '▾' : '▸'"></button>
-              <a href="#" class="carte-liste-lien" x-on:click.prevent="open(deck)">
-                <span class="carte-liste-titre" x-text="deck.name"></span>
-                <span class="carte-liste-sous" x-text="deckSummary(deck)"></span>
-                <span class="badge mt-1" x-show="deck.subject" x-text="subjectLabel(deck.subject)"></span>
-              </a>
+              <template x-if="renommageDeckId === deck.id">
+                <form class="renommage-deck" x-on:submit.prevent="validerRenommage(deck)">
+                  <input type="text" required maxlength="60" enterkeyhint="done" x-model="renommageDeckNom" :aria-label="t('Nouveau nom du deck')">
+                  <button type="submit" class="btn-secondaire btn-principal">OK</button>
+                  <button type="button" class="btn-secondaire" x-on:click="annulerRenommage()" x-text="t('Annuler')"></button>
+                </form>
+              </template>
+              <template x-if="renommageDeckId !== deck.id">
+                <a href="#" class="carte-liste-lien" x-on:click.prevent="open(deck)">
+                  <span class="carte-liste-titre" x-text="deck.name"></span>
+                  <span class="carte-liste-sous" x-text="deckSummary(deck)"></span>
+                  <span class="badge mt-1" x-show="deck.subject" x-text="subjectLabel(deck.subject)"></span>
+                </a>
+              </template>
               <div class="carte-liste-actions">
+                <button type="button" class="btn-secondaire" x-show="renommageDeckId !== deck.id" x-on:click="commencerRenommage(deck)">Renommer</button>
                 <button type="button" class="btn-secondaire btn-danger" x-on:click="removeDeck(deck)">Supprimer</button>
               </div>
             </div>
             <div x-show="visibleSubdecks(deck).length && isDeckOpen(deck)" class="sous-liste">
               <template x-for="sub in visibleSubdecks(deck)" :key="sub.id">
                 <div class="carte-liste sous-carte">
-                  <a href="#" class="carte-liste-lien" x-on:click.prevent="open(sub)">
-                    <span class="carte-liste-titre" x-text="sub.name"></span>
-                    <span class="carte-liste-sous" x-text="deckSummary(sub)"></span>
-                  </a>
+                  <template x-if="!sub.preset && renommageDeckId === sub.id">
+                    <form class="renommage-deck" x-on:submit.prevent="validerRenommage(sub)">
+                      <input type="text" required maxlength="60" enterkeyhint="done" x-model="renommageDeckNom" :aria-label="t('Nouveau nom du sous-deck')">
+                      <button type="submit" class="btn-secondaire btn-principal">OK</button>
+                      <button type="button" class="btn-secondaire" x-on:click="annulerRenommage()" x-text="t('Annuler')"></button>
+                    </form>
+                  </template>
+                  <template x-if="sub.preset || renommageDeckId !== sub.id">
+                    <a href="#" class="carte-liste-lien" x-on:click.prevent="open(sub)">
+                      <span class="carte-liste-titre" x-text="sub.name"></span>
+                      <span class="carte-liste-sous" x-text="deckSummary(sub)"></span>
+                    </a>
+                  </template>
                   <div class="carte-liste-actions">
+                    <button type="button" class="btn-secondaire" x-show="!sub.preset && renommageDeckId !== sub.id" x-on:click="commencerRenommage(sub)">Renommer</button>
                     <button type="button" class="btn-secondaire btn-danger" x-on:click="removeDeck(sub)">Supprimer</button>
                   </div>
                 </div>
@@ -152,7 +172,19 @@
       <template x-if="currentDeck">
         <div>
           <div class="entete-page">
-            <h1 x-text="currentDeck.name"></h1>
+            <template x-if="renommageDeckId === currentDeck.id">
+              <form class="renommage-deck" x-on:submit.prevent="validerRenommage(currentDeck)">
+                <input type="text" required maxlength="60" enterkeyhint="done" x-model="renommageDeckNom" :aria-label="t('Nouveau nom du deck')">
+                <button type="submit" class="btn-secondaire btn-principal">OK</button>
+                <button type="button" class="btn-secondaire" x-on:click="annulerRenommage()" x-text="t('Annuler')"></button>
+              </form>
+            </template>
+            <template x-if="renommageDeckId !== currentDeck.id">
+              <div class="entete-deck-ligne">
+                <h1 x-text="currentDeck.name"></h1>
+                <button type="button" class="btn-secondaire" x-show="!currentDeck.preset" x-on:click="commencerRenommage(currentDeck)">Renommer</button>
+              </div>
+            </template>
           </div>
           <div class="panneau panneau-info flex items-center gap-4">
             <p class="flex-1 dim m-0" x-text="deckSummary(currentDeck)"></p>
@@ -178,11 +210,21 @@
             <div class="liste">
               <template x-for="sub in filteredSubdecks" :key="sub.id">
                 <div class="carte-liste">
-                  <a href="#" class="carte-liste-lien" x-on:click.prevent="open(sub)">
-                    <span class="carte-liste-titre" x-text="sub.name"></span>
-                    <span class="carte-liste-sous" x-text="deckSummary(sub)"></span>
-                  </a>
+                  <template x-if="!sub.preset && renommageDeckId === sub.id">
+                    <form class="renommage-deck" x-on:submit.prevent="validerRenommage(sub)">
+                      <input type="text" required maxlength="60" enterkeyhint="done" x-model="renommageDeckNom" :aria-label="t('Nouveau nom du sous-deck')">
+                      <button type="submit" class="btn-secondaire btn-principal">OK</button>
+                      <button type="button" class="btn-secondaire" x-on:click="annulerRenommage()" x-text="t('Annuler')"></button>
+                    </form>
+                  </template>
+                  <template x-if="sub.preset || renommageDeckId !== sub.id">
+                    <a href="#" class="carte-liste-lien" x-on:click.prevent="open(sub)">
+                      <span class="carte-liste-titre" x-text="sub.name"></span>
+                      <span class="carte-liste-sous" x-text="deckSummary(sub)"></span>
+                    </a>
+                  </template>
                   <div class="carte-liste-actions">
+                    <button type="button" class="btn-secondaire" x-show="!sub.preset && renommageDeckId !== sub.id" x-on:click="commencerRenommage(sub)">Renommer</button>
                     <button type="button" class="btn-secondaire btn-danger" x-on:click="removeDeck(sub)">Supprimer</button>
                   </div>
                 </div>
