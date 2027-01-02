@@ -126,12 +126,49 @@
         </template>
       </div>
 
-      <template x-if="filteredPresetDecks.length">
+      <template x-if="filteredPresetSchoolDecks.length">
         <div>
-          <h2>Decks préremplis</h2>
-          <p class="aide">Des paquets tout prêts pour réviser ton programme.</p>
+          <h2>Matières scolaires</h2>
+          <p class="aide">Des paquets tout prêts pour réviser ton programme scolaire.</p>
           <div class="liste">
-            <template x-for="deck in filteredPresetDecks" :key="deck.id">
+            <template x-for="deck in filteredPresetSchoolDecks" :key="deck.id">
+              <div>
+                <div class="carte-liste">
+                  <button type="button" class="btn-secondaire" x-show="visibleSubdecks(deck).length" x-on:click="toggleDeck(deck)" :aria-expanded="isDeckOpen(deck)" :aria-label="isDeckOpen(deck) ? t('Masquer les sous-decks') : t('Afficher les sous-decks')" x-text="isDeckOpen(deck) ? '▾' : '▸'"></button>
+                  <a href="#" class="carte-liste-lien" x-on:click.prevent="open(deck)">
+                    <span class="carte-liste-titre" x-text="deck.name"></span>
+                    <span class="carte-liste-sous" x-text="deckSummary(deck)"></span>
+                    <span class="badge mt-1" x-show="deck.subject" x-text="subjectLabel(deck.subject)"></span>
+                  </a>
+                  <div class="carte-liste-actions">
+                    <button type="button" class="btn-secondaire btn-danger" x-on:click="removeDeck(deck)">Supprimer</button>
+                  </div>
+                </div>
+                <div x-show="visibleSubdecks(deck).length && isDeckOpen(deck)" class="sous-liste">
+                  <template x-for="sub in visibleSubdecks(deck)" :key="sub.id">
+                    <div class="carte-liste sous-carte">
+                      <a href="#" class="carte-liste-lien" x-on:click.prevent="open(sub)">
+                        <span class="carte-liste-titre" x-text="sub.name"></span>
+                        <span class="carte-liste-sous" x-text="deckSummary(sub)"></span>
+                      </a>
+                      <div class="carte-liste-actions">
+                        <button type="button" class="btn-secondaire btn-danger" x-on:click="removeDeck(sub)">Supprimer</button>
+                      </div>
+                    </div>
+                  </template>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
+      </template>
+
+      <template x-if="filteredPresetCultureDecks.length">
+        <div>
+          <h2>Culture générale</h2>
+          <p class="aide">Des paquets pour enrichir ta culture générale.</p>
+          <div class="liste">
+            <template x-for="deck in filteredPresetCultureDecks" :key="deck.id">
               <div>
                 <div class="carte-liste">
                   <button type="button" class="btn-secondaire" x-show="visibleSubdecks(deck).length" x-on:click="toggleDeck(deck)" :aria-expanded="isDeckOpen(deck)" :aria-label="isDeckOpen(deck) ? t('Masquer les sous-decks') : t('Afficher les sous-decks')" x-text="isDeckOpen(deck) ? '▾' : '▸'"></button>
