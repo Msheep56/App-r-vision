@@ -58,7 +58,8 @@ window.installerApp = async () => {
 
 // Accès protégé de la version payante : code d'accès à déverrouiller une fois sur l'appareil.
 const ACCES_BASE = APP_BASE_URL
-const ACCES_CLE = 'studymaster-pro-acces-v2'
+const ACCES_CLE = 'majormind-pro-acces-v2'
+const ACCES_ANCIENNE_CLE = 'studymaster-pro-acces-v2'
 const ACCES_HASH = '0d4f92a24f93de' // hash du code d'accès
 
 function accesHash (valeur) {
@@ -76,7 +77,14 @@ function accesHash (valeur) {
 }
 
 function accesDebloque () {
-  return APP_VARIANTE !== 'payant' || localStorage.getItem(ACCES_CLE) === 'ok'
+  if (APP_VARIANTE !== 'payant') return true
+  if (localStorage.getItem(ACCES_CLE) === 'ok') return true
+  if (localStorage.getItem(ACCES_ANCIENNE_CLE) === 'ok') {
+    localStorage.setItem(ACCES_CLE, 'ok')
+    localStorage.removeItem(ACCES_ANCIENNE_CLE)
+    return true
+  }
+  return false
 }
 
 function afficherPorteAcces () {
@@ -86,7 +94,7 @@ function afficherPorteAcces () {
   porte.className = 'porte-acces'
   porte.innerHTML = `
     <img src="${new URL('logo.png', ACCES_BASE).href}" alt="">
-    <h1>StudyMaster Pro</h1>
+    <h1>MajorMind Pro</h1>
     <p>${t("Cette version est réservée aux personnes qui ont un code d'accès.")}</p>
     <form>
       <label class="block">
@@ -143,7 +151,7 @@ const store = {
     const data = Object.fromEntries(this.keys().map(k => [k, this.get(k)]))
     const a = document.createElement('a')
     a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
-    a.download = `moubillixyz-${new Date().toISOString().slice(0, 10)}.json`
+    a.download = `majormind-${new Date().toISOString().slice(0, 10)}.json`
     a.click()
   },
 
@@ -460,7 +468,7 @@ async function afficherNotificationRappel () {
     ? (nombre > 0 ? 'You have ' + nombre + ' card' + (nombre > 1 ? 's' : '') + ' to review today.' : 'No cards due today. How about a 5-minute session?')
     : (nombre > 0 ? 'Tu as ' + nombre + ' carte' + (nombre > 1 ? 's' : '') + " à revoir aujourd'hui." : "Tu n'as pas de carte à revoir aujourd'hui. Et si tu faisais une session de 5 minutes ?")
   const icone = document.querySelector('link[rel="apple-touch-icon"]')?.href || new URL('icon-192x192.png', RAPPEL_BASE).href
-  const options = { body: corps, icon: icone, badge: icone, tag: 'studymaster-rappel', renotify: true }
+  const options = { body: corps, icon: icone, badge: icone, tag: 'majormind-rappel', renotify: true }
   try {
     if (navigator.serviceWorker && navigator.serviceWorker.ready) {
       const registration = await navigator.serviceWorker.ready
@@ -560,9 +568,9 @@ const EN = {
   'Code incorrect. Vérifie et réessaie.': 'Wrong code. Check and try again.',
   // Défi du jour et statistiques
   'Défi du jour': 'Daily challenge',
-  'Défi du jour - StudyMaster Pro': 'Daily challenge - StudyMaster Pro',
-  'Défi du jour - StudyMaster': 'Daily challenge - StudyMaster',
-  'Statistiques - StudyMaster': 'Statistics - StudyMaster',
+  'Défi du jour - MajorMind Pro': 'Daily challenge - MajorMind Pro',
+  'Défi du jour - MajorMind': 'Daily challenge - MajorMind',
+  'Statistiques - MajorMind': 'Statistics - MajorMind',
   '8 questions mélangées à partir de tes cartes et de tes fiches. Un nouveau défi chaque jour !': '8 mixed questions from your cards and sheets. A new challenge every day!',
   '8 questions mélangées entre plusieurs matières. Un nouveau défi chaque jour !': '8 mixed questions across several subjects. A new challenge every day!',
   'Réponds à 8 questions mélangées pour garder ta série de jours et améliorer ton score.': 'Answer 8 mixed questions to keep your day streak and improve your score.',
@@ -572,7 +580,7 @@ const EN = {
   'Commencer le défi du jour': "Start today's challenge",
   '8 questions mélangées et une série de jours à faire grandir.': '8 mixed questions and a day streak to grow.',
   'Statistiques': 'Statistics',
-  'Statistiques - StudyMaster Pro': 'Statistics - StudyMaster Pro',
+  'Statistiques - MajorMind Pro': 'Statistics - MajorMind Pro',
   'Suis tes cartes maîtrisées, ta série de jours et ton temps de révision.': 'Track your mastered cards, day streak and revision time.',
   'Regarde tes progrès : les cartes que tu maîtrises, ta série de jours et le temps passé à réviser.': 'Look at your progress: mastered cards, day streak and time spent revising.',
   '7 derniers jours': 'Last 7 days',
@@ -688,10 +696,10 @@ const EN = {
 
 
 
-  'Session 5 minutes - StudyMaster': '5-minute session - StudyMaster',
-  'Session 5 minutes - StudyMaster Pro': '5-minute session - StudyMaster Pro',
-  "Réglages d'affichage - StudyMaster": 'Display settings - StudyMaster',
-  "Réglages d'affichage - StudyMaster Pro": 'Display settings - StudyMaster Pro',
+  'Session 5 minutes - MajorMind': '5-minute session - MajorMind',
+  'Session 5 minutes - MajorMind Pro': '5-minute session - MajorMind Pro',
+  "Réglages d'affichage - MajorMind": 'Display settings - MajorMind',
+  "Réglages d'affichage - MajorMind Pro": 'Display settings - MajorMind Pro',
 
 
   'Niveau ou année': 'Level or year',
@@ -750,8 +758,8 @@ const EN = {
   'Matière': 'Subject',
   "Aucun deck ne correspond à ta recherche.": 'No decks match your search.',
   'Aucun résultat.': 'No results.',
-  'Quiz - StudyMaster': 'Quiz - StudyMaster',
-  'Quiz - StudyMaster Pro': 'Quiz - StudyMaster Pro',
+  'Quiz - MajorMind': 'Quiz - MajorMind',
+  'Quiz - MajorMind Pro': 'Quiz - MajorMind Pro',
   'Source': 'Source',
   'Fiches': 'Sheets',
   'Mode': 'Mode',
@@ -779,8 +787,8 @@ const EN = {
   'Aucune carte disponible pour le quiz.': 'No cards available for the quiz.',
   "Aucune carte avec une réponse assez courte pour la saisie libre. Essaie le mode QCM.": 'No card with a short enough answer for free typing. Try multiple choice mode.',
   'Planificateur de révision': 'Revision planner',
-  'Planificateur de révision - StudyMaster': 'Revision planner - StudyMaster',
-  'Planificateur de révision - StudyMaster Pro': 'Revision planner - StudyMaster Pro',
+  'Planificateur de révision - MajorMind': 'Revision planner - MajorMind',
+  'Planificateur de révision - MajorMind Pro': 'Revision planner - MajorMind Pro',
 
   'Pomodoro': 'Pomodoro',
   'Travail': 'Focus',
@@ -813,21 +821,21 @@ const EN = {
   "Android : ouvrir cette page dans Chrome, puis menu ⋮ → « Installer l'application ».": 'Android: open this page in Chrome, then menu ⋮ → “Install app”.',
   "iPhone : ouvrir cette page dans Safari, puis Partager → « Sur l'écran d'accueil ».": 'iPhone: open this page in Safari, then Share → “Add to Home Screen”.',
   'Faire un don': 'Donate',
-  'Faire un don à StudyMaster': 'Donate to StudyMaster',
-  'Faire un don à StudyMaster Pro': 'Donate to StudyMaster Pro',
-  'Laisser un feedback sur StudyMaster': 'Give feedback on StudyMaster',
-  'Laisser un feedback sur StudyMaster Pro': 'Give feedback on StudyMaster Pro',
+  'Faire un don à MajorMind': 'Donate to MajorMind',
+  'Faire un don à MajorMind Pro': 'Donate to MajorMind Pro',
+  'Laisser un feedback sur MajorMind': 'Give feedback on MajorMind',
+  'Laisser un feedback sur MajorMind Pro': 'Give feedback on MajorMind Pro',
   'Ouvrir le compte à rebours': 'Open countdown',
 
   // Titres des pages
-  'Fiches de révision - StudyMaster': 'Revision sheets - StudyMaster',
-  'Fiches de révision - StudyMaster Pro': 'Revision sheets - StudyMaster Pro',
-  'Compte à rebours - StudyMaster': 'Countdown - StudyMaster',
-  'Compte à rebours - StudyMaster Pro': 'Countdown - StudyMaster Pro',
-  'Faire un don - StudyMaster': 'Donate - StudyMaster',
-  'Faire un don - StudyMaster Pro': 'Donate - StudyMaster Pro',
-  'Laisser un feedback - StudyMaster': 'Leave feedback - StudyMaster',
-  'Laisser un feedback - StudyMaster Pro': 'Leave feedback - StudyMaster Pro',
+  'Fiches de révision - MajorMind': 'Revision sheets - MajorMind',
+  'Fiches de révision - MajorMind Pro': 'Revision sheets - MajorMind Pro',
+  'Compte à rebours - MajorMind': 'Countdown - MajorMind',
+  'Compte à rebours - MajorMind Pro': 'Countdown - MajorMind Pro',
+  'Faire un don - MajorMind': 'Donate - MajorMind',
+  'Faire un don - MajorMind Pro': 'Donate - MajorMind Pro',
+  'Laisser un feedback - MajorMind': 'Leave feedback - MajorMind',
+  'Laisser un feedback - MajorMind Pro': 'Leave feedback - MajorMind Pro',
 
   // FlashCards
   'Nouveau deck': 'New deck',
@@ -896,8 +904,8 @@ const EN = {
   "Le compte à rebours s'arrête automatiquement si tu quittes l'application.": 'The countdown stops automatically if you leave the app.',
 
   // Dons
-  'StudyMaster est gratuit, sans publicité et sans compte à créer. Si tu veux soutenir le projet, tu peux faire un don du montant de ton choix et nous laisser un message.': "StudyMaster is free, ad-free and requires no account. If you'd like to support the project, you can donate any amount and leave us a message.",
-  'StudyMaster Pro est sans publicité et sans compte à créer. Si tu veux soutenir le projet, tu peux faire un don du montant de ton choix et nous laisser un message.': "StudyMaster Pro is ad-free and requires no account. If you'd like to support the project, you can donate any amount and leave us a message.",
+  'MajorMind est gratuit, sans publicité et sans compte à créer. Si tu veux soutenir le projet, tu peux faire un don du montant de ton choix et nous laisser un message.': "MajorMind is free, ad-free and requires no account. If you'd like to support the project, you can donate any amount and leave us a message.",
+  'MajorMind Pro est sans publicité et sans compte à créer. Si tu veux soutenir le projet, tu peux faire un don du montant de ton choix et nous laisser un message.': "MajorMind Pro is ad-free and requires no account. If you'd like to support the project, you can donate any amount and leave us a message.",
   'Paiement via PayPal :': 'Payment via PayPal:',
   'ton message est enregistré, puis tu finalises ton don directement sur PayPal.': 'your message is saved, then you complete your donation directly on PayPal.',
   'Tu préfères Ko-fi ? Tu peux aussi faire un don directement sur Ko-fi.': 'Prefer Ko-fi? You can also donate directly on Ko-fi.',
@@ -934,8 +942,8 @@ const EN = {
 
   // Feedback
   'Laisser un feedback': 'Leave feedback',
-  "Une idée d'amélioration, un bug à signaler, un avis ? Envoie-nous ton feedback : il sert directement à améliorer StudyMaster.": "An idea for improvement, a bug to report, an opinion? Send us your feedback: it directly helps improve StudyMaster.",
-  "Une idée d'amélioration, un bug à signaler, un avis ? Envoie-nous ton feedback : il sert directement à améliorer StudyMaster Pro.": "An idea for improvement, a bug to report, an opinion? Send us your feedback: it directly helps improve StudyMaster Pro.",
+  "Une idée d'amélioration, un bug à signaler, un avis ? Envoie-nous ton feedback : il sert directement à améliorer MajorMind.": "An idea for improvement, a bug to report, an opinion? Send us your feedback: it directly helps improve MajorMind.",
+  "Une idée d'amélioration, un bug à signaler, un avis ? Envoie-nous ton feedback : il sert directement à améliorer MajorMind Pro.": "An idea for improvement, a bug to report, an opinion? Send us your feedback: it directly helps improve MajorMind Pro.",
   'Type de feedback': 'Feedback type',
   'Idée': 'Idea',
   'Bug': 'Bug',
@@ -952,8 +960,8 @@ const EN = {
   'Envie de soutenir le projet ?': 'Want to support the project?',
   'Tu peux aussi': 'You can also',
   'faire un don': 'make a donation',
-  'pour aider StudyMaster à rester gratuit et sans publicité.': 'to help keep StudyMaster free and ad-free.',
-  'pour aider StudyMaster Pro à rester sans publicité.': 'to help keep StudyMaster Pro ad-free.'
+  'pour aider MajorMind à rester gratuit et sans publicité.': 'to help keep MajorMind free and ad-free.',
+  'pour aider MajorMind Pro à rester sans publicité.': 'to help keep MajorMind Pro ad-free.'
 }
 
 function t (fr) {

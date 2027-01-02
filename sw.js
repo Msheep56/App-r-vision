@@ -1,6 +1,6 @@
 self.__SW_CONFIG__ = {
-  cache: 'studymaster-payant-v50',
-  prefix: 'studymaster-payant-',
+  cache: 'majormind-payant-v50',
+  prefix: 'majormind-payant-',
   precache: [
     './',
     './index.html',

@@ -1,7 +1,7 @@
 {
-  "name": "studymaster",
+  "name": "majormind",
   "version": "0.1.0",
-  "description": "StudyMaster : application de révision",
+  "description": "MajorMind : application de révision",
   "private": true,
   "type": "module",
   "scripts": {

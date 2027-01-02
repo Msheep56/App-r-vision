@@ -1,4 +1,4 @@
-# StudyMaster
+# MajorMind
 
 Application de révision.
 
@@ -29,12 +29,12 @@ npm test
 ## Pousser sur GitHub
 
 ```sh
-gh repo create studymaster --private --source=. --push
+gh repo create majormind --private --source=. --push
 ```
 
 Ou sans `gh` : créer un dépôt vide sur GitHub, puis
 
 ```sh
-git remote add origin git@github.com:UTILISATEUR/studymaster.git
+git remote add origin git@github.com:UTILISATEUR/majormind.git
 git push -u origin main
 ```

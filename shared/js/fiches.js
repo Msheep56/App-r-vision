@@ -215,14 +215,14 @@ function fiches () {
 
     exporterFichesJson () {
       const sheets = this.userSheets.map(s => ({ title: s.title, subject: s.subject || '', content: s.content }))
-      telechargerFichier('studymaster-fiches.json', JSON.stringify({ type: 'studymaster-fiches', version: 1, sheets }, null, 2), 'application/json')
+      telechargerFichier('majormind-fiches.json', JSON.stringify({ type: 'majormind-fiches', version: 1, sheets }, null, 2), 'application/json')
       this.importMessage = LANG === 'en' ? 'Sheets exported as JSON.' : 'Fiches exportées en JSON.'
     },
 
     exporterFichesCsv () {
       const lignes = [['titre', 'matiere', 'contenu']]
       for (const sheet of this.userSheets) lignes.push([sheet.title, sheet.subject || '', sheet.content])
-      telechargerFichier('studymaster-fiches.csv', '\uFEFF' + csvDepuisLignes(lignes), 'text/csv;charset=utf-8')
+      telechargerFichier('majormind-fiches.csv', '\uFEFF' + csvDepuisLignes(lignes), 'text/csv;charset=utf-8')
       this.importMessage = LANG === 'en' ? 'Sheets exported as CSV.' : 'Fiches exportées en CSV.'
     },
 
