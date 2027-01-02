@@ -2868,5 +2868,40 @@ const PRELOADED_SHEETS = [
     "level": "lycee",
     "year": "Terminale",
     "content": "ACTIVITÉ PHYSIQUE ET SANTÉ\nRéduit les risques de maladies chroniques (cardiovasculaires, diabète...), améliore le sommeil et la santé mentale.\nRecommandations : au moins 30 minutes d'activité modérée par jour.\n\nBIEN-ÊTRE\nÉquilibre entre activité physique, alimentation, sommeil et gestion du stress.\nÉviter la sédentarité et les comportements à risque (tabac, alcool, drogues).\n\nACTIVITÉ DURABLE\nChoisir des activités accessibles et respectueuses de l'environnement.\nMaintenir une pratique régulière tout au long de la vie."
+  },
+  {
+    "title": "2nde · Déclinaisons : nominatif, accusatif, datif",
+    "subject": "Allemand",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "GENRES ET ARTICLES DÉFINIS\nMasculin : der ; féminin : die ; neutre : das ; pluriel : die.\nAccusatif : seul le masculin change (den) ; die/das/die restent.\nDatif : masculin et neutre → dem ; féminin → der ; pluriel → den + -n au nom.\n\nARTICLES INDÉFINIS ET NÉGATION\nNominatif : ein (m.), eine (f.), ein (n.).\nAccusatif : einen (m.), eine (f.), ein (n.).\nDatif : einem (m./n.), einer (f.), + -n au pluriel (keinen).\nNégation : kein/keine/kein au nominatif et accusatif, keinem/keiner/keinen au datif.\n\nEXEMPLES\nIch sehe den Mann. Wir helfen dem Freund. Sie spricht mit einer Lehrerin."
+  },
+  {
+    "title": "2nde · Conjugaison : présent, parfait et futur",
+    "subject": "Allemand",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "PRÉSENT\nTerminaisons régulières : -e, -st, -t, -en, -t, -en.\nVerbes forts : fahren → du fährst, er fährt ; lesen → du liest, er liest ; sprechen → du sprichst, er spricht ; nehmen → du nimmst, er nimmt.\nAuxiliaires : sein (bin, bist, ist, sind, seid, sind), haben (habe, hast, hat, haben, habt, haben), werden (werde, wirst, wird, werden, werdet, werden).\n\nPARFAIT (PERFEKT)\nAuxiliaire haben ou sein au présent + participe passé en fin de phrase.\nAvec sein : verbes de déplacement et changement d'état (gehen, fahren, kommen, werden).\nParticipe régulier : ge-...-t (gemacht) ; irrégulier : ge-...-en (gelernt, gegangen).\nEx. : Ich habe meine Hausaufgaben gemacht. / Ich bin nach Berlin gefahren.\n\nFUTUR\nwerden au présent + infinitif en fin de phrase : Ich werde morgen lernen.\nLe présent + indication de temps suffit souvent : Morgen lerne ich."
+  },
+  {
+    "title": "2nde · Verbes de modalité et verbes séparables",
+    "subject": "Allemand",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "VERBES DE MODALITÉ\nkönnen (pouvoir/savoir), müssen (devoir), wollen (vouloir), sollen (devoir selon consigne), dürfen (avoir le droit), mögen (aimer).\nPrésent : ich kann, du kannst, er kann ; wir können, ihr könnt, sie können. müssen : ich muss, du musst, er muss.\nL'infinitif se place en fin de proposition : Ich muss meine Hausaufgaben machen.\n\nVERBES SÉPARABLES\nPréfixe séparable (auf-, ab-, an-, aus-, ein-, mit-, zu-...) : il se détache au présent et se place en fin de phrase.\naufstehen → Ich stehe um 7 Uhr auf.\neinkaufen → Wir kaufen im Supermarkt ein.\nAu parfait : aufgestanden, eingekauft.\n\nÀ RETENIR\nAprès un verbe de modalité, pas de « zu » devant l'infinitif : Ich will Deutsch lernen."
+  },
+  {
+    "title": "2nde · Syntaxe : place du verbe et subordonnées",
+    "subject": "Allemand",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "PROPOSITION PRINCIPALE\nLe verbe conjugué est en deuxième position : Ich lerne Deutsch. / Heute lerne ich Deutsch.\nAprès un complément placé en tête, le sujet vient après le verbe : Am Montag habe ich Deutsch.\n\nQUESTIONS\nQuestion fermée : verbe en première position (Lernst du Deutsch ?).\nQuestion ouverte : mot interrogatif + verbe (Wann lernst du Deutsch ?).\n\nCONNECTEURS\nCoordination (position 0) : und, aber, denn, oder, sondern → le verbe reste en position 2.\nSubordination : weil (parce que), dass (que), wenn (si/quand), ob (si) → verbe conjugué en fin de phrase.\nIch bleibe zu Hause, weil ich krank bin. / Ich bleibe zu Hause, denn ich bin krank.\n\nINFINITIF AVEC ZU\nAprès certains verbes et expressions : Ich versuche, pünktlich zu kommen."
+  },
+  {
+    "title": "2nde · Vocabulaire : école, ville et société",
+    "subject": "Allemand",
+    "level": "lycee",
+    "year": "2nde",
+    "content": "ÉCOLE ET FORMATION\ndas Gymnasium, die Schule, das Schulfach, die Note, die Hausaufgabe, die Prüfung, der Austausch / der Schüleraustausch.\nIch nehme an einem Schüleraustausch teil. / Ich bereite mich auf die Prüfung vor.\n\nVILLE ET TRANSPORTS\ndie Stadt, der Stadtteil, das Zentrum, die Straße, die Haltestelle, der Bahnhof, die U-Bahn, die öffentlichen Verkehrsmittel.\nWie komme ich zum Bahnhof? / Ich fahre mit dem Bus.\n\nSOCIÉTÉ ET ENVIRONNEMENT\ndie Gesellschaft, die Umwelt, der Klimawandel, die Energie, die Medien, die Meinung.\ndie Umwelt schützen / sich für etwas engagieren.\nMeiner Meinung nach... / Ich bin der Meinung, dass...\n\nEXPRIMER SON AVIS\nIch finde, dass... ; Ich glaube, dass... ; Einerseits..., andererseits..."
   }
 ]

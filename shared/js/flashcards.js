@@ -48,7 +48,7 @@ function flashcards () {
         orphans.forEach(c => { c.deckId = deck.id })
       }
       // Version payante : ajoute les decks préremplis et les met à jour.
-      const PRESETS_VERSION = 17
+      const PRESETS_VERSION = 18
       if (typeof PRELOADED_DECKS !== 'undefined' && (this.data.presets || 0) < PRESETS_VERSION) {
         const base = Date.now()
         let n = 0
