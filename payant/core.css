@@ -28,6 +28,24 @@
   .theme-dons { --accent: var(--jaune); }
   .theme-feedback { --accent: var(--cyan); }
 
+  /* Écran de verrouillage par code d'accès (version payante). */
+  .acces-verrouille body > *:not(#porte-acces) { display: none !important; }
+  .porte-acces {
+    --accent: #d4af37;
+    max-width: 24rem;
+    margin: 12vh auto 0;
+    padding: 1.5rem 1rem;
+    text-align: center;
+  }
+  .porte-acces img { width: 5.5rem; height: 5.5rem; border-radius: 1.25rem; margin: 0 auto 1rem; display: block; }
+  .porte-acces h1 { margin-bottom: .25rem; }
+  .porte-acces p { color: var(--dim); font-size: .95rem; }
+  .porte-acces form { margin-top: 1.25rem; text-align: left; }
+  .porte-acces input { text-align: center; letter-spacing: .12em; font-size: 1.1rem; }
+  .porte-acces button { width: 100%; margin-top: .75rem; font-size: 1rem; }
+  .porte-acces .erreur { color: var(--rouge); font-size: .9rem; margin-top: .6rem; }
+  .porte-acces .btn-principal { background: var(--accent); border-color: var(--accent); color: #0c0f14; }
+
   * { box-sizing: border-box; }
   body {
     margin: 0;
