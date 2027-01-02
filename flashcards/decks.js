@@ -9731,6 +9731,127 @@ const PRELOADED_DECKS = [
     ]
   },
   {
+    "name": "Allemand",
+    "subject": "Allemand",
+    "subdecks": [
+      {
+        "name": "2nde · Déclinaisons et articles",
+        "cards": [
+          [
+            "Quels sont les articles définis allemands au nominatif singulier et pluriel ?",
+            "der (masculin), die (féminin), das (neutre), die (pluriel).",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Comment dit-on « je vois l'homme » ?",
+            "Ich sehe den Mann. (accusatif masculin : den)",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Quels sont les articles définis au datif ?",
+            "dem (masculin et neutre), der (féminin), den + -n au pluriel.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Conjugaison : présent et parfait",
+        "cards": [
+          [
+            "Quelles terminaisons prennent les verbes réguliers au présent ?",
+            "-e, -st, -t, -en, -t, -en (ich, du, er/sie/es, wir, ihr, sie/Sie).",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Conjuguer « sein » au présent (ich, du, er, wir, ihr, sie).",
+            "ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Comment forme-t-on le parfait (Perfekt) ?",
+            "Auxiliaire haben ou sein au présent + participe passé en fin de proposition (ex. Ich habe gelernt ; ich bin gegangen).",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Verbes de modalité et verbes séparables",
+        "cards": [
+          [
+            "Quels sont les six verbes de modalité en allemand ?",
+            "können, müssen, wollen, sollen, dürfen, mögen.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Où se place l'infinitif avec un verbe de modalité ?",
+            "En fin de proposition : Ich muss meine Hausaufgaben machen.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Comment utilise-t-on un verbe séparable au présent ?",
+            "Le préfixe se détache et se place en fin de proposition : aufstehen → Ich stehe um 7 Uhr auf.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Syntaxe et subordonnées",
+        "cards": [
+          [
+            "Quelle est la règle de la place du verbe dans une proposition principale ?",
+            "Le verbe conjugué est en deuxième position : Heute gehe ich ins Kino.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Où se place le verbe après weil, dass ou wenn ?",
+            "En fin de subordonnée : Ich bleibe zu Hause, weil ich krank bin.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Quelle est la différence entre denn et weil ?",
+            "denn (car) est un connecteur coordonnant, le verbe reste en position 2 ; weil introduit une subordonnée, le verbe va en fin : Ich bleibe zu Hause, denn ich bin krank / weil ich krank bin.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      },
+      {
+        "name": "2nde · Vocabulaire : école, ville et société",
+        "cards": [
+          [
+            "Traduire : « le lycée » et « la matière scolaire ».",
+            "das Gymnasium ; das Schulfach (pluriel : die Schulfächer).",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Traduire : « Je participe à un échange scolaire ».",
+            "Ich nehme an einem Schüleraustausch teil.",
+            "lycee",
+            "2nde"
+          ],
+          [
+            "Traduire : « protéger l'environnement » et « les transports en commun ».",
+            "die Umwelt schützen ; die öffentlichen Verkehrsmittel.",
+            "lycee",
+            "2nde"
+          ]
+        ]
+      }
+    ]
+  },
+  {
     "name": "NSI / Informatique",
     "subject": "NSI / Informatique",
     "subdecks": [
