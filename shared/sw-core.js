@@ -57,7 +57,7 @@ self.addEventListener('notificationclick', (event) => {
 // Browsers refuse a redirected response as the answer to a navigation
 // (e.g. /profile cached after a redirect to /profile/), so strip the flag.
 function cleanRedirect (response) {
-  if (response.redirected) return response
+  if (!response.redirected || response.type === 'opaque' || response.status === 0) return response
   return response.blob().then((body) => new Response(body, {
     status: response.status,
     statusText: response.statusText,
