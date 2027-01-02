@@ -26,6 +26,17 @@ function flashcards () {
 
     init () {
       if (!this.data.decks) this.data.decks = []
+      // Version gratuite : retire les decks préremplis laissés par une ancienne version payante.
+      if (APP_VARIANTE === 'gratuit' && this.data.presets) {
+        const presetNames = ['Mathématiques', 'Français', 'Histoire', 'Histoire-Géographie', 'Anglais', 'SVT', 'Physique-Chimie', 'Capitales']
+        const ids = this.data.decks.filter(d => !d.parentId && presetNames.includes(d.name)).map(d => d.id)
+        for (let i = 0; i < ids.length; i++) {
+          this.data.decks.filter(d => d.parentId === ids[i]).forEach(d => ids.push(d.id))
+        }
+        this.data.decks = this.data.decks.filter(d => !ids.includes(d.id))
+        this.data.cards = this.data.cards.filter(c => !ids.includes(c.deckId))
+        delete this.data.presets
+      }
       // Cards from before decks existed go to a default deck.
       const orphans = this.data.cards.filter(c => c.deckId == null)
       if (orphans.length) {
@@ -72,6 +83,7 @@ function flashcards () {
     get topDecks () { return this.data.decks.filter(d => !d.parentId && (!d.preset || this.cardsOf(d).length > 0)) },
     get userDecks () { return this.topDecks.filter(d => !d.preset) },
     get presetDecks () { return this.topDecks.filter(d => d.preset) },
+    get filteredDecks () { return this.filterDecks(this.data.decks) },
     get filteredUserDecks () { return this.filterDecks(this.userDecks) },
     get filteredPresetDecks () { return this.filterDecks(this.presetDecks) },
     get filteredCards () {

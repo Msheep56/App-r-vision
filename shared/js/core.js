@@ -1,4 +1,22 @@
-// Shared core, included by every page.
+// Shared core, included by every page (version gratuite et Pro).
+
+const APP_VARIANTE = document.currentScript && document.currentScript.dataset.app === 'gratuit' ? 'gratuit' : 'payant'
+
+function determinerBaseApplication () {
+  const chemin = location.pathname
+  for (const dossier of ['/payant/', '/gratuit/']) {
+    const position = chemin.indexOf(dossier)
+    if (position !== -1) {
+      const racine = location.protocol === 'file:' ? 'file://' : location.origin
+      return racine + chemin.slice(0, position + dossier.length)
+    }
+  }
+  const script = document.currentScript
+  if (script && script.dataset.base) return new URL(script.dataset.base, script.src).href
+  return (location.protocol === 'file:' ? 'file://' : location.origin) + '/'
+}
+
+const APP_BASE_URL = determinerBaseApplication()
 
 if ('serviceWorker' in navigator) {
   const avaitControleur = !!navigator.serviceWorker.controller
@@ -6,7 +24,7 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (avaitControleur) location.reload()
   })
-  navigator.serviceWorker.register(new URL('sw.js', document.currentScript.src))
+  navigator.serviceWorker.register(new URL('sw.js', APP_BASE_URL))
 }
 
 // Installation de l'application sur mobile (PWA).
@@ -39,7 +57,7 @@ window.installerApp = async () => {
 }
 
 // Accès protégé de la version payante : code d'accès à déverrouiller une fois sur l'appareil.
-const ACCES_BASE = new URL('.', document.currentScript.src)
+const ACCES_BASE = APP_BASE_URL
 const ACCES_CLE = 'studymaster-pro-acces-v2'
 const ACCES_HASH = '0d4f92a24f93de' // hash du code d'accès
 
@@ -58,7 +76,7 @@ function accesHash (valeur) {
 }
 
 function accesDebloque () {
-  return localStorage.getItem(ACCES_CLE) === 'ok'
+  return APP_VARIANTE !== 'payant' || localStorage.getItem(ACCES_CLE) === 'ok'
 }
 
 function afficherPorteAcces () {
@@ -97,7 +115,7 @@ function afficherPorteAcces () {
   setTimeout(() => input.focus(), 50)
 }
 
-if (!accesDebloque()) {
+if (APP_VARIANTE === 'payant' && !accesDebloque()) {
   document.documentElement.classList.add('acces-verrouille')
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', afficherPorteAcces)
   else afficherPorteAcces()
@@ -105,8 +123,8 @@ if (!accesDebloque()) {
 
 // Data of all pages: JSON in localStorage, keys prefixed with "mbx:".
 const store = {
-  // Version payante publiée sous /payant/ : stockage séparé de la version gratuite.
-  prefix: location.pathname.includes('/payant/') ? 'mbx-payant:' : 'mbx:',
+  // Stockage séparé entre la version gratuite et la version payante.
+  prefix: APP_VARIANTE === 'payant' ? 'mbx-payant:' : 'mbx:',
 
   get (key, fallback) {
     const value = localStorage.getItem(this.prefix + key)
@@ -138,6 +156,14 @@ const store = {
   }
 }
 
+
+// Clé stable d'une fiche de révision (les fiches préremplies n'ont pas d'identifiant fixe).
+function cleFicheRevision (sheet, estPreset) {
+  if (!sheet) return ''
+  const preset = estPreset === undefined ? !!sheet.preset : estPreset
+  return preset ? 'pre:' + (sheet.subject || '') + '||' + (sheet.title || '') : 'fiche:' + sheet.id
+}
+
 // Suivi des révisions : temps passé, cartes révisées, quiz et défi du jour.
 function progresJourKey (date = new Date()) {
   return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0')
@@ -156,6 +182,8 @@ function enregistrerActivite (type, valeur = 1) {
   jour[type] = (jour[type] || 0) + valeur
   progres.days[key] = jour
   store.set('progres', progres)
+  afficherObjectifQuotidien()
+  verifierBadges()
 }
 
 function progresSerie (progres) {
@@ -269,6 +297,221 @@ function activerSuiviTemps () {
   window.addEventListener('pagehide', enregistrer)
 }
 
+
+// Badges, objectif quotidien, confort de lecture et petits encouragements.
+const BADGES = [
+  { id: 'cartes10', icone: '🃏', titre: '10 cartes révisées', description: 'Réviser 10 cartes au total.', test: s => s.cartes >= 10 },
+  { id: 'cartes50', icone: '🎴', titre: '50 cartes révisées', description: 'Réviser 50 cartes au total.', test: s => s.cartes >= 50 },
+  { id: 'serie3', icone: '🔥', titre: "3 jours d'affilée", description: 'Réviser 3 jours de suite.', test: s => s.serie >= 3 },
+  { id: 'serie7', icone: '🏅', titre: "7 jours d'affilée", description: 'Réviser 7 jours de suite.', test: s => s.serie >= 7 },
+  { id: 'quizParfait', icone: '🎯', titre: 'Quiz parfait', description: "Répondre correctement à toutes les questions d'un quiz.", test: s => s.quizParfaits >= 1 },
+  { id: 'defi1', icone: '🏆', titre: 'Défi relevé', description: 'Terminer un défi du jour.', test: s => s.defi >= 1 },
+  { id: 'revision30', icone: '⏱️', titre: '30 minutes de révision', description: 'Cumuler 30 minutes de révision.', test: s => s.secondes >= 1800 },
+  { id: 'revision120', icone: '📚', titre: '2 heures de révision', description: 'Cumuler 2 heures de révision.', test: s => s.secondes >= 7200 }
+]
+
+function statistiquesProgression () {
+  const progres = chargerProgres()
+  const jours = Object.values(progres.days || {})
+  const total = { cartes: 0, secondes: 0, quizParfaits: 0, quiz: 0, defi: 0 }
+  for (const jour of jours) {
+    total.cartes += jour.cartes || 0
+    total.secondes += jour.secondes || 0
+    total.quizParfaits += jour.quizParfaits || 0
+    total.quiz += jour.quiz || 0
+    total.defi += jour.defi || 0
+  }
+  total.serie = progresSerie(progres)
+  return total
+}
+
+function badgesObtenus () {
+  return store.get('badges', { ids: [] }).ids || []
+}
+
+function afficherToastBadge (badge) {
+  if (typeof document === 'undefined' || !document.body || document.getElementById('porte-acces')) return
+  let zone = document.getElementById('toast-badges')
+  if (!zone) {
+    zone = document.createElement('div')
+    zone.id = 'toast-badges'
+    zone.className = 'toast-badges'
+    document.body.appendChild(zone)
+  }
+  const toast = document.createElement('div')
+  toast.className = 'toast-badge'
+  toast.setAttribute('role', 'status')
+  const icone = document.createElement('span')
+  icone.className = 'toast-badge-icone'
+  icone.textContent = badge.icone
+  const texte = document.createElement('span')
+  const titre = document.createElement('strong')
+  titre.textContent = t('Badge débloqué :') + ' ' + t(badge.titre)
+  const desc = document.createElement('span')
+  desc.className = 'toast-badge-desc'
+  desc.textContent = t(badge.description)
+  texte.append(titre, desc)
+  toast.append(icone, texte)
+  zone.appendChild(toast)
+  setTimeout(() => { toast.classList.add('partir') }, 4200)
+  setTimeout(() => { toast.remove() }, 4700)
+}
+
+function verifierBadges (silencieux = false) {
+  const stats = statistiquesProgression()
+  const deja = new Set(badgesObtenus())
+  const nouveaux = []
+  for (const badge of BADGES) {
+    if (!deja.has(badge.id) && badge.test(stats)) {
+      deja.add(badge.id)
+      nouveaux.push(badge)
+    }
+  }
+  if (nouveaux.length) {
+    store.set('badges', { ids: [...deja] })
+    if (!silencieux) nouveaux.forEach(afficherToastBadge)
+  }
+  return nouveaux
+}
+
+function objectifQuotidienHTML () {
+  const progres = chargerProgres()
+  const cartes = ((progres.days || {})[progresJourKey()] || {}).cartes || 0
+  const objectif = 10
+  const pourcentage = Math.min(100, Math.round(cartes * 100 / objectif))
+  const atteint = cartes >= objectif
+  const titre = LANG === 'en'
+    ? 'Daily goal: ' + Math.min(cartes, objectif) + ' / ' + objectif + ' cards reviewed'
+    : 'Objectif du jour : ' + Math.min(cartes, objectif) + ' / ' + objectif + ' cartes révisées'
+  const message = atteint
+    ? (LANG === 'en' ? 'Goal reached, well done! 🎉' : 'Objectif atteint, bravo ! 🎉')
+    : (LANG === 'en'
+      ? (objectif - cartes) + ' more card' + (objectif - cartes > 1 ? 's' : '') + ' to reach your goal.'
+      : 'Encore ' + (objectif - cartes) + ' carte' + (objectif - cartes > 1 ? 's' : '') + ' pour atteindre ton objectif.')
+  return '<p class="objectif-titre">' + titre + '</p>'
+    + '<div class="barre-progression" role="progressbar" aria-valuemin="0" aria-valuemax="' + objectif + '" aria-valuenow="' + Math.min(cartes, objectif) + '">'
+    + '<div class="barre-progression-remplie" style="width:' + pourcentage + '%"></div></div>'
+    + '<p class="objectif-message">' + message + '</p>'
+}
+
+function afficherObjectifQuotidien () {
+  const zone = document.querySelector('[data-objectif-quotidien]')
+  if (zone) zone.innerHTML = objectifQuotidienHTML()
+}
+
+function encouragementQuiz (score, total) {
+  if (!total) return ''
+  if (score === total) return t('Parfait, sans faute ! Tu maîtrises ce chapitre. 🏆')
+  const pourcentage = score / total
+  if (pourcentage >= 0.8) return t('Excellent travail, continue comme ça ! 🌟')
+  if (pourcentage >= 0.5) return t('Bon effort ! Revois tes erreurs et tu progresseras encore. 💪')
+  return t("Ne lâche rien : chaque essai t'aide à mieux retenir. 🌱")
+}
+
+function encouragementRevision () {
+  return t('Bravo pour cette séance de révision ! Chaque carte revue renforce ta mémoire. 💪')
+}
+
+function encouragementSession (cartes, reussis, total) {
+  if (!total) return cartes > 0 ? encouragementRevision() : ''
+  return encouragementQuiz(reussis, total)
+}
+
+function appliquerAffichage () {
+  const reglages = store.get('affichage', {})
+  const html = document.documentElement
+  if (!html) return
+  html.classList.remove('police-serif', 'police-sans', 'police-dys')
+  const police = reglages.police || 'defaut'
+  if (police === 'serif' || police === 'sans' || police === 'dys') html.classList.add('police-' + police)
+  const taille = Number(reglages.taille)
+  html.style.fontSize = (Number.isFinite(taille) && taille >= 80 && taille <= 160 ? taille : 100) + '%'
+}
+
+appliquerAffichage()
+
+
+// Rappels de révision par notification.
+const RAPPEL_BASE = APP_BASE_URL
+let rappelMinuteur = null
+
+function compterCartesARevoir () {
+  const data = store.get('flashcards', { decks: [], cards: [] })
+  const maintenant = Date.now()
+  return (data.cards || []).filter(card => (card.due || 0) <= maintenant).length
+}
+
+async function demanderPermissionRappel () {
+  if (typeof Notification === 'undefined') return 'unsupported'
+  if (Notification.permission === 'granted') return 'granted'
+  if (Notification.permission === 'denied') return 'denied'
+  try {
+    return await Notification.requestPermission()
+  } catch {
+    return 'denied'
+  }
+}
+
+async function afficherNotificationRappel () {
+  if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return false
+  const nombre = compterCartesARevoir()
+  const titre = LANG === 'en' ? 'Revision reminder' : 'Rappel de révision'
+  const corps = LANG === 'en'
+    ? (nombre > 0 ? 'You have ' + nombre + ' card' + (nombre > 1 ? 's' : '') + ' to review today.' : 'No cards due today. How about a 5-minute session?')
+    : (nombre > 0 ? 'Tu as ' + nombre + ' carte' + (nombre > 1 ? 's' : '') + " à revoir aujourd'hui." : "Tu n'as pas de carte à revoir aujourd'hui. Et si tu faisais une session de 5 minutes ?")
+  const icone = document.querySelector('link[rel="apple-touch-icon"]')?.href || new URL('icon-192x192.png', RAPPEL_BASE).href
+  const options = { body: corps, icon: icone, badge: icone, tag: 'studymaster-rappel', renotify: true }
+  try {
+    if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+      const registration = await navigator.serviceWorker.ready
+      if (registration && registration.showNotification) {
+        await registration.showNotification(titre, options)
+        return true
+      }
+    }
+    new Notification(titre, options)
+    return true
+  } catch {
+    return false
+  }
+}
+
+function programmeRappelRevision () {
+  if (rappelMinuteur) {
+    clearTimeout(rappelMinuteur)
+    rappelMinuteur = null
+  }
+  if (typeof accesDebloque === 'function' && !accesDebloque()) return
+  const reglages = store.get('rappel', { actif: false, heure: '18:00' })
+  if (!reglages.actif || typeof Notification === 'undefined' || Notification.permission !== 'granted') return
+  const [h, m] = String(reglages.heure || '18:00').split(':').map(Number)
+  const maintenant = new Date()
+  const prochain = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate(), Number.isFinite(h) ? h : 18, Number.isFinite(m) ? m : 0, 0, 0)
+  if (prochain <= maintenant) prochain.setDate(prochain.getDate() + 1)
+  const delai = Math.max(1000, prochain.getTime() - maintenant.getTime())
+  rappelMinuteur = setTimeout(async () => {
+    const jour = progresJourKey()
+    if (store.get('rappelDernier', '') !== jour) {
+      if (await afficherNotificationRappel()) store.set('rappelDernier', jour)
+    }
+    programmeRappelRevision()
+  }, Math.min(delai, 2147483647))
+}
+
+function initialiserRappelRevision () {
+  if (typeof accesDebloque === 'function' && !accesDebloque()) return
+  programmeRappelRevision()
+  const reglages = store.get('rappel', { actif: false, heure: '18:00' })
+  if (!reglages.actif || typeof Notification === 'undefined' || Notification.permission !== 'granted') return
+  const [h, m] = String(reglages.heure || '18:00').split(':').map(Number)
+  const maintenant = new Date()
+  const cible = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate(), Number.isFinite(h) ? h : 18, Number.isFinite(m) ? m : 0, 0, 0)
+  const jour = progresJourKey()
+  if (maintenant >= cible && store.get('rappelDernier', '') !== jour) {
+    afficherNotificationRappel().then(ok => { if (ok) store.set('rappelDernier', jour) })
+  }
+}
+
 // Traduction de l'interface (français par défaut, anglais au choix).
 const LANG = store.get('lang', 'fr') === 'en' ? 'en' : 'fr'
 const LEVEL_YEARS = { college: ['6e', '5e', '4e', '3e'], lycee: ['2nde', '1re', 'Terminale'] }
@@ -318,6 +561,9 @@ const EN = {
   // Défi du jour et statistiques
   'Défi du jour': 'Daily challenge',
   'Défi du jour - StudyMaster Pro': 'Daily challenge - StudyMaster Pro',
+  'Défi du jour - StudyMaster': 'Daily challenge - StudyMaster',
+  'Statistiques - StudyMaster': 'Statistics - StudyMaster',
+  '8 questions mélangées à partir de tes cartes et de tes fiches. Un nouveau défi chaque jour !': '8 mixed questions from your cards and sheets. A new challenge every day!',
   '8 questions mélangées entre plusieurs matières. Un nouveau défi chaque jour !': '8 mixed questions across several subjects. A new challenge every day!',
   'Réponds à 8 questions mélangées pour garder ta série de jours et améliorer ton score.': 'Answer 8 mixed questions to keep your day streak and improve your score.',
   "Ton score et ta série de jours seront enregistrés à la fin du défi.": 'Your score and day streak will be saved at the end of the challenge.',
@@ -359,6 +605,95 @@ const EN = {
   'Travail (min)': 'Focus (min)',
   'Pause (min)': 'Break (min)',
   'Retour': 'Back',
+  // Badges, encouragements et objectif
+  'Badge débloqué :': 'Badge unlocked:',
+  '10 cartes révisées': '10 cards reviewed',
+  'Réviser 10 cartes au total.': 'Review 10 cards in total.',
+  '50 cartes révisées': '50 cards reviewed',
+  'Réviser 50 cartes au total.': 'Review 50 cards in total.',
+  "3 jours d'affilée": '3-day streak',
+  'Réviser 3 jours de suite.': 'Revise 3 days in a row.',
+  "7 jours d'affilée": '7-day streak',
+  'Réviser 7 jours de suite.': 'Revise 7 days in a row.',
+  'Quiz parfait': 'Perfect quiz',
+  "Répondre correctement à toutes les questions d'un quiz.": 'Answer every question of a quiz correctly.',
+  'Défi relevé': 'Challenge completed',
+  'Terminer un défi du jour.': 'Complete a daily challenge.',
+  '30 minutes de révision': '30 minutes of revision',
+  'Cumuler 30 minutes de révision.': 'Accumulate 30 minutes of revision.',
+  '2 heures de révision': '2 hours of revision',
+  'Cumuler 2 heures de révision.': 'Accumulate 2 hours of revision.',
+  'Parfait, sans faute ! Tu maîtrises ce chapitre. 🏆': 'Perfect, no mistakes! You have mastered this chapter. 🏆',
+  'Excellent travail, continue comme ça ! 🌟': 'Excellent work, keep it up! 🌟',
+  'Bon effort ! Revois tes erreurs et tu progresseras encore. 💪': 'Good effort! Review your mistakes and you will improve even more. 💪',
+  "Ne lâche rien : chaque essai t'aide à mieux retenir. 🌱": "Don't give up: every try helps you remember better. 🌱",
+  'Bravo pour cette séance de révision ! Chaque carte revue renforce ta mémoire. 💪': 'Well done for this revision session! Every reviewed card strengthens your memory. 💪',
+  // Réglages d'affichage
+  "Réglages d'affichage": 'Display settings',
+  'Choisis la police et la taille du texte pour lire plus facilement.': 'Choose the font and text size to read more easily.',
+  'Choisis la police et la taille du texte.': 'Choose the font and text size.',
+  'Police': 'Font',
+  'Police par défaut': 'Default font',
+  'Serif': 'Serif',
+  'Sans serif': 'Sans serif',
+  'Lecture facilitée (dys)': 'Easy reading (dyslexia-friendly)',
+  'Taille du texte': 'Text size',
+  'Aperçu :': 'Preview:',
+  'Voici un exemple de texte pour voir le rendu de ta lecture.': 'Here is a sample text to see how your reading looks.',
+  'Réinitialiser': 'Reset',
+  // Session 5 minutes
+  'Session 5 minutes': '5-minute session',
+  'Une révision courte et guidée avec cartes et mini-quiz.': 'A short guided revision session with cards and a mini-quiz.',
+  'Une petite session guidée de 5 minutes avec des cartes et un mini-quiz.': 'A short guided 5-minute session with cards and a mini-quiz.',
+  'Commencer la session': 'Start the session',
+  'Temps restant': 'Time left',
+  'Carte': 'Card',
+  'Mini-quiz': 'Mini-quiz',
+  'Suivant': 'Next',
+  'Arrêter la session': 'Stop session',
+  'Session terminée !': 'Session complete!',
+  'Cartes vues :': 'Cards seen:',
+  'Mini-quiz réussis :': 'Mini-quiz correct:',
+  'Relancer une session': 'Start another session',
+  "Retour à l'accueil": 'Back to home',
+  'Ajoute des cartes ou des fiches pour lancer une session de 5 minutes.': 'Add some cards or sheets to start a 5-minute session.',
+  'Paramètres de la session': 'Session settings',
+  'Cartes + quiz': 'Cards + quiz',
+  'Choisis les matières de la session :': 'Choose the subjects for the session:',
+  'Sous-decks de cartes précis': 'Precise card subdecks',
+  'Fiches précises': 'Precise sheets',
+  'Choisis au moins un sous-deck.': 'Choose at least one subdeck.',
+  'Choisis au moins une fiche.': 'Choose at least one sheet.',
+  'Aucun sous-deck disponible.': 'No subdeck available.',
+  'Aucune fiche disponible.': 'No sheet available.',
+  'Aucune carte ou fiche ne correspond à ces choix.': 'No card or sheet matches these choices.',
+  // Rappels de révision
+  'Rappel de révision': 'Revision reminder',
+  'Reçois une notification pour penser à réviser tes cartes.': 'Get a notification to remember to review your cards.',
+  'Activer le rappel quotidien': 'Enable daily reminder',
+  'Heure du rappel': 'Reminder time',
+  'Tester la notification': 'Test notification',
+  'Rappel activé à ': 'Reminder enabled at ',
+  'Rappel désactivé.': 'Reminder disabled.',
+  'Les notifications ne sont pas disponibles sur cet appareil.': 'Notifications are not available on this device.',
+  'Autorise les notifications dans ton navigateur pour activer le rappel.': 'Allow notifications in your browser to enable the reminder.',
+  'Notification de test envoyée.': 'Test notification sent.',
+  "Impossible d'envoyer la notification.": 'Could not send the notification.',
+  "Le rappel fonctionne quand l'application est ouverte ou installée (selon les autorisations du navigateur).": 'The reminder works when the app is open or installed (depending on browser permissions).',
+
+  'Tout afficher / choisir': 'Show / choose all',
+  'Choisis précisément les sous-decks de cartes à réviser.': 'Choose precisely which card subdecks to revise.',
+  'Choisis précisément les fiches de révision à inclure dans le quiz.': 'Choose precisely which revision sheets to include in the quiz.',
+  'Choisis précisément les fiches de révision à inclure dans la session.': 'Choose precisely which revision sheets to include in the session.',
+
+
+
+  'Session 5 minutes - StudyMaster': '5-minute session - StudyMaster',
+  'Session 5 minutes - StudyMaster Pro': '5-minute session - StudyMaster Pro',
+  "Réglages d'affichage - StudyMaster": 'Display settings - StudyMaster',
+  "Réglages d'affichage - StudyMaster Pro": 'Display settings - StudyMaster Pro',
+
+
   'Niveau ou année': 'Level or year',
   'Mémorise tes leçons avec des cartes recto-verso.': 'Memorise your lessons with front-and-back cards.',
   'Relis des résumés clairs, rangés par matière.': 'Read clear summaries, sorted by subject.',
@@ -652,7 +987,35 @@ function setLang (lang) {
   location.reload()
 }
 
-// Affiche le menu déroulant Année (Tout, Collège, Lycée puis toutes les années).
+function niveauDepuisFiltre () {
+  if (FILTER === 'lycee') return 'lycee'
+  if (FILTER === 'college') return 'college'
+  return YEAR_LEVEL[FILTER] || 'college'
+}
+
+function anneeDepuisFiltre () {
+  if (FILTER === 'college') return LEVEL_YEARS.college[0]
+  if (FILTER === 'lycee') return LEVEL_YEARS.lycee[0]
+  return YEAR_LEVEL[FILTER] ? FILTER : LEVEL_YEARS[niveauDepuisFiltre()][0]
+}
+
+// Affiche les deux boutons Collège / Lycée (interface de la version gratuite).
+function renderLevelSwitches () {
+  document.querySelectorAll('[data-level-switch]').forEach((container) => {
+    container.innerHTML = ''
+    const niveau = niveauDepuisFiltre()
+    ;[['college', 'Collège'], ['lycee', 'Lycée']].forEach(([value, label]) => {
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.textContent = t(label)
+      if (value === niveau) button.className = 'on'
+      button.onclick = () => setFilter(LEVEL_YEARS[value][0])
+      container.appendChild(button)
+    })
+  })
+}
+
+// Affiche le menu déroulant Niveau / année : Tout, Collège, Lycée puis toutes les années.
 function renderYearSwitches () {
   document.querySelectorAll('[data-year-switch]').forEach((container) => {
     container.innerHTML = ''
@@ -680,6 +1043,7 @@ function renderYearSwitches () {
 function applyI18n () {
   document.documentElement.lang = LANG
   document.title = t(document.title)
+  renderLevelSwitches()
   renderYearSwitches()
   if (!document.querySelector('.lang-switch')) {
     const btn = document.createElement('button')
@@ -726,6 +1090,12 @@ else applyI18n()
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', activerSuiviTemps)
 else activerSuiviTemps()
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { afficherObjectifQuotidien(); verifierBadges(true) })
+else { afficherObjectifQuotidien(); verifierBadges(true) }
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialiserRappelRevision)
+else initialiserRappelRevision()
 
 // Pages using Alpine get $store.profile, saved on every change.
 document.addEventListener('alpine:init', () => {

@@ -94,6 +94,8 @@ function quiz () {
     count: ['10', '20', 'all'].includes(saved.count) ? saved.count : '10',
     subjectsCartes: Array.isArray(saved.subjectsCartes) ? saved.subjectsCartes : null,
     subjectsFiches: Array.isArray(saved.subjectsFiches) ? saved.subjectsFiches : null,
+    paquetsCartes: Array.isArray(saved.paquetsCartes) ? saved.paquetsCartes : null,
+    fichesSelectionnees: Array.isArray(saved.fichesSelectionnees) ? saved.fichesSelectionnees : null,
     status: 'setup', // setup | play | result
     questions: [],
     index: 0,
@@ -116,11 +118,38 @@ function quiz () {
 
     get matieresDisponibles () {
       const items = this.source === 'fiches' ? this.allSheetItems : this.allCardItems
-      return [...new Set(items.map(item => item.subject))].sort((a, b) => {
-        if (a === 'Sans matière') return 1
-        if (b === 'Sans matière') return -1
-        return a.localeCompare(b, 'fr')
-      })
+      const options = new Map()
+      for (const item of items) {
+        if (!options.has(item.subject)) {
+          options.set(item.subject, item.subject === 'Sans matière' ? t('Sans matière') : subjectLabel(item.subject))
+        }
+      }
+      if (this.source === 'cards') {
+        const data = store.get('flashcards', { decks: [], cards: [] })
+        const decks = data.decks || []
+        const parId = new Map(decks.map(deck => [deck.id, deck]))
+        const actifs = new Set()
+        for (const item of items) for (const id of item.deckIds || []) actifs.add(id)
+        const sujetDuDeck = (deck) => {
+          let courant = deck
+          while (courant && courant.parentId && parId.has(courant.parentId)) courant = parId.get(courant.parentId) || courant
+          return (courant && (courant.subject || courant.name)) || 'Sans matière'
+        }
+        for (const deck of decks) {
+          if (deck.preset || !actifs.has(deck.id)) continue
+          if (deck.name === sujetDuDeck(deck)) continue
+          const parent = deck.parentId ? parId.get(deck.parentId) : null
+          const nom = parent && !parent.preset ? parent.name + ' / ' + deck.name : deck.name
+          options.set('deck:' + deck.id, (LANG === 'en' ? 'Deck: ' : 'Deck : ') + nom)
+        }
+      }
+      return [...options.entries()]
+        .map(([id, label]) => ({ id, label }))
+        .sort((a, b) => {
+          if (a.id === 'Sans matière') return 1
+          if (b.id === 'Sans matière') return -1
+          return a.label.localeCompare(b.label, 'fr')
+        })
     },
 
     estMatiereChoisie (subject) {
@@ -129,7 +158,7 @@ function quiz () {
     },
 
     choisirMatiere (subject, coche) {
-      const dispos = this.matieresDisponibles
+      const dispos = this.matieresDisponibles.map(matiere => matiere.id)
       const selection = this.matieresSelectionnees ? [...this.matieresSelectionnees] : [...dispos]
       const nouvelles = coche ? [...new Set([...selection, subject])] : selection.filter(s => s !== subject)
       this.matieresSelectionnees = nouvelles.length === dispos.length && dispos.every(s => nouvelles.includes(s)) ? null : nouvelles
@@ -149,10 +178,123 @@ function quiz () {
       this.save()
     },
 
+    get paquetsDisponibles () {
+      const vus = new Map()
+      for (const item of this.allCardItems) {
+        if (!vus.has(item.paquetKey)) vus.set(item.paquetKey, { id: item.paquetKey, label: item.paquetLabel, subject: item.subject })
+      }
+      return [...vus.values()].sort((a, b) => a.label.localeCompare(b.label, 'fr'))
+    },
+
+    get paquetsGroupes () {
+      const parMatiere = new Map()
+      for (const paquet of this.paquetsDisponibles) {
+        if (!parMatiere.has(paquet.subject)) parMatiere.set(paquet.subject, [])
+        parMatiere.get(paquet.subject).push(paquet)
+      }
+      return [...parMatiere.entries()].map(([subject, paquets]) => ({
+        cle: subject,
+        label: subject === 'Sans matière' ? t('Sans matière') : subjectLabel(subject),
+        paquets
+      })).sort((a, b) => {
+        if (a.cle === 'Sans matière') return 1
+        if (b.cle === 'Sans matière') return -1
+        return a.label.localeCompare(b.label, 'fr')
+      })
+    },
+
+    estPaquetChoisi (id) {
+      return !this.paquetsCartes || this.paquetsCartes.includes(id)
+    },
+
+    choisirPaquet (id, coche) {
+      const dispos = this.paquetsDisponibles.map(paquet => paquet.id)
+      const selection = this.paquetsCartes ? [...this.paquetsCartes] : [...dispos]
+      const nouvelles = coche ? [...new Set([...selection, id])] : selection.filter(x => x !== id)
+      this.paquetsCartes = nouvelles.length === dispos.length && dispos.every(x => nouvelles.includes(x)) ? null : nouvelles
+      this.error = ''
+      this.save()
+    },
+
+    toutSelectionnerPaquets () {
+      this.paquetsCartes = null
+      this.error = ''
+      this.save()
+    },
+
+    aucunPaquet () {
+      this.paquetsCartes = []
+      this.error = ''
+      this.save()
+    },
+
+    get fichesDisponibles () {
+      const vues = new Set()
+      const options = []
+      for (const item of this.allSheetItems) {
+        if (vues.has(item.ficheKey)) continue
+        vues.add(item.ficheKey)
+        options.push({ id: item.ficheKey, label: item.title || item.answer, subject: item.subject })
+      }
+      return options.sort((a, b) => a.label.localeCompare(b.label, 'fr'))
+    },
+
+    get fichesGroupes () {
+      const parMatiere = new Map()
+      for (const fiche of this.fichesDisponibles) {
+        if (!parMatiere.has(fiche.subject)) parMatiere.set(fiche.subject, [])
+        parMatiere.get(fiche.subject).push(fiche)
+      }
+      return [...parMatiere.entries()].map(([subject, fiches]) => ({
+        cle: subject,
+        label: subject === 'Sans matière' ? t('Sans matière') : subjectLabel(subject),
+        fiches
+      })).sort((a, b) => {
+        if (a.cle === 'Sans matière') return 1
+        if (b.cle === 'Sans matière') return -1
+        return a.label.localeCompare(b.label, 'fr')
+      })
+    },
+
+    estFicheChoisie (id) {
+      return !this.fichesSelectionnees || this.fichesSelectionnees.includes(id)
+    },
+
+    choisirFiche (id, coche) {
+      const dispos = this.fichesDisponibles.map(fiche => fiche.id)
+      const selection = this.fichesSelectionnees ? [...this.fichesSelectionnees] : [...dispos]
+      const nouvelles = coche ? [...new Set([...selection, id])] : selection.filter(x => x !== id)
+      this.fichesSelectionnees = nouvelles.length === dispos.length && dispos.every(x => nouvelles.includes(x)) ? null : nouvelles
+      this.error = ''
+      this.save()
+    },
+
+    toutSelectionnerFiches () {
+      this.fichesSelectionnees = null
+      this.error = ''
+      this.save()
+    },
+
+    aucuneFiche () {
+      this.fichesSelectionnees = []
+      this.error = ''
+      this.save()
+    },
+
     filtrerParMatieres (items) {
       const selection = this.matieresSelectionnees
       if (!selection) return items
-      return items.filter(item => selection.includes(item.subject))
+      return items.filter(item => selection.includes(item.subject) || (item.deckIds || []).some(id => selection.includes('deck:' + id)))
+    },
+
+    filtrerPrecisCartes (items) {
+      if (!this.paquetsCartes) return items
+      return items.filter(item => this.paquetsCartes.includes(item.paquetKey))
+    },
+
+    filtrerPrecisFiches (items) {
+      if (!this.fichesSelectionnees) return items
+      return items.filter(item => this.fichesSelectionnees.includes(item.ficheKey))
     },
 
     get allCardItems () {
@@ -164,11 +306,44 @@ function quiz () {
         while (courant && courant.parentId && parId.has(courant.parentId)) courant = parId.get(courant.parentId) || courant
         return (courant && (courant.subject || courant.name)) || 'Sans matière'
       }
+      const idsDeckUtilisateur = (deck) => {
+        const ids = []
+        const visites = new Set()
+        let courant = deck
+        while (courant && !visites.has(courant.id)) {
+          visites.add(courant.id)
+          ids.push(courant.id)
+          courant = courant.parentId ? parId.get(courant.parentId) : null
+        }
+        return ids
+      }
+      const paquetDuDeck = (deck) => {
+        if (!deck) return { key: 'sans-deck', label: t('Sans matière'), subject: 'Sans matière' }
+        const chaine = []
+        const visites = new Set()
+        let courant = deck
+        while (courant && !visites.has(courant.id)) {
+          visites.add(courant.id)
+          chaine.unshift(courant)
+          courant = courant.parentId ? parId.get(courant.parentId) : null
+        }
+        const noms = chaine.map(d => d.name).filter(Boolean)
+        return {
+          key: noms.join('||') || 'sans-deck',
+          label: noms.join(' / ') || t('Sans matière'),
+          subject: sujetDuDeck(deck)
+        }
+      }
       return (data.cards || []).filter(card => matchesFilter(card.level, card.year, null)).map(card => {
         const deck = parId.get(card.deckId)
+        const paquet = paquetDuDeck(deck)
         return {
           kind: 'card',
-          subject: deck ? sujetDuDeck(deck) : 'Sans matière',
+          deckId: card.deckId,
+          paquetKey: paquet.key,
+          paquetLabel: paquet.label,
+          subject: paquet.subject,
+          deckIds: deck ? idsDeckUtilisateur(deck) : [],
           groupKey: 'deck-' + card.deckId,
           question: quizPlain(card.front),
           answer: quizPlain(card.back)
@@ -177,25 +352,28 @@ function quiz () {
     },
 
     get cardItems () {
-      return this.filtrerParMatieres(this.allCardItems)
+      return this.filtrerPrecisCartes(this.filtrerParMatieres(this.allCardItems))
     },
 
     get allSheetItems () {
       const data = store.get('fiches', { sheets: [] })
       return (data.sheets || []).filter(sheet => !sheet.preset || matchesFilter(sheet.level, sheet.year)).map(sheet => {
         const content = quizPlain(sheet.content)
+        const titre = String(sheet.title || '').trim()
         return {
           kind: 'sheet',
+          ficheKey: cleFicheRevision(sheet),
+          title: titre,
           subject: sheet.subject || 'Sans matière',
           groupKey: 'subject-' + (sheet.subject || ''),
           question: content.length > 160 ? content.slice(0, 160) + '…' : content,
-          answer: String(sheet.title || '').trim()
+          answer: titre
         }
       }).filter(item => item.question && item.answer)
     },
 
     get sheetItems () {
-      return this.filtrerParMatieres(this.allSheetItems)
+      return this.filtrerPrecisFiches(this.filtrerParMatieres(this.allSheetItems))
     },
 
     get currentQuestion () {
@@ -214,6 +392,8 @@ function quiz () {
       const donnees = { source: this.source, mode: this.mode, count: this.count }
       if (this.subjectsCartes) donnees.subjectsCartes = this.subjectsCartes
       if (this.subjectsFiches) donnees.subjectsFiches = this.subjectsFiches
+      if (this.paquetsCartes) donnees.paquetsCartes = this.paquetsCartes
+      if (this.fichesSelectionnees) donnees.fichesSelectionnees = this.fichesSelectionnees
       store.set('quiz', donnees)
     },
 
@@ -261,6 +441,14 @@ function quiz () {
         this.error = t('Choisis au moins une matière.')
         return
       }
+      if (this.source === 'cards' && this.paquetsCartes && !this.paquetsCartes.length) {
+        this.error = t('Choisis au moins un sous-deck.')
+        return
+      }
+      if (this.source === 'fiches' && this.fichesSelectionnees && !this.fichesSelectionnees.length) {
+        this.error = t('Choisis au moins une fiche.')
+        return
+      }
       const questions = this.buildQuestions()
       if (!questions.length) {
         if (this.source === 'fiches') this.error = t('Aucune fiche disponible pour le quiz.')
@@ -306,6 +494,7 @@ function quiz () {
         this.typed = ''
         this.lastCorrect = false
       } else {
+        if (this.total && this.score === this.total) enregistrerActivite('quizParfaits', 1)
         this.status = 'result'
       }
     },

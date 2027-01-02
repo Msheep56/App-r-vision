@@ -13,8 +13,8 @@
   <link rel="icon" href="../favicon-pro.ico" sizes="any">
   <link rel="apple-touch-icon" href="../icon-pro-192x192.png">
   <link rel="stylesheet" href="../core.css">
-  <script src="../core.js"></script>
-  <script src="./index.js"></script>
+  <script src="../../shared/js/core.js" data-app="payant"></script>
+  <script src="../../shared/js/statistiques.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://unpkg.com/alpinejs" defer></script>
 </head>
@@ -59,6 +59,17 @@
         </template>
       </div>
       <p class="aide text-center mt-2 mb-0">Minutes de révision par jour</p>
+    </div>
+
+    <h2>Badges</h2>
+    <div class="badges-grille">
+      <template x-for="badge in badges" :key="badge.id">
+        <div class="badge-carte" :class="{ obtenu: badge.obtenu }">
+          <span class="badge-icone" x-text="badge.icone"></span>
+          <span class="badge-titre" x-text="t(badge.titre)"></span>
+          <span class="badge-desc" x-text="t(badge.description)"></span>
+        </div>
+      </template>
     </div>
 
     <div class="encadre-aide">

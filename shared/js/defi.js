@@ -1,5 +1,5 @@
-// Défi du jour : 8 questions mélangées entre plusieurs matières.
-// Le tirage est déterministe pour une date donnée : tout le monde a le même défi le même jour.
+// Défi du jour : 8 questions mélangées à partir des cartes et des fiches de l'utilisateur.
+// Le tirage est déterministe pour une date donnée.
 
 function defiPlain (text) {
   return String(text || '').replace(/!\[[^\]]*\]\((https?:\/\/[^\s)]+)\)/g, '[image]').replace(/\s+/g, ' ').trim()
@@ -36,34 +36,23 @@ function defiMelanger (liste, rng) {
 
 function defiItems () {
   const items = []
-  const decks = typeof PRELOADED_DECKS !== 'undefined' ? PRELOADED_DECKS : []
-  const fiches = typeof PRELOADED_SHEETS !== 'undefined' ? PRELOADED_SHEETS : []
 
-  const ajouterCartes = (deck, cartes) => {
-    ;(cartes || []).forEach(([front, back, level, year]) => {
-      if (!matchesFilter(level, year, null)) return
-      const question = defiPlain(front)
-      const answer = defiPlain(back)
-      if (!question || !answer || answer === '[image]') return
-      items.push({
-        kind: 'card',
-        subject: deck.subject || deck.name,
-        question,
-        answer
-      })
+  const ajouterCarte = (subject, front, back) => {
+    const question = defiPlain(front)
+    const answer = defiPlain(back)
+    if (!question || !answer || answer === '[image]') return
+    items.push({
+      kind: 'card',
+      subject: subject || 'Général',
+      question,
+      answer
     })
   }
 
-  for (const deck of decks) {
-    if (deck.cards) ajouterCartes(deck, deck.cards)
-    ;(deck.subdecks || []).forEach(sub => ajouterCartes(deck, sub.cards))
-  }
-
-  for (const sheet of fiches) {
-    if (!matchesFilter(sheet.level, sheet.year)) continue
+  const ajouterFiche = (sheet) => {
     const contenu = defiPlain(sheet.content)
     const titre = String(sheet.title || '').trim()
-    if (!contenu || !titre) continue
+    if (!contenu || !titre) return
     items.push({
       kind: 'sheet',
       subject: sheet.subject || 'Fiches',
@@ -72,11 +61,51 @@ function defiItems () {
     })
   }
 
+  const flashcards = store.get('flashcards', { decks: [], cards: [] })
+  const decks = flashcards.decks || []
+  const parId = new Map(decks.map(deck => [deck.id, deck]))
+  const sujetDuDeck = (deck) => {
+    let courant = deck
+    while (courant && courant.parentId && parId.has(courant.parentId)) courant = parId.get(courant.parentId) || courant
+    return (courant && (courant.subject || courant.name)) || 'Général'
+  }
+
+  for (const card of flashcards.cards || []) {
+    if (typeof matchesFilter === 'function' && !matchesFilter(card.level, card.year, null)) continue
+    const deck = parId.get(card.deckId)
+    ajouterCarte(deck ? sujetDuDeck(deck) : 'Général', card.front, card.back)
+  }
+
+  if (typeof PRELOADED_DECKS !== 'undefined' && !flashcards.presets) {
+    for (const deck of PRELOADED_DECKS) {
+      const subject = deck.subject || deck.name
+      const ajouterDeck = (cards) => (cards || []).forEach(([front, back, level, year]) => {
+        if (typeof matchesFilter === 'function' && !matchesFilter(level, year, null)) return
+        ajouterCarte(subject, front, back)
+      })
+      if (deck.cards) ajouterDeck(deck.cards)
+      ;(deck.subdecks || []).forEach(sub => ajouterDeck(sub.cards))
+    }
+  }
+
+  const fiches = store.get('fiches', { sheets: [] })
+  for (const sheet of fiches.sheets || []) {
+    if (sheet.preset && typeof matchesFilter === 'function' && !matchesFilter(sheet.level, sheet.year)) continue
+    ajouterFiche(sheet)
+  }
+
+  if (typeof PRELOADED_SHEETS !== 'undefined' && !fiches.sheetsVersion) {
+    for (const sheet of PRELOADED_SHEETS) {
+      if (typeof matchesFilter === 'function' && !matchesFilter(sheet.level, sheet.year)) continue
+      ajouterFiche(sheet)
+    }
+  }
+
   return items
 }
 
 function construireDefi (dateKey) {
-  const rng = defiRng(defiSeed(dateKey + '|' + FILTER))
+  const rng = defiRng(defiSeed(dateKey + '|' + (typeof FILTER !== 'undefined' ? FILTER : 'all')))
   const items = defiItems()
   if (!items.length) return []
 
@@ -91,7 +120,6 @@ function construireDefi (dateKey) {
   const choisis = []
   const dejaPris = new Set()
 
-  // D'abord une question par matière pour bien mélanger les sujets.
   for (const matiere of matieres) {
     if (choisis.length >= 8) break
     const groupe = defiMelanger(parMatiere.get(matiere), rng)
@@ -142,6 +170,7 @@ function defi () {
     answered: false,
     selected: '',
     lastCorrect: false,
+    message: '',
     status: 'intro', // intro | play | result
 
     get todayRecord () { return this.jours[this.dateKey] || null },
@@ -157,7 +186,13 @@ function defi () {
       this.answered = false
       this.selected = ''
       this.lastCorrect = false
-      this.status = this.questions.length ? 'play' : 'intro'
+      this.message = ''
+      if (!this.questions.length) {
+        this.message = LANG === 'en' ? 'Add some cards or sheets first to play the daily challenge.' : "Ajoute d'abord des cartes ou des fiches pour jouer le défi du jour."
+        this.status = 'intro'
+        return
+      }
+      this.status = 'play'
     },
 
     answer (option) {
