@@ -1796,7 +1796,7 @@ const PRELOADED_SHEETS = [
     "subject": "Mathématiques",
     "level": "lycee",
     "year": "2nde",
-    "content": "DÉFINITIONS\nUne fonction f associe à chaque réel x de son domaine un unique réel f(x).\nImage de x par f : f(x). Antécédent de y : x tel que f(x) = y.\n\nREPRÉSENTATION\nCourbe dans un repère : points de coordonnées (x ; f(x)).\nTableau de valeurs.\n\nVARIATIONS ET EXTREMUMS\nFonction croissante : f(x) augmente quand x augmente.\nFonction décroissante : f(x) diminue quand x augmente.\nUn maximum/minimum est la plus grande/plus petite valeur sur un intervalle."
+    "content": "DÉFINITIONS\nUne fonction f associe à chaque réel x de son domaine un unique réel f(x).\nImage de x par f : f(x). Antécédent de y : x tel que f(x) = y.\n\nREPRÉSENTATION\nCourbe dans un repère : points de coordonnées (x ; f(x)).\nTableau de valeurs.\n\nVARIATIONS ET EXTREMUMS\nFonction croissante : f(x) augmente quand x augmente.\nFonction décroissante : f(x) diminue quand x augmente.\nUn maximum/minimum est la plus grande/plus petite valeur sur un intervalle.\n\nFONCTIONS PAIRES ET IMPAIRES\nFonction paire : pour tout x du domaine, −x appartient au domaine et f(−x) = f(x). Sa courbe est symétrique par rapport à l'axe des ordonnées.\nFonction impaire : pour tout x du domaine, −x appartient au domaine et f(−x) = −f(x). Sa courbe est symétrique par rapport à l'origine du repère.\nExemples : f(x) = x² est paire ; f(x) = x³ ou f(x) = 1/x est impaire."
   },
   {
     "title": "2nde · Fonctions affines et équations de droites",
