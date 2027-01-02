@@ -212,6 +212,10 @@
             <div class="text-right mt-1">
               <button type="button" class="btn-secondaire" x-on:click="openImage('back')">Ajouter une image</button>
             </div>
+            <label class="block mt-3"><span class="dim" x-text="t('Explication (optionnelle)')"></span>
+              <textarea rows="2" maxlength="1000" x-model="form.explication"></textarea>
+            </label>
+            <p class="aide mt-1 mb-0">Affichée après la réponse dans les quiz et le défi du jour.</p>
             <div x-show="imageTarget" x-cloak class="mt-2">
               <label class="block"><span class="dim">Adresse de l'image (<span x-text="t(imageTarget === 'front' ? 'recto' : 'verso')"></span>)</span>
                 <input type="url" inputmode="url" placeholder="https://" enterkeyhint="done" x-model="imageUrl" x-on:keydown.enter.prevent="insertImage()">

@@ -64,6 +64,10 @@
               <p class="text-lg reponse-bonne" x-show="lastCorrect">Bonne réponse ✓</p>
               <p class="text-lg reponse-mauvaise" x-show="!lastCorrect">Mauvaise réponse</p>
               <p class="dim" x-show="!lastCorrect" x-text="t('Réponse attendue :') + ' ' + currentQuestion.answer"></p>
+              <div class="explication-reponse" x-show="explicationCourante()">
+                <p class="explication-titre" x-text="t('Explication')"></p>
+                <p class="explication-texte whitespace-pre-line" x-text="explicationCourante()"></p>
+              </div>
               <button class="w-full mt-4 btn-principal" x-on:click="next()" x-text="index + 1 < total ? t('Question suivante') : t('Voir le score')"></button>
             </div>
           </template>

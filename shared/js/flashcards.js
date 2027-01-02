@@ -16,13 +16,14 @@ function flashcards () {
     subjects: STUDY_SUBJECTS,
     subdeckName: '',
     currentDeckId: null,
-    form: { id: null, front: '', back: '' },
+    form: { id: null, front: '', back: '', explication: '' },
     imageTarget: null, // front | back | null
     imageUrl: '',
     importMessage: '',
     queue: [], // ids of the cards left to review
     revealed: false,
     reverse: false, // false: recto → verso, true: verso → recto
+    debutRevision: 0,
 
     init () {
       if (!this.data.decks) this.data.decks = []
@@ -49,8 +50,8 @@ function flashcards () {
       if (typeof PRELOADED_DECKS !== 'undefined' && (this.data.presets || 0) < PRESETS_VERSION) {
         const base = Date.now()
         let n = 0
-        const addCards = (deckId, cards) => cards.forEach(([front, back, level, year]) => {
-          this.data.cards.push({ id: base + n++, deckId, front, back, level: level || null, year: year || null, due: 0, interval: 0, ease: 2.5, reps: 0 })
+        const addCards = (deckId, cards) => cards.forEach(([front, back, level, year, explication]) => {
+          this.data.cards.push({ id: base + n++, deckId, front, back, explication: explication || '', level: level || null, year: year || null, due: 0, interval: 0, ease: 2.5, reps: 0 })
         })
         const addPreset = preset => {
           const deck = { id: base + n++, name: preset.name, subject: preset.subject || '', preset: true }
@@ -237,7 +238,7 @@ function flashcards () {
         type: 'majormind-decks',
         version: 1,
         decks: decks.map(d => ({ id: d.id, name: d.name, subject: d.subject || '', parentId: d.parentId || null })),
-        cards: cards.map(c => ({ deckId: c.deckId, front: c.front, back: c.back }))
+        cards: cards.map(c => ({ deckId: c.deckId, front: c.front, back: c.back, explication: c.explication || '' }))
       }
       telechargerFichier('majormind-decks.json', JSON.stringify(data, null, 2), 'application/json')
       this.importMessage = LANG === 'en' ? 'Decks exported as JSON.' : 'Decks exportés en JSON.'
@@ -246,12 +247,12 @@ function flashcards () {
     exporterDecksCsv () {
       const { decks, cards } = this.userDecksData
       const parId = new Map(decks.map(d => [d.id, d]))
-      const lignes = [['deck', 'sous_deck', 'recto', 'verso']]
+      const lignes = [['deck', 'sous_deck', 'recto', 'verso', 'explication']]
       for (const card of cards) {
         const deck = parId.get(card.deckId)
         if (!deck) continue
         const parent = deck.parentId ? parId.get(deck.parentId) : null
-        lignes.push([parent ? parent.name : deck.name, parent ? deck.name : '', card.front, card.back])
+        lignes.push([parent ? parent.name : deck.name, parent ? deck.name : '', card.front, card.back, card.explication || ''])
       }
       telechargerFichier('majormind-decks.csv', '\uFEFF' + csvDepuisLignes(lignes), 'text/csv;charset=utf-8')
       this.importMessage = LANG === 'en' ? 'Decks exported as CSV.' : 'Decks exportés en CSV.'
@@ -284,7 +285,7 @@ function flashcards () {
         if (!card || typeof card.front !== 'string' || typeof card.back !== 'string') continue
         const deckId = mapIds.get(card.deckId)
         if (!deckId) continue
-        this.data.cards.push({ id: timestamp + (compteur++), deckId, front: card.front, back: card.back, due: 0, interval: 0, ease: 2.5, reps: 0 })
+        this.data.cards.push({ id: timestamp + (compteur++), deckId, front: card.front, back: card.back, explication: typeof card.explication === 'string' ? card.explication : '', due: 0, interval: 0, ease: 2.5, reps: 0 })
         cartes++
       }
       return cartes
@@ -299,6 +300,7 @@ function flashcards () {
       let iSous = trouver(['sous_deck', 'subdeck', 'sous-deck'])
       let iRecto = trouver(['recto', 'front', 'question'])
       let iVerso = trouver(['verso', 'back', 'reponse', 'réponse'])
+      let iExplication = trouver(['explication', 'explanation'])
       let debut = 1
       if (iRecto === -1 || iVerso === -1) {
         iDeck = 0
@@ -336,7 +338,7 @@ function flashcards () {
           }
           cible = decksParNom.get(cleSous)
         }
-        this.data.cards.push({ id: timestamp + (compteur++), deckId: cible, front, back, due: 0, interval: 0, ease: 2.5, reps: 0 })
+        this.data.cards.push({ id: timestamp + (compteur++), deckId: cible, front, back, explication: iExplication >= 0 ? (ligne[iExplication] || '').trim() : '', due: 0, interval: 0, ease: 2.5, reps: 0 })
         cartes++
       }
       if (!cartes) throw new Error('format')
@@ -404,7 +406,7 @@ function flashcards () {
     },
 
     edit (card) {
-      this.form = { id: card.id, front: card.front, back: card.back }
+      this.form = { id: card.id, front: card.front, back: card.back, explication: card.explication || '' }
       this.imageTarget = null
       this.imageUrl = ''
       window.scrollTo(0, 0)
@@ -412,7 +414,7 @@ function flashcards () {
     },
 
     reset () {
-      this.form = { id: null, front: '', back: '' }
+      this.form = { id: null, front: '', back: '', explication: '' }
       this.imageTarget = null
       this.imageUrl = ''
     },
@@ -420,12 +422,13 @@ function flashcards () {
     save () {
       const front = this.form.front.trim()
       const back = this.form.back.trim()
+      const explication = this.form.explication.trim()
       if (!front || !back) return
       if (this.form.id !== null) {
         const card = this.data.cards.find(c => c.id === this.form.id)
-        if (card) { card.front = front; card.back = back }
+        if (card) { card.front = front; card.back = back; card.explication = explication }
       } else {
-        this.data.cards.push({ id: Date.now(), deckId: this.currentDeckId, front, back, due: 0, interval: 0, ease: 2.5, reps: 0 })
+        this.data.cards.push({ id: Date.now(), deckId: this.currentDeckId, front, back, explication, due: 0, interval: 0, ease: 2.5, reps: 0 })
       }
       this.reset()
       document.activeElement.blur() // closes the phone keyboard
@@ -444,6 +447,7 @@ function flashcards () {
       this.queue = this.cardsOf(this.currentDeck).filter(c => c.due <= now).sort((a, b) => a.due - b.due).map(c => c.id)
       this.revealed = false
       this.mode = 'review'
+      this.debutRevision = Date.now()
     },
 
     // SM-2 inspired: interval in days, ease factor (2.5 at first).
@@ -466,6 +470,11 @@ function flashcards () {
     grade (rating) {
       const card = this.current
       if (!card) return
+      const parId = new Map(this.data.decks.map(d => [d.id, d]))
+      const deck = parId.get(card.deckId) || this.currentDeck
+      const secondes = this.debutRevision ? Math.min(600, Math.max(1, Math.round((Date.now() - this.debutRevision) / 1000))) : 0
+      enregistrerStatMatiere(sujetDeDeck(deck, parId), { secondes })
+      this.debutRevision = Date.now()
       const s = this.schedule(card, rating)
       card.interval = s.interval
       card.ease = s.ease
