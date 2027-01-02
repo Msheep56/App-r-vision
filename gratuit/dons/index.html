@@ -13,17 +13,17 @@
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="../icon-192x192.png">
   <link rel="stylesheet" href="../core.css">
-  <script src="../core.js"></script>
-  <script src="./index.js"></script>
+  <script src="../../shared/js/core.js" data-app="gratuit"></script>
+  <script src="../../shared/js/dons.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://unpkg.com/alpinejs" defer></script>
 </head>
-<body x-data="dons()">
+<body class="theme-dons" x-data="dons()">
   <main>
-    <p class="mt-6"><a href="../" class="no-underline text-xl">← StudyMaster</a></p>
+    <p><a href="../" class="lien-retour">← StudyMaster</a></p>
     <h1 class="center">Faire un don</h1>
 
-    <p class="text-center">StudyMaster est gratuit, sans publicité et sans compte à créer. Si tu veux soutenir le projet, tu peux faire un don du montant de ton choix et nous laisser un message.</p>
+    <p class="text-center">StudyMaster est sans publicité et sans compte à créer. Si tu veux soutenir le projet, tu peux faire un don du montant de ton choix et nous laisser un message.</p>
 
     <p class="text-sm dim border border-[var(--dim)] px-3 py-2 mt-6" role="note">
       <strong class="text-[var(--fg)]">Paiement via PayPal :</strong> ton message est enregistré, puis tu finalises ton don directement sur PayPal.
@@ -85,7 +85,7 @@
 
     <h2>À quoi sert ton don ?</h2>
     <ul class="list-disc pl-5 space-y-1 dim">
-      <li>Garder l'application gratuite et sans publicité</li>
+      <li>Soutenir le développement de l'application</li>
       <li>Financer l'hébergement du site</li>
       <li>Développer de nouvelles fonctionnalités</li>
     </ul>

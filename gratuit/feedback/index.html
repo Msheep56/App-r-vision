@@ -13,14 +13,14 @@
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="../icon-192x192.png">
   <link rel="stylesheet" href="../core.css">
-  <script src="../core.js"></script>
-  <script src="./index.js"></script>
+  <script src="../../shared/js/core.js" data-app="gratuit"></script>
+  <script src="../../shared/js/feedback.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://unpkg.com/alpinejs" defer></script>
 </head>
-<body x-data="feedback()">
+<body class="theme-feedback" x-data="feedback()">
   <main>
-    <p class="mt-6"><a href="../" class="no-underline text-xl">← StudyMaster</a></p>
+    <p><a href="../" class="lien-retour">← StudyMaster</a></p>
     <h1 class="center">Laisser un feedback</h1>
 
     <p class="text-center">Une idée d'amélioration, un bug à signaler, un avis ? Envoie-nous ton feedback : il sert directement à améliorer StudyMaster.</p>
@@ -67,7 +67,7 @@
     </div>
 
     <h2>Envie de soutenir le projet ?</h2>
-    <p class="dim">Tu peux aussi <a href="../dons/">faire un don</a> pour aider StudyMaster à rester gratuit et sans publicité.</p>
+    <p class="dim">Tu peux aussi <a href="../dons/">faire un don</a> pour aider StudyMaster à rester sans publicité.</p>
   </main>
 </body>
 </html>

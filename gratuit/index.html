@@ -12,26 +12,93 @@
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="icon-192x192.png" />
-    <link rel="stylesheet" href="core.css?v=22" />
-    <script src="core.js"></script>
+    <link rel="stylesheet" href="core.css?v=25" />
+    <script src="../shared/js/core.js" data-app="gratuit"></script>
   </head>
   <body>
     <main class="avec-don">
       <img class="logo" src="logo.png" alt="" />
       <h1 class="center">StudyMaster</h1>
-      <div class="level-switch" data-level-switch></div>
+      <p class="accueil-intro center">Bienvenue ! Choisis une activité pour commencer à réviser.</p>
       <div class="year-switch" data-year-switch></div>
+      <div data-objectif-quotidien></div>
       <h2>Réviser</h2>
-      <nav>
-        <a href="flashcards/">FlashCards</a>
-        <a href="fiches/">Fiches de révision</a>
-        <a href="compte-a-rebours/">Compte à rebours</a>
-        <a href="quiz/">Quiz</a>
-        <a href="defi/">Défi du jour</a>
-        <a href="planificateur/">Planificateur de révision</a>
-        <a href="statistiques/">Statistiques</a>
+      <nav class="navigation-accueil">
+        <a href="flashcards/" class="carte-flashcards">
+          <span class="nav-icone" aria-hidden="true">🃏</span>
+          <span class="nav-texte">
+            <span class="nav-titre">FlashCards</span>
+            <span class="nav-desc">Mémorise tes leçons avec des cartes recto-verso.</span>
+          </span>
+          <span class="nav-fleche" aria-hidden="true">→</span>
+        </a>
+        <a href="fiches/" class="carte-fiches">
+          <span class="nav-icone" aria-hidden="true">📝</span>
+          <span class="nav-texte">
+            <span class="nav-titre">Fiches de révision</span>
+            <span class="nav-desc">Relis des résumés clairs, rangés par matière.</span>
+          </span>
+          <span class="nav-fleche" aria-hidden="true">→</span>
+        </a>
+        <a href="compte-a-rebours/" class="carte-timer">
+          <span class="nav-icone" aria-hidden="true">⏱️</span>
+          <span class="nav-texte">
+            <span class="nav-titre">Compte à rebours</span>
+            <span class="nav-desc">Chronomètre ton travail ou utilise le minuteur Pomodoro.</span>
+          </span>
+          <span class="nav-fleche" aria-hidden="true">→</span>
+        </a>
+        <a href="quiz/" class="carte-quiz">
+          <span class="nav-icone" aria-hidden="true">🎯</span>
+          <span class="nav-texte">
+            <span class="nav-titre">Quiz</span>
+            <span class="nav-desc">Teste ce que tu as retenu avec des questions.</span>
+          </span>
+          <span class="nav-fleche" aria-hidden="true">→</span>
+        </a>
+        <a href="defi/" class="carte-defi">
+          <span class="nav-icone" aria-hidden="true">🏆</span>
+          <span class="nav-texte">
+            <span class="nav-titre">Défi du jour</span>
+            <span class="nav-desc">8 questions mélangées et une série de jours à faire grandir.</span>
+          </span>
+          <span class="nav-fleche" aria-hidden="true">→</span>
+        </a>
+        <a href="planificateur/" class="carte-planificateur">
+          <span class="nav-icone" aria-hidden="true">🗓️</span>
+          <span class="nav-texte">
+            <span class="nav-titre">Planificateur de révision</span>
+            <span class="nav-desc">Organise tes révisions jusqu'au jour de l'examen.</span>
+          </span>
+          <span class="nav-fleche" aria-hidden="true">→</span>
+        </a>
+        <a href="statistiques/" class="carte-statistiques">
+          <span class="nav-icone" aria-hidden="true">📊</span>
+          <span class="nav-texte">
+            <span class="nav-titre">Statistiques</span>
+            <span class="nav-desc">Suis tes cartes maîtrisées, ta série de jours et ton temps de révision.</span>
+          </span>
+          <span class="nav-fleche" aria-hidden="true">→</span>
+        </a>
+        <a href="session/" class="carte-session">
+          <span class="nav-icone" aria-hidden="true">⏳</span>
+          <span class="nav-texte">
+            <span class="nav-titre">Session 5 minutes</span>
+            <span class="nav-desc">Une révision courte et guidée avec cartes et mini-quiz.</span>
+          </span>
+          <span class="nav-fleche" aria-hidden="true">→</span>
+        </a>
+        <a href="reglages/" class="carte-reglages">
+          <span class="nav-icone" aria-hidden="true">⚙️</span>
+          <span class="nav-texte">
+            <span class="nav-titre">Réglages d'affichage</span>
+            <span class="nav-desc">Choisis la police et la taille du texte.</span>
+          </span>
+          <span class="nav-fleche" aria-hidden="true">→</span>
+        </a>
       </nav>
 
+      <button id="installer-aide-bouton" class="bouton-aide" type="button" aria-label="Aide pour installer sur mobile" aria-expanded="false" aria-controls="installer" hidden>?</button>
       <section id="installer" hidden>
         <h2>Installer sur mobile</h2>
         <button id="installer-bouton" hidden>Installer l'application</button>
@@ -56,18 +123,23 @@
     <script>
       const zone = document.getElementById('installer')
       const bouton = document.getElementById('installer-bouton')
-      const aide = document.getElementById('installer-aide')
+      const boutonAide = document.getElementById('installer-aide-bouton')
       const montreBouton = () => {
-        aide.hidden = true
         bouton.hidden = false
-        zone.hidden = false
       }
       if (!window.appDejaInstallee()) {
-        zone.hidden = false
+        boutonAide.hidden = false
         if (window.appInstallable()) montreBouton()
         document.addEventListener('app:installable', montreBouton)
-        document.addEventListener('app:installed', () => { zone.hidden = true })
+        document.addEventListener('app:installed', () => {
+          zone.hidden = true
+          boutonAide.hidden = true
+        })
         bouton.onclick = () => window.installerApp()
+        boutonAide.onclick = () => {
+          zone.hidden = !zone.hidden
+          boutonAide.setAttribute('aria-expanded', String(!zone.hidden))
+        }
       }
     </script>
   </body>

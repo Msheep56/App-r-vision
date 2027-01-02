@@ -13,24 +13,26 @@
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="../icon-192x192.png">
   <link rel="stylesheet" href="../core.css">
-  <script src="../core.js"></script>
-  <script src="./index.js"></script>
+  <script src="../../shared/js/core.js" data-app="gratuit"></script>
+  <script src="../../shared/js/defi.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://unpkg.com/alpinejs" defer></script>
 </head>
-<body data-temps-revision x-data="defi()">
+<body class="theme-defi" data-temps-revision x-data="defi()">
   <main>
-    <p class="mt-6"><a href="../" class="no-underline text-xl">← StudyMaster</a></p>
-    <h1 class="center">Défi du jour</h1>
-    <p class="dim text-center">8 questions mélangées à partir de tes cartes et de tes fiches. Un nouveau défi chaque jour !</p>
+    <div class="entete-page">
+      <a href="../" class="lien-retour">← StudyMaster</a>
+      <h1>Défi du jour</h1>
+      <p class="introduction">8 questions mélangées entre plusieurs matières. Un nouveau défi chaque jour !</p>
+    </div>
+    <div class="year-switch" data-year-switch></div>
 
     <div x-show="status === 'intro'">
-      <div class="panneau">
+      <div class="panneau panneau-info">
         <p class="m-0">Réponds à 8 questions mélangées pour garder ta série de jours et améliorer ton score.</p>
         <p class="dim" x-show="todayRecord" x-text="todayRecord ? (LANG === 'en' ? 'Today\'s score: ' + todayRecord.score + ' / ' + todayRecord.total : 'Score d\'aujourd\'hui : ' + todayRecord.score + ' / ' + todayRecord.total) : ''"></p>
         <p class="mb-0" x-text="(LANG === 'en' ? 'Current streak: ' : 'Série actuelle : ') + serie + (LANG === 'en' ? (serie > 1 ? ' days' : ' day') : (serie > 1 ? ' jours' : ' jour'))"></p>
       </div>
-      <p class="reponse-mauvaise" x-show="message" x-text="message" role="alert"></p>
       <button class="w-full mt-4 btn-principal" x-on:click="start()" x-text="todayRecord ? t('Refaire le défi du jour') : t('Commencer le défi du jour')"></button>
       <p class="dim text-sm mt-3" x-show="!todayRecord">Ton score et ta série de jours seront enregistrés à la fin du défi.</p>
     </div>
@@ -43,7 +45,7 @@
             <span x-text="(LANG === 'en' ? 'Score: ' : 'Score : ') + score + ' / ' + total"></span>
           </div>
 
-          <div class="mt-3"><span class="dim text-sm" x-text="subjectLabel(currentQuestion.subject)"></span></div>
+          <div class="mt-3"><span class="badge badge-accent" x-text="subjectLabel(currentQuestion.subject)"></span></div>
           <p class="dim text-sm text-center mt-4 mb-1" x-show="currentQuestion.kind === 'sheet'" x-text="t('Quel est le titre de cette fiche ?')"></p>
           <div class="carte-question">
             <p class="text-xl whitespace-pre-line break-words" x-text="currentQuestion.question"></p>
@@ -59,8 +61,8 @@
 
           <template x-if="answered">
             <div class="panneau text-center mt-5">
-              <p class="reponse-bonne" x-show="lastCorrect">Bonne réponse ✓</p>
-              <p class="reponse-mauvaise" x-show="!lastCorrect">Mauvaise réponse</p>
+              <p class="text-lg reponse-bonne" x-show="lastCorrect">Bonne réponse ✓</p>
+              <p class="text-lg reponse-mauvaise" x-show="!lastCorrect">Mauvaise réponse</p>
               <p class="dim" x-show="!lastCorrect" x-text="t('Réponse attendue :') + ' ' + currentQuestion.answer"></p>
               <button class="w-full mt-4 btn-principal" x-on:click="next()" x-text="index + 1 < total ? t('Question suivante') : t('Voir le score')"></button>
             </div>
@@ -73,6 +75,7 @@
       <p class="text-2xl">Défi terminé ✓</p>
       <p class="text-5xl my-4 tabular-nums" x-text="score + ' / ' + total"></p>
       <p class="dim" x-text="percent + (LANG === 'en' ? '% correct' : ' % de bonnes réponses')"></p>
+      <p x-text="encouragementQuiz(score, total)"></p>
       <p class="mt-2" x-text="(LANG === 'en' ? 'Streak: ' : 'Série : ') + serie + (LANG === 'en' ? (serie > 1 ? ' days' : ' day') : (serie > 1 ? ' jours' : ' jour'))"></p>
       <p class="dim text-sm" x-text="(LANG === 'en' ? 'Best score: ' : 'Meilleur score : ') + best + ' / ' + total"></p>
       <button class="w-full mt-6 btn-principal" x-on:click="start()">Recommencer</button>

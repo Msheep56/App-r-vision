@@ -37,29 +37,22 @@ function defiMelanger (liste, rng) {
 function defiItems () {
   const items = []
 
-  const flashcards = store.get('flashcards', { decks: [], cards: [] })
-  const decks = flashcards.decks || []
-  const parId = new Map(decks.map(d => [d.id, d]))
-  for (const card of flashcards.cards || []) {
-    const deck = parId.get(card.deckId)
-    if (deck && deck.preset) continue
-    const question = defiPlain(card.front)
-    const answer = defiPlain(card.back)
-    if (!question || !answer || answer === '[image]') continue
+  const ajouterCarte = (subject, front, back) => {
+    const question = defiPlain(front)
+    const answer = defiPlain(back)
+    if (!question || !answer || answer === '[image]') return
     items.push({
       kind: 'card',
-      subject: (deck && (deck.subject || deck.name)) || 'Général',
+      subject: subject || 'Général',
       question,
       answer
     })
   }
 
-  const fiches = store.get('fiches', { sheets: [] })
-  for (const sheet of fiches.sheets || []) {
-    if (sheet.preset) continue
+  const ajouterFiche = (sheet) => {
     const contenu = defiPlain(sheet.content)
     const titre = String(sheet.title || '').trim()
-    if (!contenu || !titre) continue
+    if (!contenu || !titre) return
     items.push({
       kind: 'sheet',
       subject: sheet.subject || 'Fiches',
@@ -68,11 +61,51 @@ function defiItems () {
     })
   }
 
+  const flashcards = store.get('flashcards', { decks: [], cards: [] })
+  const decks = flashcards.decks || []
+  const parId = new Map(decks.map(deck => [deck.id, deck]))
+  const sujetDuDeck = (deck) => {
+    let courant = deck
+    while (courant && courant.parentId && parId.has(courant.parentId)) courant = parId.get(courant.parentId) || courant
+    return (courant && (courant.subject || courant.name)) || 'Général'
+  }
+
+  for (const card of flashcards.cards || []) {
+    if (typeof matchesFilter === 'function' && !matchesFilter(card.level, card.year, null)) continue
+    const deck = parId.get(card.deckId)
+    ajouterCarte(deck ? sujetDuDeck(deck) : 'Général', card.front, card.back)
+  }
+
+  if (typeof PRELOADED_DECKS !== 'undefined' && !flashcards.presets) {
+    for (const deck of PRELOADED_DECKS) {
+      const subject = deck.subject || deck.name
+      const ajouterDeck = (cards) => (cards || []).forEach(([front, back, level, year]) => {
+        if (typeof matchesFilter === 'function' && !matchesFilter(level, year, null)) return
+        ajouterCarte(subject, front, back)
+      })
+      if (deck.cards) ajouterDeck(deck.cards)
+      ;(deck.subdecks || []).forEach(sub => ajouterDeck(sub.cards))
+    }
+  }
+
+  const fiches = store.get('fiches', { sheets: [] })
+  for (const sheet of fiches.sheets || []) {
+    if (sheet.preset && typeof matchesFilter === 'function' && !matchesFilter(sheet.level, sheet.year)) continue
+    ajouterFiche(sheet)
+  }
+
+  if (typeof PRELOADED_SHEETS !== 'undefined' && !fiches.sheetsVersion) {
+    for (const sheet of PRELOADED_SHEETS) {
+      if (typeof matchesFilter === 'function' && !matchesFilter(sheet.level, sheet.year)) continue
+      ajouterFiche(sheet)
+    }
+  }
+
   return items
 }
 
 function construireDefi (dateKey) {
-  const rng = defiRng(defiSeed(dateKey))
+  const rng = defiRng(defiSeed(dateKey + '|' + (typeof FILTER !== 'undefined' ? FILTER : 'all')))
   const items = defiItems()
   if (!items.length) return []
 

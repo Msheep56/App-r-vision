@@ -13,6 +13,11 @@ function statistiques () {
 
     get serie () { return progresSerie(this.progres) },
 
+    get badges () {
+      const obtenus = new Set(badgesObtenus())
+      return BADGES.map(badge => ({ ...badge, obtenu: obtenus.has(badge.id) }))
+    },
+
     get totalSecondes () {
       return Object.values(this.days).reduce((total, jour) => total + (jour.secondes || 0), 0)
     },

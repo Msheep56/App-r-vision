@@ -13,8 +13,8 @@
   <link rel="icon" href="../favicon-pro.ico" sizes="any">
   <link rel="apple-touch-icon" href="../icon-pro-192x192.png">
   <link rel="stylesheet" href="../core.css">
-  <script src="../core.js"></script>
-  <script src="./index.js"></script>
+  <script src="../../shared/js/core.js" data-app="payant"></script>
+  <script src="../../shared/js/quiz.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://unpkg.com/alpinejs" defer></script>
 </head>
@@ -48,13 +48,65 @@
         <p class="aide mt-2 mb-2" x-show="matieresDisponibles.length" x-text="t('Choisis les matières sur lesquelles porte le quiz :')"></p>
         <p class="aide mt-2 mb-2" x-show="!matieresDisponibles.length" x-text="t('Aucune matière disponible.')"></p>
         <div class="grid grid-cols-2 gap-2 text-sm">
-          <template x-for="matiere in matieresDisponibles" :key="matiere">
+          <template x-for="matiere in matieresDisponibles" :key="matiere.id">
             <label class="flex items-center gap-2">
-              <input type="checkbox" class="w-auto" :checked="estMatiereChoisie(matiere)" x-on:change="choisirMatiere(matiere, $event.target.checked)">
-              <span x-text="matiere === 'Sans matière' ? t('Sans matière') : subjectLabel(matiere)"></span>
+              <input type="checkbox" class="w-auto" :checked="estMatiereChoisie(matiere.id)" x-on:change="choisirMatiere(matiere.id, $event.target.checked)">
+              <span x-text="matiere.label"></span>
             </label>
           </template>
         </div>
+      </div>
+
+      <div x-show="source === 'cards'">
+        <h2>Sous-decks de cartes précis</h2>
+        <details class="panneau">
+          <summary>Tout afficher / choisir</summary>
+          <p class="aide mt-2">Choisis précisément les sous-decks de cartes à réviser.</p>
+          <div class="flex gap-2 text-sm">
+            <button type="button" class="flex-1" x-on:click="toutSelectionnerPaquets()">Tout sélectionner</button>
+            <button type="button" class="flex-1" x-on:click="aucunPaquet()">Aucune</button>
+          </div>
+          <p class="aide mt-2" x-show="!paquetsDisponibles.length">Aucun sous-deck disponible.</p>
+          <template x-for="groupe in paquetsGroupes" :key="groupe.cle">
+            <details class="groupe-cases">
+              <summary x-text="groupe.label + ' (' + groupe.paquets.length + ')'"></summary>
+              <div class="cases-liste">
+                <template x-for="paquet in groupe.paquets" :key="paquet.id">
+                  <label class="flex items-center gap-2 text-sm">
+                    <input type="checkbox" class="w-auto" :checked="estPaquetChoisi(paquet.id)" x-on:change="choisirPaquet(paquet.id, $event.target.checked)">
+                    <span x-text="paquet.label"></span>
+                  </label>
+                </template>
+              </div>
+            </details>
+          </template>
+        </details>
+      </div>
+
+      <div x-show="source === 'fiches'">
+        <h2>Fiches précises</h2>
+        <details class="panneau">
+          <summary>Tout afficher / choisir</summary>
+          <p class="aide mt-2">Choisis précisément les fiches de révision à inclure dans le quiz.</p>
+          <div class="flex gap-2 text-sm">
+            <button type="button" class="flex-1" x-on:click="toutSelectionnerFiches()">Tout sélectionner</button>
+            <button type="button" class="flex-1" x-on:click="aucuneFiche()">Aucune</button>
+          </div>
+          <p class="aide mt-2" x-show="!fichesDisponibles.length">Aucune fiche disponible.</p>
+          <template x-for="groupe in fichesGroupes" :key="groupe.cle">
+            <details class="groupe-cases">
+              <summary x-text="groupe.label + ' (' + groupe.fiches.length + ')'"></summary>
+              <div class="cases-liste">
+                <template x-for="fiche in groupe.fiches" :key="fiche.id">
+                  <label class="flex items-center gap-2 text-sm">
+                    <input type="checkbox" class="w-auto" :checked="estFicheChoisie(fiche.id)" x-on:change="choisirFiche(fiche.id, $event.target.checked)">
+                    <span x-text="fiche.label"></span>
+                  </label>
+                </template>
+              </div>
+            </details>
+          </template>
+        </details>
       </div>
 
       <h2>Mode</h2>
@@ -122,6 +174,7 @@
       <p class="text-2xl">Quiz terminé ✓</p>
       <p class="text-5xl my-4 tabular-nums" x-text="score + ' / ' + total"></p>
       <p class="dim" x-text="percentLabel()"></p>
+      <p x-text="encouragementQuiz(score, total)"></p>
       <p class="reponse-bonne" x-show="!mistakes.length">Bravo, aucune erreur !</p>
       <p class="dim" x-show="mistakes.length" x-text="t('Erreurs à revoir :') + ' ' + mistakes.length"></p>
       <button class="w-full mt-6 btn-principal" x-on:click="restart()">Recommencer</button>

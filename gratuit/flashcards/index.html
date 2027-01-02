@@ -13,127 +13,240 @@
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="../icon-192x192.png">
   <link rel="stylesheet" href="../core.css">
-  <script src="../core.js"></script>
-  <script src="./index.js"></script>
+  <script src="../../shared/js/core.js" data-app="gratuit"></script>
+  <script src="../../shared/js/flashcards.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://unpkg.com/alpinejs" defer></script>
 </head>
-<body data-temps-revision x-data="flashcards()">
+<body class="theme-flashcards" data-temps-revision x-data="flashcards()">
   <main>
-    <a href="../" class="no-underline text-2xl">← StudyMaster</a>
-    <div class="level-switch" data-level-switch></div>
+    <div class="entete-page">
+      <a href="../" class="lien-retour">← StudyMaster</a>
+      <h1>FlashCards</h1>
+      <p class="introduction">Les flashcards sont des cartes avec une question au recto et la réponse au verso. Réponds dans ta tête, puis vérifie la réponse !</p>
+    </div>
     <div class="year-switch" data-year-switch></div>
 
     <!-- Liste des decks et création -->
     <div x-show="mode === 'decks'">
-      <h2>Nouveau deck</h2>
-      <form x-on:submit.prevent="addDeck()">
-        <label class="block"><span class="dim">Nom</span>
-          <input type="text" required maxlength="60" enterkeyhint="done" x-model="deckName">
-        </label>
-        <label class="block mt-3"><span class="dim">Matière (optionnel)</span>
-          <select x-model="deckSubject">
-            <option value="">—</option>
-            <template x-for="s in subjects" :key="s">
-              <option :value="s" x-text="subjectLabel(s)"></option>
-            </template>
-          </select>
-        </label>
-        <button class="w-full mt-3">Créer le deck</button>
-      </form>
+      <details class="panneau">
+        <summary>Créer un nouveau deck</summary>
+        <p class="aide">Un deck est un paquet de cartes sur un même thème. Tu peux en créer autant que tu veux.</p>
+        <form x-on:submit.prevent="addDeck()">
+          <label class="block"><span class="dim">Nom du deck</span>
+            <input type="text" required maxlength="60" enterkeyhint="done" x-model="deckName">
+          </label>
+          <label class="block mt-3"><span class="dim">Matière (optionnel)</span>
+            <select x-model="deckSubject">
+              <option value="">—</option>
+              <template x-for="s in subjects" :key="s">
+                <option :value="s" x-text="subjectLabel(s)"></option>
+              </template>
+            </select>
+          </label>
+          <button class="w-full mt-3 btn-principal">Créer le deck</button>
+        </form>
+      </details>
 
       <details class="panneau">
         <summary>Importer / exporter mes decks</summary>
         <p class="aide">Exporte tes decks pour les partager ou les transférer sur un autre appareil. Formats acceptés : JSON et CSV.</p>
-        <div class="flex gap-2">
-          <button type="button" class="flex-1 text-sm" x-on:click="exporterDecksJson()">Exporter en JSON</button>
-          <button type="button" class="flex-1 text-sm" x-on:click="exporterDecksCsv()">Exporter en CSV</button>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" class="btn-secondaire" x-on:click="exporterDecksJson()">Exporter en JSON</button>
+          <button type="button" class="btn-secondaire" x-on:click="exporterDecksCsv()">Exporter en CSV</button>
         </div>
         <label class="block mt-3"><span class="dim">Importer un fichier (JSON ou CSV)</span>
           <input type="file" accept=".json,.csv,application/json,text/csv" x-on:change="importerDecks($event)">
         </label>
-        <p class="aide mb-0" x-show="importMessage" x-text="importMessage"></p>
+        <p class="aide mt-2 mb-0" x-show="importMessage" x-text="importMessage"></p>
       </details>
 
-      <h2>Decks</h2>
-      <input type="search" placeholder="Rechercher un deck ou une carte" aria-label="Rechercher un deck ou une carte" enterkeyhint="search" x-model="deckSearch">
-      <select class="mt-3" x-model="subjectFilter" aria-label="Matière">
-        <option value="all" x-text="t('Toutes les matières')"></option>
-        <option value="none" x-text="t('Sans matière')"></option>
-        <template x-for="s in subjects" :key="s">
-          <option :value="s" x-text="subjectLabel(s)"></option>
+      <h2>Mes decks</h2>
+      <p class="aide">Les paquets de cartes que tu as créés.</p>
+      <div class="panneau panneau-doux">
+        <h3 class="mt-0">Rechercher et filtrer</h3>
+        <input type="search" placeholder="Rechercher un deck, un sous-deck ou une carte" aria-label="Rechercher un deck, un sous-deck ou une carte" enterkeyhint="search" x-model="deckSearch">
+        <select class="mt-3" x-model="subjectFilter" aria-label="Matière">
+          <option value="all" x-text="t('Toutes les matières')"></option>
+          <option value="none" x-text="t('Sans matière')"></option>
+          <template x-for="s in subjects" :key="s">
+            <option :value="s" x-text="subjectLabel(s)"></option>
+          </template>
+        </select>
+      </div>
+      <p x-show="!filteredUserDecks.length" class="dim" x-text="userDecks.length ? t('Aucun deck ne correspond à ta recherche.') : t('Aucun deck créé pour l\'instant.')"></p>
+      <div class="liste">
+        <template x-for="deck in filteredUserDecks" :key="deck.id">
+          <div>
+            <div class="carte-liste">
+              <button type="button" class="btn-secondaire" x-show="visibleSubdecks(deck).length" x-on:click="toggleDeck(deck)" :aria-expanded="isDeckOpen(deck)" :aria-label="isDeckOpen(deck) ? t('Masquer les sous-decks') : t('Afficher les sous-decks')" x-text="isDeckOpen(deck) ? '▾' : '▸'"></button>
+              <a href="#" class="carte-liste-lien" x-on:click.prevent="open(deck)">
+                <span class="carte-liste-titre" x-text="deck.name"></span>
+                <span class="carte-liste-sous" x-text="deckSummary(deck)"></span>
+                <span class="badge mt-1" x-show="deck.subject" x-text="subjectLabel(deck.subject)"></span>
+              </a>
+              <div class="carte-liste-actions">
+                <button type="button" class="btn-secondaire btn-danger" x-on:click="removeDeck(deck)">Supprimer</button>
+              </div>
+            </div>
+            <div x-show="visibleSubdecks(deck).length && isDeckOpen(deck)" class="sous-liste">
+              <template x-for="sub in visibleSubdecks(deck)" :key="sub.id">
+                <div class="carte-liste sous-carte">
+                  <a href="#" class="carte-liste-lien" x-on:click.prevent="open(sub)">
+                    <span class="carte-liste-titre" x-text="sub.name"></span>
+                    <span class="carte-liste-sous" x-text="deckSummary(sub)"></span>
+                  </a>
+                  <div class="carte-liste-actions">
+                    <button type="button" class="btn-secondaire btn-danger" x-on:click="removeDeck(sub)">Supprimer</button>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </div>
         </template>
-      </select>
-      <p x-show="!data.decks.length" class="dim">Aucun deck pour l'instant.</p>
-      <p x-show="data.decks.length && !filteredDecks.length" class="dim">Aucun deck ne correspond à ta recherche.</p>
-      <template x-for="deck in filteredDecks" :key="deck.id">
-        <div class="flex items-center gap-3 border-b border-[var(--line)]">
-          <a href="#" class="flex-1 py-2 no-underline" x-on:click.prevent="open(deck)">
-            <span class="text-xl" x-text="deck.name"></span>
-            <span class="block dim text-sm" x-text="deckSummary(deck)"></span>
-            <span class="block dim text-xs" x-show="deck.subject" x-text="subjectLabel(deck.subject)"></span>
-          </a>
-          <button class="text-sm" x-on:click="removeDeck(deck)">Supprimer</button>
+      </div>
+
+      <template x-if="filteredPresetDecks.length">
+        <div>
+          <h2>Decks préremplis</h2>
+          <p class="aide">Des paquets tout prêts pour réviser ton programme.</p>
+          <div class="liste">
+            <template x-for="deck in filteredPresetDecks" :key="deck.id">
+              <div>
+                <div class="carte-liste">
+                  <button type="button" class="btn-secondaire" x-show="visibleSubdecks(deck).length" x-on:click="toggleDeck(deck)" :aria-expanded="isDeckOpen(deck)" :aria-label="isDeckOpen(deck) ? t('Masquer les sous-decks') : t('Afficher les sous-decks')" x-text="isDeckOpen(deck) ? '▾' : '▸'"></button>
+                  <a href="#" class="carte-liste-lien" x-on:click.prevent="open(deck)">
+                    <span class="carte-liste-titre" x-text="deck.name"></span>
+                    <span class="carte-liste-sous" x-text="deckSummary(deck)"></span>
+                    <span class="badge mt-1" x-show="deck.subject" x-text="subjectLabel(deck.subject)"></span>
+                  </a>
+                  <div class="carte-liste-actions">
+                    <button type="button" class="btn-secondaire btn-danger" x-on:click="removeDeck(deck)">Supprimer</button>
+                  </div>
+                </div>
+                <div x-show="visibleSubdecks(deck).length && isDeckOpen(deck)" class="sous-liste">
+                  <template x-for="sub in visibleSubdecks(deck)" :key="sub.id">
+                    <div class="carte-liste sous-carte">
+                      <a href="#" class="carte-liste-lien" x-on:click.prevent="open(sub)">
+                        <span class="carte-liste-titre" x-text="sub.name"></span>
+                        <span class="carte-liste-sous" x-text="deckSummary(sub)"></span>
+                      </a>
+                      <div class="carte-liste-actions">
+                        <button type="button" class="btn-secondaire btn-danger" x-on:click="removeDeck(sub)">Supprimer</button>
+                      </div>
+                    </div>
+                  </template>
+                </div>
+              </div>
+            </template>
+          </div>
         </div>
       </template>
     </div>
 
     <!-- Un deck : ses cartes -->
     <div x-show="mode === 'deck'" x-cloak>
-      <p class="mt-6"><a href="#" x-on:click.prevent="mode = 'decks'">← Decks</a></p>
+      <p><a href="#" class="lien-retour" x-on:click.prevent="back()" x-text="'← ' + (parentDeck ? parentDeck.name : 'Decks')"></a></p>
 
       <template x-if="currentDeck">
         <div>
-          <h1 x-text="currentDeck.name"></h1>
-          <div class="flex items-center gap-4">
-            <p class="flex-1 dim" x-text="deckSummary(currentDeck)"></p>
-            <button x-on:click="start()" :disabled="!dueCount" class="disabled:opacity-40 disabled:cursor-default">Réviser</button>
+          <div class="entete-page">
+            <h1 x-text="currentDeck.name"></h1>
+          </div>
+          <div class="panneau panneau-info flex items-center gap-4">
+            <p class="flex-1 dim m-0" x-text="deckSummary(currentDeck)"></p>
+            <button class="btn-principal" x-on:click="start()" :disabled="!dueCount">Réviser</button>
+          </div>
+
+          <div class="encadre-aide">
+            <strong>Comment réviser une carte ?</strong>
+            <ol class="etapes">
+              <li>Lis la question.</li>
+              <li>Réponds dans ta tête.</li>
+              <li>Affiche la réponse.</li>
+              <li>Dis si c'était facile ou difficile.</li>
+            </ol>
+          </div>
+
+          <div x-show="!currentDeck.parentId">
+            <h2>Sous-decks</h2>
+            <p class="aide">Range tes cartes en petits paquets, par chapitre par exemple.</p>
+            <input type="search" placeholder="Rechercher un sous-deck" aria-label="Rechercher un sous-deck" enterkeyhint="search" x-model="subdeckSearch" x-show="subdecks.length">
+            <p x-show="!subdecks.length" class="dim">Aucun sous-deck.</p>
+            <p x-show="subdecks.length && !filteredSubdecks.length" class="dim">Aucun sous-deck ne correspond à ta recherche.</p>
+            <div class="liste">
+              <template x-for="sub in filteredSubdecks" :key="sub.id">
+                <div class="carte-liste">
+                  <a href="#" class="carte-liste-lien" x-on:click.prevent="open(sub)">
+                    <span class="carte-liste-titre" x-text="sub.name"></span>
+                    <span class="carte-liste-sous" x-text="deckSummary(sub)"></span>
+                  </a>
+                  <div class="carte-liste-actions">
+                    <button type="button" class="btn-secondaire btn-danger" x-on:click="removeDeck(sub)">Supprimer</button>
+                  </div>
+                </div>
+              </template>
+            </div>
+            <details class="panneau">
+              <summary>Nouveau sous-deck</summary>
+              <form x-on:submit.prevent="addSubdeck()">
+                <label class="block"><span class="dim">Nom du sous-deck</span>
+                  <input type="text" required maxlength="60" enterkeyhint="done" x-model="subdeckName">
+                </label>
+                <button class="w-full mt-3 btn-principal">Créer le sous-deck</button>
+              </form>
+            </details>
           </div>
 
           <h2 x-text="form.id !== null ? t('Modifier la carte') : t('Nouvelle carte')"></h2>
-          <form x-on:submit.prevent="save()">
-            <label class="block"><span class="dim">Recto</span>
+          <form class="panneau" x-on:submit.prevent="save()">
+            <label class="block"><span class="dim">Recto (la question)</span>
               <input type="text" required maxlength="500" enterkeyhint="next" x-model="form.front" x-ref="front">
             </label>
             <div class="text-right mt-1">
-              <button type="button" class="text-sm" x-on:click="openImage('front')">Ajouter une image</button>
+              <button type="button" class="btn-secondaire" x-on:click="openImage('front')">Ajouter une image</button>
             </div>
-            <label class="block mt-3"><span class="dim">Verso</span>
+            <label class="block mt-3"><span class="dim">Verso (la réponse)</span>
               <input type="text" required maxlength="500" enterkeyhint="done" x-model="form.back">
             </label>
             <div class="text-right mt-1">
-              <button type="button" class="text-sm" x-on:click="openImage('back')">Ajouter une image</button>
+              <button type="button" class="btn-secondaire" x-on:click="openImage('back')">Ajouter une image</button>
             </div>
             <div x-show="imageTarget" x-cloak class="mt-2">
               <label class="block"><span class="dim">Adresse de l'image (<span x-text="t(imageTarget === 'front' ? 'recto' : 'verso')"></span>)</span>
                 <input type="url" inputmode="url" placeholder="https://" enterkeyhint="done" x-model="imageUrl" x-on:keydown.enter.prevent="insertImage()">
               </label>
               <div class="flex gap-3 mt-2">
-                <button type="button" class="flex-1 text-sm disabled:opacity-40" x-on:click="insertImage()" :disabled="!/^https?:\/\/\S+$/.test(imageUrl.trim())">Insérer</button>
-                <button type="button" class="text-sm" x-on:click="imageTarget = null; imageUrl = ''">Annuler</button>
+                <button type="button" class="flex-1 btn-secondaire disabled:opacity-40" x-on:click="insertImage()" :disabled="!/^https?:\/\/\S+$/.test(imageUrl.trim())">Insérer</button>
+                <button type="button" class="btn-secondaire" x-on:click="imageTarget = null; imageUrl = ''">Annuler</button>
               </div>
             </div>
             <div class="flex gap-3 mt-4">
-              <button class="flex-1" x-text="form.id !== null ? t('Enregistrer') : t('Ajouter')"></button>
-              <button type="button" x-show="form.id !== null" x-on:click="reset()">Annuler</button>
+              <button class="flex-1 btn-principal" x-text="form.id !== null ? t('Enregistrer') : t('Ajouter')"></button>
+              <button type="button" class="btn-secondaire" x-show="form.id !== null" x-on:click="reset()">Annuler</button>
             </div>
           </form>
 
-          <h2 x-show="deckCards.length">Cartes</h2>
+          <h2 x-show="deckCards.length">Toutes les cartes de ce deck</h2>
+          <p x-show="!deckCards.length" class="dim">Aucune carte pour l'instant.</p>
           <div x-show="deckCards.length">
             <input type="search" placeholder="Rechercher une carte" aria-label="Rechercher une carte" enterkeyhint="search" x-model="cardSearch">
             <p x-show="!filteredCards.length" class="dim">Aucune carte ne correspond à ta recherche.</p>
-            <template x-for="card in filteredCards" :key="card.id">
-              <div class="flex items-center gap-3 py-2 border-b border-[var(--line)]">
-                <div class="flex-1 min-w-0">
-                  <p class="truncate" x-text="plain(card.front)"></p>
-                  <p class="truncate dim text-sm" x-text="plain(card.back)"></p>
-                  <p class="dim text-xs" x-text="status(card)"></p>
+            <div class="liste">
+              <template x-for="card in filteredCards" :key="card.id">
+                <div class="carte-liste">
+                  <div class="flex-1 min-w-0">
+                    <p class="m-0" x-text="plain(card.front)"></p>
+                    <p class="dim text-sm m-0" x-text="plain(card.back)"></p>
+                    <p class="dim text-xs m-0" x-text="status(card)"></p>
+                  </div>
+                  <div class="carte-liste-actions">
+                    <button class="btn-secondaire" x-on:click="edit(card)">Modifier</button>
+                    <button class="btn-secondaire btn-danger" x-on:click="remove(card)">Supprimer</button>
+                  </div>
                 </div>
-                <button class="text-sm" x-on:click="edit(card)">Modifier</button>
-                <button class="text-sm" x-on:click="remove(card)">Supprimer</button>
-              </div>
-            </template>
+              </template>
+            </div>
           </div>
         </div>
       </template>
@@ -141,20 +254,24 @@
 
     <!-- Révision -->
     <div x-show="mode === 'review'" x-cloak>
-      <div class="flex items-center gap-4 mt-6" x-show="queue.length">
-        <p class="flex-1 dim" x-text="queueLabel()"></p>
-        <button class="text-sm" x-on:click="mode = 'deck'">Arrêter</button>
+      <div class="flex items-center gap-4 mt-4" x-show="queue.length">
+        <p class="flex-1 dim m-0" x-text="queueLabel()"></p>
+        <button class="btn-secondaire" x-on:click="mode = 'deck'">Arrêter</button>
       </div>
 
       <!-- Sens de la question -->
-      <div class="grid grid-cols-2 gap-2 mt-3 text-sm" x-show="queue.length">
-        <button :class="{ on: !reverse }" x-on:click="reverse = false; revealed = false">Recto → Verso</button>
-        <button :class="{ on: reverse }" x-on:click="reverse = true; revealed = false">Verso → Recto</button>
+      <div x-show="queue.length">
+        <p class="aide mt-3 mb-1">Choisis le sens de la question :</p>
+        <div class="grid grid-cols-2 gap-2 text-sm">
+          <button :class="{ on: !reverse }" x-on:click="reverse = false; revealed = false">Recto → Verso</button>
+          <button :class="{ on: reverse }" x-on:click="reverse = true; revealed = false">Verso → Recto</button>
+        </div>
       </div>
 
       <template x-if="current">
         <div>
-          <div class="border border-[var(--dim)] px-4 py-6 mt-3 min-h-40 flex flex-col justify-center text-center">
+          <div class="carte-revision">
+            <div class="mb-2"><span class="badge badge-accent">Question</span></div>
             <template x-for="(block, i) in blocks(question)" :key="i">
               <div>
                 <template x-if="block.type === 'text'">
@@ -166,12 +283,12 @@
               </div>
             </template>
             <template x-if="revealed">
-              <div>
-                <div class="border-t border-[var(--line)] my-4"></div>
+              <div class="reponse-revision">
+                <div class="mb-2"><span class="badge badge-accent">Réponse</span></div>
                 <template x-for="(block, i) in blocks(answer)" :key="'a' + i">
                   <div>
                     <template x-if="block.type === 'text'">
-                      <p class="text-xl dim whitespace-pre-line break-words" x-text="block.value"></p>
+                      <p class="text-xl whitespace-pre-line break-words" x-text="block.value"></p>
                     </template>
                     <template x-if="block.type === 'image'">
                       <img :src="block.src" :alt="block.alt" loading="lazy" class="block max-w-full max-h-72 h-auto mx-auto my-2">
@@ -182,20 +299,22 @@
             </template>
           </div>
 
-          <button x-show="!revealed" class="w-full mt-4" x-on:click="revealed = true">Afficher la réponse</button>
+          <button x-show="!revealed" class="w-full mt-4 btn-principal" x-on:click="revealed = true">Afficher la réponse</button>
 
           <div x-show="revealed" x-cloak class="grid grid-cols-4 gap-2 mt-4 text-sm">
-            <button class="w-full py-2 px-1" x-on:click="grade('again')">À revoir<span class="block dim" x-text="next('again')"></span></button>
-            <button class="w-full py-2 px-1" x-on:click="grade('hard')">Difficile<span class="block dim" x-text="next('hard')"></span></button>
-            <button class="w-full py-2 px-1" x-on:click="grade('good')">Bien<span class="block dim" x-text="next('good')"></span></button>
-            <button class="w-full py-2 px-1" x-on:click="grade('easy')">Facile<span class="block dim" x-text="next('easy')"></span></button>
+            <button class="note-btn note-again" x-on:click="grade('again')">À revoir<span class="block" x-text="next('again')"></span></button>
+            <button class="note-btn note-hard" x-on:click="grade('hard')">Difficile<span class="block" x-text="next('hard')"></span></button>
+            <button class="note-btn note-good" x-on:click="grade('good')">Bien<span class="block" x-text="next('good')"></span></button>
+            <button class="note-btn note-easy" x-on:click="grade('easy')">Facile<span class="block" x-text="next('easy')"></span></button>
           </div>
         </div>
       </template>
 
       <template x-if="!current">
-        <div class="text-center mt-8">
-          <p>Terminé ✓</p>
+        <div class="panneau text-center mt-8">
+          <p class="text-2xl m-0">Tout est révisé pour aujourd'hui 🎉</p>
+          <p class="dim">Reviens demain pour continuer à réviser.</p>
+          <p class="mt-2 mb-0" x-text="encouragementRevision()"></p>
           <button class="mt-4" x-on:click="mode = 'deck'">Retour aux cartes</button>
         </div>
       </template>

@@ -13,47 +13,55 @@
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="../icon-192x192.png">
   <link rel="stylesheet" href="../core.css">
-  <script src="../core.js"></script>
-  <script src="./index.js"></script>
+  <script src="../../shared/js/core.js" data-app="gratuit"></script>
+  <script src="../../shared/js/planificateur.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://unpkg.com/alpinejs" defer></script>
 </head>
-<body x-data="planificateur()">
+<body class="theme-planificateur" x-data="planificateur()">
   <main>
-    <p class="mt-6"><a href="../" class="no-underline text-xl">← StudyMaster</a></p>
-    <h1 class="center">Planificateur de révision</h1>
-
-    <label class="block mt-6"><span class="dim">Date de l'examen</span>
-      <input type="date" x-model="examDate" x-on:change="change()">
-    </label>
-
-    <h2>Matières à réviser</h2>
-    <div class="flex gap-2 text-sm">
-      <button type="button" class="flex-1" x-on:click="selectAll()">Tout sélectionner</button>
-      <button type="button" class="flex-1" x-on:click="clearAll()">Tout désélectionner</button>
-    </div>
-    <div class="grid grid-cols-2 gap-1 mt-3 text-sm">
-      <template x-for="s in subjects" :key="s">
-        <label class="flex items-center gap-2">
-          <input type="checkbox" class="w-auto" :value="s" x-model="selected" x-on:change="save()">
-          <span x-text="subjectLabel(s)"></span>
-        </label>
-      </template>
+    <div class="entete-page">
+      <a href="../" class="lien-retour">← StudyMaster</a>
+      <h1>Planificateur de révision</h1>
+      <p class="introduction">Choisis la date de ton examen et les matières à réviser. L'application répartit les matières sur chaque jour jusqu'à l'examen.</p>
     </div>
 
-    <button class="w-full mt-4" x-on:click="generate()">Générer le planning</button>
-    <p x-show="error" x-text="error" class="text-sm mt-3" role="alert"></p>
+    <div class="panneau">
+      <label class="block mt-0"><span class="dim">Date de l'examen</span>
+        <input type="date" x-model="examDate" x-on:change="change()">
+      </label>
+
+      <h2>Matières à réviser</h2>
+      <div class="flex gap-2 text-sm">
+        <button type="button" class="flex-1" x-on:click="selectAll()">Tout sélectionner</button>
+        <button type="button" class="flex-1" x-on:click="clearAll()">Tout désélectionner</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 mt-3 text-sm">
+        <template x-for="s in subjects" :key="s">
+          <label class="flex items-center gap-2">
+            <input type="checkbox" class="w-auto" :value="s" x-model="selected" x-on:change="save()">
+            <span x-text="subjectLabel(s)"></span>
+          </label>
+        </template>
+      </div>
+
+      <button class="w-full mt-4 btn-principal" x-on:click="generate()">Générer le planning</button>
+      <p x-show="error" x-text="error" class="text-sm mt-3" role="alert"></p>
+    </div>
 
     <template x-if="plan.length">
       <div class="mt-8">
-        <h2>Planning jusqu'au <span x-text="formatDate(examDate)"></span></h2>
+        <h2>Ton planning</h2>
+        <p class="badge badge-accent">Jusqu'au <span x-text="formatDate(examDate)"></span></p>
         <p class="dim text-sm" x-text="daysLabel"></p>
-        <template x-for="day in plan" :key="day.date">
-          <div class="flex items-center gap-3 py-2 border-b border-[var(--line)]">
-            <span class="dim text-sm flex-1" x-text="formatDay(day.date)"></span>
-            <span class="text-sm" x-text="subjectLabel(day.subject)"></span>
-          </div>
-        </template>
+        <div class="liste">
+          <template x-for="day in plan" :key="day.date">
+            <div class="carte-liste">
+              <span class="dim text-sm flex-1" x-text="formatDay(day.date)"></span>
+              <span class="badge" x-text="subjectLabel(day.subject)"></span>
+            </div>
+          </template>
+        </div>
       </div>
     </template>
 

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="StudyMaster">
+  <title>Session 5 minutes - StudyMaster</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../icon-192x192.png">
+  <link rel="stylesheet" href="../core.css">
+  <script src="../../shared/js/core.js" data-app="gratuit"></script>
+  <script src="../../shared/js/quiz.js"></script>
+  <script src="../../shared/js/session.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://unpkg.com/alpinejs" defer></script>
+</head>
+<body data-temps-revision x-data="sessionCinqMinutes()">
+  <main>
+    <p class="mt-6"><a href="../" class="no-underline text-xl">← StudyMaster</a></p>
+    <h1 class="center" x-text="dureeMinutes === 5 ? t('Session 5 minutes') : (LANG === 'en' ? dureeMinutes + '-minute session' : 'Session de ' + dureeMinutes + ' minutes')"></h1>
+    <p class="dim text-center" x-text="LANG === 'en' ? 'A short guided ' + dureeMinutes + '-minute session with cards and a mini-quiz.' : 'Une petite session guidée de ' + dureeMinutes + ' minutes avec des cartes et un mini-quiz.'"></p>
+
+    <div x-show="statut === 'intro'">
+      <div class="panneau">
+        <h2 class="mt-0">Paramètres de la session</h2>
+        <label class="block"><span class="dim">Durée (minutes)</span>
+          <input type="number" min="1" max="60" inputmode="numeric" class="text-center" :value="dureeMinutes" x-on:change="reglerDuree($event.target.value)">
+        </label>
+        <div class="flex gap-2 mt-3 text-sm">
+          <button type="button" class="flex-1" :class="{ on: dureeMinutes === 5 }" x-on:click="reglerDuree(5)">5 min</button>
+          <button type="button" class="flex-1" :class="{ on: dureeMinutes === 10 }" x-on:click="reglerDuree(10)">10 min</button>
+          <button type="button" class="flex-1" :class="{ on: dureeMinutes === 15 }" x-on:click="reglerDuree(15)">15 min</button>
+        </div>
+        <h2>Contenu</h2>
+        <div class="grid grid-cols-3 gap-2 text-sm">
+          <button type="button" :class="{ on: contenu === 'mixte' }" x-on:click="choisirContenu('mixte')">Cartes + quiz</button>
+          <button type="button" :class="{ on: contenu === 'cartes' }" x-on:click="choisirContenu('cartes')">Cartes</button>
+          <button type="button" :class="{ on: contenu === 'quiz' }" x-on:click="choisirContenu('quiz')">Mini-quiz</button>
+        </div>
+        <h2>Matières</h2>
+        <div class="flex gap-2 text-sm">
+          <button type="button" class="flex-1" x-on:click="toutSelectionnerMatieres()">Tout sélectionner</button>
+          <button type="button" class="flex-1" x-on:click="aucuneMatiere()">Aucune</button>
+        </div>
+        <p class="aide mt-2 mb-2" x-show="matieresDispos.length" x-text="t('Choisis les matières de la session :')"></p>
+        <p class="aide mt-2 mb-2" x-show="!matieresDispos.length" x-text="t('Aucune matière disponible.')"></p>
+        <div class="grid grid-cols-2 gap-2 text-sm">
+          <template x-for="matiere in matieresDispos" :key="matiere.id">
+            <label class="flex items-center gap-2">
+              <input type="checkbox" class="w-auto" :checked="estMatiereChoisie(matiere.id)" x-on:change="choisirMatiere(matiere.id, $event.target.checked)">
+              <span x-text="matiere.label"></span>
+            </label>
+          </template>
+        </div>
+      </div>
+
+      <details class="panneau">
+        <summary>Sous-decks de cartes précis</summary>
+        <p class="aide mt-2">Choisis précisément les sous-decks de cartes à réviser.</p>
+        <div class="flex gap-2 text-sm">
+          <button type="button" class="flex-1" x-on:click="toutSelectionnerPaquets()">Tout sélectionner</button>
+          <button type="button" class="flex-1" x-on:click="aucunPaquet()">Aucune</button>
+        </div>
+        <p class="aide mt-2" x-show="!paquetsDispos.length">Aucun sous-deck disponible.</p>
+        <template x-for="groupe in groupesPaquets" :key="groupe.cle">
+          <details class="groupe-cases">
+            <summary x-text="groupe.label + ' (' + groupe.options.length + ')'"></summary>
+            <div class="cases-liste">
+              <template x-for="option in groupe.options" :key="option.id">
+                <label class="flex items-center gap-2 text-sm">
+                  <input type="checkbox" class="w-auto" :checked="estPaquetChoisi(option.id)" x-on:change="choisirPaquet(option.id, $event.target.checked)">
+                  <span x-text="option.label"></span>
+                </label>
+              </template>
+            </div>
+          </details>
+        </template>
+      </details>
+
+      <details class="panneau">
+        <summary>Fiches précises</summary>
+        <p class="aide mt-2">Choisis précisément les fiches de révision à inclure dans la session.</p>
+        <div class="flex gap-2 text-sm">
+          <button type="button" class="flex-1" x-on:click="toutSelectionnerFiches()">Tout sélectionner</button>
+          <button type="button" class="flex-1" x-on:click="aucuneFiche()">Aucune</button>
+        </div>
+        <p class="aide mt-2" x-show="!fichesDispos.length">Aucune fiche disponible.</p>
+        <template x-for="groupe in groupesFiches" :key="groupe.cle">
+          <details class="groupe-cases">
+            <summary x-text="groupe.label + ' (' + groupe.options.length + ')'"></summary>
+            <div class="cases-liste">
+              <template x-for="option in groupe.options" :key="option.id">
+                <label class="flex items-center gap-2 text-sm">
+                  <input type="checkbox" class="w-auto" :checked="estFicheChoisie(option.id)" x-on:change="choisirFiche(option.id, $event.target.checked)">
+                  <span x-text="option.label"></span>
+                </label>
+              </template>
+            </div>
+          </details>
+        </template>
+      </details>
+      <p class="reponse-mauvaise" x-show="message" x-text="message" role="alert"></p>
+      <button class="w-full mt-4 btn-principal" x-on:click="demarrer()">Commencer la session</button>
+    </div>
+
+    <div x-show="statut === 'en_cours'" x-cloak>
+      <div class="flex items-center justify-between gap-3 mt-4">
+        <span class="dim">Temps restant : <strong class="text-[var(--fg)]" x-text="tempsTexte"></strong></span>
+        <button type="button" class="text-sm" x-on:click="arreter()">Arrêter la session</button>
+      </div>
+      <div class="barre-progression mt-2"><div class="barre-progression-remplie" :style="'width: ' + progression + '%'"></div></div>
+
+      <template x-if="courant">
+        <div>
+          <div class="mt-4"><span class="dim text-sm" x-text="courant.type === 'carte' ? t('Carte') : t('Mini-quiz')"></span></div>
+          <div class="carte-question">
+            <p class="text-xl whitespace-pre-line break-words" x-text="courant.question"></p>
+            <template x-if="repondu && courant.type === 'carte'">
+              <p class="mt-3 mb-0" x-text="courant.answer"></p>
+            </template>
+          </div>
+
+          <template x-if="courant.type === 'carte'">
+            <div>
+              <button class="w-full btn-principal" x-show="!repondu" x-on:click="reveler()">Afficher la réponse</button>
+              <button class="w-full btn-principal" x-show="repondu" x-on:click="suivant()">Suivant</button>
+            </div>
+          </template>
+
+          <template x-if="courant.type === 'quiz'">
+            <div>
+              <div class="grid gap-2 text-sm">
+                <template x-for="(option, i) in courant.options" :key="i">
+                  <button type="button" class="w-full text-left disabled:opacity-100"
+                    :class="{ on: repondu && option === courant.answer, 'opacity-40': repondu && option !== courant.answer }"
+                    :disabled="repondu" x-on:click="repondre(option)" x-text="option"></button>
+                </template>
+              </div>
+              <template x-if="repondu">
+                <div class="text-center mt-3">
+                  <p class="reponse-bonne" x-show="correct">Bonne réponse ✓</p>
+                  <p class="reponse-mauvaise" x-show="!correct">Mauvaise réponse</p>
+                  <p class="dim" x-show="!correct" x-text="t('Réponse attendue :') + ' ' + courant.answer"></p>
+                  <button class="w-full btn-principal mt-3" x-on:click="suivant()">Suivant</button>
+                </div>
+              </template>
+            </div>
+          </template>
+        </div>
+      </template>
+    </div>
+
+    <div x-show="statut === 'termine'" x-cloak class="panneau text-center mt-6">
+      <p class="text-2xl">Session terminée !</p>
+      <p x-text="encouragement"></p>
+      <p class="dim" x-text="t('Cartes vues :') + ' ' + cartesVues"></p>
+      <p class="dim" x-show="quizTotal" x-text="t('Mini-quiz réussis :') + ' ' + quizReussis + ' / ' + quizTotal"></p>
+      <button class="w-full mt-4 btn-principal" x-on:click="demarrer()">Relancer une session</button>
+      <a href="../" class="block w-full mt-3 text-center">Retour à l'accueil</a>
+    </div>
+  </main>
+</body>
+</html>

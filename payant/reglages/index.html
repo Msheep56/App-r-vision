@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="StudyMaster Pro">
+  <title>Réglages d'affichage - StudyMaster Pro</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" href="../favicon-pro.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../icon-pro-192x192.png">
+  <link rel="stylesheet" href="../core.css">
+  <script src="../../shared/js/core.js" data-app="payant"></script>
+  <script src="../../shared/js/reglages.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://unpkg.com/alpinejs" defer></script>
+</head>
+<body x-data="reglages()">
+  <main>
+    <p class="mt-6"><a href="../" class="no-underline text-xl">← StudyMaster Pro</a></p>
+    <h1 class="center">Réglages d'affichage</h1>
+    <p class="dim text-center">Choisis la police et la taille du texte pour lire plus facilement.</p>
+
+    <div class="panneau">
+      <h2>Police</h2>
+      <div class="grid grid-cols-2 gap-2 text-sm">
+        <button type="button" :class="{ on: police === 'defaut' }" x-on:click="choisirPolice('defaut')">Police par défaut</button>
+        <button type="button" :class="{ on: police === 'serif' }" x-on:click="choisirPolice('serif')">Serif</button>
+        <button type="button" :class="{ on: police === 'sans' }" x-on:click="choisirPolice('sans')">Sans serif</button>
+        <button type="button" :class="{ on: police === 'dys' }" x-on:click="choisirPolice('dys')">Lecture facilitée (dys)</button>
+      </div>
+
+      <h2 class="mt-6">Taille du texte</h2>
+      <label class="block"><span class="dim" x-text="taille + ' %'"></span>
+        <input type="range" min="90" max="140" step="5" x-model.number="taille" x-on:input="changerTaille(taille)">
+      </label>
+      <div class="flex gap-2 mt-3 text-sm">
+        <button type="button" class="flex-1" :class="{ on: taille === 100 }" x-on:click="changerTaille(100)">100 %</button>
+        <button type="button" class="flex-1" :class="{ on: taille === 115 }" x-on:click="changerTaille(115)">115 %</button>
+        <button type="button" class="flex-1" :class="{ on: taille === 130 }" x-on:click="changerTaille(130)">130 %</button>
+        <button type="button" class="flex-1" :class="{ on: taille === 140 }" x-on:click="changerTaille(140)">140 %</button>
+      </div>
+      <button type="button" class="w-full mt-4" x-on:click="reinitialiser()">Réinitialiser</button>
+    </div>
+
+    <div class="panneau">
+      <h2 class="mt-0">Aperçu :</h2>
+      <p class="text-lg mb-0">Voici un exemple de texte pour voir le rendu de ta lecture.</p>
+    </div>
+    <div class="panneau">
+      <h2 class="mt-0">Rappel de révision</h2>
+      <p class="aide">Reçois une notification pour penser à réviser tes cartes.</p>
+      <label class="flex items-center gap-2">
+        <input type="checkbox" class="w-auto" x-model="rappelActif" x-on:change="changerRappelActif()">
+        <span>Activer le rappel quotidien</span>
+      </label>
+      <label class="block mt-3" x-show="rappelActif"><span class="dim">Heure du rappel</span>
+        <input type="time" x-model="heureRappel" x-on:change="changerHeureRappel()">
+      </label>
+      <button type="button" class="mt-3 text-sm" x-show="rappelActif" x-on:click="testerNotification()">Tester la notification</button>
+      <p class="aide mt-2 mb-0" x-show="messageRappel" x-text="messageRappel"></p>
+      <p class="aide mt-2 mb-0">Le rappel fonctionne quand l'application est ouverte ou installée (selon les autorisations du navigateur).</p>
+    </div>
+  </main>
+</body>
+</html>
