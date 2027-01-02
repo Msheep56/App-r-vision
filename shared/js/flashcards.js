@@ -48,7 +48,7 @@ function flashcards () {
         orphans.forEach(c => { c.deckId = deck.id })
       }
       // Version payante : ajoute les decks préremplis et les met à jour.
-      const PRESETS_VERSION = 20
+      const PRESETS_VERSION = 21
       if (typeof PRELOADED_DECKS !== 'undefined' && (this.data.presets || 0) < PRESETS_VERSION) {
         const base = Date.now()
         let n = 0
@@ -484,6 +484,14 @@ function flashcards () {
       this.revealed = false
       this.mode = 'review'
       this.debutRevision = Date.now()
+    },
+
+    startShuffled () {
+      this.start()
+      for (let i = this.queue.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1))
+        ;[this.queue[i], this.queue[j]] = [this.queue[j], this.queue[i]]
+      }
     },
 
     // SM-2 inspired: interval in days, ease factor (2.5 at first).
