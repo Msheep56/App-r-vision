@@ -2,6 +2,7 @@
 const CONFIG_SW = self.__SW_CONFIG__ || {}
 const CACHE = CONFIG_SW.cache
 const PREFIXE_CACHE = CONFIG_SW.prefix || 'majormind-'
+const PREFIXES_CACHE_ANCIENS = ['studymaster-']
 const PRECACHE = CONFIG_SW.precache || []
 
 self.addEventListener('install', (event) => {
@@ -17,7 +18,12 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE && key.startsWith(PREFIXE_CACHE)).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys
+        .filter((key) => key !== CACHE && (
+          key.startsWith(PREFIXE_CACHE) ||
+          PREFIXES_CACHE_ANCIENS.some((prefixe) => key.startsWith(prefixe))
+        ))
+        .map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   )
 })
@@ -35,8 +41,9 @@ self.addEventListener('fetch', (event) => {
         return response
       })
       .catch(() =>
-        caches.match(request, { ignoreSearch: true })
-          .then((cached) => cached || (request.mode === 'navigate' && caches.match('./')))
+        caches.open(CACHE)
+          .then((cache) => cache.match(request, { ignoreSearch: true })
+            .then((cached) => cached || (request.mode === 'navigate' && cache.match('./'))))
           .then((cached) => (cached ? cleanRedirect(cached) : Response.error()))
       )
   )
