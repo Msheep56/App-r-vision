@@ -76,31 +76,89 @@ const store = {
 // Traduction de l'interface (français par défaut, anglais au choix).
 const LANG = store.get('lang', 'fr') === 'en' ? 'en' : 'fr'
 const LEVEL_YEARS = { college: ['6e', '5e', '4e', '3e'], lycee: ['2nde', '1re', 'Terminale'] }
-const LEVEL = store.get('level', 'college') === 'lycee' ? 'lycee' : 'college'
-const YEAR = (() => {
-  const saved = store.get('year', '')
-  return LEVEL_YEARS[LEVEL].includes(saved) ? saved : LEVEL_YEARS[LEVEL][0]
+const ALL_YEARS = [...LEVEL_YEARS.college, ...LEVEL_YEARS.lycee]
+const YEAR_LEVEL = Object.fromEntries(Object.entries(LEVEL_YEARS).flatMap(([level, years]) => years.map(year => [year, level])))
+// Filtre affiché dans le menu déroulant : 'all', 'college', 'lycee' ou une année précise.
+const FILTER = (() => {
+  const saved = store.get('filter', null)
+  if (saved === 'all' || saved === 'college' || saved === 'lycee' || ALL_YEARS.includes(saved)) return saved
+  // Migration des anciens réglages séparés niveau + année.
+  const level = store.get('level', null)
+  const savedYear = store.get('year', '')
+  if ((level === 'college' || level === 'lycee') && LEVEL_YEARS[level].includes(savedYear)) return savedYear
+  if (ALL_YEARS.includes(savedYear)) return savedYear
+  if (level === 'college' || level === 'lycee') return level
+  return 'all'
 })()
 
-function setLevel (level) {
-  const next = level === 'lycee' ? 'lycee' : 'college'
-  store.set('level', next)
-  store.set('year', LEVEL_YEARS[next][0])
+function setFilter (filter) {
+  if (filter !== 'all' && filter !== 'college' && filter !== 'lycee' && !ALL_YEARS.includes(filter)) return
+  store.set('filter', filter)
   location.reload()
 }
 
-function setYear (year) {
-  if (LEVEL_YEARS[LEVEL].includes(year)) store.set('year', year)
-  location.reload()
+// Indique si un contenu (niveau + année) correspond au filtre sélectionné.
+function matchesFilter (level, year, defaultLevel = 'college') {
+  if (FILTER === 'all') return true
+  const itemLevel = level || defaultLevel
+  if (FILTER === 'college' || FILTER === 'lycee') {
+    return !itemLevel || itemLevel === FILTER || itemLevel === 'both'
+  }
+  return (!itemLevel || itemLevel === YEAR_LEVEL[FILTER] || itemLevel === 'both') && (!year || year === FILTER)
 }
-window.LEVEL = LEVEL
-window.YEAR = YEAR
-window.setLevel = setLevel
-window.setYear = setYear
+window.FILTER = FILTER
+window.setFilter = setFilter
+window.matchesFilter = matchesFilter
 
 const EN = {
   // Accueil
   'Réviser': 'Review',
+  // Accueil et aides
+  'Bienvenue ! Choisis une activité pour commencer à réviser.': 'Welcome! Choose an activity to start revising.',
+  'Niveau ou année': 'Level or year',
+  'Mémorise tes leçons avec des cartes recto-verso.': 'Memorise your lessons with front-and-back cards.',
+  'Relis des résumés clairs, rangés par matière.': 'Read clear summaries, sorted by subject.',
+  'Chronomètre ton travail ou utilise le minuteur Pomodoro.': 'Time your work or use the Pomodoro timer.',
+  'Teste ce que tu as retenu avec des questions.': 'Test what you remember with questions.',
+  "Organise tes révisions jusqu'au jour de l'examen.": 'Organise your revision up to exam day.',
+  "Les flashcards sont des cartes avec une question au recto et la réponse au verso. Réponds dans ta tête, puis vérifie la réponse !": 'Flashcards are cards with a question on the front and the answer on the back. Answer in your head, then check the answer!',
+  'Créer un nouveau deck': 'Create a new deck',
+  "Un deck est un paquet de cartes sur un même thème. Tu peux en créer autant que tu veux.": 'A deck is a pack of cards on the same topic. You can create as many as you like.',
+  'Nom du deck': 'Deck name',
+  'Nom du sous-deck': 'Subdeck name',
+  'Rechercher et filtrer': 'Search and filter',
+  'Les paquets de cartes que tu as créés.': 'The packs of cards you created.',
+  'Des paquets tout prêts pour réviser ton programme.': 'Ready-made packs to revise your school programme.',
+  'Comment réviser une carte ?': 'How do I review a card?',
+  'Range tes cartes en petits paquets, par chapitre par exemple.': 'Group your cards into small packs, for example by chapter.',
+  'Recto (la question)': 'Front (question)',
+  'Verso (la réponse)': 'Back (answer)',
+  'Toutes les cartes de ce deck': 'All cards in this deck',
+  "Aucune carte pour l'instant.": 'No cards yet.',
+  "Tout est révisé pour aujourd'hui 🎉": 'All done for today 🎉',
+  'Reviens demain pour continuer à réviser.': 'Come back tomorrow to keep revising.',
+  'Question': 'Question',
+  'Réponse': 'Answer',
+  'Choisis le sens de la question :': 'Choose the direction of the question:',
+  'Les fiches de révision sont de petites leçons bien rangées. Lis-les pour comprendre, puis cache-les pour réciter !': 'Revision sheets are like tidy little lessons. Read them to understand, then cover them to recite!',
+  'Rechercher une fiche': 'Search sheets',
+  'Créer une fiche': 'Create a sheet',
+  'Les fiches que tu as écrites.': 'The sheets you wrote.',
+  'Des fiches prêtes à lire pour réviser ton programme.': 'Ready-to-read sheets to revise your school programme.',
+  'Titre de la fiche': 'Sheet title',
+  'Contenu de la fiche': 'Sheet content',
+  'Écris ici ton résumé, tes définitions, tes exemples...': 'Write your summary, definitions, examples here...',
+  "Aucune fiche pour l'instant. Clique sur « Créer une fiche » pour commencer.": 'No sheets yet. Tap “Create a sheet” to start.',
+  'Teste ce que tu as retenu ! Réponds aux questions et essaie de battre ton score.': 'Test what you remember! Answer the questions and try to beat your score.',
+  'Ce que tu veux réviser': 'What you want to revise',
+  'Questions posées à partir de tes flashcards.': 'Questions based on your flashcards.',
+  'Questions posées à partir de tes fiches.': 'Questions based on your sheets.',
+  'Tu choisis la bonne réponse parmi plusieurs propositions.': 'You pick the right answer from several choices.',
+  'Tu écris la réponse toi-même.': 'You type the answer yourself.',
+  "Choisis la date de ton examen et les matières à réviser. L'application répartit les matières sur chaque jour jusqu'à l'examen.": 'Choose your exam date and the subjects to revise. The app spreads the subjects across each day until the exam.',
+  'Ton planning': 'Your schedule',
+  "Jusqu'au": 'Until',
+  "Concentre-toi pendant la durée choisie, puis fais une pause. Le minuteur Pomodoro alterne 25 minutes de travail et 5 minutes de pause.": 'Focus for the chosen time, then take a break. The Pomodoro timer alternates 25 minutes of work and 5 minutes of break.',
   'Rechercher un deck': 'Search decks',
   'Rechercher un deck ou une carte': 'Search decks or cards',
   'Rechercher un deck, un sous-deck ou une carte': 'Search decks, subdecks or cards',
@@ -122,6 +180,7 @@ const EN = {
   'Saisie libre': 'Free typing',
   'Nombre de questions': 'Number of questions',
   'Toutes': 'All',
+  'Tout': 'All',
   'Commencer le quiz': 'Start quiz',
   'Quel est le titre de cette fiche ?': 'What is the title of this sheet?',
   'Ta réponse': 'Your answer',
@@ -166,6 +225,7 @@ const EN = {
   'Fiches de révision': 'Revision sheets',
   'Compte à rebours': 'Countdown',
   'Installer sur mobile': 'Install on mobile',
+  'Aide pour installer sur mobile': 'Help installing on mobile',
   "Installer l'application": 'Install the app',
   "Android : ouvrir cette page dans Chrome, puis menu ⋮ → « Installer l'application ».": 'Android: open this page in Chrome, then menu ⋮ → “Install app”.',
   "iPhone : ouvrir cette page dans Safari, puis Partager → « Sur l'écran d'accueil ».": 'iPhone: open this page in Safari, then Share → “Add to Home Screen”.',
@@ -344,39 +404,25 @@ function setLang (lang) {
   location.reload()
 }
 
-// Affiche les deux boutons Collège / Lycée dans les pages qui ont un conteneur [data-level-switch].
-function renderLevelSwitches () {
-  document.querySelectorAll('[data-level-switch]').forEach((container) => {
-    container.innerHTML = ''
-    ;[['college', 'Collège'], ['lycee', 'Lycée']].forEach(([value, label]) => {
-      const button = document.createElement('button')
-      button.type = 'button'
-      button.textContent = label
-      if (value === LEVEL) button.className = 'on'
-      button.onclick = () => setLevel(value)
-      container.appendChild(button)
-    })
-  })
-}
-
+// Affiche le menu déroulant Année (Tout, Collège, Lycée puis toutes les années).
 function renderYearSwitches () {
   document.querySelectorAll('[data-year-switch]').forEach((container) => {
     container.innerHTML = ''
     const label = document.createElement('label')
-    label.className = 'year-switch'
+    label.className = 'year-switch-label'
     const span = document.createElement('span')
     span.className = 'dim text-sm'
-    span.textContent = 'Année'
+    span.textContent = t('Niveau ou année')
     const select = document.createElement('select')
-    select.setAttribute('aria-label', 'Année')
-    LEVEL_YEARS[LEVEL].forEach((year) => {
+    select.setAttribute('aria-label', t('Niveau ou année'))
+    ;[['all', t('Tout')], ['college', t('Collège')], ['lycee', t('Lycée')], ...ALL_YEARS.map((year) => [year, year])].forEach(([value, text]) => {
       const option = document.createElement('option')
-      option.value = year
-      option.textContent = year
-      if (year === YEAR) option.selected = true
+      option.value = value
+      option.textContent = text
+      if (value === FILTER) option.selected = true
       select.appendChild(option)
     })
-    select.onchange = () => setYear(select.value)
+    select.onchange = () => setFilter(select.value)
     label.append(span, select)
     container.appendChild(label)
   })
@@ -386,7 +432,6 @@ function renderYearSwitches () {
 function applyI18n () {
   document.documentElement.lang = LANG
   document.title = t(document.title)
-  renderLevelSwitches()
   renderYearSwitches()
   if (!document.querySelector('.lang-switch')) {
     const btn = document.createElement('button')
