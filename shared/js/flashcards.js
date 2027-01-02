@@ -31,7 +31,7 @@ function flashcards () {
       if (!this.data.decks) this.data.decks = []
       // Version gratuite : retire les decks préremplis laissés par une ancienne version payante.
       if (APP_VARIANTE === 'gratuit' && this.data.presets) {
-        const presetNames = ['Mathématiques', 'Français', 'Histoire', 'Histoire-Géographie', 'Anglais', 'SVT', 'Physique-Chimie', 'Capitales']
+        const presetNames = ['Mathématiques', 'Français', 'Histoire', 'Histoire-Géographie', 'Anglais', 'SVT', 'Physique-Chimie', 'Capitales', 'Culture générale']
         const ids = this.data.decks.filter(d => !d.parentId && presetNames.includes(d.name)).map(d => d.id)
         for (let i = 0; i < ids.length; i++) {
           this.data.decks.filter(d => d.parentId === ids[i]).forEach(d => ids.push(d.id))
@@ -48,7 +48,7 @@ function flashcards () {
         orphans.forEach(c => { c.deckId = deck.id })
       }
       // Version payante : ajoute les decks préremplis et les met à jour.
-      const PRESETS_VERSION = 18
+      const PRESETS_VERSION = 19
       if (typeof PRELOADED_DECKS !== 'undefined' && (this.data.presets || 0) < PRESETS_VERSION) {
         const base = Date.now()
         let n = 0
