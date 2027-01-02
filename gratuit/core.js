@@ -1,13 +1,6 @@
 // Shared core, included by every page.
 
-if ('serviceWorker' in navigator) {
-  const avaitControleur = !!navigator.serviceWorker.controller
-  // Quand une nouvelle version de l'app prend le contrôle, on recharge pour l'afficher tout de suite.
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (avaitControleur) location.reload()
-  })
-  navigator.serviceWorker.register(new URL('sw.js', document.currentScript.src))
-}
+if ('serviceWorker' in navigator) navigator.serviceWorker.register(new URL('sw.js', document.currentScript.src))
 
 // Installation de l'application sur mobile (PWA).
 let installPrompt = null
@@ -205,140 +198,31 @@ function activerSuiviTemps () {
 // Traduction de l'interface (français par défaut, anglais au choix).
 const LANG = store.get('lang', 'fr') === 'en' ? 'en' : 'fr'
 const LEVEL_YEARS = { college: ['6e', '5e', '4e', '3e'], lycee: ['2nde', '1re', 'Terminale'] }
-const ALL_YEARS = [...LEVEL_YEARS.college, ...LEVEL_YEARS.lycee]
-const YEAR_LEVEL = Object.fromEntries(Object.entries(LEVEL_YEARS).flatMap(([level, years]) => years.map(year => [year, level])))
-// Filtre affiché dans le menu déroulant : 'all', 'college', 'lycee' ou une année précise.
-const FILTER = (() => {
-  const saved = store.get('filter', null)
-  if (saved === 'all' || saved === 'college' || saved === 'lycee' || ALL_YEARS.includes(saved)) return saved
-  // Migration des anciens réglages séparés niveau + année.
-  const level = store.get('level', null)
-  const savedYear = store.get('year', '')
-  if ((level === 'college' || level === 'lycee') && LEVEL_YEARS[level].includes(savedYear)) return savedYear
-  if (ALL_YEARS.includes(savedYear)) return savedYear
-  if (level === 'college' || level === 'lycee') return level
-  return 'all'
+const LEVEL = store.get('level', 'college') === 'lycee' ? 'lycee' : 'college'
+const YEAR = (() => {
+  const saved = store.get('year', '')
+  return LEVEL_YEARS[LEVEL].includes(saved) ? saved : LEVEL_YEARS[LEVEL][0]
 })()
 
-function setFilter (filter) {
-  if (filter !== 'all' && filter !== 'college' && filter !== 'lycee' && !ALL_YEARS.includes(filter)) return
-  store.set('filter', filter)
+function setLevel (level) {
+  const next = level === 'lycee' ? 'lycee' : 'college'
+  store.set('level', next)
+  store.set('year', LEVEL_YEARS[next][0])
   location.reload()
 }
 
-// Indique si un contenu (niveau + année) correspond au filtre sélectionné.
-function matchesFilter (level, year, defaultLevel = 'college') {
-  if (FILTER === 'all') return true
-  const itemLevel = level || defaultLevel
-  if (FILTER === 'college' || FILTER === 'lycee') {
-    return !itemLevel || itemLevel === FILTER || itemLevel === 'both'
-  }
-  return (!itemLevel || itemLevel === YEAR_LEVEL[FILTER] || itemLevel === 'both') && (!year || year === FILTER)
+function setYear (year) {
+  if (LEVEL_YEARS[LEVEL].includes(year)) store.set('year', year)
+  location.reload()
 }
-window.FILTER = FILTER
-window.setFilter = setFilter
-window.matchesFilter = matchesFilter
+window.LEVEL = LEVEL
+window.YEAR = YEAR
+window.setLevel = setLevel
+window.setYear = setYear
 
 const EN = {
   // Accueil
   'Réviser': 'Review',
-  // Accueil et aides
-  'Bienvenue ! Choisis une activité pour commencer à réviser.': 'Welcome! Choose an activity to start revising.',
-  "Cette version est réservée aux personnes qui ont un code d'accès.": 'This version is reserved for people who have an access code.',
-  "Code d'accès": 'Access code',
-  'Déverrouiller': 'Unlock',
-  'Code incorrect. Vérifie et réessaie.': 'Wrong code. Check and try again.',
-  // Défi du jour et statistiques
-  'Défi du jour': 'Daily challenge',
-  'Défi du jour - StudyMaster Pro': 'Daily challenge - StudyMaster Pro',
-  'Défi du jour - StudyMaster': 'Daily challenge - StudyMaster',
-  '8 questions mélangées entre plusieurs matières. Un nouveau défi chaque jour !': '8 mixed questions across several subjects. A new challenge every day!',
-  '8 questions mélangées à partir de tes cartes et de tes fiches. Un nouveau défi chaque jour !': '8 mixed questions from your cards and sheets. A new challenge every day!',
-  'Réponds à 8 questions mélangées pour garder ta série de jours et améliorer ton score.': 'Answer 8 mixed questions to keep your day streak and improve your score.',
-  "Ton score et ta série de jours seront enregistrés à la fin du défi.": 'Your score and day streak will be saved at the end of the challenge.',
-  'Défi terminé ✓': 'Challenge complete ✓',
-  'Refaire le défi du jour': "Replay today's challenge",
-  'Commencer le défi du jour': "Start today's challenge",
-  '8 questions mélangées et une série de jours à faire grandir.': '8 mixed questions and a day streak to grow.',
-  'Statistiques': 'Statistics',
-  'Statistiques - StudyMaster Pro': 'Statistics - StudyMaster Pro',
-  'Statistiques - StudyMaster': 'Statistics - StudyMaster',
-  'Suis tes cartes maîtrisées, ta série de jours et ton temps de révision.': 'Track your mastered cards, day streak and revision time.',
-  'Regarde tes progrès : les cartes que tu maîtrises, ta série de jours et le temps passé à réviser.': 'Look at your progress: mastered cards, day streak and time spent revising.',
-  '7 derniers jours': 'Last 7 days',
-  'Minutes de révision par jour': 'Revision minutes per day',
-  'Cartes maîtrisées :': 'Mastered cards:',
-  "cartes révisées avec un intervalle d'au moins 4 jours.": 'cards reviewed with an interval of at least 4 days.',
-  'Temps de révision :': 'Revision time:',
-  'temps passé sur les flashcards, les fiches, le quiz, le défi et les sessions Pomodoro.': 'time spent on flashcards, sheets, quiz, challenge and Pomodoro sessions.',
-  // Import / export
-  'Importer / exporter mes fiches': 'Import / export my sheets',
-  'Importer / exporter mes decks': 'Import / export my decks',
-  'Exporte tes fiches pour les partager ou les transférer sur un autre appareil. Formats acceptés : JSON et CSV.': 'Export your sheets to share them or transfer them to another device. Supported formats: JSON and CSV.',
-  'Exporte tes decks pour les partager ou les transférer sur un autre appareil. Formats acceptés : JSON et CSV.': 'Export your decks to share them or transfer them to another device. Supported formats: JSON and CSV.',
-  'Exporter en JSON': 'Export as JSON',
-  'Exporter en CSV': 'Export as CSV',
-  'Importer un fichier (JSON ou CSV)': 'Import a file (JSON or CSV)',
-  // Mode test des fiches
-  'Je me teste': 'Test myself',
-  'Quitter le mode test': 'Exit test mode',
-  'Essaie de réciter la fiche de mémoire, puis clique pour vérifier.': 'Try to recite the sheet from memory, then tap to check.',
-  'Le contenu de la fiche est masqué.': 'The sheet content is hidden.',
-  'Afficher la fiche': 'Show sheet',
-  'Masquer à nouveau': 'Hide again',
-  // Rejouer les erreurs du quiz
-  'Bravo, aucune erreur !': 'Well done, no mistakes!',
-  'Erreurs à revoir :': 'Mistakes to review:',
-  'Refaire seulement les questions ratées': 'Replay only the missed questions',
-  // Réglages Pomodoro
-  'Réglages Pomodoro': 'Pomodoro settings',
-  'Travail (min)': 'Focus (min)',
-  'Pause (min)': 'Break (min)',
-  'Retour': 'Back',
-  'Niveau ou année': 'Level or year',
-  'Mémorise tes leçons avec des cartes recto-verso.': 'Memorise your lessons with front-and-back cards.',
-  'Relis des résumés clairs, rangés par matière.': 'Read clear summaries, sorted by subject.',
-  'Chronomètre ton travail ou utilise le minuteur Pomodoro.': 'Time your work or use the Pomodoro timer.',
-  'Teste ce que tu as retenu avec des questions.': 'Test what you remember with questions.',
-  "Organise tes révisions jusqu'au jour de l'examen.": 'Organise your revision up to exam day.',
-  "Les flashcards sont des cartes avec une question au recto et la réponse au verso. Réponds dans ta tête, puis vérifie la réponse !": 'Flashcards are cards with a question on the front and the answer on the back. Answer in your head, then check the answer!',
-  'Créer un nouveau deck': 'Create a new deck',
-  "Un deck est un paquet de cartes sur un même thème. Tu peux en créer autant que tu veux.": 'A deck is a pack of cards on the same topic. You can create as many as you like.',
-  'Nom du deck': 'Deck name',
-  'Nom du sous-deck': 'Subdeck name',
-  'Rechercher et filtrer': 'Search and filter',
-  'Les paquets de cartes que tu as créés.': 'The packs of cards you created.',
-  'Des paquets tout prêts pour réviser ton programme.': 'Ready-made packs to revise your school programme.',
-  'Comment réviser une carte ?': 'How do I review a card?',
-  'Range tes cartes en petits paquets, par chapitre par exemple.': 'Group your cards into small packs, for example by chapter.',
-  'Recto (la question)': 'Front (question)',
-  'Verso (la réponse)': 'Back (answer)',
-  'Toutes les cartes de ce deck': 'All cards in this deck',
-  "Aucune carte pour l'instant.": 'No cards yet.',
-  "Tout est révisé pour aujourd'hui 🎉": 'All done for today 🎉',
-  'Reviens demain pour continuer à réviser.': 'Come back tomorrow to keep revising.',
-  'Question': 'Question',
-  'Réponse': 'Answer',
-  'Choisis le sens de la question :': 'Choose the direction of the question:',
-  'Les fiches de révision sont de petites leçons bien rangées. Lis-les pour comprendre, puis cache-les pour réciter !': 'Revision sheets are like tidy little lessons. Read them to understand, then cover them to recite!',
-  'Rechercher une fiche': 'Search sheets',
-  'Créer une fiche': 'Create a sheet',
-  'Les fiches que tu as écrites.': 'The sheets you wrote.',
-  'Des fiches prêtes à lire pour réviser ton programme.': 'Ready-to-read sheets to revise your school programme.',
-  'Titre de la fiche': 'Sheet title',
-  'Contenu de la fiche': 'Sheet content',
-  'Écris ici ton résumé, tes définitions, tes exemples...': 'Write your summary, definitions, examples here...',
-  "Aucune fiche pour l'instant. Clique sur « Créer une fiche » pour commencer.": 'No sheets yet. Tap “Create a sheet” to start.',
-  'Teste ce que tu as retenu ! Réponds aux questions et essaie de battre ton score.': 'Test what you remember! Answer the questions and try to beat your score.',
-  'Ce que tu veux réviser': 'What you want to revise',
-  'Questions posées à partir de tes flashcards.': 'Questions based on your flashcards.',
-  'Questions posées à partir de tes fiches.': 'Questions based on your sheets.',
-  'Tu choisis la bonne réponse parmi plusieurs propositions.': 'You pick the right answer from several choices.',
-  'Tu écris la réponse toi-même.': 'You type the answer yourself.',
-  "Choisis la date de ton examen et les matières à réviser. L'application répartit les matières sur chaque jour jusqu'à l'examen.": 'Choose your exam date and the subjects to revise. The app spreads the subjects across each day until the exam.',
-  'Ton planning': 'Your schedule',
-  "Jusqu'au": 'Until',
-  "Concentre-toi pendant la durée choisie, puis fais une pause. Le minuteur Pomodoro alterne 25 minutes de travail et 5 minutes de pause.": 'Focus for the chosen time, then take a break. The Pomodoro timer alternates 25 minutes of work and 5 minutes of break.',
   'Rechercher un deck': 'Search decks',
   'Rechercher un deck ou une carte': 'Search decks or cards',
   'Rechercher un deck, un sous-deck ou une carte': 'Search decks, subdecks or cards',
@@ -360,7 +244,10 @@ const EN = {
   'Saisie libre': 'Free typing',
   'Nombre de questions': 'Number of questions',
   'Toutes': 'All',
-  'Tout': 'All',
+  'Matières': 'Subjects',
+  'Aucune': 'None',
+  'Choisis les matières sur lesquelles porte le quiz :': 'Choose the subjects for the quiz:',
+  'Aucune matière disponible.': 'No subject available.',
   'Commencer le quiz': 'Start quiz',
   'Quel est le titre de cette fiche ?': 'What is the title of this sheet?',
   'Ta réponse': 'Your answer',
@@ -405,7 +292,6 @@ const EN = {
   'Fiches de révision': 'Revision sheets',
   'Compte à rebours': 'Countdown',
   'Installer sur mobile': 'Install on mobile',
-  'Aide pour installer sur mobile': 'Help installing on mobile',
   "Installer l'application": 'Install the app',
   "Android : ouvrir cette page dans Chrome, puis menu ⋮ → « Installer l'application ».": 'Android: open this page in Chrome, then menu ⋮ → “Install app”.',
   "iPhone : ouvrir cette page dans Safari, puis Partager → « Sur l'écran d'accueil ».": 'iPhone: open this page in Safari, then Share → “Add to Home Screen”.',
@@ -413,7 +299,6 @@ const EN = {
   'Faire un don à StudyMaster': 'Donate to StudyMaster',
   'Faire un don à StudyMaster Pro': 'Donate to StudyMaster Pro',
   'Laisser un feedback sur StudyMaster': 'Give feedback on StudyMaster',
-  'Laisser un feedback sur StudyMaster Pro': 'Give feedback on StudyMaster Pro',
   'Ouvrir le compte à rebours': 'Open countdown',
 
   // Titres des pages
@@ -424,7 +309,6 @@ const EN = {
   'Faire un don - StudyMaster': 'Donate - StudyMaster',
   'Faire un don - StudyMaster Pro': 'Donate - StudyMaster Pro',
   'Laisser un feedback - StudyMaster': 'Leave feedback - StudyMaster',
-  'Laisser un feedback - StudyMaster Pro': 'Leave feedback - StudyMaster Pro',
 
   // FlashCards
   'Nouveau deck': 'New deck',
@@ -532,7 +416,6 @@ const EN = {
   // Feedback
   'Laisser un feedback': 'Leave feedback',
   "Une idée d'amélioration, un bug à signaler, un avis ? Envoie-nous ton feedback : il sert directement à améliorer StudyMaster.": "An idea for improvement, a bug to report, an opinion? Send us your feedback: it directly helps improve StudyMaster.",
-  "Une idée d'amélioration, un bug à signaler, un avis ? Envoie-nous ton feedback : il sert directement à améliorer StudyMaster Pro.": "An idea for improvement, a bug to report, an opinion? Send us your feedback: it directly helps improve StudyMaster Pro.",
   'Type de feedback': 'Feedback type',
   'Idée': 'Idea',
   'Bug': 'Bug',
@@ -550,7 +433,60 @@ const EN = {
   'Tu peux aussi': 'You can also',
   'faire un don': 'make a donation',
   'pour aider StudyMaster à rester gratuit et sans publicité.': 'to help keep StudyMaster free and ad-free.',
-  'pour aider StudyMaster Pro à rester sans publicité.': 'to help keep StudyMaster Pro ad-free.'
+  // Défi du jour et statistiques
+  'Défi du jour': 'Daily challenge',
+  'Défi du jour - StudyMaster Pro': 'Daily challenge - StudyMaster Pro',
+  '8 questions mélangées entre plusieurs matières. Un nouveau défi chaque jour !': '8 mixed questions across several subjects. A new challenge every day!',
+  'Réponds à 8 questions mélangées pour garder ta série de jours et améliorer ton score.': 'Answer 8 mixed questions to keep your day streak and improve your score.',
+  "Ton score et ta série de jours seront enregistrés à la fin du défi.": 'Your score and day streak will be saved at the end of the challenge.',
+  'Défi terminé ✓': 'Challenge complete ✓',
+  'Refaire le défi du jour': "Replay today's challenge",
+  'Commencer le défi du jour': "Start today's challenge",
+  '8 questions mélangées et une série de jours à faire grandir.': '8 mixed questions and a day streak to grow.',
+  'Statistiques': 'Statistics',
+  'Statistiques - StudyMaster Pro': 'Statistics - StudyMaster Pro',
+  'Suis tes cartes maîtrisées, ta série de jours et ton temps de révision.': 'Track your mastered cards, day streak and revision time.',
+  'Regarde tes progrès : les cartes que tu maîtrises, ta série de jours et le temps passé à réviser.': 'Look at your progress: mastered cards, day streak and time spent revising.',
+  '7 derniers jours': 'Last 7 days',
+  'Minutes de révision par jour': 'Revision minutes per day',
+  'Cartes maîtrisées :': 'Mastered cards:',
+  "cartes révisées avec un intervalle d'au moins 4 jours.": 'cards reviewed with an interval of at least 4 days.',
+  'Temps de révision :': 'Revision time:',
+  'temps passé sur les flashcards, les fiches, le quiz, le défi et les sessions Pomodoro.': 'time spent on flashcards, sheets, quiz, challenge and Pomodoro sessions.',
+  // Import / export
+  'Importer / exporter mes fiches': 'Import / export my sheets',
+  'Importer / exporter mes decks': 'Import / export my decks',
+  'Exporte tes fiches pour les partager ou les transférer sur un autre appareil. Formats acceptés : JSON et CSV.': 'Export your sheets to share them or transfer them to another device. Supported formats: JSON and CSV.',
+  'Exporte tes decks pour les partager ou les transférer sur un autre appareil. Formats acceptés : JSON et CSV.': 'Export your decks to share them or transfer them to another device. Supported formats: JSON and CSV.',
+  'Exporter en JSON': 'Export as JSON',
+  'Exporter en CSV': 'Export as CSV',
+  'Importer un fichier (JSON ou CSV)': 'Import a file (JSON or CSV)',
+  // Mode test des fiches
+  'Je me teste': 'Test myself',
+  'Quitter le mode test': 'Exit test mode',
+  'Essaie de réciter la fiche de mémoire, puis clique pour vérifier.': 'Try to recite the sheet from memory, then tap to check.',
+  'Le contenu de la fiche est masqué.': 'The sheet content is hidden.',
+  'Afficher la fiche': 'Show sheet',
+  'Masquer à nouveau': 'Hide again',
+  // Rejouer les erreurs du quiz
+  'Bravo, aucune erreur !': 'Well done, no mistakes!',
+  'Erreurs à revoir :': 'Mistakes to review:',
+  'Refaire seulement les questions ratées': 'Replay only the missed questions',
+  // Réglages Pomodoro
+  'Réglages Pomodoro': 'Pomodoro settings',
+  'Travail (min)': 'Focus (min)',
+  'Pause (min)': 'Break (min)',
+  'Retour': 'Back',
+  'Défi du jour - StudyMaster': 'Daily challenge - StudyMaster',
+  'Statistiques - StudyMaster': 'Statistics - StudyMaster',
+  '8 questions mélangées à partir de tes cartes et de tes fiches. Un nouveau défi chaque jour !': '8 mixed questions from your cards and sheets. A new challenge every day!',
+  'Regarde tes progrès : les cartes que tu maîtrises, ta série de jours et le temps passé à réviser.': 'Look at your progress: mastered cards, day streak and time spent revising.',
+  '7 derniers jours': 'Last 7 days',
+  'Minutes de révision par jour': 'Revision minutes per day',
+  'Cartes maîtrisées :': 'Mastered cards:',
+  "cartes révisées avec un intervalle d'au moins 4 jours.": 'cards reviewed with an interval of at least 4 days.',
+  'Temps de révision :': 'Revision time:',
+  'temps passé sur les flashcards, les fiches, le quiz, le défi et les sessions Pomodoro.': 'time spent on flashcards, sheets, quiz, challenge and Pomodoro sessions.',
 }
 
 function t (fr) {
@@ -584,25 +520,39 @@ function setLang (lang) {
   location.reload()
 }
 
-// Affiche le menu déroulant Année (Tout, Collège, Lycée puis toutes les années).
+// Affiche les deux boutons Collège / Lycée dans les pages qui ont un conteneur [data-level-switch].
+function renderLevelSwitches () {
+  document.querySelectorAll('[data-level-switch]').forEach((container) => {
+    container.innerHTML = ''
+    ;[['college', 'Collège'], ['lycee', 'Lycée']].forEach(([value, label]) => {
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.textContent = label
+      if (value === LEVEL) button.className = 'on'
+      button.onclick = () => setLevel(value)
+      container.appendChild(button)
+    })
+  })
+}
+
 function renderYearSwitches () {
   document.querySelectorAll('[data-year-switch]').forEach((container) => {
     container.innerHTML = ''
     const label = document.createElement('label')
-    label.className = 'year-switch-label'
+    label.className = 'year-switch'
     const span = document.createElement('span')
     span.className = 'dim text-sm'
-    span.textContent = t('Niveau ou année')
+    span.textContent = 'Année'
     const select = document.createElement('select')
-    select.setAttribute('aria-label', t('Niveau ou année'))
-    ;[['all', t('Tout')], ['college', t('Collège')], ['lycee', t('Lycée')], ...ALL_YEARS.map((year) => [year, year])].forEach(([value, text]) => {
+    select.setAttribute('aria-label', 'Année')
+    LEVEL_YEARS[LEVEL].forEach((year) => {
       const option = document.createElement('option')
-      option.value = value
-      option.textContent = text
-      if (value === FILTER) option.selected = true
+      option.value = year
+      option.textContent = year
+      if (year === YEAR) option.selected = true
       select.appendChild(option)
     })
-    select.onchange = () => setFilter(select.value)
+    select.onchange = () => setYear(select.value)
     label.append(span, select)
     container.appendChild(label)
   })
@@ -612,6 +562,7 @@ function renderYearSwitches () {
 function applyI18n () {
   document.documentElement.lang = LANG
   document.title = t(document.title)
+  renderLevelSwitches()
   renderYearSwitches()
   if (!document.querySelector('.lang-switch')) {
     const btn = document.createElement('button')

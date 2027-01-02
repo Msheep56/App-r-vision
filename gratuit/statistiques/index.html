@@ -18,13 +18,11 @@
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://unpkg.com/alpinejs" defer></script>
 </head>
-<body class="theme-statistiques" x-data="statistiques()">
+<body x-data="statistiques()">
   <main>
-    <div class="entete-page">
-      <a href="../" class="lien-retour">← StudyMaster</a>
-      <h1>Statistiques</h1>
-      <p class="introduction">Regarde tes progrès : les cartes que tu maîtrises, ta série de jours et le temps passé à réviser.</p>
-    </div>
+    <p class="mt-6"><a href="../" class="no-underline text-xl">← StudyMaster</a></p>
+    <h1 class="center">Statistiques</h1>
+    <p class="dim text-center">Regarde tes progrès : les cartes que tu maîtrises, ta série de jours et le temps passé à réviser.</p>
 
     <div class="stats-grille">
       <div class="stat-carte">
@@ -33,7 +31,7 @@
       </div>
       <div class="stat-carte">
         <p class="stat-valeur" x-text="serie"></p>
-        <p class="stat-label" x-text="LANG === 'en' ? (serie > 1 ? 'Day streak' : 'Day streak') : (serie > 1 ? 'Jours de série' : 'Jour de série')"></p>
+        <p class="stat-label" x-text="LANG === 'en' ? 'Day streak' : (serie > 1 ? 'Jours de série' : 'Jour de série')"></p>
       </div>
       <div class="stat-carte">
         <p class="stat-valeur" x-text="tempsTotalTexte"></p>
@@ -41,7 +39,7 @@
       </div>
       <div class="stat-carte">
         <p class="stat-valeur" x-text="tempsAujourdhuiTexte"></p>
-        <p class="stat-label" x-text="LANG === 'en' ? 'Today · ' + revisesAujourdhui + ' card(s) reviewed' : 'Aujourd\'hui · ' + revisesAujourdhui + ' carte(s) révisée(s)'"></p>
+        <p class="stat-label" x-text="LANG === 'en' ? 'Today' : 'Aujourd\'hui'"></p>
       </div>
     </div>
 
@@ -61,7 +59,7 @@
       <p class="aide text-center mt-2 mb-0">Minutes de révision par jour</p>
     </div>
 
-    <div class="encadre-aide">
+    <div class="panneau">
       <p class="m-0"><strong>Cartes maîtrisées :</strong> cartes révisées avec un intervalle d'au moins 4 jours.</p>
       <p class="mb-0"><strong>Temps de révision :</strong> temps passé sur les flashcards, les fiches, le quiz, le défi et les sessions Pomodoro.</p>
     </div>

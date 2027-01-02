@@ -39,6 +39,24 @@
         <p class="aide mt-1 mb-0" x-show="source === 'fiches'">Questions posées à partir de tes fiches.</p>
       </div>
 
+      <h2>Matières</h2>
+      <div class="panneau">
+        <div class="flex gap-2 text-sm">
+          <button type="button" class="flex-1" x-on:click="toutSelectionnerMatieres()">Tout sélectionner</button>
+          <button type="button" class="flex-1" x-on:click="aucuneMatiere()">Aucune</button>
+        </div>
+        <p class="aide mt-2 mb-2" x-show="matieresDisponibles.length" x-text="t('Choisis les matières sur lesquelles porte le quiz :')"></p>
+        <p class="aide mt-2 mb-2" x-show="!matieresDisponibles.length" x-text="t('Aucune matière disponible.')"></p>
+        <div class="grid grid-cols-2 gap-2 text-sm">
+          <template x-for="matiere in matieresDisponibles" :key="matiere">
+            <label class="flex items-center gap-2">
+              <input type="checkbox" class="w-auto" :checked="estMatiereChoisie(matiere)" x-on:change="choisirMatiere(matiere, $event.target.checked)">
+              <span x-text="matiere === 'Sans matière' ? t('Sans matière') : subjectLabel(matiere)"></span>
+            </label>
+          </template>
+        </div>
+      </div>
+
       <h2>Mode</h2>
       <div class="panneau">
         <div class="grid grid-cols-2 gap-2 text-sm">

@@ -3,7 +3,7 @@
 // refreshes the cache, so the app updates implicitly whenever the network is
 // available and keeps working with the last known version when it is not.
 
-const CACHE = 'studymaster-payant-v41'
+const CACHE = 'studymaster-payant-v43'
 
 // Files fetched at install time so the app works offline right after the first visit.
 const PRECACHE = [

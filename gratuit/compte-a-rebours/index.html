@@ -18,63 +18,58 @@
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://unpkg.com/alpinejs" defer></script>
 </head>
-<body class="theme-timer" x-data="compteARebours()">
+<body x-data="compteARebours()">
   <main>
-    <div class="entete-page">
-      <a href="../" class="lien-retour">← StudyMaster</a>
-      <h1>Compte à rebours</h1>
-      <p class="introduction">Concentre-toi pendant la durée choisie, puis fais une pause. Le minuteur Pomodoro alterne 25 minutes de travail et 5 minutes de pause.</p>
+    <p class="mt-6"><a href="../" class="no-underline text-xl">← StudyMaster</a></p>
+    <h1 class="center">Compte à rebours</h1>
+
+    <div class="grid grid-cols-2 gap-2 text-sm">
+      <button type="button" :class="{ on: mode === 'countdown' }" x-on:click="setMode('countdown')">Compte à rebours</button>
+      <button type="button" :class="{ on: mode === 'pomodoro' }" x-on:click="setMode('pomodoro')">Pomodoro</button>
     </div>
 
-    <div class="panneau">
-      <div class="grid grid-cols-2 gap-2 text-sm">
-        <button type="button" :class="{ on: mode === 'countdown' }" x-on:click="setMode('countdown')">Compte à rebours</button>
-        <button type="button" :class="{ on: mode === 'pomodoro' }" x-on:click="setMode('pomodoro')">Pomodoro</button>
+    <label class="block mt-6 text-center" x-show="mode === 'countdown'"><span class="dim">Durée (minutes)</span>
+      <input type="number" min="1" max="180" inputmode="numeric" class="text-center disabled:opacity-40" x-model.number="duration" x-on:change="setDuration()" :disabled="running">
+    </label>
+
+    <p class="dim text-center mt-6" x-show="mode === 'pomodoro'">
+      <span class="text-[var(--fg)]" x-text="phase === 'work' ? t('Travail') : t('Repos')"></span> · <span x-text="phase === 'work' ? travailMinutes : pauseMinutes"></span> min
+    </p>
+    <p class="dim text-sm text-center mt-1" x-show="mode === 'pomodoro'" x-text="LANG === 'en' ? 'Cycle: ' + travailMinutes + ' min focus, ' + pauseMinutes + ' min break.' : 'Cycle : ' + travailMinutes + ' min de travail, ' + pauseMinutes + ' min de pause.'"></p>
+
+    <div x-show="mode === 'pomodoro'" class="panneau">
+      <h2>Réglages Pomodoro</h2>
+      <div class="grid grid-cols-3 gap-2 text-sm">
+        <button type="button" :class="{ on: travailMinutes === 25 && pauseMinutes === 5 }" x-on:click="setPomodoro(25, 5)">25 / 5</button>
+        <button type="button" :class="{ on: travailMinutes === 20 && pauseMinutes === 5 }" x-on:click="setPomodoro(20, 5)">20 / 5</button>
+        <button type="button" :class="{ on: travailMinutes === 50 && pauseMinutes === 10 }" x-on:click="setPomodoro(50, 10)">50 / 10</button>
       </div>
-
-      <label class="block mt-5 text-center" x-show="mode === 'countdown'"><span class="dim">Durée (minutes)</span>
-        <input type="number" min="1" max="180" inputmode="numeric" class="text-center disabled:opacity-40" x-model.number="duration" x-on:change="setDuration()" :disabled="running">
-      </label>
-
-      <p class="dim text-center mt-5 mb-1" x-show="mode === 'pomodoro'">
-        <span class="text-[var(--fg)]" x-text="phase === 'work' ? t('Travail') : t('Repos')"></span> · <span x-text="phase === 'work' ? travailMinutes : pauseMinutes"></span> min
-      </p>
-      <p class="dim text-sm text-center mt-1" x-show="mode === 'pomodoro'" x-text="LANG === 'en' ? 'Cycle: ' + travailMinutes + ' min focus, ' + pauseMinutes + ' min break.' : 'Cycle : ' + travailMinutes + ' min de travail, ' + pauseMinutes + ' min de pause.'"></p>
-
-      <div x-show="mode === 'pomodoro'" class="panneau panneau-doux mt-4">
-        <h3 class="mt-0">Réglages Pomodoro</h3>
-        <div class="grid grid-cols-3 gap-2 text-sm">
-          <button type="button" :class="{ on: travailMinutes === 25 && pauseMinutes === 5 }" x-on:click="setPomodoro(25, 5)">25 / 5</button>
-          <button type="button" :class="{ on: travailMinutes === 20 && pauseMinutes === 5 }" x-on:click="setPomodoro(20, 5)">20 / 5</button>
-          <button type="button" :class="{ on: travailMinutes === 50 && pauseMinutes === 10 }" x-on:click="setPomodoro(50, 10)">50 / 10</button>
-        </div>
-        <div class="grid grid-cols-2 gap-3 mt-3">
-          <label class="block"><span class="dim">Travail (min)</span>
-            <input type="number" min="1" max="180" inputmode="numeric" class="text-center" x-model.number="travailMinutes" x-on:change="appliquerPomodoro()">
-          </label>
-          <label class="block"><span class="dim">Pause (min)</span>
-            <input type="number" min="1" max="60" inputmode="numeric" class="text-center" x-model.number="pauseMinutes" x-on:change="appliquerPomodoro()">
-          </label>
-        </div>
+      <div class="grid grid-cols-2 gap-3 mt-3">
+        <label class="block"><span class="dim">Travail (min)</span>
+          <input type="number" min="1" max="180" inputmode="numeric" class="text-center" x-model.number="travailMinutes" x-on:change="appliquerPomodoro()">
+        </label>
+        <label class="block"><span class="dim">Pause (min)</span>
+          <input type="number" min="1" max="60" inputmode="numeric" class="text-center" x-model.number="pauseMinutes" x-on:change="appliquerPomodoro()">
+        </label>
       </div>
-
-      <div class="text-6xl text-center tabular-nums my-6" x-text="display"></div>
-
-      <div class="h-4 w-full border border-[var(--dim)] rounded-full overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="Math.round(progress)">
-        <div class="h-full bg-[var(--accent)] transition-[width] duration-200" :style="'width: ' + progress + '%'"></div>
-      </div>
-      <p class="dim text-sm text-center mt-4" x-show="mode === 'countdown' && !running && remaining === 0">Temps écoulé ✓</p>
-      <p class="dim text-sm text-center mt-2" x-show="notice" x-text="notice"></p>
-
-      <div class="flex gap-3 mt-5">
-        <button class="flex-1 btn-principal" x-on:click="running ? stop() : start()" x-text="running ? t('Pause') : (remaining === 0 ? t('Recommencer') : t('Démarrer'))"></button>
-        <button x-on:click="reset()" :disabled="!running && remaining === total" class="disabled:opacity-40">Réinitialiser</button>
-      </div>
-      <p class="dim text-sm text-center mt-4 mb-0">Le compte à rebours s'arrête automatiquement si tu quittes l'application.</p>
     </div>
 
-    <section x-show="mode === 'pomodoro'" class="panneau mt-8">
-      <h2 class="mt-0">Sessions aujourd'hui</h2>
+    <div class="text-6xl text-center tabular-nums my-8" x-text="display"></div>
+
+    <div class="h-4 w-full border border-[var(--dim)]" role="progressbar" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="Math.round(progress)">
+      <div class="h-full bg-[var(--fg)] transition-[width] duration-200" :style="'width: ' + progress + '%'"></div>
+    </div>
+    <p class="dim text-sm text-center mt-4" x-show="mode === 'countdown' && !running && remaining === 0">Temps écoulé ✓</p>
+    <p class="dim text-sm text-center mt-2" x-show="notice" x-text="notice"></p>
+
+    <div class="flex gap-3 mt-6">
+      <button class="flex-1" x-on:click="running ? stop() : start()" x-text="running ? t('Pause') : (remaining === 0 ? t('Recommencer') : t('Démarrer'))"></button>
+      <button x-on:click="reset()" :disabled="!running && remaining === total" class="disabled:opacity-40">Réinitialiser</button>
+    </div>
+    <p class="dim text-sm text-center mt-4">Le compte à rebours s'arrête automatiquement si tu quittes l'application.</p>
+
+    <section x-show="mode === 'pomodoro'" class="mt-8 border-t border-[var(--line)] pt-4">
+      <h2>Sessions aujourd'hui</h2>
       <p class="text-xl" x-text="todayLine()"></p>
       <h2>Total</h2>
       <p x-text="totalLine()"></p>

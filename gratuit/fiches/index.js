@@ -44,24 +44,6 @@ function fiches () {
 
     init () {
       if (!this.data.sheets) this.data.sheets = []
-      // Version payante : ajoute les fiches préremplies sans toucher aux fiches de l'utilisateur.
-      const PRELOADED_SHEETS_VERSION = 9
-      if (typeof PRELOADED_SHEETS !== 'undefined' && (this.data.sheetsVersion || 0) < PRELOADED_SHEETS_VERSION) {
-        const base = Date.now()
-        const userSheets = this.data.sheets.filter(s => !s.preset)
-        const presets = PRELOADED_SHEETS.map((sheet, i) => ({
-          id: base + i,
-          title: sheet.title,
-          subject: sheet.subject,
-          level: sheet.level || 'college',
-          year: sheet.year || '',
-          content: sheet.content,
-          updated: base - i,
-          preset: true
-        }))
-        this.data.sheets = userSheets.concat(presets)
-        this.data.sheetsVersion = PRELOADED_SHEETS_VERSION
-      }
       Alpine.effect(() => store.set('fiches', this.data))
     },
 
@@ -80,21 +62,8 @@ function fiches () {
         })
     },
 
-    get userSheets () { return this.sheets.filter(s => !s.preset) },
-    get presetSheets () { return this.sheets.filter(s => s.preset && matchesFilter(s.level, s.year)) },
+    get userSheets () { return this.data.sheets.filter(s => !s.preset) },
     get groups () { return this.groupBySubject(this.sheets) },
-    get userGroups () { return this.groupBySubject(this.userSheets) },
-    get presetGroups () { return this.groupBySubject(this.presetSheets) },
-    get presetLevels () {
-      return [
-        { key: 'college', label: 'Collège' },
-        { key: 'lycee', label: 'Lycée' }
-      ].map(level => ({
-        key: level.key,
-        label: level.label,
-        groups: this.groupBySubject(this.presetSheets.filter(sheet => (sheet.level || 'college') === level.key))
-      })).filter(level => level.groups.length)
-    },
     get current () { return this.data.sheets.find(s => s.id === this.currentId) },
 
     get subjectChoices () {
@@ -191,8 +160,6 @@ function fiches () {
       window.scrollTo(0, 0)
     },
 
-    // --- Mode « je me teste » ---
-
     demarrerTest () {
       this.selfTest = true
       this.reveler = false
@@ -211,8 +178,7 @@ function fiches () {
       this.reveler = false
     },
 
-    // --- Import / export des fiches personnelles ---
-
+    // Import / export des fiches personnelles
     exporterFichesJson () {
       const sheets = this.userSheets.map(s => ({ title: s.title, subject: s.subject || '', content: s.content }))
       telechargerFichier('studymaster-fiches.json', JSON.stringify({ type: 'studymaster-fiches', version: 1, sheets }, null, 2), 'application/json')

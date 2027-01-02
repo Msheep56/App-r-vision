@@ -92,6 +92,8 @@ function quiz () {
     source: saved.source === 'fiches' ? 'fiches' : 'cards',
     mode: saved.mode === 'typing' ? 'typing' : 'qcm',
     count: ['10', '20', 'all'].includes(saved.count) ? saved.count : '10',
+    subjectsCartes: Array.isArray(saved.subjectsCartes) ? saved.subjectsCartes : null,
+    subjectsFiches: Array.isArray(saved.subjectsFiches) ? saved.subjectsFiches : null,
     status: 'setup', // setup | play | result
     questions: [],
     index: 0,
@@ -103,27 +105,97 @@ function quiz () {
     mistakes: [],
     error: '',
 
-    get cardItems () {
-      const data = store.get('flashcards', { decks: [], cards: [] })
-      return (data.cards || []).filter(card => matchesFilter(card.level, card.year, null)).map(card => ({
-        kind: 'card',
-        groupKey: 'deck-' + card.deckId,
-        question: quizPlain(card.front),
-        answer: quizPlain(card.back)
-      })).filter(item => item.question && item.answer && item.answer !== '[image]')
+    get matieresSelectionnees () {
+      return this.source === 'fiches' ? this.subjectsFiches : this.subjectsCartes
     },
 
-    get sheetItems () {
+    set matieresSelectionnees (valeur) {
+      if (this.source === 'fiches') this.subjectsFiches = valeur
+      else this.subjectsCartes = valeur
+    },
+
+    get matieresDisponibles () {
+      const items = this.source === 'fiches' ? this.allSheetItems : this.allCardItems
+      return [...new Set(items.map(item => item.subject))].sort((a, b) => {
+        if (a === 'Sans matière') return 1
+        if (b === 'Sans matière') return -1
+        return a.localeCompare(b, 'fr')
+      })
+    },
+
+    estMatiereChoisie (subject) {
+      const selection = this.matieresSelectionnees
+      return !selection || selection.includes(subject)
+    },
+
+    choisirMatiere (subject, coche) {
+      const dispos = this.matieresDisponibles
+      const selection = this.matieresSelectionnees ? [...this.matieresSelectionnees] : [...dispos]
+      const nouvelles = coche ? [...new Set([...selection, subject])] : selection.filter(s => s !== subject)
+      this.matieresSelectionnees = nouvelles.length === dispos.length && dispos.every(s => nouvelles.includes(s)) ? null : nouvelles
+      this.error = ''
+      this.save()
+    },
+
+    toutSelectionnerMatieres () {
+      this.matieresSelectionnees = null
+      this.error = ''
+      this.save()
+    },
+
+    aucuneMatiere () {
+      this.matieresSelectionnees = []
+      this.error = ''
+      this.save()
+    },
+
+    filtrerParMatieres (items) {
+      const selection = this.matieresSelectionnees
+      if (!selection) return items
+      return items.filter(item => selection.includes(item.subject))
+    },
+
+    get allCardItems () {
+      const data = store.get('flashcards', { decks: [], cards: [] })
+      const decks = data.decks || []
+      const parId = new Map(decks.map(deck => [deck.id, deck]))
+      const sujetDuDeck = (deck) => {
+        let courant = deck
+        while (courant && courant.parentId && parId.has(courant.parentId)) courant = parId.get(courant.parentId) || courant
+        return (courant && (courant.subject || courant.name)) || 'Sans matière'
+      }
+      return (data.cards || []).filter(card => (!card.level || card.level === LEVEL || card.level === 'both') && (!card.year || card.year === YEAR)).map(card => {
+        const deck = parId.get(card.deckId)
+        return {
+          kind: 'card',
+          subject: deck ? sujetDuDeck(deck) : 'Sans matière',
+          groupKey: 'deck-' + card.deckId,
+          question: quizPlain(card.front),
+          answer: quizPlain(card.back)
+        }
+      }).filter(item => item.question && item.answer && item.answer !== '[image]')
+    },
+
+    get cardItems () {
+      return this.filtrerParMatieres(this.allCardItems)
+    },
+
+    get allSheetItems () {
       const data = store.get('fiches', { sheets: [] })
-      return (data.sheets || []).filter(sheet => !sheet.preset || matchesFilter(sheet.level, sheet.year)).map(sheet => {
+      return (data.sheets || []).filter(sheet => !sheet.preset || ((sheet.level || 'college') === LEVEL && (!sheet.year || sheet.year === YEAR))).map(sheet => {
         const content = quizPlain(sheet.content)
         return {
           kind: 'sheet',
+          subject: sheet.subject || 'Sans matière',
           groupKey: 'subject-' + (sheet.subject || ''),
           question: content.length > 160 ? content.slice(0, 160) + '…' : content,
           answer: String(sheet.title || '').trim()
         }
       }).filter(item => item.question && item.answer)
+    },
+
+    get sheetItems () {
+      return this.filtrerParMatieres(this.allSheetItems)
     },
 
     get currentQuestion () {
@@ -139,7 +211,10 @@ function quiz () {
     },
 
     save () {
-      store.set('quiz', { source: this.source, mode: this.mode, count: this.count })
+      const donnees = { source: this.source, mode: this.mode, count: this.count }
+      if (this.subjectsCartes) donnees.subjectsCartes = this.subjectsCartes
+      if (this.subjectsFiches) donnees.subjectsFiches = this.subjectsFiches
+      store.set('quiz', donnees)
     },
 
     sourceInfo () {
@@ -166,24 +241,26 @@ function quiz () {
       const limit = this.count === 'all' ? items.length : Math.min(Number(this.count), items.length)
       const chosen = quizShuffle(items).slice(0, limit)
       if (this.mode !== 'qcm') return chosen.map(item => ({ ...item, options: [] }))
-      // Les mauvaises réponses viennent du même sous-deck (ou de la même matière pour les fiches).
-      const groups = {}
-      for (const item of allItems) {
-        const key = item.groupKey || ''
-        if (!groups[key]) groups[key] = []
-        groups[key].push(item.answer)
-      }
+      // Les mauvaises réponses viennent de toutes les réponses disponibles,
+      // en priorisant celles qui se rapprochent le plus de la bonne réponse.
+      const allAnswers = [...new Set(allItems.map(item => item.answer))]
       return chosen.map(item => {
         const options = [item.answer]
-        const groupAnswers = [...new Set(groups[item.groupKey] || [])].filter(answer => answer !== item.answer)
-        const ranked = quizShuffle(groupAnswers).sort((a, b) => quizSimilarity(item.answer, b) - quizSimilarity(item.answer, a))
-        for (const candidate of ranked.slice(0, 3)) options.push(candidate)
+        const autres = allAnswers.filter(answer => answer !== item.answer)
+        const ranked = autres
+          .map(answer => ({ answer, score: quizSimilarity(item.answer, answer) }))
+          .sort((a, b) => b.score - a.score)
+        for (const candidate of ranked.slice(0, 3)) options.push(candidate.answer)
         return { ...item, options: quizShuffle(options) }
       })
     },
 
     start () {
       this.error = ''
+      if (this.matieresSelectionnees && !this.matieresSelectionnees.length) {
+        this.error = t('Choisis au moins une matière.')
+        return
+      }
       const questions = this.buildQuestions()
       if (!questions.length) {
         if (this.source === 'fiches') this.error = t('Aucune fiche disponible pour le quiz.')
