@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "short_name": "StudyMaster",
-  "name": "StudyMaster",
-  "description": "Application de révision : flashcards et fiches.",
+  "short_name": "MajorMind",
+  "name": "MajorMind",
+  "description": "MajorMind : flashcards et fiches de révision. Built by top students. For every student.",
   "lang": "fr",
   "icons": [
     {

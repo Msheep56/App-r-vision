@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "short_name": "StudyMaster Pro",
-  "name": "StudyMaster Pro",
-  "description": "StudyMaster Pro : flashcards et fiches de révision avec decks préremplis.",
+  "short_name": "MajorMind Pro",
+  "name": "MajorMind Pro",
+  "description": "MajorMind Pro : flashcards et fiches de révision avec decks préremplis. Built by top students. For every student.",
   "lang": "fr",
   "icons": [
     {

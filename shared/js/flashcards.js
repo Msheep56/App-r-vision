@@ -234,12 +234,12 @@ function flashcards () {
     exporterDecksJson () {
       const { decks, cards } = this.userDecksData
       const data = {
-        type: 'studymaster-decks',
+        type: 'majormind-decks',
         version: 1,
         decks: decks.map(d => ({ id: d.id, name: d.name, subject: d.subject || '', parentId: d.parentId || null })),
         cards: cards.map(c => ({ deckId: c.deckId, front: c.front, back: c.back }))
       }
-      telechargerFichier('studymaster-decks.json', JSON.stringify(data, null, 2), 'application/json')
+      telechargerFichier('majormind-decks.json', JSON.stringify(data, null, 2), 'application/json')
       this.importMessage = LANG === 'en' ? 'Decks exported as JSON.' : 'Decks exportés en JSON.'
     },
 
@@ -253,7 +253,7 @@ function flashcards () {
         const parent = deck.parentId ? parId.get(deck.parentId) : null
         lignes.push([parent ? parent.name : deck.name, parent ? deck.name : '', card.front, card.back])
       }
-      telechargerFichier('studymaster-decks.csv', '\uFEFF' + csvDepuisLignes(lignes), 'text/csv;charset=utf-8')
+      telechargerFichier('majormind-decks.csv', '\uFEFF' + csvDepuisLignes(lignes), 'text/csv;charset=utf-8')
       this.importMessage = LANG === 'en' ? 'Decks exported as CSV.' : 'Decks exportés en CSV.'
     },
 

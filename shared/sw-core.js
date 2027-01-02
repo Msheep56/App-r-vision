@@ -1,7 +1,7 @@
 // Logique commune des service workers (gratuit et Pro).
 const CONFIG_SW = self.__SW_CONFIG__ || {}
 const CACHE = CONFIG_SW.cache
-const PREFIXE_CACHE = CONFIG_SW.prefix || 'studymaster-'
+const PREFIXE_CACHE = CONFIG_SW.prefix || 'majormind-'
 const PRECACHE = CONFIG_SW.precache || []
 
 self.addEventListener('install', (event) => {
